@@ -86,6 +86,7 @@ class CustomLogger {
   }
 }
 
+// ts-unused-exports:disable-next-line
 export function createLogger(domain: string) {
   return new CustomLogger(domain);
 }
