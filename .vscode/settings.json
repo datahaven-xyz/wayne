@@ -1,0 +1,58 @@
+{
+    "editor.defaultFormatter": "biomejs.biome",
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false,
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "typescript.preferences.importModuleSpecifier": "non-relative",
+    "editor.codeActionsOnSave": {
+        "quickfix.biome": "explicit",
+        "source.organizeImports.biome": "explicit"
+    },
+    "cSpell.words": [
+        "Adblockers",
+        "appkit",
+        "biomejs",
+        "bufferutil",
+        "CLIENTVAR",
+        "credentialless",
+        "datahaven",
+        "Embedder",
+        "esbuild",
+        "excalidraw",
+        "geolocation",
+        "initialised",
+        "keccak",
+        "lefthook",
+        "moondev",
+        "NEXTAUTH",
+        "nosniff",
+        "opslayer",
+        "opslayertech",
+        "Reown",
+        "SAMEORIGIN",
+        "SIWE",
+        "Tanssi",
+        "typesafety",
+        "vcpu",
+        "Vitest",
+        "Wagmi",
+        "walletconnect",
+        "zombienet",
+        "mantine",
+        "jotai",
+        "viem"
+    ],
+    "workbench.colorCustomizations": {
+        "titleBar.activeBackground": "#6e6151",
+        "titleBar.activeForeground": "#fef6ec",
+        "titleBar.inactiveBackground": "#6e6151",
+        "titleBar.inactiveForeground": "#fef6ec"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    }
+}

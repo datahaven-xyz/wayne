@@ -1,0 +1,3 @@
+{
+  "extends": ["@opslayertech/shared-configs/biome"]
+}
