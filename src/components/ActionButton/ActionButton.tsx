@@ -9,7 +9,7 @@ import { IconArrowRight } from '@tabler/icons-react';
 import type { JSX, ReactNode } from 'react';
 import classes from './ActionButton.module.css';
 
-export interface ActionButtonProps extends ButtonProps {
+interface ActionButtonProps extends ButtonProps {
   type?: 'button' | 'submit' | 'reset';
   isReady?: boolean;
   isLoading?: boolean;
