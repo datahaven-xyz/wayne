@@ -1,4 +1,4 @@
-import { ConnectButton } from '@/components/ConnectButton';
+import { ConnectButton } from '@/components/ConnectButton/';
 import { Burger, Group, AppShell as MantineAppShell } from '@mantine/core';
 import type { JSX } from 'react';
 
@@ -19,6 +19,7 @@ export const Header = ({ opened, toggle }: Props): JSX.Element => {
       >
         <Burger opened={opened} onClick={toggle} hiddenFrom={'md'} />
         <Group justify={'end'} gap={'md'} h={'100%'} w={'100%'}>
+          <appkit-button />
           <ConnectButton />
         </Group>
       </Group>

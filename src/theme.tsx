@@ -1,4 +1,4 @@
-import { type CSSVariablesResolver, createTheme } from '@mantine/core';
+import { Button, type CSSVariablesResolver, createTheme } from '@mantine/core';
 
 declare module '@mantine/core' {
   export interface MantineThemeOther {
@@ -18,6 +18,18 @@ declare module '@mantine/core' {
 }
 
 const colors = {
+  dhBlue: [
+    '#e5f7ff',
+    '#d2eafd',
+    '#9accf3',
+    '#77b9ed',
+    '#51a4e7',
+    '#3897e4',
+    '#2890e4',
+    '#187dcb',
+    '#046fb7',
+    '#0060a2',
+  ] as const,
   lilac: '#C294B0',
   salmon: '#F7A492',
   red: '##D95441',
@@ -31,10 +43,36 @@ const colors = {
 };
 
 export const theme = createTheme({
+  colors: {
+    dhBlue: colors.dhBlue,
+  },
   other: {
     colors: {
-      ...colors,
+      lightBlue: colors.lightBlue,
+      lilac: colors.lilac,
+      salmon: colors.salmon,
+      red: colors.red,
+      beige: colors.beige,
+      soil: colors.soil,
+      yellow: colors.yellow,
+      green: colors.green,
+      lightGreen: colors.lightGreen,
+      brown: colors.brown,
     },
+  },
+  primaryColor: 'dhBlue',
+  primaryShade: { light: 2, dark: 4 },
+  components: {
+    Button: Button.extend({
+      defaultProps: {
+        radius: 'md',
+        size: 'md',
+        c: 'black',
+        fw: 500,
+        loaderProps: { type: 'oval' },
+        tt: 'uppercase',
+      },
+    }),
   },
 });
 

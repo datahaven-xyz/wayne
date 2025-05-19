@@ -1,3 +1,5 @@
+import { MainTitle } from '@/components/MainTitle';
+import { StoragePageContent } from '@/components/pages/storage/StoragePageContent';
 import type { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,8 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function StoragePage() {
   return (
-    <div>
-      <h1>Storage</h1>
-    </div>
+    <>
+      <MainTitle title="Storage" />
+      <StoragePageContent />
+    </>
   );
 }
