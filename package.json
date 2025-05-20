@@ -46,7 +46,7 @@
     "require-in-the-middle": "7.5.2",
     "server-only": "0.0.1",
     "superjson": "2.2.2",
-    "viem": "2.29.4",
+    "viem": "2.30.0",
     "wagmi": "2.15.4",
     "zod": "3.25.7"
   },
@@ -74,10 +74,5 @@
   },
   "ct3aMetadata": {
     "initVersion": "7.39.0"
-  },
-  "pnpm": {
-    "overrides": {
-      "wagmi": "2.15.4"
-    }
   }
 }
