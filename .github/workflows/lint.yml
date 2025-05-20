@@ -26,22 +26,22 @@ jobs:
       - name: 🧪 Run Linter
         if: always()
         id: linter
-        run: pnpm run lint
+        run: pnpm lint
 
       - name: 🔤 Run Spell Check
         if: always()
         id: spell-check
-        run: pnpm run spell
+        run: pnpm spell
 
       - name: 🚪 Run Check Exports
         if: always()
-        run: pnpm run lint:exports
-      
-      - name: ⚛️ Run React Compiler Linter
-        if: always()
-        id: react-compiler-linter
-        run: pnpm run lint:react  
+        run: pnpm lint:exports
 
       - name: 🛠️ Run TypeScript Compiler
         if: always()
-        run: pnpm run typecheck
+        run: pnpm typecheck
+
+      - name: ⚛️ Run React Compiler Linter
+        if: always()
+        id: react-compiler-linter
+        run: pnpm lint:react  

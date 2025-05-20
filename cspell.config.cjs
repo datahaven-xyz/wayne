@@ -29,6 +29,7 @@ module.exports = {
     '*.excalidraw.svg',
     '*.excalidraw.png',
     '.env.example',
+    '.cursor/rules/reown-appkit.mdc',
   ],
   words: vscodeConfig['cSpell.words'],
 };

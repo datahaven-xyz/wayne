@@ -11,3 +11,5 @@ pre-commit:
       run: pnpm lint:react
     exports:
       run: pnpm lint:exports
+    react-compiler:
+      run: pnpm lint:react  
