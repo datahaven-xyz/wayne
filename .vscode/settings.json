@@ -25,6 +25,7 @@
         "jotai",
         "keccak",
         "lefthook",
+        "lokijs",
         "mantine",
         "moondev",
         "NEXTAUTH",
