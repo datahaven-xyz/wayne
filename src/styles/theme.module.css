@@ -1,0 +1,13 @@
+.notification {
+    position: relative;
+  }
+  
+
+  .notification::before {
+    width: 14px;           
+  }
+  
+  .notification {
+    padding-inline-start: 28px;   
+  }
+  
