@@ -1,7 +1,25 @@
+'use client';
+
 import { ActionButton } from '@/components/ActionButton';
+import { useNotifications } from '@/hooks/notifications/useNotifications';
 import { IconPlus } from '@tabler/icons-react';
 import type { JSX } from 'react';
 
 export const CreateVaultButton = (): JSX.Element => {
-  return <ActionButton rightSection={<IconPlus />}>Create Vault</ActionButton>;
+  const { showNotification } = useNotifications();
+
+  return (
+    <ActionButton
+      rightSection={<IconPlus />}
+      onClick={() =>
+        showNotification({
+          title: 'Not Implemented',
+          message: 'Vault creation is not implemented yet',
+          color: 'red',
+        })
+      }
+    >
+      Create Vault
+    </ActionButton>
+  );
 };

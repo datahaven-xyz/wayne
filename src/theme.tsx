@@ -1,4 +1,11 @@
-import { Button, type CSSVariablesResolver, createTheme } from '@mantine/core';
+import {
+  Button,
+  type CSSVariablesResolver,
+  Notification,
+  createTheme,
+} from '@mantine/core';
+
+import classes from './styles/theme.module.css';
 
 declare module '@mantine/core' {
   export interface MantineThemeOther {
@@ -19,16 +26,16 @@ declare module '@mantine/core' {
 
 const colors = {
   dhBlue: [
-    '#e5f7ff',
-    '#d2eafd',
-    '#9accf3',
-    '#77b9ed',
-    '#51a4e7',
-    '#3897e4',
-    '#2890e4',
-    '#187dcb',
-    '#046fb7',
-    '#0060a2',
+    '#e3f1fc', // 0 - lightest
+    '#cbe4fa', // 1
+    '#b3d7f7', // 2
+    '#a3cdf5', // 3
+    '#99c8f4', // 4
+    '#7bb6e0', // 5
+    '#9accf3', // 6 - primary button color
+    '#5c9fcc', // 7
+    '#3d89b9', // 8
+    '#206fa1', // 9 - darkest
   ] as const,
   lilac: '#C294B0',
   salmon: '#F7A492',
@@ -61,7 +68,6 @@ export const theme = createTheme({
     },
   },
   primaryColor: 'dhBlue',
-  primaryShade: { light: 2, dark: 4 },
   components: {
     Button: Button.extend({
       defaultProps: {
@@ -71,6 +77,11 @@ export const theme = createTheme({
         fw: 500,
         loaderProps: { type: 'oval' },
         tt: 'uppercase',
+      },
+    }),
+    Notification: Notification.extend({
+      classNames: {
+        root: classes.notification,
       },
     }),
   },
