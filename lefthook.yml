@@ -14,4 +14,4 @@ pre-commit:
     react-compiler:
       run: pnpm lint:react
     lint_css:
-      run: npm run stylelint  
+      run: pnpm stylelint:fix  
