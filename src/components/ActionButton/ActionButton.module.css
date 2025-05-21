@@ -1,7 +1,7 @@
 .button {
   min-width: rem(140);
 
-  &[data-fetching='true'] {
+  &[data-fetching="true"] {
     background-color: var(--mantine-color-dark-5);
     color: white;
   }
