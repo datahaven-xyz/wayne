@@ -14,6 +14,7 @@
     "lint:react": "eslint ./src",
     "lint:exports": "ts-unused-exports tsconfig.json --excludePathsFromReport='.next;styles/fonts.ts;eslint.config.js;layout.tsx;middleware.ts;page.tsx' --exitWithCount",
     "stylelint": "stylelint '**/*.css' --cache --ignore-path .gitignore",
+    "stylelint:fix": "stylelint '**/*.css' --cache --ignore-path .gitignore --fix",
     "spell": "cspell --quiet -c cspell.config.cjs 'src/**' 'tests/**' 'scripts/**'",
     "test": "SKIP_ENV_VALIDATION=true vitest",
     "test:ci": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update",
