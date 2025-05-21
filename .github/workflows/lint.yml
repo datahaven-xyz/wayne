@@ -44,4 +44,7 @@ jobs:
       - name: ⚛️ Run React Compiler Linter
         if: always()
         id: react-compiler-linter
-        run: pnpm lint:react  
+        run: pnpm lint:react
+
+      - name: 🎨 Run Check CSS
+        run: npm run stylelint

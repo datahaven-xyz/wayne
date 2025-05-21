@@ -12,4 +12,6 @@ pre-commit:
     exports:
       run: pnpm lint:exports
     react-compiler:
-      run: pnpm lint:react  
+      run: pnpm lint:react
+    lint_css:
+      run: npm run stylelint  

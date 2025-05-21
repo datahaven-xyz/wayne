@@ -49,3 +49,9 @@ cdk.out
 
 # Sentry Config File
 .env.sentry-build-plugin
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
