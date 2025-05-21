@@ -1,4 +1,5 @@
 import {
+  AppShell,
   Button,
   type CSSVariablesResolver,
   NavLink,
@@ -73,6 +74,21 @@ export const theme = createTheme({
   },
   primaryColor: 'dhBlue',
   components: {
+    AppShell: AppShell.extend({
+      defaultProps: {
+        padding: 'md',
+        withBorder: false,
+        header: { height: 60 },
+      },
+      styles: {
+        navbar: {
+          backgroundColor: 'var(--mantine-color-other-background-color)',
+        },
+        header: {
+          backgroundColor: 'var(--mantine-color-other-background-color)',
+        },
+      },
+    }),
     Button: Button.extend({
       defaultProps: {
         radius: 'md',

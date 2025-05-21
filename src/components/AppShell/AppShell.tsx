@@ -16,21 +16,10 @@ export function AppShell({ children }: Props) {
 
   return (
     <MantineAppShell
-      header={{ height: 60 }}
       navbar={{
         width: 300,
         breakpoint: 'sm',
         collapsed: { mobile: !opened },
-      }}
-      padding="md"
-      withBorder={false}
-      styles={{
-        navbar: {
-          backgroundColor: 'var(--mantine-color-other-background-color)',
-        },
-        header: {
-          backgroundColor: 'var(--mantine-color-other-background-color)',
-        },
       }}
     >
       <Header opened={opened} toggle={toggle} />
