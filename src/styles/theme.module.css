@@ -2,20 +2,14 @@
   position: relative;
   padding-inline-start: 28px;
 }
-
 .notification::before {
   width: 32px;
 }
-
-
-
-
 .navLink {
   position: relative;
   background-color: transparent;
   color: light-dark(var(--mantine-color-texts), var(--mantine-color-dark-text));
 }
-
 .navLink::before {
   content: "";
   position: absolute;
@@ -29,16 +23,13 @@
   border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
 }
-
 .navLink:hover {
   border-radius: var(--mantine-radius-md);
   background-color: var(--mantine-primary-color-light-hover);
 }
-
 .navLink[data-active="true"]:hover {
   background-color: transparent;
 }
-
 .navLink[data-active="true"]::before {
   opacity: 1;
 }

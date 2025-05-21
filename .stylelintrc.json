@@ -1,15 +1,11 @@
 {
   "customSyntax": "postcss-scss",
-  "extends": [
-    "stylelint-config-standard-scss",
-    "stylelint-config-css-modules",
-    "@stylistic/stylelint-config"
-  ],
+  "extends": ["stylelint-config-standard-scss", "stylelint-config-css-modules"],
   "plugins": ["@stylistic/stylelint-plugin"],
   "rules": {
-    "stylistic/no-empty-first-line": null,
-    "stylistic/max-empty-lines": 1,
-    "stylistic/rule-empty-line-before": "never",
+    "@stylistic/no-empty-first-line": true,
+    "@stylistic/max-empty-lines": 1,
+    "rule-empty-line-before": "never",
     "selector-class-pattern": null
   }
 }
