@@ -7,7 +7,7 @@
   ],
   "plugins": ["@stylistic/stylelint-plugin"],
   "rules": {
-    "stylistic/no-empty-first-line": true,
+    "stylistic/no-empty-first-line": null,
     "stylistic/max-empty-lines": 1,
     "stylistic/rule-empty-line-before": "never",
     "selector-class-pattern": null
