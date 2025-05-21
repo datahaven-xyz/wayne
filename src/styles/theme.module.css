@@ -1,10 +1,11 @@
 .notification {
   position: relative;
-  padding-inline-start: 28px;
+  padding-inline-start: 35px;
 }
 
 .notification::before {
-  width: 32px;
+  width: 20px;
+  border-radius: var(--mantine-radius-sm);
 }
 
 .navLink {

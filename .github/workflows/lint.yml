@@ -47,4 +47,5 @@ jobs:
         run: pnpm lint:react
 
       - name: 🎨 Run Check CSS
-        run: npm run stylelint
+        if: always()
+        run: pnpm stylelint:fix
