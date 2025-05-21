@@ -1,5 +1,9 @@
 html,
 body {
+  /* background-color: black; */
+  /* background-color: var(--mantine-color-other-background-color); */
+  /* background-color: #EEDD8D; */
+  background-color: var(--mantine-color-other-background-color);
   padding: 0;
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,

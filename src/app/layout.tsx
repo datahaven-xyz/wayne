@@ -1,8 +1,8 @@
-import '@/styles/globals.css';
 import '@mantine/charts/styles.css';
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 import '@mantine/nprogress/styles.css';
+import '@/styles/globals.css';
 
 import { AppShell } from '@/components/AppShell';
 import { MantineProvider } from '@/components/providers/MantineProvider';

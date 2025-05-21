@@ -10,16 +10,17 @@ import classes from './styles/theme.module.css';
 declare module '@mantine/core' {
   export interface MantineThemeOther {
     colors: {
-      lilac: string;
-      salmon: string;
-      red: string;
-      beige: string;
-      soil: string;
-      yellow: string;
-      green: string;
-      lightGreen: string;
-      brown: string;
-      lightBlue: string;
+      dhLilac: string;
+      dhSalmon: string;
+      dhRed: string;
+      dhBeige: string;
+      dhSoil: string;
+      dhYellow: string;
+      dhGreen: string;
+      dhLightGreen: string;
+      dhBrown: string;
+      dhLightBlue: string;
+      backgroundColor: string;
     };
   }
 }
@@ -37,16 +38,17 @@ const colors = {
     '#3d89b9', // 8
     '#206fa1', // 9 - darkest
   ] as const,
-  lilac: '#C294B0',
-  salmon: '#F7A492',
-  red: '##D95441',
-  beige: '#E2CDB0',
-  soil: '#6E6151',
-  yellow: '#EEDD8D',
-  green: '#485249',
-  lightGreen: '#BED5B3',
-  brown: '#2A1605',
-  lightBlue: '#9ACCF3',
+  dhLilac: '#C294B0',
+  dhSalmon: '#F7A492',
+  dhRed: '##D95441',
+  dhBeige: '#E2CDB0',
+  dhSoil: '#6E6151',
+  dhYellow: '#EEDD8D',
+  dhGreen: '#485249',
+  dhLightGreen: '#BED5B3',
+  dhBrown: '#2A1605',
+  dhLightBlue: '#9ACCF3',
+  backgroundColor: '#fef6ec',
 };
 
 export const theme = createTheme({
@@ -55,16 +57,17 @@ export const theme = createTheme({
   },
   other: {
     colors: {
-      lightBlue: colors.lightBlue,
-      lilac: colors.lilac,
-      salmon: colors.salmon,
-      red: colors.red,
-      beige: colors.beige,
-      soil: colors.soil,
-      yellow: colors.yellow,
-      green: colors.green,
-      lightGreen: colors.lightGreen,
-      brown: colors.brown,
+      dhLightBlue: colors.dhLightBlue,
+      dhLilac: colors.dhLilac,
+      dhSalmon: colors.dhSalmon,
+      dhRed: colors.dhRed,
+      dhBeige: colors.dhBeige,
+      dhSoil: colors.dhSoil,
+      dhYellow: colors.dhYellow,
+      dhGreen: colors.dhGreen,
+      dhLightGreen: colors.dhLightGreen,
+      dhBrown: colors.dhBrown,
+      backgroundColor: colors.backgroundColor,
     },
   },
   primaryColor: 'dhBlue',
@@ -89,16 +92,18 @@ export const theme = createTheme({
 
 export const resolver: CSSVariablesResolver = (theme) => ({
   variables: {
-    '--mantine-color-other-lilac': theme.other.colors.lilac,
-    '--mantine-color-other-salmon': theme.other.colors.salmon,
-    '--mantine-color-other-red': theme.other.colors.red,
-    '--mantine-color-other-beige': theme.other.colors.beige,
-    '--mantine-color-other-soil': theme.other.colors.soil,
-    '--mantine-color-other-yellow': theme.other.colors.yellow,
-    '--mantine-color-other-green': theme.other.colors.green,
-    '--mantine-color-other-lightGreen': theme.other.colors.lightGreen,
-    '--mantine-color-other-brown': theme.other.colors.brown,
-    '--mantine-color-other-lightBlue': theme.other.colors.lightBlue,
+    '--mantine-color-other-dhLilac': theme.other.colors.dhLilac,
+    '--mantine-color-other-dhSalmon': theme.other.colors.dhSalmon,
+    '--mantine-color-other-dhRed': theme.other.colors.dhRed,
+    '--mantine-color-other-dhBeige': theme.other.colors.dhBeige,
+    '--mantine-color-other-dhSoil': theme.other.colors.dhSoil,
+    '--mantine-color-other-dhYellow': theme.other.colors.dhYellow,
+    '--mantine-color-other-dhGreen': theme.other.colors.dhGreen,
+    '--mantine-color-other-dhLightGreen': theme.other.colors.dhLightGreen,
+    '--mantine-color-other-dhBrown': theme.other.colors.dhBrown,
+    '--mantine-color-other-dhLightBlue': theme.other.colors.dhLightBlue,
+    '--mantine-color-other-background-color':
+      theme.other.colors.backgroundColor,
   },
   dark: {},
   light: {},
