@@ -22,10 +22,12 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 4px;
+  width: 10px;
   background-color: #40c057;
   opacity: 0;
   transition: opacity 0.2s ease;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
 }
 
 .navLink[data-active="true"]::before {
