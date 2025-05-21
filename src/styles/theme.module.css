@@ -11,3 +11,24 @@
     padding-inline-start: 28px;   
   }
   
+.navLink {
+  position: relative;
+  background-color: transparent;
+}
+
+.navLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: #40c057;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.navLink[data-active="true"]::before {
+  opacity: 1;
+}
+  

@@ -1,6 +1,7 @@
 import {
   Button,
   type CSSVariablesResolver,
+  NavLink,
   Notification,
   createTheme,
 } from '@mantine/core';
@@ -85,6 +86,11 @@ export const theme = createTheme({
     Notification: Notification.extend({
       classNames: {
         root: classes.notification,
+      },
+    }),
+    NavLink: NavLink.extend({
+      classNames: {
+        root: classes.navLink,
       },
     }),
   },
