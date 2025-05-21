@@ -24,11 +24,15 @@
   top: 0;
   bottom: 0;
   width: 20px;
-  background-color: #40c057;
+  background-color: var(--mantine-color-green-filled);
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: all 0.2s ease;
   border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
+}
+
+.navLink:hover {
+  border-radius: var(--mantine-radius-md);
 }
 
 .navLink[data-active="true"]::before {
