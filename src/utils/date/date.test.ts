@@ -1,7 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { formatDate } from './date';
 
 describe('Date Utils', () => {
+  beforeAll(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2024-03-15T12:00:00Z'));
+  });
+  afterAll(() => vi.useRealTimers());
+
   describe('formatDate', () => {
     it('should format a Date object with default options', () => {
       const date = new Date('2024-03-15T12:00:00Z');
