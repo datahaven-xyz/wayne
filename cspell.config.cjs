@@ -30,6 +30,7 @@ module.exports = {
     '*.excalidraw.png',
     '.env.example',
     '.cursor/rules/reown-appkit.mdc',
+    '*.test.ts',
   ],
   words: vscodeConfig['cSpell.words'],
 };

@@ -1,0 +1,37 @@
+const DEFAULT_LOCALE = 'en-GB';
+const DEFAULT_OPTIONS: Intl.DateTimeFormatOptions = {
+  year: 'numeric',
+  month: 'long',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+};
+
+function normalizeDateInput(date: number | Date): Date {
+  if (date instanceof Date) {
+    return date;
+  }
+
+  if (typeof date === 'number') {
+    if (date < 1e10) {
+      return new Date(date * 1000);
+    }
+    return new Date(date);
+  }
+  return new Date(date);
+}
+
+export function formatDate(
+  date: number | Date,
+  options = DEFAULT_OPTIONS,
+  locale = DEFAULT_LOCALE,
+) {
+  const normalizedDate = normalizeDateInput(date);
+
+  if (normalizedDate.toString() === 'Invalid Date') {
+    return 'Invalid Date';
+  }
+
+  return new Intl.DateTimeFormat(locale, options).format(normalizedDate);
+}

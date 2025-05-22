@@ -1,20 +1,38 @@
-import { Card, Group, Text } from '@mantine/core';
+import { VaultRowActionIcon } from '@/components/pages/vaults/VaultRowActionIcon';
+import type { Vault } from '@/components/pages/vaults/vaults.types';
+import { formatDate } from '@/utils/date/date';
+import { Group, Table } from '@mantine/core';
+import { IconPackage } from '@tabler/icons-react';
+import { useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 
 type Props = {
-  vault: {
-    id: number;
-    name: string;
-  };
+  vault: Vault;
+  index: number;
 };
 
-export const VaultsRow = ({ vault }: Props): JSX.Element => {
+export const VaultsRow = ({ vault, index }: Props): JSX.Element => {
+  const router = useRouter();
+
   return (
-    <Card m={'md'}>
-      <Group>
-        <Text>#{vault.id}</Text>
-        <Text>{vault.name}</Text>
-      </Group>
-    </Card>
+    <Table.Tr
+      key={vault.name}
+      style={{ cursor: 'pointer' }}
+      onClick={() => {
+        router.push(`/vaults/${vault.id}`);
+      }}
+    >
+      <Table.Td>{index + 1}</Table.Td>
+      <Table.Td>
+        <Group>
+          <IconPackage size={20} />
+          {vault.name}
+        </Group>
+      </Table.Td>
+      <Table.Td>{formatDate(vault.modifiedAt)}</Table.Td>
+      <Table.Td>
+        <VaultRowActionIcon vault={vault} />
+      </Table.Td>
+    </Table.Tr>
   );
 };

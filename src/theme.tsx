@@ -2,6 +2,7 @@ import {
   AppShell,
   Button,
   type CSSVariablesResolver,
+  Card,
   NavLink,
   Notification,
   createTheme,
@@ -107,6 +108,11 @@ export const theme = createTheme({
     NavLink: NavLink.extend({
       classNames: {
         root: classes.navLink,
+      },
+    }),
+    Card: Card.extend({
+      defaultProps: {
+        radius: 'lg',
       },
     }),
   },
