@@ -32,7 +32,7 @@ export const Vaults = (): JSX.Element => {
   return (
     <Card mt={'md'}>
       <ScrollArea>
-        <Table className={commonClasses.tableTbodyHover} border={1}>
+        <Table className={commonClasses.tableTbodyHover}>
           <Table.Thead>
             <Table.Tr>
               <Table.Th w={30}>{'#'}</Table.Th>
