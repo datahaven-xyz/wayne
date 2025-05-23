@@ -26,6 +26,7 @@ export const env = createEnv({
    */
   client: {
     NEXT_PUBLIC_REOWN_PROJECT_ID: z.string().min(20),
+    NEXT_PUBLIC_REOWN_PROJECT_URL: z.string().min(20),
     NEXT_PUBLIC_DEPLOYMENT: z
       .enum(['local', 'test', 'sandbox', 'production'])
       .optional()
@@ -47,6 +48,7 @@ export const env = createEnv({
      * Public variables
      */
     NEXT_PUBLIC_REOWN_PROJECT_ID: process.env.NEXT_PUBLIC_REOWN_PROJECT_ID,
+    NEXT_PUBLIC_REOWN_PROJECT_URL: process.env.NEXT_PUBLIC_REOWN_PROJECT_URL,
     NEXT_PUBLIC_DEPLOYMENT: process.env.NEXT_PUBLIC_DEPLOYMENT,
   },
   /**
