@@ -18,6 +18,8 @@ export const VaultsRow = ({ vault, index }: Props): JSX.Element => {
     <Table.Tr
       key={vault.name}
       style={{ cursor: 'pointer' }}
+      role={'button'}
+      tabIndex={0}
       onClick={() => {
         router.push(`/vaults/${vault.id}`);
       }}
