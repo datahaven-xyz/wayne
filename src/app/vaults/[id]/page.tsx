@@ -25,19 +25,17 @@ export default async function VaultsInfoPage({
   const title = `Vaults ${id}`;
 
   return (
-    <>
-      <Container size={'lg'}>
-        <MainTitle title={title} tooltip="Vault info page" />
-        <Suspense
-          fallback={
-            <Center mih={'60vh'}>
-              <Loader size={50} />
-            </Center>
-          }
-        >
-          <VaultInfoPageContent id={id} />
-        </Suspense>
-      </Container>
-    </>
+    <Container size={'lg'}>
+      <MainTitle title={title} tooltip="Vault info page" />
+      <Suspense
+        fallback={
+          <Center mih={'60vh'}>
+            <Loader size={50} />
+          </Center>
+        }
+      >
+        <VaultInfoPageContent id={id} />
+      </Suspense>
+    </Container>
   );
 }
