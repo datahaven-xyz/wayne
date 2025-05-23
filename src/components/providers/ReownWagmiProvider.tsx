@@ -25,10 +25,8 @@ const modal = createAppKit({
   adapters: [wagmiAdapter],
   projectId,
   networks: reownNetworks,
-  metadata: metadata,
-  themeVariables: {
-    '--w3m-accent': '#e2cdb0',
-  },
+  metadata,
+  themeMode: 'light',
   siweConfig: siweConfig,
 });
 
