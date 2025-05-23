@@ -3,7 +3,7 @@ import type { Vault } from '@/components/pages/vaults/vaults.types';
 import { formatDate } from '@/utils/date/date';
 import { Group, Table } from '@mantine/core';
 import { IconPackage } from '@tabler/icons-react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import type { JSX } from 'react';
 
 type Props = {
@@ -11,30 +11,31 @@ type Props = {
   index: number;
 };
 
-export const VaultsRow = ({ vault, index }: Props): JSX.Element => {
-  const router = useRouter();
-
-  return (
-    <Table.Tr
-      key={vault.name}
-      style={{ cursor: 'pointer' }}
-      role={'button'}
-      tabIndex={0}
-      onClick={() => {
-        router.push(`/vaults/${vault.id}`);
-      }}
-    >
-      <Table.Td>{index + 1}</Table.Td>
-      <Table.Td>
+export const VaultsRow = ({ vault, index }: Props): JSX.Element => (
+  <Table.Tr key={vault.name}>
+    <Table.Td>
+      <Link href={`/vaults/${vault.id}`} className="block p-2">
+        {index + 1}
+      </Link>
+    </Table.Td>
+    <Table.Td>
+      <Link
+        href={`/vaults/${vault.id}`}
+        className="flex gap-2 items-center p-2"
+      >
         <Group>
-          <IconPackage size={20} />
+          <IconPackage />
           {vault.name}
         </Group>
-      </Table.Td>
-      <Table.Td>{formatDate(vault.modifiedAt)}</Table.Td>
-      <Table.Td>
-        <VaultRowActionIcon vault={vault} />
-      </Table.Td>
-    </Table.Tr>
-  );
-};
+      </Link>
+    </Table.Td>
+    <Table.Td>
+      <Link href={`/vaults/${vault.id}`} className="block p-2">
+        {formatDate(vault.modifiedAt)}
+      </Link>
+    </Table.Td>
+    <Table.Td>
+      <VaultRowActionIcon vault={vault} />
+    </Table.Td>
+  </Table.Tr>
+);
