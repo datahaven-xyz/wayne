@@ -18,19 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function VaultsPage() {
   return (
-    <>
-      <Container size={'lg'}>
-        <MainTitle title="Vaults" tooltip="Vaults" />
-        <Suspense
-          fallback={
-            <Center mih={'60vh'}>
-              <Loader size={50} />
-            </Center>
-          }
-        >
-          <VaultsPageContent />
-        </Suspense>
-      </Container>
-    </>
+    <Container size={'lg'}>
+      <MainTitle title="Vaults" tooltip="Vaults" />
+      <Suspense
+        fallback={
+          <Center mih={'60vh'}>
+            <Loader size={50} />
+          </Center>
+        }
+      >
+        <VaultsPageContent />
+      </Suspense>
+    </Container>
   );
 }
