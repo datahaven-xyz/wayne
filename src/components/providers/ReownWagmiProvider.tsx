@@ -6,6 +6,7 @@ import {
   reownNetworks,
   wagmiAdapter,
 } from '@/config/reownWagmiConfig';
+import { env } from '@/env';
 import { createAppKit } from '@reown/appkit/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -16,7 +17,7 @@ const queryClient = new QueryClient();
 const metadata = {
   name: 'DataHaven Storage Dapp',
   description: 'DataHaven Storage Dapp',
-  url: 'https://appkitexampleapp.com', // origin must match your domain & subdomain
+  url: env.NEXT_PUBLIC_REOWN_PROJECT_URL,
   icons: ['https://avatars.githubusercontent.com/u/179229932'],
 };
 
@@ -25,10 +26,8 @@ const modal = createAppKit({
   adapters: [wagmiAdapter],
   projectId,
   networks: reownNetworks,
-  metadata: metadata,
-  themeVariables: {
-    '--w3m-accent': '#e2cdb0',
-  },
+  metadata,
+  themeMode: 'light',
   siweConfig: siweConfig,
 });
 

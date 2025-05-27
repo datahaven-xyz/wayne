@@ -1,13 +1,28 @@
+const walletConnectReown = [
+  'https://verify.walletconnect.org',
+  'https://verify.walletconnect.com',
+  'https://rpc.walletconnect.com',
+  'https://rpc.walletconnect.org',
+  'https://explorer-api.walletconnect.com',
+  'https://explorer-api.walletconnect.org',
+  'https://secure.walletconnect.org',
+  'https://secure.walletconnect.com',
+  'https://registry.walletconnect.com',
+  'https://pulse.walletconnect.org',
+  'wss://*.bridge.walletconnect.org',
+  'wss://relay.walletconnect.com',
+  'wss://relay.walletconnect.org',
+  'wss://rpc.walletconnect.com',
+  'wss://rpc.walletconnect.org',
+  'https://api.web3modal.org',
+];
+
 const connectSrcUrls = [
-  'https://*.walletconnect.com',
-  'https://*.walletconnect.org',
   'wss://*.moonbeam.network',
   'wss://*.moondev.network',
   'wss://*.ol-infra.network',
-  'wss://*.walletconnect.com',
-  'wss://*.walletconnect.org',
   'https://www.google.com/recaptcha/',
-  'https://api.web3modal.org', //REOWN
+  ...walletConnectReown,
 ];
 
 const frameAncestorsUrls = [
@@ -38,6 +53,8 @@ const imgSrcUrls = [
   'favicon.ico',
   'https://avatars.githubusercontent.com', // REOWN
 ];
+
+const frameSrc = [...walletConnectReown].join(' ');
 
 export function getContentSecurityPolicy(nonce: string) {
   return [
