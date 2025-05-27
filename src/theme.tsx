@@ -3,6 +3,7 @@ import {
   Button,
   type CSSVariablesResolver,
   Card,
+  Container,
   NavLink,
   Notification,
   createTheme,
@@ -113,6 +114,11 @@ export const theme = createTheme({
     Card: Card.extend({
       defaultProps: {
         radius: 'lg',
+      },
+    }),
+    Container: Container.extend({
+      defaultProps: {
+        size: 'lg',
       },
     }),
   },

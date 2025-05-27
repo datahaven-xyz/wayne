@@ -4,3 +4,12 @@ export type Vault = {
   modifiedAt: number;
   createdAt: number;
 };
+
+export type VaultFile = {
+  id: number;
+  name: string;
+  size: number;
+  mimeType: string;
+  uploadedAt: number;
+  cid: string;
+};

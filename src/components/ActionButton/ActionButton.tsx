@@ -27,7 +27,7 @@ export const ActionButton = ({
   children,
   rightSection,
   tooltipLabel,
-  withArrow = true,
+  withArrow = false,
   isReady = true,
   isTooltipDisabled = true,
   onClick,
