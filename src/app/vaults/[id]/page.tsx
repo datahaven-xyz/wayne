@@ -22,11 +22,14 @@ export default async function VaultsInfoPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const title = `Vaults ${id}`;
+  const title = `Vault: ${id}`;
 
   return (
     <Container>
-      <MainTitle title={title} tooltip="Vault info page" />
+      <MainTitle
+        title={title}
+        tooltip={`Vault info page for the vault ${id}`}
+      />
       <Suspense
         fallback={
           <Center mih={'60vh'}>
