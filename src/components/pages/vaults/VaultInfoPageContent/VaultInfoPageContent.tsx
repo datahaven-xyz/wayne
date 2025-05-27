@@ -2,6 +2,7 @@
 
 import { ActionButton } from '@/components/ActionButton';
 import { FileDropZone } from '@/components/FileDropZone';
+import { VaultFileTable } from '@/components/pages/vaults/VaultFileTable';
 import { Group, Stack } from '@mantine/core';
 import { IconUpload, IconX } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
@@ -39,6 +40,7 @@ export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
           description="Your bucked is ready. Add files to get started."
         />
       )}
+      <VaultFileTable />
     </Stack>
   );
 };
