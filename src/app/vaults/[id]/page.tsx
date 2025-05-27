@@ -25,7 +25,7 @@ export default async function VaultsInfoPage({
   const title = `Vaults ${id}`;
 
   return (
-    <Container size={'lg'}>
+    <Container>
       <MainTitle title={title} tooltip="Vault info page" />
       <Suspense
         fallback={

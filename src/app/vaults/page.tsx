@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function VaultsPage() {
   return (
-    <Container size={'lg'}>
+    <Container>
       <MainTitle title="Vaults" tooltip="Vaults" />
       <Suspense
         fallback={
