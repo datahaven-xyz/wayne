@@ -11,23 +11,61 @@ import {
   Text,
 } from '@mantine/core';
 import { DatePickerInput } from '@mantine/dates';
+import { useForm } from '@mantine/form';
 import { IconLink } from '@tabler/icons-react';
-import { useState } from 'react';
+import { zod4Resolver } from 'mantine-form-zod-resolver';
+import type { JSX } from 'react';
+import { z } from 'zod/v4';
 
 interface Props {
   opened: boolean;
   onClose: () => void;
 }
 
+const contributorLinkDescription =
+  'Share this link to allow others to add files, create folders, and rename items within your vault.';
+
+const readOnlyLinkDescription =
+  'This link provides view-only access to the contents of your vault, including all files and folders.';
+
+// Define the form schema
+const shareSchema = z.object({
+  mode: z.enum(['view', 'upload']),
+  storageValue: z.number().min(0),
+  expiryDate: z.date().nullable(),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .optional(),
+});
+
+type ShareFormValues = z.infer<typeof shareSchema>;
+
 export function VaultShareModal({ opened, onClose }: Props): JSX.Element {
-  const [mode, setMode] = useState<'view' | 'upload'>('view');
-  const [storageValue, setStorageValue] = useState<number | ''>('');
-  const [expiryDate, setExpiryDate] = useState<string | null>(null);
-  const [password, setPassword] = useState('');
+  const form = useForm<ShareFormValues>({
+    initialValues: {
+      mode: 'view',
+      storageValue: 100,
+      expiryDate: null,
+      password: '',
+    },
+    validate: zod4Resolver(shareSchema),
+  });
+
+  const description =
+    form.getInputProps('mode').value === 'upload'
+      ? contributorLinkDescription
+      : readOnlyLinkDescription;
+
+  const handleSubmit = (values: ShareFormValues) => {
+    console.log(values);
+    // Handle form submission
+    onClose();
+  };
 
   return (
     <Modal
-      opened={false}
+      opened={opened}
       onClose={onClose}
       withCloseButton={false}
       centered
@@ -35,111 +73,112 @@ export function VaultShareModal({ opened, onClose }: Props): JSX.Element {
       radius="lg"
       padding="xl"
     >
-      <Group align="center" gap="sm" mb="xs">
-        <IconLink size={24} />
-        <Text fw={700} fz="lg">
-          Share bucket
+      <form onSubmit={form.onSubmit(handleSubmit)}>
+        <Group align="center" gap="sm" mb="xs">
+          <IconLink size={24} />
+          <Text fw={700} fz="lg">
+            Share bucket
+          </Text>
+        </Group>
+        <Text c="dimmed" mb="lg">
+          {description}
         </Text>
-      </Group>
-      <Text c="dimmed" mb="lg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a erat id
-        est porttitor convallis.
-      </Text>
 
-      <Radio.Group
-        value={mode}
-        onChange={(value) => setMode(value as 'view' | 'upload')}
-        mb="xl"
-      >
-        <Stack gap="xs">
-          <Radio
-            value="view"
-            label={
-              <Text fw={500} fz="md">
-                View
-              </Text>
-            }
-          />
-          <Radio
-            value="upload"
-            label={
-              <Text fw={500} fz="md">
-                View and Upload
-              </Text>
-            }
-          />
-        </Stack>
-      </Radio.Group>
+        <Radio.Group {...form.getInputProps('mode')} mb="xl">
+          <Stack gap="xs">
+            <Radio
+              value="view"
+              label={
+                <Text fw={500} fz="md">
+                  View
+                </Text>
+              }
+            />
+            <Radio
+              value="upload"
+              label={
+                <Text fw={500} fz="md">
+                  View and Upload
+                </Text>
+              }
+            />
+          </Stack>
+        </Radio.Group>
 
-      <Stack gap="lg">
-        {mode === 'upload' && (
+        <Stack gap="lg">
+          {form.values.mode === 'upload' && (
+            <Group align="flex-start" gap="md" wrap="nowrap">
+              <Box w={220}>
+                <Text fw={600} fz="md" mb={2}>
+                  Storage Allowance
+                </Text>
+                <Text c="dimmed" fz="sm">
+                  Set a storage limit (in megabytes) for uploads by users with
+                  this link.
+                </Text>
+              </Box>
+              <NumberInput
+                {...form.getInputProps('storageValue')}
+                placeholder="0"
+                min={0}
+                rightSection={
+                  <Text mr={'xs'} c="dimmed">
+                    MB
+                  </Text>
+                }
+                w={180}
+              />
+            </Group>
+          )}
+
           <Group align="flex-start" gap="md" wrap="nowrap">
             <Box w={220}>
               <Text fw={600} fz="md" mb={2}>
-                Storage Allowance
+                Expiry Date
               </Text>
               <Text c="dimmed" fz="sm">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Set an optional expiration date for this link.
               </Text>
             </Box>
-            <NumberInput
-              value={storageValue}
-              onChange={(value) => setStorageValue(value)}
-              placeholder="0"
-              min={0}
-              rightSection={
-                <Text mr={'xs'} c="dimmed">
-                  MB
-                </Text>
-              }
+            <Box>
+              <DatePickerInput
+                {...form.getInputProps('expiryDate')}
+                placeholder="Pick a date"
+                w={180}
+              />
+            </Box>
+          </Group>
+
+          <Group align="flex-start" gap="md" wrap="nowrap">
+            <Box w={220}>
+              <Text fw={600} fz="md" mb={2}>
+                Password
+              </Text>
+              <Text c="dimmed" fz="sm">
+                Set a password to protect your shared vault. This password will
+                be required to access the vault.
+              </Text>
+            </Box>
+            <PasswordInput
+              {...form.getInputProps('password')}
+              placeholder="Password"
               w={180}
             />
           </Group>
-        )}
+        </Stack>
 
-        <Group align="flex-start" gap="md" wrap="nowrap">
-          <Box w={220}>
-            <Text fw={600} fz="md" mb={2}>
-              Expiry Date
-            </Text>
-            <Text c="dimmed" fz="sm">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            </Text>
-          </Box>
-          <Box>
-            <DatePickerInput
-              value={expiryDate}
-              onChange={(value) => setExpiryDate(value ?? null)}
-              placeholder="Pick a date"
-              w={180}
-            />
-          </Box>
+        <Group justify="flex-end" mt="xl" gap="sm">
+          <Button
+            variant="subtle"
+            color="dark"
+            onClick={onClose}
+            tt="lowercase"
+          >
+            cancel
+          </Button>
+          <ActionButton type="submit">Generate link</ActionButton>
         </Group>
-
-        <Group align="flex-start" gap="md" wrap="nowrap">
-          <Box w={220}>
-            <Text fw={600} fz="md" mb={2}>
-              Password
-            </Text>
-            <Text c="dimmed" fz="sm">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            </Text>
-          </Box>
-          <PasswordInput
-            value={password}
-            onChange={(event) => setPassword(event.currentTarget.value)}
-            placeholder="Password"
-            w={180}
-          />
-        </Group>
-      </Stack>
-
-      <Group justify="flex-end" mt="xl" gap="sm">
-        <Button variant="subtle" color="dark" onClick={onClose} tt="lowercase">
-          cancel
-        </Button>
-        <ActionButton>Generate link</ActionButton>
-      </Group>
+      </form>
     </Modal>
   );
 }
