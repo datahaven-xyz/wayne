@@ -22,6 +22,8 @@ interface Props {
   onClose: () => void;
 }
 
+const inputWidth = 250;
+
 const contributorLinkDescription =
   'Share this link to allow others to add files, create folders, and rename items within your vault.';
 
@@ -126,7 +128,8 @@ export function VaultShareModal({ opened, onClose }: Props): JSX.Element {
                     MB
                   </Text>
                 }
-                w={180}
+                maw={inputWidth}
+                w={'100%'}
               />
             </Group>
           )}
@@ -140,11 +143,12 @@ export function VaultShareModal({ opened, onClose }: Props): JSX.Element {
                 Set an optional expiration date for this link.
               </Text>
             </Box>
-            <Box>
+            <Box maw={inputWidth} w={'100%'}>
               <DatePickerInput
                 {...form.getInputProps('expiryDate')}
+                required
                 placeholder="Pick a date"
-                w={180}
+                w={'100%'}
               />
             </Box>
           </Group>
@@ -162,7 +166,8 @@ export function VaultShareModal({ opened, onClose }: Props): JSX.Element {
             <PasswordInput
               {...form.getInputProps('password')}
               placeholder="Password"
-              w={180}
+              maw={inputWidth}
+              w={'100%'}
             />
           </Group>
         </Stack>
