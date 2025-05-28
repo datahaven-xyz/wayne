@@ -1,5 +1,6 @@
 'use client';
 
+import { VaultShareModal } from '@/components/pages/vaults/VaultShareModal';
 import { VaultsRow } from '@/components/pages/vaults/VaultsRow';
 import type { Vault } from '@/components/pages/vaults/vaults.types';
 import commonClasses from '@/styles/common.module.css';
@@ -30,20 +31,23 @@ export const Vaults = (): JSX.Element => {
   ));
 
   return (
-    <Card mt={'md'}>
-      <ScrollArea>
-        <Table className={commonClasses.tableTbodyHover}>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th w={30}>{'#'}</Table.Th>
-              <Table.Th>Name</Table.Th>
-              <Table.Th>Modified on</Table.Th>
-              <Table.Th w={30}>{''}</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>{rows}</Table.Tbody>
-        </Table>
-      </ScrollArea>
-    </Card>
+    <>
+      <VaultShareModal opened={true} onClose={() => {}} />
+      <Card mt={'md'}>
+        <ScrollArea>
+          <Table className={commonClasses.tableTbodyHover}>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th w={30}>{'#'}</Table.Th>
+                <Table.Th>Name</Table.Th>
+                <Table.Th>Modified on</Table.Th>
+                <Table.Th w={30}>{''}</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>{rows}</Table.Tbody>
+          </Table>
+        </ScrollArea>
+      </Card>
+    </>
   );
 };
