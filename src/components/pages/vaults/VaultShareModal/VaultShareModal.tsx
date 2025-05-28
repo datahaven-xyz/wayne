@@ -23,23 +23,29 @@ interface Props {
 }
 
 const inputWidth = 250;
-
 const contributorLinkDescription =
   'Share this link to allow others to add files, create folders, and rename items within your vault.';
-
 const readOnlyLinkDescription =
   'This link provides view-only access to the contents of your vault, including all files and folders.';
 
-// Define the form schema
-const shareSchema = z.object({
-  mode: z.enum(['view', 'upload']),
-  storageValue: z.number().min(0),
-  expiryDate: z.date().nullable(),
-  password: z
-    .string()
-    .min(8, 'Password must be at least 8 characters')
-    .optional(),
-});
+const shareSchema = z
+  .object({
+    mode: z.enum(['view', 'upload']),
+    storageValue: z.number().min(0),
+    expiryDate: z.string().nullable(),
+    password: z.string().min(8, 'Password must be at least 8 characters'),
+  })
+  .refine(
+    ({ expiryDate }) => {
+      return (
+        !!expiryDate && new Date(expiryDate).getTime() > new Date().getTime()
+      );
+    },
+    {
+      path: ['expiryDate'],
+      message: 'Expiry date is required and must be in the future',
+    },
+  );
 
 type ShareFormValues = z.infer<typeof shareSchema>;
 
