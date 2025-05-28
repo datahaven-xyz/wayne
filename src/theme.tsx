@@ -8,8 +8,6 @@ import {
   Notification,
   createTheme,
 } from '@mantine/core';
-
-import { DatePickerInput } from '@mantine/dates';
 import classes from './styles/theme.module.css';
 
 declare module '@mantine/core' {
@@ -120,14 +118,6 @@ export const theme = createTheme({
     Container: Container.extend({
       defaultProps: {
         size: 'lg',
-      },
-    }),
-    DatePickerInput: DatePickerInput.extend({
-      styles: {
-        calendarHeaderControlIcon: {
-          width: '30px',
-          height: '30px',
-        },
       },
     }),
   },
