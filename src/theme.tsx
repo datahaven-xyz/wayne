@@ -8,7 +8,6 @@ import {
   Notification,
   createTheme,
 } from '@mantine/core';
-
 import classes from './styles/theme.module.css';
 
 declare module '@mantine/core' {
