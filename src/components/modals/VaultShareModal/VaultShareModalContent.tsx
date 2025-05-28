@@ -13,6 +13,7 @@ import {
 import { DatePickerInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { showNotification } from '@mantine/notifications';
+import { IconLinkPlus } from '@tabler/icons-react';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import type { JSX } from 'react';
 import { z } from 'zod/v4';
@@ -106,7 +107,7 @@ export function VaultShareModalContent({ close, vault }: Props): JSX.Element {
 
       <Stack gap="lg">
         {form.values.mode === 'upload' && (
-          <Group align="flex-start" gap="md" wrap="nowrap">
+          <Group align="flex-start" gap="md" wrap="nowrap" grow>
             <Box w={220}>
               <Text fw={600} fz="md" mb={2}>
                 Storage Allowance
@@ -127,11 +128,12 @@ export function VaultShareModalContent({ close, vault }: Props): JSX.Element {
               }
               maw={inputWidth}
               w={'100%'}
+              mt={5}
             />
           </Group>
         )}
 
-        <Group align="flex-start" gap="md" wrap="nowrap">
+        <Group align="flex-start" gap="md" wrap="nowrap" grow>
           <Box w={220}>
             <Text fw={600} fz="md" mb={2}>
               Expiry Date
@@ -140,7 +142,7 @@ export function VaultShareModalContent({ close, vault }: Props): JSX.Element {
               Set an optional expiration date for this link.
             </Text>
           </Box>
-          <Box maw={inputWidth} w={'100%'}>
+          <Box maw={inputWidth} w={'100%'} pt={5}>
             <DatePickerInput
               {...form.getInputProps('expiryDate')}
               required
@@ -150,7 +152,7 @@ export function VaultShareModalContent({ close, vault }: Props): JSX.Element {
           </Box>
         </Group>
 
-        <Group align="flex-start" gap="md" wrap="nowrap">
+        <Group align="flex-start" gap="md" wrap="nowrap" grow>
           <Box w={220}>
             <Text fw={600} fz="md" mb={2}>
               Password
@@ -165,15 +167,18 @@ export function VaultShareModalContent({ close, vault }: Props): JSX.Element {
             placeholder="Password"
             maw={inputWidth}
             w={'100%'}
+            mt={5}
           />
         </Group>
       </Stack>
 
       <Group justify="flex-end" mt="xl" gap="sm">
-        <Button variant="subtle" color="dark" onClick={close} tt="lowercase">
+        <Button variant="outline" onClick={close}>
           cancel
         </Button>
-        <ActionButton type="submit">Generate link</ActionButton>
+        <ActionButton type="submit" leftSection={<IconLinkPlus size={18} />}>
+          Generate link
+        </ActionButton>
       </Group>
     </form>
   );
