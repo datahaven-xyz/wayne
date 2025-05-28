@@ -1,6 +1,4 @@
 'use client';
-
-import { VaultShareModal } from '@/components/pages/vaults/VaultShareModal';
 import { VaultsRow } from '@/components/pages/vaults/VaultsRow';
 import type { Vault } from '@/components/pages/vaults/vaults.types';
 import commonClasses from '@/styles/common.module.css';
@@ -32,7 +30,6 @@ export const Vaults = (): JSX.Element => {
 
   return (
     <>
-      <VaultShareModal opened={true} onClose={() => {}} />
       <Card mt={'md'}>
         <ScrollArea>
           <Table className={commonClasses.tableTbodyHover}>

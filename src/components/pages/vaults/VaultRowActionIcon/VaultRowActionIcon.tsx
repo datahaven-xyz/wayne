@@ -1,3 +1,4 @@
+import { openShareVaultModal } from '@/components/modals/VaultShareModal';
 import type { Vault } from '@/components/pages/vaults/vaults.types';
 import { ActionIcon, Menu } from '@mantine/core';
 import {
@@ -11,9 +12,10 @@ import type { JSX } from 'react';
 type Props = {
   vault: Vault;
 };
-// https://opslayer.atlassian.net/browse/MA-1090
 
 export const VaultRowActionIcon = ({ vault }: Props): JSX.Element => {
+  const onShareMenuClick = () => openShareVaultModal(vault);
+
   return (
     <Menu shadow={'md'} position={'left-start'}>
       <Menu.Target>
@@ -29,7 +31,7 @@ export const VaultRowActionIcon = ({ vault }: Props): JSX.Element => {
         <Menu.Label>{vault.name}</Menu.Label>
         <Menu.Item
           leftSection={<IconShare size={16} />}
-          onClick={() => console.log('clicked: share vault')}
+          onClick={onShareMenuClick}
         >
           Share vault
         </Menu.Item>
