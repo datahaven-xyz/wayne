@@ -10,6 +10,10 @@ export type VaultFile = {
   name: string;
   size: number;
   mimeType: string;
+  expirationDate: number;
+  transactionId: string;
   uploadedAt: number;
+  lastModified: number;
+  storedAt: number;
   cid: string;
 };

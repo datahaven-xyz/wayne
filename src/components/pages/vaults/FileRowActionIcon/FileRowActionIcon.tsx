@@ -15,6 +15,7 @@ export const FileRowActionIcon = (): JSX.Element => {
           title={'options'}
           variant="subtle"
           color="var(--mantine-color-text)"
+          data-file-row-action-icon="true"
         >
           <IconDotsVertical size={20} />
         </ActionIcon>
