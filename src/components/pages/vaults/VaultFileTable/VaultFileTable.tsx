@@ -9,7 +9,12 @@ const files: VaultFile[] = [
     name: 'File-1.png',
     size: 100,
     mimeType: 'image/png',
+    transactionId:
+      '0x78b848886bae52949943d02f77def597f226c6cb4d2318f1d03f4535cf03b23c',
+    expirationDate: 1764679758,
     uploadedAt: 1716854400,
+    lastModified: 1716854400,
+    storedAt: 1716854400,
     cid: 'Qm1234567890',
   },
   {
@@ -17,7 +22,12 @@ const files: VaultFile[] = [
     name: 'File-2.jpg',
     size: 200,
     mimeType: 'image/jpeg',
+    transactionId:
+      '0x8a45047be31ce9ea819b0ce43984c31713ca5130ce79036402349b1172cbe70b',
+    expirationDate: 1765370958,
     uploadedAt: 1716854400,
+    lastModified: 1716854400,
+    storedAt: 1716854400,
     cid: 'Qm1234567890-2',
   },
   {
@@ -25,7 +35,12 @@ const files: VaultFile[] = [
     name: 'File-3.jpg',
     size: 300,
     mimeType: 'image/jpeg',
+    transactionId:
+      '0xa21724a1720d644c18a411a9d14f8b0984aef2e523fb8c05e0b57cba9258254f',
+    expirationDate: 1796906958,
     uploadedAt: 1716854400,
+    lastModified: 1716854400,
+    storedAt: 1716854400,
     cid: 'Qm1234567890-3',
   },
 ];

@@ -1,6 +1,10 @@
 'use client';
 
 import {
+  FileInfoModal,
+  fileInfoModalId,
+} from '@/components/modals/FileInfoModal';
+import {
   VaultShareModal,
   shareVaultModalId,
 } from '@/components/modals/VaultShareModal';
@@ -17,6 +21,7 @@ interface Props {
 
 const modals = {
   [shareVaultModalId]: VaultShareModal,
+  [fileInfoModalId]: FileInfoModal,
 };
 
 export function MantineProvider({ children }: Props) {

@@ -20,6 +20,7 @@
         "Embedder",
         "esbuild",
         "excalidraw",
+        "Exif",
         "geolocation",
         "initialised",
         "jotai",
