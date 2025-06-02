@@ -21,8 +21,17 @@ export const Address = ({
   const truncatedAddress = truncate ? ellipsis(address, pre, post) : address;
 
   return (
-    <Group gap="xs">
-      <Text bg={'var(--mantine-color-other-dhLightGreen)'}>
+    <Group gap={2}>
+      <Text
+        bg={'var(--mantine-color-other-dhLightGreen)'}
+        mr={0}
+        px="xs"
+        p={2}
+        style={(theme) => ({
+          borderRadius: theme.radius.md,
+          display: 'inline-block',
+        })}
+      >
         {truncatedAddress}
       </Text>
       {copyable && <CopyIcon value={address} />}

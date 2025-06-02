@@ -32,6 +32,7 @@ export function CopyIcon({ value = '', size = 18, color }: Props) {
           />
         ) : (
           <IconCopy
+            style={{ marginLeft: '0px', paddingLeft: '0px' }}
             size={size}
             stroke={1.5}
             radius={'xl'}
