@@ -1,6 +1,7 @@
 import { MainTitle } from '@/components/MainTitle';
+import { PageLoader } from '@/components/PageLoader';
 import { AccountPageContent } from '@/components/pages/account/AccountPageContent';
-import { Center, Container, Loader } from '@mantine/core';
+import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
@@ -20,13 +21,7 @@ export default async function AccountPage() {
   return (
     <Container>
       <MainTitle title="Account" tooltip="Account" />
-      <Suspense
-        fallback={
-          <Center mih={'60vh'}>
-            <Loader size={50} />
-          </Center>
-        }
-      >
+      <Suspense fallback={<PageLoader />}>
         <AccountPageContent />
       </Suspense>
     </Container>
