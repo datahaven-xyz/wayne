@@ -76,8 +76,7 @@ export const authConfig = {
   providers,
   session: {
     strategy: 'jwt',
-    // maxAge: 60 * 60 * 24, // 1 day
-    maxAge: 5, // 1 day
+    maxAge: 60 * 60 * 24, // 1 day
   },
   callbacks: {
     session({ session, token }) {
