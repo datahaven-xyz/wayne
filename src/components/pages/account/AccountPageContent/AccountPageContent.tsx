@@ -1,5 +1,7 @@
 'use client';
 
+import { ApiKeys } from '@/components/pages/account/ApiKeys';
+import { Security } from '@/components/pages/account/Security';
 import { Subscription } from '@/components/pages/account/Subscription';
 import { Tabs } from '@mantine/core';
 import { IconKey, IconShield, IconWallet } from '@tabler/icons-react';
@@ -24,9 +26,13 @@ export const AccountPageContent = (): JSX.Element => {
         <Subscription />
       </Tabs.Panel>
 
-      <Tabs.Panel value="security">Security tab content</Tabs.Panel>
+      <Tabs.Panel value="security">
+        <Security />
+      </Tabs.Panel>
 
-      <Tabs.Panel value="api-keys">API Keys tab content</Tabs.Panel>
+      <Tabs.Panel value="api-keys">
+        <ApiKeys />
+      </Tabs.Panel>
     </Tabs>
   );
 };
