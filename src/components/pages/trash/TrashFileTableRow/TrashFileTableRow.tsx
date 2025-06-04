@@ -28,16 +28,16 @@ export const TrashFileTableRow = ({ file, index }: Props): JSX.Element => {
         </Group>
       </Table.Td>
       <Table.Td>{formatDate(file.lastModified)}</Table.Td>
-      <Table.Td>
-        <Group>
-          <ActionIcon variant="transparent">
-            <IconInfoSquareRounded />
+      <Table.Td style={{ whiteSpace: 'nowrap', minWidth: 200 }}>
+        <Group gap={0}>
+          <ActionIcon variant="transparent" size="md">
+            <IconInfoSquareRounded size={20} />
           </ActionIcon>
-          <ActionIcon variant="transparent">
-            <IconRestore />
+          <ActionIcon variant="transparent" size="md">
+            <IconRestore size={20} />
           </ActionIcon>
-          <ActionIcon variant="transparent">
-            <IconTrash />
+          <ActionIcon variant="transparent" size="md">
+            <IconTrash size={20} />
           </ActionIcon>
         </Group>
       </Table.Td>
