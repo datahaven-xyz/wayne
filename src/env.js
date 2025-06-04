@@ -6,6 +6,10 @@ const booleanSchema = z
   .transform((v) => v === 'true' || v === true)
   .pipe(z.boolean());
 
+// NextAuth
+// https://next-auth.js.org/configuration/options
+process.env.AUTH_URL = process.env.NEXT_PUBLIC_REOWN_PROJECT_URL;
+
 export const env = createEnv({
   /**
    * Specify your server-side environment variables schema here. This way you can ensure the app
@@ -16,7 +20,8 @@ export const env = createEnv({
       .enum(['development', 'test', 'production'])
       .default('development'),
     SOURCE_MAPS_ENABLED: booleanSchema,
-    NEXT_AUTH_SECRET: z.string().min(10),
+    AUTH_SECRET: z.string().min(10),
+    AUTH_URL: z.string().min(20),
   },
 
   /**
@@ -43,7 +48,8 @@ export const env = createEnv({
      */
     NODE_ENV: process.env.NODE_ENV,
     SOURCE_MAPS_ENABLED: process.env.SOURCE_MAPS_ENABLED || false,
-    NEXT_AUTH_SECRET: process.env.NEXT_AUTH_SECRET,
+    AUTH_SECRET: process.env.AUTH_SECRET,
+    AUTH_URL: process.env.AUTH_URL,
     /**
      * Public variables
      */
