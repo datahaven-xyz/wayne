@@ -15,7 +15,7 @@ declare module 'next-auth' {
   }
 }
 
-const nextAuthSecret = env.NEXT_AUTH_SECRET;
+const nextAuthSecret = env.AUTH_SECRET;
 const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
 
 const providers = [
