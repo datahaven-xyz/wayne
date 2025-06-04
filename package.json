@@ -18,7 +18,7 @@
     "spell": "cspell --quiet -c cspell.config.cjs 'src/**' 'tests/**' 'scripts/**'",
     "test": "SKIP_ENV_VALIDATION=true vitest",
     "test:ci": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update",
-    "preview": "next build && next start",
+    "preview": "pnpm build && next start",
     "dev": "next dev --turbo -p 3002",
     "start": "next start -p 3002",
     "typecheck": "tsc --noEmit"
