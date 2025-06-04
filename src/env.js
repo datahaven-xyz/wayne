@@ -10,9 +10,7 @@ const booleanSchema = z
 // https://next-auth.js.org/configuration/options
 process.env.AUTH_URL = process.env.NEXT_PUBLIC_REOWN_PROJECT_URL;
 
-console.log('process.env.AUTH_URL');
-console.log(process.env.AUTH_URL);
-
+console.log('process.env.AUTH_URL', process.env.AUTH_URL);
 export const env = createEnv({
   /**
    * Specify your server-side environment variables schema here. This way you can ensure the app
