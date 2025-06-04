@@ -1,4 +1,8 @@
+import { MainTitle } from '@/components/MainTitle';
+import { AccountPageContent } from '@/components/pages/account/AccountPageContent';
+import { Center, Container, Loader } from '@mantine/core';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Account';
@@ -14,8 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AccountPage() {
   return (
-    <div>
-      <h1>Account</h1>
-    </div>
+    <Container>
+      <MainTitle title="Account" tooltip="Account" />
+      <Suspense
+        fallback={
+          <Center mih={'60vh'}>
+            <Loader size={50} />
+          </Center>
+        }
+      >
+        <AccountPageContent />
+      </Suspense>
+    </Container>
   );
 }

@@ -20,11 +20,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  webpack: (config) => {
-    // Reown AppKit related dependencies
-    config.externals.push('pino-pretty', 'lokijs', 'encoding');
-    return config;
-  },
+  turbopack: {},
+  // commented out for now, because using TURBO
+  // webpack: (config) => {
+  //   // Reown AppKit related dependencies
+  //   config.externals.push('pino-pretty', 'lokijs', 'encoding');
+  //   return config;
+  // },
 };
 
 export default nextConfig;
