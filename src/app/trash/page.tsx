@@ -1,4 +1,9 @@
+import { MainTitle } from '@/components/MainTitle';
+import { PageLoader } from '@/components/PageLoader';
+import { TrashPageContent } from '@/components/pages/trash/TrashPageContent';
+import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Trash';
@@ -14,8 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TrashPage() {
   return (
-    <div>
-      <h1>Trash</h1>
-    </div>
+    <Container>
+      <MainTitle title="Trash" tooltip="Trash" />
+      <Suspense fallback={<PageLoader />}>
+        <TrashPageContent />
+      </Suspense>
+    </Container>
   );
 }

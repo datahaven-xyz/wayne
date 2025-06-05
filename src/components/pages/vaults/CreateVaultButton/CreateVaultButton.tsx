@@ -1,12 +1,12 @@
 'use client';
 
 import { ActionButton } from '@/components/ActionButton';
-import { useNotifications } from '@/hooks/notifications/useNotifications';
+import { useDappNotifications } from '@/hooks/notifications/useNotifications';
 import { IconPlus } from '@tabler/icons-react';
 import type { JSX } from 'react';
 
 export const CreateVaultButton = (): JSX.Element => {
-  const { showNotification } = useNotifications();
+  const { showNotification } = useDappNotifications();
 
   return (
     <ActionButton
