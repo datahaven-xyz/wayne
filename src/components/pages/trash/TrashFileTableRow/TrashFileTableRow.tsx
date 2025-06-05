@@ -1,4 +1,5 @@
 import type { VaultFile } from '@/components/pages/vaults/vaults.types';
+import { useDappNotifications } from '@/hooks/notifications/useNotifications';
 import { formatDate } from '@/utils/date/date';
 import { getIconForMimeType } from '@/utils/fileIcons';
 import { ActionIcon, Group, Table, Text } from '@mantine/core';
@@ -17,6 +18,15 @@ type Props = {
 
 export const TrashFileTableRow = ({ file, index }: Props): JSX.Element => {
   const Icon = getIconForMimeType(file.mimeType);
+  const { showNotification } = useDappNotifications();
+
+  const onClick = (): void => {
+    showNotification({
+      title: 'Not Implemented',
+      message: 'Not Implemented',
+      color: 'red',
+    });
+  };
 
   return (
     <Table.Tr key={file.name}>
@@ -30,13 +40,13 @@ export const TrashFileTableRow = ({ file, index }: Props): JSX.Element => {
       <Table.Td>{formatDate(file.lastModified)}</Table.Td>
       <Table.Td style={{ whiteSpace: 'nowrap', minWidth: 200 }}>
         <Group gap={0}>
-          <ActionIcon variant="transparent" size="md">
+          <ActionIcon variant="transparent" size="md" onClick={onClick}>
             <IconInfoSquareRounded size={20} />
           </ActionIcon>
-          <ActionIcon variant="transparent" size="md">
+          <ActionIcon variant="transparent" size="md" onClick={onClick}>
             <IconRestore size={20} />
           </ActionIcon>
-          <ActionIcon variant="transparent" size="md">
+          <ActionIcon variant="transparent" size="md" onClick={onClick}>
             <IconTrash size={20} />
           </ActionIcon>
         </Group>
