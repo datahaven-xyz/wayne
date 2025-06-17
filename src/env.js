@@ -37,6 +37,7 @@ export const env = createEnv({
       .enum(['local', 'test', 'sandbox', 'production'])
       .optional()
       .default('local'),
+    NEXT_PUBLIC_MSP_AUTH_URL: z.string().min(20),
   },
 
   /**
@@ -57,6 +58,7 @@ export const env = createEnv({
     NEXT_PUBLIC_REOWN_PROJECT_ID: process.env.NEXT_PUBLIC_REOWN_PROJECT_ID,
     NEXT_PUBLIC_REOWN_PROJECT_URL: process.env.NEXT_PUBLIC_REOWN_PROJECT_URL,
     NEXT_PUBLIC_DEPLOYMENT: process.env.NEXT_PUBLIC_DEPLOYMENT,
+    NEXT_PUBLIC_MSP_AUTH_URL: process.env.NEXT_PUBLIC_MSP_AUTH_URL,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

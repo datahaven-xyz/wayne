@@ -28,7 +28,7 @@ const modal = createAppKit({
   networks: reownNetworks,
   metadata,
   themeMode: 'light',
-  siweConfig: siweConfig,
+  siweConfig: siweConfig, // TODO: no sure if we need this. Maybe we need to use MSP Auth instead.
 });
 
 export function ReownWagmiProvider({
