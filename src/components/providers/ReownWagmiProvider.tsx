@@ -1,6 +1,6 @@
 'use client';
 
-import { siweConfig } from '@/config/reownSIWEConfig';
+import { mspSiweConfig } from '@/config/mspReownSiweConfig';
 import {
   projectId,
   reownNetworks,
@@ -28,7 +28,8 @@ const modal = createAppKit({
   networks: reownNetworks,
   metadata,
   themeMode: 'light',
-  siweConfig: siweConfig, // TODO: no sure if we need this. Maybe we need to use MSP Auth instead.
+  // siweConfig: siweConfig, // TODO: no sure if we need this. Maybe we need to use MSP Auth instead.
+  siweConfig: mspSiweConfig,
 });
 
 export function ReownWagmiProvider({

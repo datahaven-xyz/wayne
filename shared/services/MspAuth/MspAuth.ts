@@ -26,6 +26,12 @@ export async function getNonce(
   address: string,
   chainId: number,
 ): Promise<NonceResponse> {
+  // TODO: remove this mock
+  return {
+    message: 'Mocked nonce response',
+    nonce: `mocked-nonce-for-${address}-${chainId}`,
+  };
+
   const response = await fetch(`${env.NEXT_PUBLIC_MSP_AUTH_URL}/auth/nonce`, {
     method: 'POST',
     headers: {
@@ -52,6 +58,12 @@ export async function verify(
   message: string,
   signature: string,
 ): Promise<VerifyResponse> {
+  // TODO: remove this mock
+  return {
+    token: '0xF1B49713122c5937a9AE0fe9DF809D5BBB9C595C',
+    address: 'mocked-address',
+    expiresIn: 10000,
+  };
   const response = await fetch(`${env.NEXT_PUBLIC_MSP_AUTH_URL}/auth/verify`, {
     method: 'POST',
     headers: {
