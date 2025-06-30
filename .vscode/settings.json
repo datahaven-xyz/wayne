@@ -12,6 +12,7 @@
     "cSpell.words": [
         "Adblockers",
         "appkit",
+        "beforeinstallprompt",
         "biomejs",
         "bufferutil",
         "CLIENTVAR",
@@ -45,6 +46,7 @@
         "Vitest",
         "Wagmi",
         "walletconnect",
+        "webpush",
         "zombienet"
     ],
     "workbench.colorCustomizations": {

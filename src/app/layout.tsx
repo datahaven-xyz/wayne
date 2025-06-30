@@ -7,6 +7,7 @@ import '@mantine/dates/styles.css';
 import '@/styles/globals.css';
 
 import { AppShell } from '@/components/AppShell';
+import { ServiceWorkerRegistration } from '@/components/PWA/ServiceWorkerRegistration';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
 import {
@@ -53,6 +54,7 @@ export default async function RootLayout({
                 </Center>
               }
             >
+              <ServiceWorkerRegistration />
               <AppShell>{children}</AppShell>
             </Suspense>
           </ReownWagmiProvider>
