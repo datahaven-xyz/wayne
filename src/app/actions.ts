@@ -1,11 +1,12 @@
 'use server';
 
+import { env } from '@/env';
 import webpush from 'web-push';
 
 webpush.setVapidDetails(
-  `mailto:${process.env.VAPID_EMAIL || 'noreply@datahaven.com'}`,
-  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
-  process.env.VAPID_PRIVATE_KEY!,
+  `mailto:${env.VAPID_EMAIL || 'noreply@datahaven.com'}`,
+  env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+  env.VAPID_PRIVATE_KEY!,
 );
 
 // biome-ignore lint/suspicious/noExplicitAny: for now to test

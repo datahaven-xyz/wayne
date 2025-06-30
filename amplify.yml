@@ -8,7 +8,7 @@ frontend:
         - corepack enable pnpm
         - pnpm --version
         - pnpm install --frozen-lockfile
-        - env | grep -e AUTH_SECRET -e AUTH_URL -e NEXT_PUBLIC_ >> .env.production
+        - env | grep -e AUTH_SECRET -e AUTH_URL -e NEXT_PUBLIC_ -e VAPID_PRIVATE_KEY -e VAPID_EMAIL >> .env.production
         - echo "NODE_ENV = production" >> .env.production
         - echo "SOURCE_MAPS_ENABLED = true" >> .env.production
     build:

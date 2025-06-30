@@ -23,6 +23,8 @@ export const env = createEnv({
     SOURCE_MAPS_ENABLED: booleanSchema,
     AUTH_SECRET: z.string().min(10),
     AUTH_URL: z.string().min(10),
+    VAPID_PRIVATE_KEY: z.string().min(10),
+    VAPID_EMAIL: z.string().email(),
   },
 
   /**
@@ -37,6 +39,7 @@ export const env = createEnv({
       .enum(['local', 'test', 'sandbox', 'production'])
       .optional()
       .default('local'),
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: z.string().min(10),
   },
 
   /**
@@ -51,12 +54,15 @@ export const env = createEnv({
     SOURCE_MAPS_ENABLED: process.env.SOURCE_MAPS_ENABLED || false,
     AUTH_SECRET: process.env.AUTH_SECRET,
     AUTH_URL: process.env.AUTH_URL,
+    VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY,
+    VAPID_EMAIL: process.env.VAPID_EMAIL,
     /**
      * Public variables
      */
     NEXT_PUBLIC_REOWN_PROJECT_ID: process.env.NEXT_PUBLIC_REOWN_PROJECT_ID,
     NEXT_PUBLIC_REOWN_PROJECT_URL: process.env.NEXT_PUBLIC_REOWN_PROJECT_URL,
     NEXT_PUBLIC_DEPLOYMENT: process.env.NEXT_PUBLIC_DEPLOYMENT,
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially
