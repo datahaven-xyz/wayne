@@ -70,13 +70,6 @@ export function PushNotificationManager() {
     }
   }
 
-  async function sendStorageDappNotification() {
-    if (subscription) {
-      const notificationText = `Hi from the storage dapp and ${Date.now()}`;
-      await sendNotification(notificationText);
-    }
-  }
-
   if (!isSupported) {
     return (
       <Alert color="yellow" title="Notifications not supported">
@@ -102,13 +95,6 @@ export function PushNotificationManager() {
           />
           <Button onClick={sendTestNotification} variant="outline">
             Send Test Notification
-          </Button>
-          <Button
-            onClick={sendStorageDappNotification}
-            variant="outline"
-            color="blue"
-          >
-            Send Storage Dapp Notification
           </Button>
           <Button onClick={unsubscribeFromPush} variant="subtle" color="red">
             Unsubscribe
