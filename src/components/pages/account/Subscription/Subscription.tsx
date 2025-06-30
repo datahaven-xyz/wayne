@@ -24,7 +24,10 @@ import { type JSX, useState } from 'react';
 function Feature({
   icon: Icon,
   children,
-}: { icon: typeof IconHistory; children: React.ReactNode }) {
+}: {
+  icon: typeof IconHistory;
+  children: React.ReactNode;
+}) {
   return (
     <Group gap={6}>
       <ThemeIcon variant="light" size="sm" radius="xl">

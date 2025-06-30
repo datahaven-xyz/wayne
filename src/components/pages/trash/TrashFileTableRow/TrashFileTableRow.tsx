@@ -1,15 +1,14 @@
-import type { VaultFile } from '@/components/pages/vaults/vaults.types';
-import { useDappNotifications } from '@/hooks/notifications/useNotifications';
-import { formatDate } from '@/utils/date/date';
-import { getIconForMimeType } from '@/utils/fileIcons';
 import { ActionIcon, Group, Table, Text } from '@mantine/core';
 import {
   IconInfoSquareRounded,
   IconRestore,
   IconTrash,
 } from '@tabler/icons-react';
-
 import type { JSX } from 'react';
+import type { VaultFile } from '@/components/pages/vaults/vaults.types';
+import { useDappNotifications } from '@/hooks/notifications/useNotifications';
+import { formatDate } from '@/utils/date/date';
+import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
   file: VaultFile;

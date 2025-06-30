@@ -1,10 +1,10 @@
-import { VaultRowActionIcon } from '@/components/pages/vaults/VaultRowActionIcon';
-import type { Vault } from '@/components/pages/vaults/vaults.types';
-import { formatDate } from '@/utils/date/date';
 import { Box, Group, Table } from '@mantine/core';
 import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
+import { VaultRowActionIcon } from '@/components/pages/vaults/VaultRowActionIcon';
+import type { Vault } from '@/components/pages/vaults/vaults.types';
+import { formatDate } from '@/utils/date/date';
 
 type Props = {
   vault: Vault;

@@ -1,5 +1,3 @@
-import { openShareVaultModal } from '@/components/modals/VaultShareModal';
-import type { Vault } from '@/components/pages/vaults/vaults.types';
 import { ActionIcon, Menu } from '@mantine/core';
 import {
   IconDotsVertical,
@@ -8,6 +6,8 @@ import {
   IconTrash,
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
+import { openShareVaultModal } from '@/components/modals/VaultShareModal';
+import type { Vault } from '@/components/pages/vaults/vaults.types';
 
 type Props = {
   vault: Vault;

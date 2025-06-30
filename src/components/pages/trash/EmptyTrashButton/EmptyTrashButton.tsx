@@ -1,6 +1,6 @@
+import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { useDappNotifications } from '@/hooks/notifications/useNotifications';
-import type { JSX } from 'react';
 
 export const EmptyTrashButton = (): JSX.Element => {
   const { showNotification } = useDappNotifications();

@@ -1,7 +1,7 @@
-import { CopyIcon } from '@/components/CopyIcon';
-import { ellipsis } from '@/utils/address';
 import { Group, Text } from '@mantine/core';
 import type { JSX } from 'react';
+import { CopyIcon } from '@/components/CopyIcon';
+import { ellipsis } from '@/utils/address';
 
 type Props = {
   address: string;

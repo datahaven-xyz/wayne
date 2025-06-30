@@ -1,7 +1,7 @@
-import { env } from '@/env';
-import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
 import { type AppKitNetwork, mainnet, moonbeam } from '@reown/appkit/networks';
+import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
 import { cookieStorage, createStorage } from 'wagmi';
+import { env } from '@/env';
 
 // Get projectId from https://cloud.reown.com
 export const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;

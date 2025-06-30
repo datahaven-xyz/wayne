@@ -1,12 +1,12 @@
-import { env } from '@/env';
 import {
-  type SIWESession,
   getAddressFromMessage,
   getChainIdFromMessage,
+  type SIWESession,
   verifySignature,
 } from '@reown/appkit-siwe';
 import type { NextAuthConfig } from 'next-auth';
 import credentialsProvider from 'next-auth/providers/credentials';
+import { env } from '@/env';
 
 declare module 'next-auth' {
   interface Session extends SIWESession {
@@ -62,7 +62,7 @@ const providers = [
         }
 
         return null;
-      } catch (e) {
+      } catch (_error) {
         return null;
       }
     },

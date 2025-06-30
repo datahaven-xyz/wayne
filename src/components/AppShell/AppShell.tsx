@@ -1,11 +1,11 @@
 'use client';
 
-import { AppShellMain } from '@/components/AppShell/AppShellMain';
-import { Header } from '@/components/AppShell/Header';
-import { Navbar } from '@/components/AppShell/Navbar';
 import { AppShell as MantineAppShell } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import type { ReactNode } from 'react';
+import { AppShellMain } from '@/components/AppShell/AppShellMain';
+import { Header } from '@/components/AppShell/Header';
+import { Navbar } from '@/components/AppShell/Navbar';
 
 interface Props {
   children: ReactNode;

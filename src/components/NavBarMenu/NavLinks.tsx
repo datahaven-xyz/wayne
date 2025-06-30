@@ -1,4 +1,3 @@
-import { type INavLink, NavLink } from '@/components/NavBarMenu/NavLink';
 import {
   IconBrandMinecraft,
   IconDatabase,
@@ -6,6 +5,7 @@ import {
   IconTrash,
   IconUser,
 } from '@tabler/icons-react';
+import { type INavLink, NavLink } from '@/components/NavBarMenu/NavLink';
 
 const NAV_ITEMS = [
   { label: 'Home', path: '/', icon: IconHome },

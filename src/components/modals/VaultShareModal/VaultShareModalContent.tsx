@@ -1,5 +1,3 @@
-import { ActionButton } from '@/components/ActionButton';
-import type { Vault } from '@/components/pages/vaults/vaults.types';
 import {
   Box,
   Button,
@@ -17,6 +15,8 @@ import { IconLinkPlus } from '@tabler/icons-react';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import type { JSX } from 'react';
 import { z } from 'zod/v4';
+import { ActionButton } from '@/components/ActionButton';
+import type { Vault } from '@/components/pages/vaults/vaults.types';
 
 const shareSchema = z
   .object({
@@ -27,9 +27,7 @@ const shareSchema = z
   })
   .refine(
     ({ expiryDate }) => {
-      return (
-        !!expiryDate && new Date(expiryDate).getTime() > new Date().getTime()
-      );
+      return !!expiryDate && new Date(expiryDate).getTime() > Date.now();
     },
     {
       path: ['expiryDate'],

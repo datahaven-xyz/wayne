@@ -1,9 +1,8 @@
+import { Burger, Group, AppShell as MantineAppShell } from '@mantine/core';
+import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton/';
 import { Logo } from '@/components/Logo';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { Burger, Group, AppShell as MantineAppShell } from '@mantine/core';
-
-import type { JSX } from 'react';
 
 type Props = {
   opened: boolean;
