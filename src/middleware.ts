@@ -1,5 +1,5 @@
-import { getContentSecurityPolicy } from '@/config/securityHeaders';
 import { type NextRequest, NextResponse } from 'next/server';
+import { getContentSecurityPolicy } from '@/config/securityHeaders';
 
 export function middleware(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');

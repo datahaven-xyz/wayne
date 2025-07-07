@@ -1,9 +1,9 @@
-import { MainTitle } from '@/components/MainTitle';
-import { PageLoader } from '@/components/PageLoader';
-import { VaultInfoPageContent } from '@/components/pages/vaults/VaultInfoPageContent';
 import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { MainTitle } from '@/components/MainTitle';
+import { PageLoader } from '@/components/PageLoader';
+import { VaultInfoPageContent } from '@/components/pages/vaults/VaultInfoPageContent';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Vaults';

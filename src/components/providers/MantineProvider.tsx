@@ -1,19 +1,19 @@
 'use client';
 
-import {
-  FileInfoModal,
-  fileInfoModalId,
-} from '@/components/modals/FileInfoModal';
-import {
-  VaultShareModal,
-  shareVaultModalId,
-} from '@/components/modals/VaultShareModal';
-import { resolver, theme } from '@/theme';
 import { MantineProvider as MProvider } from '@mantine/core';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { NavigationProgress } from '@mantine/nprogress';
 import type { ReactNode } from 'react';
+import {
+  FileInfoModal,
+  fileInfoModalId,
+} from '@/components/modals/FileInfoModal';
+import {
+  shareVaultModalId,
+  VaultShareModal,
+} from '@/components/modals/VaultShareModal';
+import { resolver, theme } from '@/theme';
 
 interface Props {
   children: ReactNode;

@@ -1,12 +1,12 @@
 import {
   AppShell,
   Button,
-  type CSSVariablesResolver,
   Card,
   Container,
+  type CSSVariablesResolver,
+  createTheme,
   NavLink,
   Notification,
-  createTheme,
 } from '@mantine/core';
 import classes from './styles/theme.module.css';
 

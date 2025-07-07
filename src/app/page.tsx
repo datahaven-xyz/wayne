@@ -1,5 +1,5 @@
-import { auth } from '@/server/auth';
 import { Text } from '@mantine/core';
+import { auth } from '@/server/auth';
 
 export default async function Home() {
   const session = await auth();
