@@ -49,9 +49,26 @@ export const SigningPoc = ({}: Props) => {
     setError('');
 
     try {
-      // Encrypt the message
+      // Get the public key from the wallet (returns base64)
+      const publicKeyBase64 = await walletClient.request({
+        method: 'eth_getEncryptionPublicKey',
+        params: [address],
+      });
+
+      console.log('Base64 public key:', publicKeyBase64);
+      console.log('Base64 length:', publicKeyBase64.length);
+
+      // Convert base64 to hex string
+      const publicKeyHex = Buffer.from(publicKeyBase64, 'base64').toString(
+        'hex',
+      );
+
+      console.log('Hex public key:', publicKeyHex);
+      console.log('Hex length:', publicKeyHex.length);
+
+      // Encrypt the message using the hex public key string
       const encryptedData = await encryptWithPublicKey(
-        address,
+        publicKeyHex,
         messageToEncrypt,
       );
 
