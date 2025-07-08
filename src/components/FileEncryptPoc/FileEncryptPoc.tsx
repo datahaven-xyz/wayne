@@ -33,21 +33,21 @@ export const FileEncryptPoc = () => {
     console.log('Sodium ready state:', sodium.ready);
 
     // Check for specific functions
-    console.log('Available functions:', {
-      randombytes_buf: typeof sodium.randombytes_buf,
-      crypto_secretbox_easy: typeof sodium.crypto_secretbox_easy,
-      crypto_secretbox_open_easy: typeof sodium.crypto_secretbox_open_easy,
-      crypto_generichash: typeof sodium.crypto_generichash,
-    });
+    // console.log('Available functions:', {
+    //   randombytes_buf: typeof sodium.randombytes_buf,
+    //   crypto_secretbox_easy: typeof sodium.crypto_secretbox_easy,
+    //   crypto_secretbox_open_easy: typeof sodium.crypto_secretbox_open_easy,
+    //   crypto_generichash: typeof sodium.crypto_generichash,
+    // });
 
     // Check for constants
-    console.log('Available constants:', {
-      crypto_secretbox_NONCEBYTES: sodium.crypto_secretbox_NONCEBYTES,
-      crypto_secretbox_KEYBYTES: sodium.crypto_secretbox_KEYBYTES,
-      crypto_generichash_BYTES: sodium.crypto_generichash_BYTES,
-      crypto_generichash_BYTES_MIN: sodium.crypto_generichash_BYTES_MIN,
-      crypto_generichash_BYTES_MAX: sodium.crypto_generichash_BYTES_MAX,
-    });
+    // console.log('Available constants:', {
+    //   crypto_secretbox_NONCEBYTES: sodium.crypto_secretbox_NONCEBYTES,
+    //   crypto_secretbox_KEYBYTES: sodium.crypto_secretbox_KEYBYTES,
+    //   crypto_generichash_BYTES: sodium.crypto_generichash_BYTES,
+    //   crypto_generichash_BYTES_MIN: sodium.crypto_generichash_BYTES_MIN,
+    //   crypto_generichash_BYTES_MAX: sodium.crypto_generichash_BYTES_MAX,
+    // });
 
     if (!sodium.crypto_secretbox_NONCEBYTES) {
       throw new Error('Sodium constants not available after initialization');
