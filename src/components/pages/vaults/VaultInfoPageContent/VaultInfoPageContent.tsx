@@ -35,9 +35,15 @@ export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
 
       {isUploadOpen && (
         <FileDropZone
-          radius={'lg'}
+          radius="lg"
           title="Upload Assets"
-          description="Your bucked is ready. Add files to get started."
+          description="Your bucket is ready. Add files to get started."
+          onDrop={(files) => {
+            console.log('Files dropped:', files);
+          }}
+          onReject={(fileRejections) => {
+            console.log('File rejections:', fileRejections);
+          }}
         />
       )}
       <VaultFileTable />

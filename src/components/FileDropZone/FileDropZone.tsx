@@ -59,7 +59,7 @@ export const FileDropZone = ({
 
           <div>
             <Text size="md" inline>
-              Drag files here or click to select files
+              {description || 'Drag files here or click to select files'}
             </Text>
             <Group gap={3}>
               <Text size="sm" inline mt={7}>
