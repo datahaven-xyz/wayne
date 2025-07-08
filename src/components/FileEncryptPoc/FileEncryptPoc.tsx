@@ -10,6 +10,7 @@ interface EncryptedFile {
   encryptedData: Uint8Array;
   nonce: Uint8Array;
   originalName: string;
+  salt: Uint8Array;
 }
 
 export const FileEncryptPoc = () => {
@@ -137,6 +138,7 @@ export const FileEncryptPoc = () => {
       encryptedData,
       nonce,
       originalName: file.name,
+      salt,
     };
 
     console.log('Encryption completed, returning result');
@@ -153,16 +155,17 @@ export const FileEncryptPoc = () => {
       originalName: encryptedFile.originalName,
       encryptedDataLength: encryptedFile.encryptedData.length,
       nonceLength: encryptedFile.nonce.length,
+      saltLength: encryptedFile.salt.length,
     });
 
     await initSodium();
 
-    // Use a fixed salt size of 32 bytes (standard for Argon2)
-    const SALT_SIZE = 32;
-    const salt = sodium.randombytes_buf(SALT_SIZE); // We'll need to store this
-    console.log('Generated salt for decryption, length:', salt.length);
+    console.log(
+      'Using salt for decryption, length:',
+      encryptedFile.salt.length,
+    );
 
-    const key = await deriveKey(password, salt);
+    const key = await deriveKey(password, encryptedFile.salt);
 
     console.log('Attempting to decrypt data...');
     const decryptedData = sodium.crypto_secretbox_open_easy(
@@ -282,9 +285,10 @@ export const FileEncryptPoc = () => {
       // Format: [salt(32)][nonce(24)][nameLength(4)][name][encryptedData]
       let offset = 0;
 
-      const _salt = data.slice(offset, offset + SALT_SIZE);
+      const salt = data.slice(offset, offset + SALT_SIZE);
       offset += SALT_SIZE;
-      console.log('Extracted salt, length:', _salt.length);
+      console.log('Extracted salt, length:', salt.length);
+      console.log('Extracted salt bytes:', Array.from(salt));
 
       const nonce = data.slice(
         offset,
@@ -313,6 +317,7 @@ export const FileEncryptPoc = () => {
         encryptedData,
         nonce,
         originalName,
+        salt, // Include the extracted salt
       };
 
       const decryptedFile = await decryptFile(encryptedFileData, password);
@@ -354,16 +359,12 @@ export const FileEncryptPoc = () => {
       throw new Error('Sodium constants not available');
     }
 
-    // Use a fixed salt size of 32 bytes (standard for Argon2)
-    const SALT_SIZE = 32;
-
-    // Create a combined file with metadata
-    const salt = sodium.randombytes_buf(SALT_SIZE);
+    // Use the salt from the encrypted file instead of generating a new one
     const nameBytes = new TextEncoder().encode(encryptedFile.originalName);
     const nameLength = nameBytes.length;
 
     const totalSize =
-      SALT_SIZE +
+      encryptedFile.salt.length +
       sodium.crypto_secretbox_NONCEBYTES +
       4 +
       nameLength +
@@ -371,19 +372,22 @@ export const FileEncryptPoc = () => {
 
     console.log('Creating combined file with total size:', totalSize);
     console.log('Components:', {
-      saltSize: SALT_SIZE,
+      saltSize: encryptedFile.salt.length,
       nonceSize: sodium.crypto_secretbox_NONCEBYTES,
       nameLengthSize: 4,
       nameSize: nameLength,
       encryptedDataSize: encryptedFile.encryptedData.length,
     });
 
+    // Debug: Log the salt being written to the file
+    console.log('Salt being written to file:', Array.from(encryptedFile.salt));
+
     const combinedData = new Uint8Array(totalSize);
     let offset = 0;
 
-    // Write salt
-    combinedData.set(salt, offset);
-    offset += SALT_SIZE;
+    // Write salt (use the salt from encryptedFile)
+    combinedData.set(encryptedFile.salt, offset);
+    offset += encryptedFile.salt.length;
 
     // Write nonce
     combinedData.set(encryptedFile.nonce, offset);
