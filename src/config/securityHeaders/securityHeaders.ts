@@ -58,7 +58,7 @@ export function getContentSecurityPolicy(nonce: string) {
     `frame-src 'self' ${frameSrcUrls.join(' ')}`,
     `connect-src 'self' ${connectSrcUrls.join(' ')}`,
     "default-src 'none'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${scriptSrcUrls.join(' ')}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval' ${scriptSrcUrls.join(' ')}`,
     `style-src 'self' 'unsafe-inline' ${styleSrcUrls.join(' ')}`,
     `img-src 'self' blob: data: ${imgSrcUrls.join(' ')}`,
     "base-uri 'none'",

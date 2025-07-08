@@ -1,8 +1,10 @@
+'use client';
+
 import { Card, Group, Text, Title } from '@mantine/core';
 import {
   Dropzone,
   type DropzoneProps,
-  IMAGE_MIME_TYPE,
+  type FileRejection,
 } from '@mantine/dropzone';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import type { JSX } from 'react';
@@ -10,13 +12,15 @@ import type { JSX } from 'react';
 interface Props extends Partial<DropzoneProps> {
   title: string;
   description: string;
+  onDrop: (files: File[]) => void;
+  onReject: (fileRejections: FileRejection[]) => void;
 }
 
 export const FileDropZone = ({
   title,
   description,
-
-  ...props
+  onDrop,
+  onReject,
 }: Props): JSX.Element => {
   return (
     <Card>
@@ -24,11 +28,10 @@ export const FileDropZone = ({
         {title}
       </Title>
       <Dropzone
-        onDrop={(files) => console.log('accepted files', files)}
-        onReject={(files) => console.log('rejected files', files)}
+        onDrop={onDrop}
+        onReject={onReject}
         maxSize={5 * 1024 ** 2}
-        accept={IMAGE_MIME_TYPE}
-        {...props}
+        accept={undefined}
       >
         <Group
           justify="center"
@@ -56,7 +59,7 @@ export const FileDropZone = ({
 
           <div>
             <Text size="md" inline>
-              Drag images here or click to select files
+              Drag files here or click to select files
             </Text>
             <Group gap={3}>
               <Text size="sm" inline mt={7}>
