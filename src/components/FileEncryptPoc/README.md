@@ -40,6 +40,51 @@ This component implements a secure file encryption/decryption system with the fo
 - **Key Derivation**: Secure password-to-key conversion with salt
 - **File Format**: Self-contained encrypted files with embedded metadata
 
+## Salt Handling and Persistence
+
+### **How Salt Works**
+
+The salt is a **32-byte random value** generated for each encryption operation. Here's how it's handled:
+
+#### **Salt Generation and Storage**
+1. **During Encryption**: A random salt is generated and used to derive the encryption key
+2. **During File Creation**: The salt is embedded as the first 32 bytes of the encrypted file
+3. **During Decryption**: The salt is extracted from the encrypted file and used to derive the same key
+
+#### **Why Salt is Important**
+- **Prevents Rainbow Table Attacks**: Even identical passwords produce different keys due to different salts
+- **Ensures Uniqueness**: Each encryption operation uses a unique salt, so identical files encrypted with the same password produce different encrypted outputs
+- **Self-Contained**: The salt is stored within the encrypted file, making it portable and shareable
+
+#### **Salt Persistence Across Sessions**
+
+**Question**: "If the salt is random and I reload the page between encryption and decryption, can I still decrypt the file?"
+
+**Answer**: **Yes!** The salt is **not lost** because it's stored within the encrypted file itself.
+
+**Example Scenario**:
+1. **Encrypt a file** with password "mypassword123" → random salt `[123, 45, 67, ...]` is generated and stored in the file
+2. **Reload the page** → salt is "forgotten" from memory
+3. **Decrypt the same file** with "mypassword123" → salt `[123, 45, 67, ...]` is read from the file
+4. **Decryption succeeds** because the same salt + password produces the same key
+
+#### **Code Example**
+```typescript
+// During encryption (salt is random and stored)
+const salt = sodium.randombytes_buf(32); // e.g., [123, 45, 67, ...]
+const key = deriveKey("mypassword123", salt);
+
+// During decryption (salt is read from file)
+const saltFromFile = data.slice(0, 32); // Same: [123, 45, 67, ...]
+const key = deriveKey("mypassword123", saltFromFile); // Same key!
+```
+
+#### **Why Random Salt is Secure**
+- ✅ **Same password** produces **different keys** for different files
+- ✅ **Rainbow table attacks** are prevented
+- ✅ **Identical files** produce **different encrypted outputs**
+- ✅ **Salt is preserved** in the file for decryption
+
 ## File Format Structure
 
 ```
