@@ -1,14 +1,14 @@
 'use client';
 
-import { ActionButton } from '@/components/ActionButton';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { ellipsis } from '@/utils/address';
 import { useAppKit, useAppKitAccount } from '@reown/appkit/react';
 import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
+import { ActionButton } from '@/components/ActionButton';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { ellipsis } from '@/utils/address';
 
 export const ConnectButton = (): JSX.Element => {
-  const { address, isConnected, status } = useAppKitAccount();
+  const { address, isConnected } = useAppKitAccount();
   const { open } = useAppKit();
 
   const { xs } = useMediaQuery();

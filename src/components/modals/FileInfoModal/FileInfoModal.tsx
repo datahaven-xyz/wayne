@@ -1,8 +1,8 @@
+import { Group, Text } from '@mantine/core';
+import { type ContextModalProps, modals } from '@mantine/modals';
 import { FileInfoModalContent } from '@/components/modals/FileInfoModal/FileInfoModalContent';
 import type { VaultFile } from '@/components/pages/vaults/vaults.types';
 import { getIconForMimeType } from '@/utils/fileIcons';
-import { Group, Text } from '@mantine/core';
-import { type ContextModalProps, modals } from '@mantine/modals';
 
 export const fileInfoModalId = 'fileInfoModal';
 

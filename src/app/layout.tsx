@@ -6,9 +6,6 @@ import '@mantine/dropzone/styles.css';
 import '@mantine/dates/styles.css';
 import '@/styles/globals.css';
 
-import { AppShell } from '@/components/AppShell';
-import { MantineProvider } from '@/components/providers/MantineProvider';
-import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
 import {
   Center,
   ColorSchemeScript,
@@ -19,6 +16,9 @@ import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { Suspense } from 'react';
+import { AppShell } from '@/components/AppShell';
+import { MantineProvider } from '@/components/providers/MantineProvider';
+import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
 
 export const metadata: Metadata = {
   title: 'DataHaven Storage Dapp',

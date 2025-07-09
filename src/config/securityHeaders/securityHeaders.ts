@@ -30,11 +30,8 @@ const frameAncestorsUrls = [
   'https://verify.walletconnect.com',
 ];
 
-// walletconnect
-
 const frameSrcUrls = [
-  'https://verify.walletconnect.org',
-  'https://verify.walletconnect.com',
+  ...walletConnectReown,
   'https://www.google.com',
   'https://www.gstatic.com',
 ];
@@ -53,8 +50,6 @@ const imgSrcUrls = [
   'favicon.ico',
   'https://avatars.githubusercontent.com', // REOWN
 ];
-
-const frameSrc = [...walletConnectReown].join(' ');
 
 export function getContentSecurityPolicy(nonce: string) {
   return [

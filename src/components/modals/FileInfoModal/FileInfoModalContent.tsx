@@ -1,8 +1,8 @@
+import { Divider, Stack } from '@mantine/core';
+import type { JSX } from 'react';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
 import type { VaultFile } from '@/components/pages/vaults/vaults.types';
 import { formatDate } from '@/utils/date/date';
-import { Divider, Stack } from '@mantine/core';
-import type { JSX } from 'react';
 
 interface Props {
   close: () => void;

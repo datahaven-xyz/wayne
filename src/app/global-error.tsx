@@ -6,7 +6,9 @@ import { useEffect } from 'react';
 // ts-unused-exports:disable-next-line
 export default function GlobalError({
   error,
-}: { error: Error & { digest?: string } }) {
+}: {
+  error: Error & { digest?: string };
+}) {
   useEffect(() => {
     console.error(error);
   }, [error]);

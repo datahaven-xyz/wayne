@@ -1,4 +1,3 @@
-import { reownNetworkIDs } from '@/config/reownWagmiConfig';
 import type {
   SIWECreateMessageArgs,
   SIWESession,
@@ -6,6 +5,7 @@ import type {
 } from '@reown/appkit-siwe';
 import { createSIWEConfig, formatMessage } from '@reown/appkit-siwe';
 import { getCsrfToken, getSession, signIn, signOut } from 'next-auth/react';
+import { reownNetworkIDs } from '@/config/reownWagmiConfig';
 
 export const siweConfig = createSIWEConfig({
   getMessageParams: async () => ({
@@ -53,7 +53,7 @@ export const siweConfig = createSIWEConfig({
       });
 
       return Boolean(success?.ok);
-    } catch (error) {
+    } catch (_error) {
       return false;
     }
   },
@@ -64,7 +64,7 @@ export const siweConfig = createSIWEConfig({
       });
 
       return true;
-    } catch (error) {
+    } catch (_error) {
       return false;
     }
   },
