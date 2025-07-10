@@ -22,11 +22,40 @@ export class MspAuthError extends Error {
 
 export function createMockedMspNonceResponse(address: string, chainId: number) {
   const nonce = '8f3h2k9x1m4p';
-  const issuedAt = '2025-06-10T14:30:00.000Z';
-  const expirationTime = '2025-06-10T15:30:00.000Z';
-  const uri = 'https://example.com';
+  // Format timestamp without milliseconds to match EIP-4361 specification
+  const issuedAt = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const _expirationTime = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  const uri =
+    typeof window !== 'undefined'
+      ? window.location.origin
+      : 'http://localhost:3002';
 
-  const message = `MSP wants you to sign in with your Ethereum account:\n${address}\n\nSign in to access your account.\n\nURI: ${uri}\nVersion: 1\nChain ID: ${chainId}\nNonce: ${nonce}\nIssued At: ${issuedAt}\nExpiration Time: ${expirationTime}`;
+  // Extract domain from URI for the first line
+  const domain =
+    typeof window !== 'undefined' ? window.location.host : 'localhost:3002';
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ MspAuth.ts:32 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* issuedAt = ');
+  console.log(issuedAt);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
+  // const message = `MSP wants you to sign in with your Ethereum account:\n${address}\n\nSign in to access your account.\n\nURI: ${uri}\nVersion: 1\nChain ID: ${chainId}\nNonce: ${nonce}\nIssued At: ${issuedAt}\nExpiration Time: ${expirationTime}`;
+  const message = `${domain} wants you to sign in with your Ethereum account:\n${address}\n\nSign in to access your account.\n\nURI: ${uri}\nVersion: 1\nChain ID: ${chainId}\nNonce: ${nonce}\nIssued At: ${issuedAt}`;
+
+  console.log('* Full message to be signed:');
+  console.log('---START MESSAGE---');
+  console.log(message);
+  console.log('---END MESSAGE---');
+  console.log('* Message length:', message.length);
+  console.log('* Message bytes:', Buffer.from(message, 'utf8').toString('hex'));
+  console.log('* Domain:', domain);
+  console.log('* URI:', uri);
+  console.log('* Address:', address);
+  console.log('* Chain ID:', chainId);
 
   return {
     message: message,

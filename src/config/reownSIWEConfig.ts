@@ -2,7 +2,6 @@ import { createSIWEConfig } from '@reown/appkit-siwe';
 import { getSession, signIn, signOut } from 'next-auth/react';
 import { reownNetworkIDs } from '@/config/reownWagmiConfig';
 import { fetchNonce } from '@/shared/services/MspAuth/MspAuth';
-import { parseMspSiweMessage } from '@/utils/siweMessage';
 
 export const siweConfig = createSIWEConfig({
   getMessageParams: async () => ({
@@ -14,22 +13,11 @@ export const siweConfig = createSIWEConfig({
 
   createMessage: ({ address, ...args }) => {
     const mspNonceResponse = JSON.parse(args.nonce);
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:17 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* mspNonceResponse.message = ');
+
+    console.log('* Message from MSP = ');
     console.log(mspNonceResponse.message);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
 
-    // Use the utility to parse and normalize the message
-    const msg = parseMspSiweMessage(mspNonceResponse);
-
-    console.log('* msg = ');
-    console.log(msg);
-
-    return msg;
+    return mspNonceResponse.message;
   },
 
   getNonce: async (address?: string) => {
