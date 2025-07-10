@@ -1,4 +1,4 @@
-interface NonceResponse {
+export interface NonceResponse {
   message: string;
   nonce: string;
 }

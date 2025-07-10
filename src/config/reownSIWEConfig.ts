@@ -3,7 +3,10 @@
 import { createSIWEConfig, formatMessage } from '@reown/appkit-siwe';
 import { getSession, signIn, signOut } from 'next-auth/react';
 import { reownNetworkIDs } from '@/config/reownWagmiConfig';
-import { fetchNonce } from '@/shared/services/MspAuth/MspAuth';
+import {
+  fetchNonce,
+  type NonceResponse,
+} from '@/shared/services/MspAuth/MspAuth';
 
 export const siweConfig = createSIWEConfig({
   getMessageParams: async () => ({
@@ -14,7 +17,7 @@ export const siweConfig = createSIWEConfig({
   }),
 
   createMessage: ({ address, ...args }) => {
-    const mspMessage = JSON.parse(args.nonce);
+    const mspNonceResponse = JSON.parse(args.nonce) as NonceResponse;
     console.log(
       '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:17 ░▒▒▓▓████████████████████\x1b[0m',
     );
@@ -24,7 +27,37 @@ export const siweConfig = createSIWEConfig({
       '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
     );
 
-    return formatMessage(args, address);
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:30 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* mspNonceResponse = ');
+    console.log(mspNonceResponse);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    // return mspNonceResponse.message;
+
+    // Return the MSP message for signing, not the Reown formatted message
+    const formattedMessage = formatMessage(
+      {
+        ...args,
+        nonce: mspNonceResponse.nonce,
+        statement: mspNonceResponse.message,
+      },
+      address,
+    );
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:51 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* formattedMessage = ');
+    console.log(formattedMessage);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    return formattedMessage;
   },
 
   getNonce: async (address?: string) => {

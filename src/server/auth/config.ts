@@ -7,11 +7,13 @@ import {
 import type { NextAuthConfig } from 'next-auth';
 import credentialsProvider from 'next-auth/providers/credentials';
 import { env } from '@/env';
+import { verifySignature as mspVerifySignature } from '@/shared/services/MspAuth/MspAuth';
 
 declare module 'next-auth' {
   interface Session extends SIWESession {
     address: string;
     chainId: number;
+    mspToken?: string; // Add MSP token to session
   }
 }
 
@@ -57,8 +59,14 @@ const providers = [
         });
 
         if (isValid) {
+          // Also verify with MSP API to get the token
+          const mspResponse = await mspVerifySignature(message, signature);
+
           return {
             id: `${chainId}:${address}`,
+            address,
+            chainId: Number(chainId),
+            mspToken: mspResponse?.token,
           };
         }
 
@@ -79,6 +87,14 @@ export const authConfig = {
     maxAge: 60 * 60 * 24, // 1 day
   },
   callbacks: {
+    jwt({ token, user }) {
+      if (user) {
+        token.address = user.address;
+        token.chainId = user.chainId;
+        token.mspToken = user.mspToken;
+      }
+      return token;
+    },
     session({ session, token }) {
       if (!token.sub) {
         return session;
@@ -88,6 +104,7 @@ export const authConfig = {
       if (chainId && address) {
         session.address = address;
         session.chainId = Number.parseInt(chainId, 10);
+        session.mspToken = token.mspToken as string;
       }
 
       return session;
