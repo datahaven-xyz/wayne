@@ -1,63 +1,24 @@
-// siweConfig.ts
-
-import { createSIWEConfig, formatMessage } from '@reown/appkit-siwe';
+import { createSIWEConfig } from '@reown/appkit-siwe';
 import { getSession, signIn, signOut } from 'next-auth/react';
 import { reownNetworkIDs } from '@/config/reownWagmiConfig';
-import {
-  fetchNonce,
-  type NonceResponse,
-} from '@/shared/services/MspAuth/MspAuth';
+import { fetchNonce } from '@/shared/services/MspAuth/MspAuth';
 
 export const siweConfig = createSIWEConfig({
   getMessageParams: async () => ({
     domain: typeof window !== 'undefined' ? window.location.host : '',
     uri: typeof window !== 'undefined' ? window.location.origin : '',
     chains: reownNetworkIDs,
-    statement: 'THIS MESSAGE IS NOT FUCKING NEEDED',
+    statement: undefined,
   }),
 
   createMessage: ({ address, ...args }) => {
-    const mspNonceResponse = JSON.parse(args.nonce) as NonceResponse;
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:17 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* args = ');
-    console.log(args);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
+    const mspMessage = JSON.parse(args.nonce);
 
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:30 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* mspNonceResponse = ');
-    console.log(mspNonceResponse);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
+    console.log('* mspMessage = ');
+    console.log(mspMessage);
 
-    // return mspNonceResponse.message;
-
-    // Return the MSP message for signing, not the Reown formatted message
-    const formattedMessage = formatMessage(
-      {
-        ...args,
-        nonce: mspNonceResponse.nonce,
-        statement: mspNonceResponse.message,
-      },
-      address,
-    );
-
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:51 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* formattedMessage = ');
-    console.log(formattedMessage);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
-
-    return formattedMessage;
+    // Return ONLY the MSP message, don't use formatMessage
+    return mspMessage.message;
   },
 
   getNonce: async (address?: string) => {

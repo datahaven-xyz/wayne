@@ -20,25 +20,40 @@ export class MspAuthError extends Error {
   }
 }
 
-export async function fetchNonce(
-  address: string,
-  chainId: number,
-): Promise<NonceResponse> {
-  // TODO: remove this mock when MSP API is ready
-  // For now, simulate the MSP API response
+export function createMockedMspNonceResponse(address: string, chainId: number) {
   const nonce = Math.random().toString(36).substring(2, 15);
-  const timestamp = new Date().toISOString();
+  const issuedAt = new Date().toISOString();
   const expirationTime = new Date(Date.now() + 60 * 60 * 1000).toISOString(); // 1 hour from now
+  const domain =
+    typeof window !== 'undefined' ? window.location.host : 'localhost:3002';
+  const uri =
+    typeof window !== 'undefined'
+      ? window.location.origin
+      : 'http://localhost:3002';
 
-  // Create the message in the exact format that MSP API would return
-  const message = `MSP wants you to sign in with your Ethereum account:\n${address}\n\nSign in to access your account.\n\nURI: ${typeof window !== 'undefined' ? window.location.origin : 'https://example.com'}\nVersion: 1\nChain ID: ${chainId}\nNonce: ${nonce}\nIssued At: ${timestamp}\nExpiration Time: ${expirationTime}`;
+  const message = `${domain} wants you to sign in with your Ethereum account:
+${address}
 
-  console.log('Mock MSP API /auth/nonce response:', { message, nonce });
+Sign in to access your account.
+
+URI: ${uri}
+Version: 1
+Chain ID: ${chainId}
+Nonce: ${nonce}
+Issued At: ${issuedAt}
+Expiration Time: ${expirationTime}`;
 
   return {
     message,
     nonce,
   };
+}
+
+export async function fetchNonce(
+  address: string,
+  chainId: number,
+): Promise<NonceResponse> {
+  return createMockedMspNonceResponse(address, chainId);
 
   // TODO: Uncomment when MSP API is ready
   /*
