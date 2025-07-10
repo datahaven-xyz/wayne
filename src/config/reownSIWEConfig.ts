@@ -33,51 +33,71 @@ export const siweConfig = createSIWEConfig({
   },
 
   getSession: async () => {
-    const session = await getSession();
+    try {
+      const session = await getSession();
 
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:38 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* session = ');
-    console.log(session);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
-    if (
-      !session ||
-      typeof session.address !== 'string' ||
-      typeof session.chainId !== 'number'
-    ) {
+      console.log('SIWE getSession called, session:', session);
+
+      // Check if we have a valid session with the required fields
+      if (
+        session?.address &&
+        session.address !== '' &&
+        typeof session.address === 'string'
+      ) {
+        // For now, let's be more lenient with chainId validation
+        // If chainId is 0 or undefined, use a default
+        let chainId = session.chainId;
+        if (!chainId || chainId === 0) {
+          chainId = 1; // Default to mainnet
+          console.log('Using default chainId:', chainId);
+        }
+
+        console.log('Returning valid session for SIWE:', {
+          address: session.address,
+          chainId: chainId,
+        });
+
+        return {
+          address: session.address,
+          chainId: Number(chainId),
+        };
+      }
+
+      console.log('No valid session found, returning null');
+      return null;
+    } catch (error) {
+      console.error('Error in SIWE getSession:', error);
       return null;
     }
-    return {
-      address: session.address,
-      chainId: session.chainId,
-    };
   },
 
   verifyMessage: async ({ message, signature }) => {
     try {
-      // Use NextAuth signIn to verify the message
+      console.log('SIWE verifyMessage called with:', { message, signature });
+
+      // Use NextAuth signIn to verify the message and create a session
       const result = await signIn('credentials', {
         message,
         signature,
         redirect: false,
       });
 
+      console.log('SIWE signIn result:', result);
+
       return result?.ok === true;
     } catch (error) {
-      console.error('Signature verification failed:', error);
+      console.error('SIWE Signature verification failed:', error);
       return false;
     }
   },
 
   signOut: async () => {
     try {
+      console.log('SIWE signOut called');
       await signOut({ redirect: false });
       return true;
     } catch (error) {
-      console.error('Sign out failed:', error);
+      console.error('SIWE Sign out failed:', error);
       return false;
     }
   },

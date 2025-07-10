@@ -50,6 +50,12 @@ const providers = [
         const address = getAddressFromMessage(message);
         const chainId = getChainIdFromMessage(message);
 
+        console.log('NextAuth authorize called for:', {
+          address,
+          chainId,
+          type: typeof chainId,
+        });
+
         const isValid = await reownVerifySignature({
           address,
           message,
@@ -62,17 +68,27 @@ const providers = [
           // Also verify with MSP API to get the token
           const mspResponse = await mspVerifySignature(message, signature);
 
-          // Return the user object with all the data that should be in the session
-          return {
+          const user = {
             id: `${chainId}:${address}`,
             address,
-            chainId,
+            chainId: Number(chainId), // Ensure chainId is a number
             mspToken: mspResponse?.token,
           };
+
+          console.log('NextAuth authorize returning user:', user);
+          console.log(
+            'User chainId type:',
+            typeof user.chainId,
+            'value:',
+            user.chainId,
+          );
+
+          return user;
         }
 
         return null;
-      } catch (_error) {
+      } catch (error) {
+        console.error('NextAuth authorize error:', error);
         return null;
       }
     },
@@ -89,20 +105,47 @@ export const authConfig = {
   },
   callbacks: {
     jwt({ token, user, account }) {
+      console.log('NextAuth JWT callback called with:', {
+        token: { ...token, sub: `${token.sub?.substring(0, 50)}...` },
+        user,
+        account,
+      });
+
       // When signing in, user object is available
       if (user) {
+        console.log('Setting JWT token data from user:', user);
         token.address = user.address;
         token.chainId = user.chainId;
         token.mspToken = user.mspToken;
+        console.log('JWT token after setting data:', {
+          address: token.address,
+          chainId: token.chainId,
+          chainIdType: typeof token.chainId,
+          mspToken: token.mspToken,
+        });
       }
       return token;
     },
     session({ session, token }) {
+      console.log('NextAuth session callback called with:', {
+        session,
+        token: {
+          address: token.address,
+          chainId: token.chainId,
+          chainIdType: typeof token.chainId,
+          mspToken: token.mspToken,
+        },
+      });
+
       // Add the data from the JWT token to the session
       session.address = token.address as string;
-      session.chainId = token.chainId as number;
+      session.chainId = Number(token.chainId);
       session.mspToken = token.mspToken as string;
+
+      console.log('NextAuth session callback returning session:', session);
+
       return session;
     },
   },
+  debug: true, // Enable debug logging
 } satisfies NextAuthConfig;
