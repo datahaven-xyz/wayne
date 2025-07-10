@@ -16,7 +16,7 @@ export const siweConfig = createSIWEConfig({
 
     console.log('* Message from MSP = ');
     console.log(mspNonceResponse.message);
-
+    // https://docs.login.xyz/general-information/siwe-overview/eip-4361
     return mspNonceResponse.message;
   },
 
