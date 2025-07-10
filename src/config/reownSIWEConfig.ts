@@ -14,8 +14,6 @@ export const siweConfig = createSIWEConfig({
   createMessage: ({ address, ...args }) => {
     const mspNonceResponse = JSON.parse(args.nonce);
 
-    console.log('* Message from MSP = ');
-    console.log(mspNonceResponse.message);
     // https://docs.login.xyz/general-information/siwe-overview/eip-4361
     return mspNonceResponse.message;
   },
@@ -26,16 +24,10 @@ export const siweConfig = createSIWEConfig({
     }
 
     try {
-      // Use the first chain ID from reownNetworkIDs as default
+      // ! have to understand how to ge the chain ID from the user
       const chainId = reownNetworkIDs[0] || 1289;
-
-      // Call MSP API to get the actual message and nonce
       const mspNonceResponse = await fetchNonce(address, chainId);
 
-      console.log('MSP API returned message:', mspNonceResponse.message);
-      console.log('MSP API returned nonce:', mspNonceResponse.nonce);
-
-      // Return the nonce from MSP API
       return JSON.stringify(mspNonceResponse);
     } catch (error) {
       console.error('Failed to fetch nonce from MSP API:', error);
@@ -55,22 +47,9 @@ export const siweConfig = createSIWEConfig({
         session.address !== '' &&
         typeof session.address === 'string'
       ) {
-        // For now, let's be more lenient with chainId validation
-        // If chainId is 0 or undefined, use a default
-        let chainId = session.chainId;
-        if (!chainId || chainId === 0) {
-          chainId = 1; // Default to mainnet
-          console.log('Using default chainId:', chainId);
-        }
-
-        console.log('Returning valid session for SIWE:', {
-          address: session.address,
-          chainId: chainId,
-        });
-
         return {
           address: session.address,
-          chainId: Number(chainId),
+          chainId: session.chainId,
         };
       }
 

@@ -6,9 +6,6 @@ import type { JSX } from 'react';
 export const ShowTokenFromHook = (): JSX.Element => {
   const { data: session } = useSession();
 
-  console.log('* session = ');
-  console.log(session);
-
   return (
     <div>
       <h1>Session info on the client</h1>

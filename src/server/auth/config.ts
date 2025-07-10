@@ -84,15 +84,10 @@ export const authConfig = {
   providers,
   session: {
     strategy: 'jwt',
-    maxAge: 60 * 60 * 24, // 1 day
+    maxAge: 60 * 60 * 24, // 1 day // ! TODO: Check this when there will an MSP
   },
   callbacks: {
-    jwt({ token, user }) {
-      if (user) {
-        token.address = user.address;
-        token.chainId = user.chainId;
-        token.mspToken = user.mspToken;
-      }
+    jwt({ token }) {
       return token;
     },
     session({ session, token }) {
