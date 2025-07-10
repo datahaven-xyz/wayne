@@ -21,30 +21,15 @@ export class MspAuthError extends Error {
 }
 
 export function createMockedMspNonceResponse(address: string, chainId: number) {
-  const nonce = Math.random().toString(36).substring(2, 15);
-  const issuedAt = new Date().toISOString();
-  const expirationTime = new Date(Date.now() + 60 * 60 * 1000).toISOString(); // 1 hour from now
-  const domain =
-    typeof window !== 'undefined' ? window.location.host : 'localhost:3002';
-  const uri =
-    typeof window !== 'undefined'
-      ? window.location.origin
-      : 'http://localhost:3002';
+  const nonce = '8f3h2k9x1m4p';
+  const issuedAt = '2025-06-10T14:30:00.000Z';
+  const expirationTime = '2025-06-10T15:30:00.000Z';
+  const uri = 'https://example.com';
 
-  const message = `${domain} wants you to sign in with your Ethereum account:
-${address}
-
-Sign in to access your account.
-
-URI: ${uri}
-Version: 1
-Chain ID: ${chainId}
-Nonce: ${nonce}
-Issued At: ${issuedAt}
-Expiration Time: ${expirationTime}`;
+  const message = `MSP wants you to sign in with your Ethereum account:\n${address}\n\nSign in to access your account.\n\nURI: ${uri}\nVersion: 1\nChain ID: ${chainId}\nNonce: ${nonce}\nIssued At: ${issuedAt}\nExpiration Time: ${expirationTime}`;
 
   return {
-    message,
+    message: message,
     nonce,
   };
 }
