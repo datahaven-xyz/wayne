@@ -21,16 +21,22 @@ export class MspAuthError extends Error {
 }
 
 export async function fetchNonce(
-  _address: string,
-  _chainId: number,
+  address: string,
+  chainId: number,
 ): Promise<NonceResponse> {
   // TODO: remove this mock when MSP API is ready
-  // For now, return a simple nonce that will be used in the Reown SIWE message
+  // For now, simulate the MSP API response
   const nonce = Math.random().toString(36).substring(2, 15);
+  const timestamp = new Date().toISOString();
+  const expirationTime = new Date(Date.now() + 60 * 60 * 1000).toISOString(); // 1 hour from now
 
-  // Return a simple message format for the nonce
+  // Create the message in the exact format that MSP API would return
+  const message = `MSP wants you to sign in with your Ethereum account:\n${address}\n\nSign in to access your account.\n\nURI: ${typeof window !== 'undefined' ? window.location.origin : 'https://example.com'}\nVersion: 1\nChain ID: ${chainId}\nNonce: ${nonce}\nIssued At: ${timestamp}\nExpiration Time: ${expirationTime}`;
+
+  console.log('Mock MSP API /auth/nonce response:', { message, nonce });
+
   return {
-    message: nonce, // Just return the nonce as the message
+    message,
     nonce,
   };
 
@@ -64,13 +70,16 @@ export async function verifySignature(
   _signature: string,
 ): Promise<VerifyResponse> {
   // TODO: remove this mock when MSP API is ready
-  // For now, return a mock successful verification
-  // In a real implementation, this would verify the signature with the MSP API
-  return {
+  // For now, simulate the MSP API verification response
+  const mockResponse = {
     token: `msp_token_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`,
     address: 'mocked-address', // This would be extracted from the message
     expiresIn: 3600, // 1 hour
   };
+
+  console.log('Mock MSP API /auth/verify response:', mockResponse);
+
+  return mockResponse;
 
   // TODO: Uncomment when MSP API is ready
   /*

@@ -10,11 +10,22 @@ export const siweConfig = createSIWEConfig({
     domain: typeof window !== 'undefined' ? window.location.host : '',
     uri: typeof window !== 'undefined' ? window.location.origin : '',
     chains: reownNetworkIDs,
-    statement:
-      'Please sign with your account to access the Main Storage Provider',
+    statement: 'THIS MESSAGE IS NOT FUCKING NEEDED',
   }),
 
-  createMessage: ({ address, ...args }) => formatMessage(args, address),
+  createMessage: ({ address, ...args }) => {
+    const mspMessage = JSON.parse(args.nonce);
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ reownSIWEConfig.ts:17 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* args = ');
+    console.log(args);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    return formatMessage(args, address);
+  },
 
   getNonce: async (address?: string) => {
     if (!address) {
@@ -24,11 +35,18 @@ export const siweConfig = createSIWEConfig({
     try {
       // Use the first chain ID from reownNetworkIDs as default
       const chainId = reownNetworkIDs[0] || 1289;
-      const { nonce } = await fetchNonce(address, chainId);
-      return nonce; // Return only the nonce, not the full message
+
+      // Call MSP API to get the actual message and nonce
+      const mspNonceResponse = await fetchNonce(address, chainId);
+
+      console.log('MSP API returned message:', mspNonceResponse.message);
+      console.log('MSP API returned nonce:', mspNonceResponse.nonce);
+
+      // Return the nonce from MSP API
+      return JSON.stringify(mspNonceResponse);
     } catch (error) {
-      console.error('Failed to fetch nonce:', error);
-      throw new Error('Failed to get authentication nonce');
+      console.error('Failed to fetch nonce from MSP API:', error);
+      throw new Error('Failed to get authentication nonce from MSP');
     }
   },
 

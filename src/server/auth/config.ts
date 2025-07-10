@@ -7,13 +7,11 @@ import {
 import type { NextAuthConfig } from 'next-auth';
 import credentialsProvider from 'next-auth/providers/credentials';
 import { env } from '@/env';
-import { verifySignature as mspVerifySignature } from '@/shared/services/MspAuth/MspAuth';
 
 declare module 'next-auth' {
   interface Session extends SIWESession {
     address: string;
     chainId: number;
-    mspToken?: string; // Add MSP token to session
   }
 }
 
@@ -50,12 +48,6 @@ const providers = [
         const address = getAddressFromMessage(message);
         const chainId = getChainIdFromMessage(message);
 
-        console.log('NextAuth authorize called for:', {
-          address,
-          chainId,
-          type: typeof chainId,
-        });
-
         const isValid = await reownVerifySignature({
           address,
           message,
@@ -65,30 +57,13 @@ const providers = [
         });
 
         if (isValid) {
-          // Also verify with MSP API to get the token
-          const mspResponse = await mspVerifySignature(message, signature);
-
-          const user = {
+          return {
             id: `${chainId}:${address}`,
-            address,
-            chainId: Number(chainId), // Ensure chainId is a number
-            mspToken: mspResponse?.token,
           };
-
-          console.log('NextAuth authorize returning user:', user);
-          console.log(
-            'User chainId type:',
-            typeof user.chainId,
-            'value:',
-            user.chainId,
-          );
-
-          return user;
         }
 
         return null;
-      } catch (error) {
-        console.error('NextAuth authorize error:', error);
+      } catch (_error) {
         return null;
       }
     },
@@ -104,48 +79,18 @@ export const authConfig = {
     maxAge: 60 * 60 * 24, // 1 day
   },
   callbacks: {
-    jwt({ token, user, account }) {
-      console.log('NextAuth JWT callback called with:', {
-        token: { ...token, sub: `${token.sub?.substring(0, 50)}...` },
-        user,
-        account,
-      });
-
-      // When signing in, user object is available
-      if (user) {
-        console.log('Setting JWT token data from user:', user);
-        token.address = user.address;
-        token.chainId = user.chainId;
-        token.mspToken = user.mspToken;
-        console.log('JWT token after setting data:', {
-          address: token.address,
-          chainId: token.chainId,
-          chainIdType: typeof token.chainId,
-          mspToken: token.mspToken,
-        });
-      }
-      return token;
-    },
     session({ session, token }) {
-      console.log('NextAuth session callback called with:', {
-        session,
-        token: {
-          address: token.address,
-          chainId: token.chainId,
-          chainIdType: typeof token.chainId,
-          mspToken: token.mspToken,
-        },
-      });
+      if (!token.sub) {
+        return session;
+      }
 
-      // Add the data from the JWT token to the session
-      session.address = token.address as string;
-      session.chainId = Number(token.chainId);
-      session.mspToken = token.mspToken as string;
-
-      console.log('NextAuth session callback returning session:', session);
+      const [, chainId, address] = token.sub.split(':');
+      if (chainId && address) {
+        session.address = address;
+        session.chainId = Number.parseInt(chainId, 10);
+      }
 
       return session;
     },
   },
-  debug: true, // Enable debug logging
 } satisfies NextAuthConfig;
