@@ -1,17 +1,19 @@
 import {
   getAddressFromMessage,
   getChainIdFromMessage,
+  verifySignature as reownVerifySignature,
   type SIWESession,
-  verifySignature,
 } from '@reown/appkit-siwe';
 import type { NextAuthConfig } from 'next-auth';
 import credentialsProvider from 'next-auth/providers/credentials';
 import { env } from '@/env';
+import { verifySignature as mspVerifySignature } from '@/shared/services/MspAuth/MspAuth';
 
 declare module 'next-auth' {
   interface Session extends SIWESession {
     address: string;
     chainId: number;
+    mspToken?: string; // Add MSP token to session
   }
 }
 
@@ -35,9 +37,10 @@ const providers = [
     },
     async authorize(credentials) {
       try {
-        if (!credentials?.message) {
-          throw new Error('SiweMessage is undefined');
+        if (!credentials?.message || !credentials?.signature) {
+          throw new Error('Message and signature are required');
         }
+
         const { message, signature } = credentials;
 
         if (typeof message !== 'string' || typeof signature !== 'string') {
@@ -47,7 +50,7 @@ const providers = [
         const address = getAddressFromMessage(message);
         const chainId = getChainIdFromMessage(message);
 
-        const isValid = await verifySignature({
+        const isValid = await reownVerifySignature({
           address,
           message,
           signature,
@@ -56,8 +59,15 @@ const providers = [
         });
 
         if (isValid) {
+          // Also verify with MSP API to get the token
+          const mspResponse = await mspVerifySignature(message, signature);
+
+          // Return the user object with all the data that should be in the session
           return {
             id: `${chainId}:${address}`,
+            address,
+            chainId,
+            mspToken: mspResponse?.token,
           };
         }
 
@@ -70,8 +80,7 @@ const providers = [
 ];
 
 export const authConfig = {
-  trustHost: true, // https://authjs.dev/reference/core#trusthost
-  // https://next-auth.js.org/configuration/providers/oauth
+  trustHost: true,
   secret: nextAuthSecret,
   providers,
   session: {
@@ -79,17 +88,20 @@ export const authConfig = {
     maxAge: 60 * 60 * 24, // 1 day
   },
   callbacks: {
+    jwt({ token, user, account }) {
+      // When signing in, user object is available
+      if (user) {
+        token.address = user.address;
+        token.chainId = user.chainId;
+        token.mspToken = user.mspToken;
+      }
+      return token;
+    },
     session({ session, token }) {
-      if (!token.sub) {
-        return session;
-      }
-
-      const [, chainId, address] = token.sub.split(':');
-      if (chainId && address) {
-        session.address = address;
-        session.chainId = Number.parseInt(chainId, 10);
-      }
-
+      // Add the data from the JWT token to the session
+      session.address = token.address as string;
+      session.chainId = token.chainId as number;
+      session.mspToken = token.mspToken as string;
       return session;
     },
   },

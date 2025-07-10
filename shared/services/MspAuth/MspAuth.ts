@@ -1,5 +1,3 @@
-import { env } from '@/env';
-
 interface NonceResponse {
   message: string;
   nonce: string;
@@ -22,17 +20,22 @@ export class MspAuthError extends Error {
   }
 }
 
-export async function getNonce(
-  address: string,
-  chainId: number,
+export async function fetchNonce(
+  _address: string,
+  _chainId: number,
 ): Promise<NonceResponse> {
-  // TODO: remove this mock
+  // TODO: remove this mock when MSP API is ready
+  // For now, return a simple nonce that will be used in the Reown SIWE message
+  const nonce = Math.random().toString(36).substring(2, 15);
+
+  // Return a simple message format for the nonce
   return {
-    message:
-      'MSP wants you to sign in with your Ethereum account:\0xF1B49713122c5937a9AE0fe9DF809D5BBB9C595C\n\nSign in to access your account.\n\nURI: https://example.com\nVersion: 1\nChain ID: 1289\nNonce: 8f3h2k9x1m4p\nIssued At: 2025-06-10T14:30:00.000Z\nExpiration Time: 2025-06-10T15:30:00.000Z',
-    nonce: '8f3h2k9x1m4p',
+    message: nonce, // Just return the nonce as the message
+    nonce,
   };
 
+  // TODO: Uncomment when MSP API is ready
+  /*
   const response = await fetch(`${env.NEXT_PUBLIC_MSP_AUTH_URL}/auth/nonce`, {
     method: 'POST',
     headers: {
@@ -53,18 +56,24 @@ export async function getNonce(
   }
 
   return response.json();
+  */
 }
 
-export async function verify(
-  message: string,
-  signature: string,
+export async function verifySignature(
+  _message: string,
+  _signature: string,
 ): Promise<VerifyResponse> {
-  // TODO: remove this mock
+  // TODO: remove this mock when MSP API is ready
+  // For now, return a mock successful verification
+  // In a real implementation, this would verify the signature with the MSP API
   return {
-    token: '0xF1B49713122c5937a9AE0fe9DF809D5BBB9C595C',
-    address: 'mocked-address',
-    expiresIn: 10000,
+    token: `msp_token_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`,
+    address: 'mocked-address', // This would be extracted from the message
+    expiresIn: 3600, // 1 hour
   };
+
+  // TODO: Uncomment when MSP API is ready
+  /*
   const response = await fetch(`${env.NEXT_PUBLIC_MSP_AUTH_URL}/auth/verify`, {
     method: 'POST',
     headers: {
@@ -85,4 +94,54 @@ export async function verify(
   }
 
   return response.json();
+  */
+}
+
+// Mock MSP API endpoints for development
+export async function getMspInfo(): Promise<any> {
+  // TODO: remove this mock when MSP API is ready
+  return {
+    client: 'storagehub-node v1.0.0',
+    api: 'StorageHub MSP v0.1.0',
+    id: '4c310f61f81475048e8ce5eadf4ee718c42ba285579bb37ac6da55a92c638f42',
+    multiaddresses: [
+      '/ip4/192.168.0.10/tcp/30333/p2p/12D3KooWJAgnKUrQkGsKxRxojxcFRhtH6ovWfJTPJjAkhmAz2yC8',
+      '/ip6/::1/tcp/30333/p2p/12D3KooWJAgnKUrQkGsKxRxojxcFRhtH6ovWfJTPJjAkhmAz2yC8',
+      '/ip4/127.0.0.1/tcp/30333/p2p/12D3KooWJAgnKUrQkGsKxRxojxcFRhtH6ovWfJTPJjAkhmAz2yC8',
+    ],
+    owner_account: '0xf24FF3a9CF04c71Dbc94D0b566f7A27B94566cac',
+    payment_account: '0xf24FF3a9CF04c71Dbc94D0b566f7A27B94566cac',
+    status: 'active',
+    active_since: 123,
+    uptime: '2 days, 1 hour',
+  };
+}
+
+export async function getMspStats(): Promise<any> {
+  // TODO: remove this mock when MSP API is ready
+  return {
+    total_capacity: 1073741824,
+    available_capacity: 1000000000,
+    last_capacity_change: 123,
+    amount_of_value_props: 42,
+    amount_of_bucket: 1024,
+  };
+}
+
+export async function getMspValueProps(): Promise<any> {
+  // TODO: remove this mock when MSP API is ready
+  return [
+    {
+      price_per_giga_unit_of_data_per_block: 0.5,
+      commitment: '',
+      bucket_data_limit: 1048576,
+      available: true,
+    },
+    {
+      price_per_giga_unit_of_data_per_block: 0.3,
+      commitment: '',
+      bucket_data_limit: 2097152,
+      available: true,
+    },
+  ];
 }
