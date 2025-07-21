@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/stable/schema.json",
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "css": {
     "formatter": {
       "enabled": false
@@ -39,7 +39,17 @@
       "!**/build",
       "!pnpm-lock.yaml",
       "!stylelintcache",
-      "!tsconfig.tsbuildinfo"
+      "!tsconfig.tsbuildinfo",
+      "!**/*.css"
+    ],
+    "experimentalScannerIgnores": [
+      ".next",
+      "build",
+      "node_modules",
+      "public",
+      "playwright-report",
+      "test-results",
+      "biome.json"
     ]
   },
   "linter": {
@@ -67,6 +77,7 @@
         "noForEach": "off"
       },
       "correctness": {
+        "noUnusedVariables": { "level": "error", "fix": "none" },
         "noUnusedImports": { "level": "error", "fix": "safe" },
         "noUnusedFunctionParameters": "error",
         "noUnusedPrivateClassMembers": "error"
