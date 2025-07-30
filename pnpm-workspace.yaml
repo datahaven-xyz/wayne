@@ -1,7 +1,3 @@
-onlyBuiltDependencies:
-  - '@biomejs/biome'
-  - lefthook
-  - sharp
 ignoredBuiltDependencies:
   - keccak
   - bufferutil
@@ -9,3 +5,12 @@ ignoredBuiltDependencies:
   - utf-8-validate
   - '@parcel/watcher'
   - core-js
+
+onlyBuiltDependencies:
+  - '@biomejs/biome'
+  - lefthook
+  - sharp
+
+overrides:
+  brace-expansion@>=1.0.0 <=1.1.11: '>=1.1.12'
+  brace-expansion@>=2.0.0 <=2.0.1: '>=2.0.2'
