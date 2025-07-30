@@ -10,7 +10,9 @@ export interface INavLink {
   path?: string;
 }
 
-interface Props extends INavLink, Omit<NavLinkProps, 'label'> {}
+interface Props extends INavLink, Omit<NavLinkProps, 'label'> {
+  onClick?: () => void;
+}
 
 export function NavLink({
   path = '',
