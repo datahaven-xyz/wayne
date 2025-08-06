@@ -47,7 +47,8 @@
     "**/*.cjs",
     "**/*.js",
     ".next/types/**/*.ts",
-    "next.config.ts"
+    "next.config.ts",
+    "**/*.mjs"
   ],
   "exclude": ["node_modules"]
 }
