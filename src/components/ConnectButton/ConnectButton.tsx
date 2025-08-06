@@ -1,23 +1,21 @@
 'use client';
 
+import { ActionIcon, Box } from '@mantine/core';
 import { useAppKit, useAppKitAccount } from '@reown/appkit/react';
 import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { useIsMounted } from '@/hooks/useIsMounted';
 import { ellipsis } from '@/utils/address';
+import styles from './ConnectButton.module.css';
 
 export const ConnectButton = (): JSX.Element => {
   const { address, isConnected } = useAppKitAccount();
   const { open } = useAppKit();
+  const isMounted = useIsMounted();
 
-  const { xs } = useMediaQuery();
-  const isSmallerThanXS = xs === false;
-
-  const connectWalletText = isSmallerThanXS ? 'Connect' : 'Connect Wallet';
-  const buttonText = address
-    ? ellipsis(address, isSmallerThanXS ? 3 : 5, isSmallerThanXS ? 0 : 5)
-    : connectWalletText;
+  const connectWalletText = 'Connect';
+  const buttonText = address ? ellipsis(address, 5, 5) : connectWalletText;
 
   const openModal = () => {
     if (isConnected) {
@@ -27,13 +25,33 @@ export const ConnectButton = (): JSX.Element => {
     }
   };
 
+  const icon = <IconWallet size={20} stroke={1.5} />;
+
   return (
-    <ActionButton
-      leftSection={<IconWallet size={20} stroke={1.5} />}
-      withArrow={false}
-      onClick={openModal}
-    >
-      {buttonText}
-    </ActionButton>
+    <Box>
+      {/* Mobile Icon - shown on small screens */}
+      <ActionIcon
+        className={styles.mobileIcon}
+        size="lg"
+        title="Connect Wallet"
+        onClick={openModal}
+      >
+        {icon}
+      </ActionIcon>
+
+      {/* Desktop Button - shown on larger screens */}
+      <ActionButton
+        className={styles.desktopButton}
+        w={180}
+        h={42}
+        leftSection={icon}
+        withArrow={false}
+        onClick={openModal}
+        disabled={!isMounted}
+        loading={!isMounted}
+      >
+        {buttonText}
+      </ActionButton>
+    </Box>
   );
 };

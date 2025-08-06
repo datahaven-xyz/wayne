@@ -15,10 +15,12 @@ import {
 import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
+import { SessionProvider } from 'next-auth/react';
 import { Suspense } from 'react';
 import { AppShell } from '@/components/AppShell';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
+import { checkAuthentication } from '@/utils/auth';
 
 export const metadata: Metadata = {
   title: 'DataHaven Storage Dapp',
@@ -29,7 +31,10 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [headersObj] = await Promise.all([headers()]);
+  const [headersObj, isAuthenticated] = await Promise.all([
+    headers(),
+    checkAuthentication(),
+  ]);
 
   const nonce = headersObj.get('x-nonce') ?? undefined;
   const cookies = headersObj.get('cookie');
@@ -44,19 +49,23 @@ export default async function RootLayout({
         />
       </head>
       <body className={GeistSans.className}>
-        <MantineProvider>
-          <ReownWagmiProvider cookies={cookies}>
-            <Suspense
-              fallback={
-                <Center mih={'100vh'}>
-                  <Loader size={50} />
-                </Center>
-              }
-            >
-              <AppShell>{children}</AppShell>
-            </Suspense>
-          </ReownWagmiProvider>
-        </MantineProvider>
+        <SessionProvider>
+          <MantineProvider>
+            <ReownWagmiProvider cookies={cookies}>
+              <Suspense
+                fallback={
+                  <Center mih={'100vh'}>
+                    <Loader size={50} />
+                  </Center>
+                }
+              >
+                <AppShell isAuthenticated={isAuthenticated}>
+                  {children}
+                </AppShell>
+              </Suspense>
+            </ReownWagmiProvider>
+          </MantineProvider>
+        </SessionProvider>
       </body>
     </html>
   );
