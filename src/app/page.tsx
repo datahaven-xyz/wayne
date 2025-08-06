@@ -9,7 +9,6 @@ export default async function Home() {
 
   return (
     <Container>
-      {/* <MainTitle title="Vaults" tooltip="Vaults" /> */}
       <Suspense fallback={<PageLoader />}>
         <HomePageContent isAuthSSR={isAuthenticated} />
       </Suspense>

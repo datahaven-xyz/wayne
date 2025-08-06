@@ -20,7 +20,7 @@ export const SignInPage = (): JSX.Element => {
           </Text>
         </Stack>
 
-        <ConnectButton size="lg" />
+        <ConnectButton />
       </Stack>
     </Container>
   );

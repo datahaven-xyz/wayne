@@ -12,7 +12,7 @@
 }
 
 /* Show desktop button and hide mobile icon on larger screens */
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .mobileIcon {
     display: none;
   }
