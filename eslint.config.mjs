@@ -1,13 +1,10 @@
-import { defineConfig, globalIgnores } from 'eslint/config';
 import reactCompiler from 'eslint-plugin-react-compiler';
 import tseslint from 'typescript-eslint';
 
-export default defineConfig([
+export default tseslint.config(
+  ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
-  },
-  tseslint.configs.base,
-  {
     plugins: {
       'react-compiler': reactCompiler,
     },
@@ -15,5 +12,7 @@ export default defineConfig([
       'react-compiler/react-compiler': 'error',
     },
   },
-  globalIgnores(['.next/*', 'tests/*', 'playwright-report/*']),
-]);
+  {
+    ignores: ['.next/*', 'tests/*', 'playwright-report/*', 'dist/*'],
+  },
+);
