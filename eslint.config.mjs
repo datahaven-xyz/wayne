@@ -2,7 +2,7 @@ import reactCompiler from 'eslint-plugin-react-compiler';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  ...tseslint.configs.recommended,
+  tseslint.configs.base,
   {
     files: ['**/*.{ts,tsx}'],
     plugins: {
@@ -12,6 +12,7 @@ export default tseslint.config(
       'react-compiler/react-compiler': 'error',
     },
   },
+
   {
     ignores: ['.next/*', 'tests/*', 'playwright-report/*', 'dist/*'],
   },
