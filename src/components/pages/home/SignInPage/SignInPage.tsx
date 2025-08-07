@@ -5,19 +5,10 @@ import { Logo } from '@/components/Logo';
 import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
-  // Remove the unused openConnect variable since it's commented out
-  // const { openConnect } = useWallet();
-
-  // useEffect(() => {
-  //   openConnect();
-  // }, [openConnect]);
-
   return (
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
       style={{ width: '100vw', height: '100vh' }}
-      // component={Image}
-      // alt="Background"
     >
       <Box className={styles.signInContainer}>
         <Card
