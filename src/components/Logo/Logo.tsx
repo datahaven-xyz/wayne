@@ -6,7 +6,7 @@ import dark from '@/images/logo-dark.svg';
 import white from '@/images/logo-white.svg';
 
 interface Props {
-  width?: number;
+  width?: number | string;
   height?: number;
   withLink?: boolean;
   style?: CSSProperties;
@@ -19,15 +19,21 @@ export function Logo({
   withLink = true,
   style,
   onClick,
+  // ...rest
 }: Props) {
   const isDark = useIsDark();
   const img = (
     <Image
+      // {...rest}
       src={isDark ? white : dark}
       alt={'DataHaven'}
-      width={width}
+      width={typeof width === 'number' ? width : 400}
       height={height}
-      style={style}
+      style={{
+        width: typeof width === 'string' ? width : undefined,
+        height: 'auto',
+        ...style,
+      }}
       priority
     />
   );

@@ -26,7 +26,9 @@ export const SignInPage = (): JSX.Element => {
           }}
         >
           <Stack gap="xl" align="center" justify="center">
-            <Logo width={400} />
+            <div className={styles.logo}>
+              <Logo width="100%" />
+            </div>
             <Stack gap="md" align="center">
               <Title order={1} ta="center">
                 Welcome to DataHaven
