@@ -1,17 +1,16 @@
 'use client';
 
 import { ActionIcon, Box } from '@mantine/core';
-import { useAppKit, useAppKitAccount } from '@reown/appkit/react';
 import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { useIsMounted } from '@/hooks/useIsMounted';
+import { useWallet } from '@/hooks/wallet/useWallet';
 import { ellipsis } from '@/utils/address';
 import styles from './ConnectButton.module.css';
 
 export const ConnectButton = (): JSX.Element => {
-  const { address, isConnected } = useAppKitAccount();
-  const { open } = useAppKit();
+  const { address, isConnected, openConnect, openAccount } = useWallet();
   const isMounted = useIsMounted();
 
   const connectWalletText = 'Connect';
@@ -19,9 +18,9 @@ export const ConnectButton = (): JSX.Element => {
 
   const openModal = () => {
     if (isConnected) {
-      open({ view: 'Account' });
+      openAccount();
     } else {
-      open({ view: 'Connect' });
+      openConnect();
     }
   };
 

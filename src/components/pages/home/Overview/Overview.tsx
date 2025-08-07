@@ -1,13 +1,12 @@
-import { Stack } from '@mantine/core';
+import { Stack, Text } from '@mantine/core';
 import type { JSX } from 'react';
 import { MainTitle } from '@/components/MainTitle';
 
-type Props = {};
-
-export const Overview = ({}: Props): JSX.Element => {
+export const Overview = (): JSX.Element => {
   return (
     <Stack>
       <MainTitle title="Overview" tooltip="Overview" />
+      <Text> here will be something</Text>
     </Stack>
   );
 };
