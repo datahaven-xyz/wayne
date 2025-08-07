@@ -2,6 +2,7 @@ import { BackgroundImage, Card, Stack, Text, Title } from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
+import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
   // Remove the unused openConnect variable since it's commented out
@@ -16,15 +17,7 @@ export const SignInPage = (): JSX.Element => {
       src="/images/bruce-computer-writing.png"
       style={{ width: '100vw', height: '100vh' }}
     >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'flex-start',
-          height: '100vh',
-          paddingLeft: '10%', // This positions it in the left half, closer to center
-        }}
-      >
+      <div className={styles.signInContainer}>
         <Card
           style={{
             width: 'fit-content',

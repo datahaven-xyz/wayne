@@ -1,0 +1,22 @@
+.signInContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  padding-left: 10%;
+}
+
+/* Mobile styles - remove padding and center the card */
+@media (max-width: 768px) {
+  .signInContainer {
+    justify-content: center;
+    padding-left: 0;
+  }
+}
+
+/* For very small screens, you might want to adjust the card size */
+@media (max-width: 480px) {
+  .signInContainer {
+    padding: 0 16px; /* Add some horizontal padding on very small screens */
+  }
+}
