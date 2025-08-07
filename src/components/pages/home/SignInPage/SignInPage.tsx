@@ -1,4 +1,11 @@
-import { BackgroundImage, Container, Stack, Text, Title } from '@mantine/core';
+import {
+  BackgroundImage,
+  Card,
+  Container,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
 import { type JSX, useEffect } from 'react';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
@@ -14,24 +21,26 @@ export const SignInPage = (): JSX.Element => {
   return (
     <BackgroundImage src="/images/background.png">
       <Container size="xs" py="xl">
-        <Stack
-          gap="xl"
-          align="center"
-          justify="center"
-          style={{ minHeight: '100vh' }}
-        >
-          <Logo width={400} />
-          <Stack gap="md" align="center">
-            <Title order={1} ta="center">
-              Welcome to DataHaven
-            </Title>
-            <Text c="dimmed" ta="center" size="lg">
-              Connect your wallet to get started
-            </Text>
-          </Stack>
+        <Card>
+          <Stack
+            gap="xl"
+            align="center"
+            justify="center"
+            style={{ minHeight: '100vh' }}
+          >
+            <Logo width={400} />
+            <Stack gap="md" align="center">
+              <Title order={1} ta="center">
+                Welcome to DataHaven
+              </Title>
+              <Text c="dimmed" ta="center" size="lg">
+                Connect your wallet to get started
+              </Text>
+            </Stack>
 
-          <ConnectButton />
-        </Stack>
+            <ConnectButton />
+          </Stack>
+        </Card>
       </Container>
     </BackgroundImage>
   );
