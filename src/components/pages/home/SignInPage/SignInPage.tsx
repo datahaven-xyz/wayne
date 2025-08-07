@@ -17,13 +17,14 @@ export const SignInPage = (): JSX.Element => {
       style={{ width: '100vw', height: '100vh' }}
     >
       {/* <Container size="xs" py="xl"> */}
-      <Card style={{ width: 'fit-content', height: 'max-content' }}>
-        <Stack
-          gap="xl"
-          align="center"
-          justify="center"
-          // style={{ minHeight: '100vh' }}
-        >
+      <Card
+        style={{
+          width: 'fit-content',
+          height: 'max-content',
+          backgroundColor: 'var(--mantine-color-other-background-color)',
+        }}
+      >
+        <Stack gap="xl" align="center" justify="center">
           <Logo width={400} />
           <Stack gap="md" align="center">
             <Title order={1} ta="center">
