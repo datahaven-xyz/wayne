@@ -19,12 +19,10 @@ export function Logo({
   withLink = true,
   style,
   onClick,
-  // ...rest
 }: Props) {
   const isDark = useIsDark();
   const img = (
     <Image
-      // {...rest}
       src={isDark ? white : dark}
       alt={'DataHaven'}
       width={typeof width === 'number' ? width : 400}

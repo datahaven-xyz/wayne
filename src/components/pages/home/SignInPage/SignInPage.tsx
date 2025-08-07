@@ -1,4 +1,4 @@
-import { BackgroundImage, Card, Stack, Text, Title } from '@mantine/core';
+import { BackgroundImage, Box, Card, Stack, Text, Title } from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
@@ -16,8 +16,10 @@ export const SignInPage = (): JSX.Element => {
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
       style={{ width: '100vw', height: '100vh' }}
+      // component={Image}
+      // alt="Background"
     >
-      <div className={styles.signInContainer}>
+      <Box className={styles.signInContainer}>
         <Card
           style={{
             width: 'fit-content',
@@ -26,9 +28,9 @@ export const SignInPage = (): JSX.Element => {
           }}
         >
           <Stack gap="xl" align="center" justify="center">
-            <div className={styles.logo}>
+            <Box className={styles.logo}>
               <Logo width="100%" />
-            </div>
+            </Box>
             <Stack gap="md" align="center">
               <Title order={1} ta="center">
                 Welcome to DataHaven
@@ -41,7 +43,7 @@ export const SignInPage = (): JSX.Element => {
             <ConnectButton />
           </Stack>
         </Card>
-      </div>
+      </Box>
     </BackgroundImage>
   );
 };
