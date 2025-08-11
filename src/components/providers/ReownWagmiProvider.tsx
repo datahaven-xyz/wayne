@@ -1,5 +1,9 @@
 'use client';
 
+import { createAppKit } from '@reown/appkit/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
+import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
 import { siweConfig } from '@/config/reownSIWEConfig';
 import {
   projectId,
@@ -7,10 +11,6 @@ import {
   wagmiAdapter,
 } from '@/config/reownWagmiConfig';
 import { env } from '@/env';
-import { createAppKit } from '@reown/appkit/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
-import { type Config, WagmiProvider, cookieToInitialState } from 'wagmi';
 
 const queryClient = new QueryClient();
 
@@ -22,6 +22,7 @@ const metadata = {
 };
 
 // Create the modal
+// biome-ignore lint/correctness/noUnusedVariables: from Reown docs: <https://docs.reown.com/appkit/next/core/installation>
 const modal = createAppKit({
   adapters: [wagmiAdapter],
   projectId,
@@ -34,7 +35,10 @@ const modal = createAppKit({
 export function ReownWagmiProvider({
   children,
   cookies,
-}: { children: ReactNode; cookies: string | null }) {
+}: {
+  children: ReactNode;
+  cookies: string | null;
+}) {
   const initialState = cookieToInitialState(
     wagmiAdapter.wagmiConfig as Config,
     cookies,

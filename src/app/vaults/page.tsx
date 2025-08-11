@@ -1,8 +1,9 @@
-import { MainTitle } from '@/components/MainTitle';
-import { VaultsPageContent } from '@/components/pages/vaults/VaultsPageContent';
-import { Center, Container, Loader } from '@mantine/core';
+import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { MainTitle } from '@/components/MainTitle';
+import { PageLoader } from '@/components/PageLoader';
+import { VaultsPageContent } from '@/components/pages/vaults/VaultsPageContent';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Vaults';
@@ -20,13 +21,7 @@ export default async function VaultsPage() {
   return (
     <Container>
       <MainTitle title="Vaults" tooltip="Vaults" />
-      <Suspense
-        fallback={
-          <Center mih={'60vh'}>
-            <Loader size={50} />
-          </Center>
-        }
-      >
+      <Suspense fallback={<PageLoader />}>
         <VaultsPageContent />
       </Suspense>
     </Container>

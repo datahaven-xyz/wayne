@@ -1,39 +1,56 @@
 'use client';
 
-import { ActionButton } from '@/components/ActionButton';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { ellipsis } from '@/utils/address';
-import { useAppKit, useAppKitAccount } from '@reown/appkit/react';
+import { ActionIcon, Box } from '@mantine/core';
 import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
+import { ActionButton } from '@/components/ActionButton';
+import { useIsMounted } from '@/hooks/useIsMounted';
+import { useWallet } from '@/hooks/wallet/useWallet';
+import { ellipsis } from '@/utils/address';
+import styles from './ConnectButton.module.css';
 
 export const ConnectButton = (): JSX.Element => {
-  const { address, isConnected, status } = useAppKitAccount();
-  const { open } = useAppKit();
+  const { address, isConnected, openConnect, openAccount } = useWallet();
+  const isMounted = useIsMounted();
 
-  const { xs } = useMediaQuery();
-  const isSmallerThanXS = xs === false;
-
-  const connectWalletText = isSmallerThanXS ? 'Connect' : 'Connect Wallet';
-  const buttonText = address
-    ? ellipsis(address, isSmallerThanXS ? 3 : 5, isSmallerThanXS ? 0 : 5)
-    : connectWalletText;
+  const connectWalletText = 'Connect';
+  const buttonText = address ? ellipsis(address, 5, 5) : connectWalletText;
 
   const openModal = () => {
     if (isConnected) {
-      open({ view: 'Account' });
+      openAccount();
     } else {
-      open({ view: 'Connect' });
+      openConnect();
     }
   };
 
+  const icon = <IconWallet size={20} stroke={1.5} />;
+
   return (
-    <ActionButton
-      leftSection={<IconWallet size={20} stroke={1.5} />}
-      withArrow={false}
-      onClick={openModal}
-    >
-      {buttonText}
-    </ActionButton>
+    <Box>
+      {/* Mobile Icon - shown on small screens */}
+      <ActionIcon
+        className={styles.mobileIcon}
+        size="lg"
+        title="Connect Wallet"
+        onClick={openModal}
+      >
+        {icon}
+      </ActionIcon>
+
+      {/* Desktop Button - shown on larger screens */}
+      <ActionButton
+        className={styles.desktopButton}
+        w={180}
+        h={42}
+        leftSection={icon}
+        withArrow={false}
+        onClick={openModal}
+        disabled={!isMounted}
+        loading={!isMounted}
+      >
+        {buttonText}
+      </ActionButton>
+    </Box>
   );
 };

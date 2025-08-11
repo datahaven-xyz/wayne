@@ -1,11 +1,11 @@
 'use client';
 
-import { ActionButton } from '@/components/ActionButton';
-import { FileDropZone } from '@/components/FileDropZone';
-import { VaultFileTable } from '@/components/pages/vaults/VaultFileTable';
 import { Group, Stack } from '@mantine/core';
 import { IconUpload, IconX } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
+import { ActionButton } from '@/components/ActionButton';
+import { FileDropZone } from '@/components/FileDropZone';
+import { VaultFileTable } from '@/components/pages/vaults/VaultFileTable';
 
 type Props = {
   id: string;

@@ -1,8 +1,8 @@
-import { VaultShareModalContent } from '@/components/modals/VaultShareModal/VaultShareModalContent';
-import type { Vault } from '@/components/pages/vaults/vaults.types';
 import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { IconLink } from '@tabler/icons-react';
+import { VaultShareModalContent } from '@/components/modals/VaultShareModal/VaultShareModalContent';
+import type { Vault } from '@/components/pages/vaults/vaults.types';
 
 export const shareVaultModalId = 'shareVaultModal';
 

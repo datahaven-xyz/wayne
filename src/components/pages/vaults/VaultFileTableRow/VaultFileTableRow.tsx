@@ -1,11 +1,10 @@
+import { Group, Table, Text } from '@mantine/core';
+import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/vaults/FileRowActionIcon';
 import type { VaultFile } from '@/components/pages/vaults/vaults.types';
 import { formatDate } from '@/utils/date/date';
 import { getIconForMimeType } from '@/utils/fileIcons';
-import { Group, Table, Text } from '@mantine/core';
-
-import type { JSX } from 'react';
 
 type Props = {
   file: VaultFile;

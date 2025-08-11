@@ -1,9 +1,9 @@
 'use client';
+import { Card, ScrollArea, Table } from '@mantine/core';
+import { type JSX, useState } from 'react';
 import { VaultsRow } from '@/components/pages/vaults/VaultsRow';
 import type { Vault } from '@/components/pages/vaults/vaults.types';
 import commonClasses from '@/styles/common.module.css';
-import { Card, ScrollArea, Table } from '@mantine/core';
-import { type JSX, useState } from 'react';
 
 // decided to hardcode here for now. No idea where we get them
 const initialVaults: Vault[] = [
@@ -22,29 +22,27 @@ const initialVaults: Vault[] = [
 ];
 
 export const Vaults = (): JSX.Element => {
-  const [vaults, setVaults] = useState<Vault[]>(initialVaults);
+  const [vaults, _setVaults] = useState<Vault[]>(initialVaults);
 
   const rows = vaults.map((element, index) => (
     <VaultsRow key={element.id} vault={element} index={index} />
   ));
 
   return (
-    <>
-      <Card mt={'md'}>
-        <ScrollArea>
-          <Table className={commonClasses.tableTbodyHover}>
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th w={30}>{'#'}</Table.Th>
-                <Table.Th>Name</Table.Th>
-                <Table.Th>Modified on</Table.Th>
-                <Table.Th w={30}>{''}</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>{rows}</Table.Tbody>
-          </Table>
-        </ScrollArea>
-      </Card>
-    </>
+    <Card mt={'md'}>
+      <ScrollArea>
+        <Table className={commonClasses.tableTbodyHover}>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th w={30}>{'#'}</Table.Th>
+              <Table.Th>Name</Table.Th>
+              <Table.Th>Modified on</Table.Th>
+              <Table.Th w={30}>{''}</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>{rows}</Table.Tbody>
+        </Table>
+      </ScrollArea>
+    </Card>
   );
 };

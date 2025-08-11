@@ -6,7 +6,7 @@ interface Notification {
   color: string;
 }
 
-export const useNotifications = () => {
+export const useDappNotifications = () => {
   const showNotification = ({
     title,
     message,

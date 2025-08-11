@@ -1,5 +1,5 @@
-import { mainHeaders } from '@/config/securityHeaders';
 import type { NextConfig } from 'next';
+import { mainHeaders } from '@/config/securityHeaders';
 /**
  * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially useful
  * for Docker builds.
@@ -20,11 +20,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  webpack: (config) => {
-    // Reown AppKit related dependencies
-    config.externals.push('pino-pretty', 'lokijs', 'encoding');
-    return config;
-  },
+  turbopack: {},
+  // commented out for now, because using TURBO
+  // webpack: (config) => {
+  //   // Reown AppKit related dependencies
+  //   config.externals.push('pino-pretty', 'lokijs', 'encoding');
+  //   return config;
+  // },
 };
 
 export default nextConfig;

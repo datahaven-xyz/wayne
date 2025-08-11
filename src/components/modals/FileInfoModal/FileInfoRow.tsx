@@ -1,6 +1,6 @@
-import { Address } from '@/components/Address/Address';
 import { Group, Text } from '@mantine/core';
 import type { JSX, ReactNode } from 'react';
+import { Address } from '@/components/Address/Address';
 
 interface InfoRowProps {
   label: string;

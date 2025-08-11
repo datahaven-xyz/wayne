@@ -22,6 +22,7 @@ const connectSrcUrls = [
   'wss://*.moondev.network',
   'wss://*.ol-infra.network',
   'https://www.google.com/recaptcha/',
+  'https://cca-lite.coinbase.com/amp',
   ...walletConnectReown,
 ];
 
@@ -30,11 +31,8 @@ const frameAncestorsUrls = [
   'https://verify.walletconnect.com',
 ];
 
-// walletconnect
-
 const frameSrcUrls = [
-  'https://verify.walletconnect.org',
-  'https://verify.walletconnect.com',
+  ...walletConnectReown,
   'https://www.google.com',
   'https://www.gstatic.com',
 ];
@@ -53,8 +51,6 @@ const imgSrcUrls = [
   'favicon.ico',
   'https://avatars.githubusercontent.com', // REOWN
 ];
-
-const frameSrc = [...walletConnectReown].join(' ');
 
 export function getContentSecurityPolicy(nonce: string) {
   return [
