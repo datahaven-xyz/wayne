@@ -15,6 +15,8 @@ const walletConnectReown = [
   'wss://rpc.walletconnect.com',
   'wss://rpc.walletconnect.org',
   'https://api.web3modal.org',
+  'https://cca-lite.coinbase.com/metrics',
+  'https://cca-lite.coinbase.com/amp',
 ];
 
 const connectSrcUrls = [
@@ -73,39 +75,3 @@ export function getContentSecurityPolicy(nonce: string) {
     .join('; ')
     .trim();
 }
-
-export const mainHeaders = [
-  {
-    key: 'Strict-Transport-Security',
-    value: 'max-age=31536000; includeSubDomains; preload',
-  },
-  { key: 'X-XSS-Protection', value: '1; mode=block' },
-  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
-  {
-    key: 'Permissions-Policy',
-    value: 'microphone=(), geolocation=(), fullscreen=(), camera=()',
-  },
-  {
-    key: 'Cross-Origin-Opener-Policy',
-    value: 'same-origin-allow-popups', // https://docs.base.org/identity/smart-wallet/guides/tips/popup-tips#cross-origin-opener-policy  (dependency of REOWN)
-  },
-  {
-    key: 'Cross-Origin-Embedder-Policy',
-    value: 'credentialless',
-  },
-  {
-    key: 'Cache-Control',
-    value: 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
-  },
-  {
-    key: 'Pragma',
-    value: 'no-cache',
-  },
-  {
-    key: 'Expires',
-    value: '0',
-  },
-];

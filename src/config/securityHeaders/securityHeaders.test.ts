@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getContentSecurityPolicy, mainHeaders } from './securityHeaders';
+import { getContentSecurityPolicy, headers } from './index';
 
 describe('security headers test', () => {
   it('CSP should match snapshot', () => {
@@ -7,6 +7,6 @@ describe('security headers test', () => {
   });
 
   it('General headers should match snapshot', () => {
-    expect(mainHeaders).toMatchSnapshot();
+    expect(headers).toMatchSnapshot();
   });
 });
