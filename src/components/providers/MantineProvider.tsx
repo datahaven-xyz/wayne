@@ -13,6 +13,7 @@ import {
   shareVaultModalId,
   VaultShareModal,
 } from '@/components/modals/VaultShareModal';
+import { useSelectedTheme } from '@/state/theme/theme.hooks';
 import { resolver, theme } from '@/theme';
 
 interface Props {
@@ -25,11 +26,13 @@ const modals = {
 };
 
 export function MantineProvider({ children }: Props) {
+  const themeKey = useSelectedTheme();
+
   return (
     <MProvider
       theme={theme}
       cssVariablesResolver={resolver}
-      defaultColorScheme={'light'}
+      defaultColorScheme={themeKey}
     >
       <NavigationProgress stepInterval={1000} />
       <Notifications position={'top-right'} autoClose={10000} />

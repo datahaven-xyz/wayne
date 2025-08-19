@@ -11,6 +11,8 @@ import {
   wagmiAdapter,
 } from '@/config/reownWagmiConfig';
 import { env } from '@/env';
+import { defaultTheme } from '@/state/theme/theme.atoms';
+import { useSelectedTheme } from '@/state/theme/theme.hooks';
 
 const queryClient = new QueryClient();
 
@@ -22,13 +24,12 @@ const metadata = {
 };
 
 // Create the modal
-// biome-ignore lint/correctness/noUnusedVariables: from Reown docs: <https://docs.reown.com/appkit/next/core/installation>
 const modal = createAppKit({
   adapters: [wagmiAdapter],
   projectId,
   networks: reownNetworks,
   metadata,
-  themeMode: 'light',
+  themeMode: defaultTheme,
   siweConfig: siweConfig,
 });
 
@@ -43,6 +44,9 @@ export function ReownWagmiProvider({
     wagmiAdapter.wagmiConfig as Config,
     cookies,
   );
+
+  const themeKey = useSelectedTheme();
+  modal.setThemeMode(themeKey);
 
   return (
     <WagmiProvider
