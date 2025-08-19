@@ -2,6 +2,7 @@ import { SegmentedControl, Stack, Title } from '@mantine/core';
 import { IconDeviceLaptop, IconMoon, IconSun } from '@tabler/icons-react';
 import { useAtomValue, useSetAtom } from 'jotai/react';
 import type { JSX } from 'react';
+import { SelectLabel } from '@/components/pages/settings/SelectTheme/SelectLabel';
 import { selectedThemeKeyAtom } from '@/state/theme/theme.atoms';
 import { ThemeKey } from '@/theme';
 
@@ -23,35 +24,19 @@ export const SelectTheme = (): JSX.Element => {
           {
             value: ThemeKey.AUTO,
             label: (
-              <div
-                style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-              >
-                <IconDeviceLaptop size={16} />
-                <span>System</span>
-              </div>
+              <SelectLabel
+                icon={<IconDeviceLaptop size={16} />}
+                label="System"
+              />
             ),
           },
           {
             value: ThemeKey.LIGHT,
-            label: (
-              <div
-                style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-              >
-                <IconSun size={16} />
-                <span>Light</span>
-              </div>
-            ),
+            label: <SelectLabel icon={<IconSun size={16} />} label="Light" />,
           },
           {
             value: ThemeKey.DARK,
-            label: (
-              <div
-                style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-              >
-                <IconMoon size={16} />
-                <span>Dark</span>
-              </div>
-            ),
+            label: <SelectLabel icon={<IconMoon size={16} />} label="Dark" />,
           },
         ]}
         fullWidth
