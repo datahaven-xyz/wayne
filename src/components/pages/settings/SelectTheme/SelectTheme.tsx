@@ -20,6 +20,7 @@ export const SelectTheme = (): JSX.Element => {
       <SegmentedControl
         value={selectedTheme}
         onChange={handleThemeChange}
+        w="fit-content"
         data={[
           {
             value: ThemeKey.AUTO,
@@ -39,7 +40,6 @@ export const SelectTheme = (): JSX.Element => {
             label: <SelectLabel icon={<IconMoon size={16} />} label="Dark" />,
           },
         ]}
-        fullWidth
         radius="md"
         size="md"
       />

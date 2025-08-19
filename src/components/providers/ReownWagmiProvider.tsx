@@ -1,5 +1,6 @@
 'use client';
 
+import { useMantineTheme } from '@mantine/core';
 import { createAppKit } from '@reown/appkit/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -45,8 +46,19 @@ export function ReownWagmiProvider({
     cookies,
   );
 
+  const theme = useMantineTheme();
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ ReownWagmiProvider.tsx:51 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* theme = ');
+  console.log(theme);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
   const themeKey = useSelectedTheme();
-  modal.setThemeMode(themeKey);
+  // modal.setThemeMode(theme.);
 
   return (
     <WagmiProvider

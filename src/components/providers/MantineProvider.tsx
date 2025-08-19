@@ -1,6 +1,9 @@
 'use client';
 
-import { MantineProvider as MProvider } from '@mantine/core';
+import {
+  localStorageColorSchemeManager,
+  MantineProvider as MProvider,
+} from '@mantine/core';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { NavigationProgress } from '@mantine/nprogress';
@@ -13,7 +16,7 @@ import {
   shareVaultModalId,
   VaultShareModal,
 } from '@/components/modals/VaultShareModal';
-import { useSelectedTheme } from '@/state/theme/theme.hooks';
+import { defaultTheme, localStorageThemeKey } from '@/state/theme/theme.atoms';
 import { resolver, theme } from '@/theme';
 
 interface Props {
@@ -25,14 +28,17 @@ const modals = {
   [fileInfoModalId]: FileInfoModal,
 };
 
-export function MantineProvider({ children }: Props) {
-  const themeKey = useSelectedTheme();
+const colorSchemeManager = localStorageColorSchemeManager({
+  key: localStorageThemeKey,
+});
 
+export function MantineProvider({ children }: Props) {
   return (
     <MProvider
       theme={theme}
       cssVariablesResolver={resolver}
-      defaultColorScheme={themeKey === 'system' ? 'auto' : themeKey}
+      defaultColorScheme={defaultTheme}
+      colorSchemeManager={colorSchemeManager}
     >
       <NavigationProgress stepInterval={1000} />
       <Notifications position={'top-right'} autoClose={10000} />
