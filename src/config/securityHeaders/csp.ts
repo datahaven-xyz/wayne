@@ -15,8 +15,6 @@ const walletConnectReown = [
   'wss://rpc.walletconnect.com',
   'wss://rpc.walletconnect.org',
   'https://api.web3modal.org',
-  'https://cca-lite.coinbase.com/metrics',
-  'https://cca-lite.coinbase.com/amp',
 ];
 
 const connectSrcUrls = [
