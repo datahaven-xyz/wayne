@@ -11,6 +11,7 @@ import {
 import classes from './styles/theme.module.css';
 
 export enum ThemeKey {
+  AUTO = 'auto',
   LIGHT = 'light',
   DARK = 'dark',
 }

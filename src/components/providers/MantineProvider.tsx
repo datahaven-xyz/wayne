@@ -32,7 +32,7 @@ export function MantineProvider({ children }: Props) {
     <MProvider
       theme={theme}
       cssVariablesResolver={resolver}
-      defaultColorScheme={themeKey}
+      defaultColorScheme={themeKey === 'system' ? 'auto' : themeKey}
     >
       <NavigationProgress stepInterval={1000} />
       <Notifications position={'top-right'} autoClose={10000} />
