@@ -10,6 +10,11 @@ import {
 } from '@mantine/core';
 import classes from './styles/theme.module.css';
 
+export enum ThemeKey {
+  LIGHT = 'light',
+  DARK = 'dark',
+}
+
 declare module '@mantine/core' {
   export interface MantineThemeOther {
     colors: {
