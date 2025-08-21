@@ -11,7 +11,10 @@
 .navLink {
   position: relative;
   background-color: transparent;
-  color: light-dark(var(--mantine-color-texts), var(--mantine-color-dark-text));
+  /* Force white text/icon color inside navbar */
+  color: var(--mantine-color-white);
+  /* Ensure Mantine NavLink uses white as semantic color */
+  --nl-color: var(--mantine-color-white);
 }
 
 .navLink::before {
