@@ -45,7 +45,7 @@ export default async function RootLayout({
         <ColorSchemeScript
           nonce={nonce}
           suppressHydrationWarning
-          defaultColorScheme="light"
+          // defaultColorScheme="dark"
         />
       </head>
       <body className={GeistSans.className}>
