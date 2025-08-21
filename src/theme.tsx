@@ -126,23 +126,6 @@ export const theme = createTheme({
       },
     }),
     NavLink: NavLink.extend({
-      defaultProps: {
-        c: 'white',
-      },
-      styles: {
-        root: {
-          color: 'var(--mantine-color-white)',
-        },
-        label: {
-          color: 'var(--mantine-color-white)',
-        },
-        section: {
-          color: 'var(--mantine-color-white)',
-        },
-        description: {
-          color: 'var(--mantine-color-white)',
-        },
-      },
       classNames: {
         root: classes.navLink,
       },
