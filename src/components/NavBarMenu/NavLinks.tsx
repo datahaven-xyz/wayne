@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { label: 'Home', path: '/', icon: IconHome },
   { label: 'Vaults', path: '/vaults', icon: IconBrandMinecraft },
   { label: 'Storage', path: '/storage', icon: IconDatabase },
-  { label: 'Account', path: '/account', icon: IconUser },
+  { label: 'Settings', path: '/settings', icon: IconUser },
   { label: 'Trash', path: '/trash', icon: IconTrash },
 ] satisfies INavLink[];
 

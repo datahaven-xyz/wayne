@@ -1,13 +1,14 @@
 import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { MainTitle } from '@/components/MainTitle';
 import { PageLoader } from '@/components/PageLoader';
-import { AccountPageContent } from '@/components/pages/account/AccountPageContent';
+import { SettingsPageContent } from '@/components/pages/settings/SettingsPageContent';
+
+const pageTitle = 'Settings';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Account';
-  const description = 'Account';
+  const title = pageTitle;
+  const description = pageTitle;
 
   return {
     title,
@@ -17,12 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AccountPage() {
+export default async function SettingsPage() {
   return (
     <Container>
-      <MainTitle title="Account" tooltip="Account" />
       <Suspense fallback={<PageLoader />}>
-        <AccountPageContent />
+        <SettingsPageContent />
       </Suspense>
     </Container>
   );

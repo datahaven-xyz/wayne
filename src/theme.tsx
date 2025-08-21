@@ -10,6 +10,16 @@ import {
 } from '@mantine/core';
 import classes from './styles/theme.module.css';
 
+export enum ThemeKey {
+  AUTO = 'auto',
+  LIGHT = 'light',
+  DARK = 'dark',
+}
+
+export const defaultTheme = ThemeKey.LIGHT;
+
+export const localStorageThemeKey = '@wayne/color-scheme';
+
 declare module '@mantine/core' {
   export interface MantineThemeOther {
     colors: {

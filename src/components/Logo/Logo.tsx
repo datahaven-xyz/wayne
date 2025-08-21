@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { useIsDark } from '@/hooks/useIsDark';
+import { useIsDark } from '@/hooks/theme/useIsDark';
 import dark from '@/images/logo-dark.svg';
 import white from '@/images/logo-white.svg';
 
