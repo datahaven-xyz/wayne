@@ -3,8 +3,9 @@ import { NavLinks } from '@/components/NavBarMenu/NavLinks';
 
 export function Navbar() {
   return (
-    <MantineAppShell.Navbar p="md">
+    <MantineAppShell.Navbar p="md" style={{ padding: 0 }}>
       <Card
+        ml={0}
         style={{
           backgroundColor: 'var(--mantine-color-other-navbar-background)',
         }}
