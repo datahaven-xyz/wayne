@@ -53,7 +53,7 @@ const colors = {
   ] as const,
   dhLilac: '#C294B0',
   dhSalmon: '#F7A492',
-  dhRed: '##D95441',
+  dhRed: '#D95441', // Fixed the double # typo
   dhBeige: '#E2CDB0',
   dhSoil: '#6E6151',
   dhYellow: '#EEDD8D',
@@ -62,6 +62,21 @@ const colors = {
   dhBrown: '#2A1605',
   dhLightBlue: '#9ACCF3',
   backgroundColor: '#fef6ec',
+};
+
+// Dark mode color variants
+const darkColors = {
+  dhLilac: '#A67B8F',
+  dhSalmon: '#D48A7A',
+  dhRed: '#B84734',
+  dhBeige: '#B8A88C',
+  dhSoil: '#8B7A65',
+  dhYellow: '#C4B070',
+  dhGreen: '#5A6B5A',
+  dhLightGreen: '#9BB88A',
+  dhBrown: '#1A0F03',
+  dhLightBlue: '#7AA3C3',
+  backgroundColor: '#1a1a1a',
 };
 
 export const theme = createTheme({
@@ -148,6 +163,30 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-background-color':
       theme.other.colors.backgroundColor,
   },
-  dark: {},
-  light: {},
+  dark: {
+    '--mantine-color-other-dhLilac': darkColors.dhLilac,
+    '--mantine-color-other-dhSalmon': darkColors.dhSalmon,
+    '--mantine-color-other-dhRed': darkColors.dhRed,
+    '--mantine-color-other-dhBeige': darkColors.dhBeige,
+    '--mantine-color-other-dhSoil': darkColors.dhSoil,
+    '--mantine-color-other-dhYellow': darkColors.dhYellow,
+    '--mantine-color-other-dhGreen': darkColors.dhGreen,
+    '--mantine-color-other-dhLightGreen': darkColors.dhLightGreen,
+    '--mantine-color-other-dhBrown': darkColors.dhBrown,
+    '--mantine-color-other-dhLightBlue': darkColors.dhLightBlue,
+    '--mantine-color-other-background-color': darkColors.backgroundColor,
+  },
+  light: {
+    '--mantine-color-other-dhLilac': colors.dhLilac,
+    '--mantine-color-other-dhSalmon': colors.dhSalmon,
+    '--mantine-color-other-dhRed': colors.dhRed,
+    '--mantine-color-other-dhBeige': colors.dhBeige,
+    '--mantine-color-other-dhSoil': colors.dhSoil,
+    '--mantine-color-other-dhYellow': colors.dhYellow,
+    '--mantine-color-other-dhGreen': colors.dhGreen,
+    '--mantine-color-other-dhLightGreen': colors.dhLightGreen,
+    '--mantine-color-other-dhBrown': colors.dhBrown,
+    '--mantine-color-other-dhLightBlue': colors.dhLightBlue,
+    '--mantine-color-other-background-color': colors.backgroundColor,
+  },
 });
