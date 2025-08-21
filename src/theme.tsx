@@ -34,6 +34,7 @@ declare module '@mantine/core' {
       dhBrown: string;
       dhLightBlue: string;
       backgroundColor: string;
+      navbarBackground: string;
     };
   }
 }
@@ -62,6 +63,7 @@ const colors = {
   dhBrown: '#2A1605',
   dhLightBlue: '#9ACCF3',
   backgroundColor: '#fef6ec',
+  navbarBackground: '#f5f0e8', // Light beige for navbar
 };
 
 // Dark mode color variants
@@ -76,7 +78,8 @@ const darkColors = {
   dhLightGreen: '#9BB88A',
   dhBrown: '#1A0F03',
   dhLightBlue: '#7AA3C3',
-  backgroundColor: '#1a1a1a',
+  backgroundColor: '#000000',
+  navbarBackground: '#5c3c22',
 };
 
 export const theme = createTheme({
@@ -96,6 +99,7 @@ export const theme = createTheme({
       dhLightGreen: colors.dhLightGreen,
       dhBrown: colors.dhBrown,
       backgroundColor: colors.backgroundColor,
+      navbarBackground: colors.navbarBackground,
     },
   },
   primaryColor: 'dhBlue',
@@ -162,6 +166,8 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-dhLightBlue': theme.other.colors.dhLightBlue,
     '--mantine-color-other-background-color':
       theme.other.colors.backgroundColor,
+    '--mantine-color-other-navbar-background':
+      theme.other.colors.navbarBackground,
   },
   dark: {
     '--mantine-color-other-dhLilac': darkColors.dhLilac,
@@ -175,6 +181,7 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-dhBrown': darkColors.dhBrown,
     '--mantine-color-other-dhLightBlue': darkColors.dhLightBlue,
     '--mantine-color-other-background-color': darkColors.backgroundColor,
+    '--mantine-color-other-navbar-background': darkColors.navbarBackground,
   },
   light: {
     '--mantine-color-other-dhLilac': colors.dhLilac,
@@ -188,5 +195,6 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-dhBrown': colors.dhBrown,
     '--mantine-color-other-dhLightBlue': colors.dhLightBlue,
     '--mantine-color-other-background-color': colors.backgroundColor,
+    '--mantine-color-other-navbar-background': colors.navbarBackground,
   },
 });
