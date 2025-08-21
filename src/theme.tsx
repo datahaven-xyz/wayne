@@ -16,6 +16,10 @@ export enum ThemeKey {
   DARK = 'dark',
 }
 
+export const defaultTheme = ThemeKey.LIGHT;
+
+export const localStorageThemeKey = '@wayne-mantine-color-scheme';
+
 declare module '@mantine/core' {
   export interface MantineThemeOther {
     colors: {

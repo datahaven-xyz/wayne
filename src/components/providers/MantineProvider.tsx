@@ -16,8 +16,7 @@ import {
   shareVaultModalId,
   VaultShareModal,
 } from '@/components/modals/VaultShareModal';
-import { defaultTheme, localStorageThemeKey } from '@/state/theme/theme.atoms';
-import { resolver, theme } from '@/theme';
+import { defaultTheme, localStorageThemeKey, resolver, theme } from '@/theme';
 
 interface Props {
   children: ReactNode;

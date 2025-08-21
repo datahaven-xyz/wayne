@@ -1,24 +1,27 @@
-import { SegmentedControl, Stack, Title } from '@mantine/core';
+import {
+  type MantineColorScheme,
+  SegmentedControl,
+  Stack,
+  Title,
+} from '@mantine/core';
 import { IconDeviceLaptop, IconMoon, IconSun } from '@tabler/icons-react';
-import { useAtomValue, useSetAtom } from 'jotai/react';
 import type { JSX } from 'react';
 import { SelectLabel } from '@/components/pages/settings/SelectTheme/SelectLabel';
-import { selectedThemeKeyAtom } from '@/state/theme/theme.atoms';
+import { useDappTheme } from '@/hooks/theme/useTheme';
 import { ThemeKey } from '@/theme';
 
 export const SelectTheme = (): JSX.Element => {
-  const selectedTheme = useAtomValue(selectedThemeKeyAtom);
-  const setTheme = useSetAtom(selectedThemeKeyAtom);
+  const { setColorScheme, colorScheme } = useDappTheme();
 
   const handleThemeChange = (value: string) => {
-    setTheme(value as ThemeKey);
+    setColorScheme(value as MantineColorScheme);
   };
 
   return (
     <Stack gap="md">
       <Title order={2}>THEME</Title>
       <SegmentedControl
-        value={selectedTheme}
+        value={colorScheme}
         onChange={handleThemeChange}
         w="fit-content"
         data={[
