@@ -17,7 +17,6 @@ import {
   VaultShareModal,
 } from '@/components/modals/VaultShareModal';
 import { resolver, theme } from '@/theme/theme';
-import { defaultTheme, localStorageThemeKey } from '@/theme/theme.constants';
 
 interface Props {
   children: ReactNode;
@@ -33,10 +32,8 @@ export function MantineProvider({ children }: Props) {
     <MProvider
       theme={theme}
       cssVariablesResolver={resolver}
-      defaultColorScheme={defaultTheme}
-      colorSchemeManager={localStorageColorSchemeManager({
-        key: localStorageThemeKey,
-      })}
+      defaultColorScheme="auto"
+      colorSchemeManager={localStorageColorSchemeManager()}
     >
       <NavigationProgress stepInterval={1000} />
       <Notifications position={'top-right'} autoClose={10000} />
