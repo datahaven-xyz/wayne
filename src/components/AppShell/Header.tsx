@@ -1,13 +1,9 @@
-import { Burger, Group, AppShell as MantineAppShell } from '@mantine/core';
+import { Group, AppShell as MantineAppShell } from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton/';
+import { MobileMenuButton } from '@/components/MobileMenuButton/MobileMenuButton';
 
-type Props = {
-  opened: boolean;
-  toggle: () => void;
-};
-
-export const Header = ({ opened, toggle }: Props): JSX.Element => {
+export const Header = (): JSX.Element => {
   return (
     <MantineAppShell.Header>
       <Group
@@ -17,7 +13,7 @@ export const Header = ({ opened, toggle }: Props): JSX.Element => {
         pr={'md'}
         h={'100%'}
       >
-        <Burger opened={opened} onClick={toggle} hiddenFrom={'md'} />
+        <MobileMenuButton />
         <Group justify={'end'} gap={'md'} h={'100%'} w={'100%'}>
           <ConnectButton />
         </Group>
