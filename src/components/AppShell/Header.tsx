@@ -1,7 +1,6 @@
 import { Burger, Group, AppShell as MantineAppShell } from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton/';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 type Props = {
   opened: boolean;
@@ -9,8 +8,6 @@ type Props = {
 };
 
 export const Header = ({ opened, toggle }: Props): JSX.Element => {
-  const { base: isMobile } = useMediaQuery();
-
   return (
     <MantineAppShell.Header>
       <Group
@@ -21,7 +18,6 @@ export const Header = ({ opened, toggle }: Props): JSX.Element => {
         h={'100%'}
       >
         <Burger opened={opened} onClick={toggle} hiddenFrom={'md'} />
-        {/* <Logo width={200} style={{ marginLeft: isMobile ? 0 : 10 }} /> */}
         <Group justify={'end'} gap={'md'} h={'100%'} w={'100%'}>
           <ConnectButton />
         </Group>

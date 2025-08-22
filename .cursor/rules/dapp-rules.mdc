@@ -42,6 +42,7 @@ UI and Styling
 - Utilize Mantine's theming capabilities for consistent design.
 - Leverage Mantine's default spacing, typography, and color schemes.
 - Avoid inline styles; prefer Mantine styles or CSS modules.
+- Always check the version of Mantine and other libraries before using them.
 
 React Hooks
 
