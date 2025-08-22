@@ -8,7 +8,7 @@ import { IconDeviceLaptop, IconMoon, IconSun } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { SelectLabel } from '@/components/pages/settings/SelectTheme/SelectLabel';
 import { useDappTheme } from '@/hooks/theme/useTheme';
-import { ThemeKey } from '@/theme';
+import { ThemeKey } from '@/theme/theme.constants';
 
 export const SelectTheme = (): JSX.Element => {
   const { setColorScheme, colorScheme } = useDappTheme();

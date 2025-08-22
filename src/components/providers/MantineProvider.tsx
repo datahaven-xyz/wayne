@@ -16,7 +16,8 @@ import {
   shareVaultModalId,
   VaultShareModal,
 } from '@/components/modals/VaultShareModal';
-import { localStorageThemeKey, resolver, theme } from '@/theme';
+import { resolver, theme } from '@/theme/theme';
+import { defaultTheme, localStorageThemeKey } from '@/theme/theme.constants';
 
 interface Props {
   children: ReactNode;
@@ -32,7 +33,7 @@ export function MantineProvider({ children }: Props) {
     <MProvider
       theme={theme}
       cssVariablesResolver={resolver}
-      // defaultColorScheme={'dark'}
+      defaultColorScheme={defaultTheme}
       colorSchemeManager={localStorageColorSchemeManager({
         key: localStorageThemeKey,
       })}

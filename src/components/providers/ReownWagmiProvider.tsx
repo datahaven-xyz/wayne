@@ -12,7 +12,7 @@ import {
 } from '@/config/reownWagmiConfig';
 import { env } from '@/env';
 import { useIsDark } from '@/hooks/theme/useIsDark';
-import { defaultTheme } from '@/theme';
+import { defaultTheme } from '@/theme/theme.constants';
 
 const queryClient = new QueryClient();
 

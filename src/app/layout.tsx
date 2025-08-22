@@ -20,6 +20,7 @@ import { Suspense } from 'react';
 import { AppShell } from '@/components/AppShell';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
+import { defaultTheme } from '@/theme/theme.constants';
 import { checkAuthentication } from '@/utils/auth';
 
 export const metadata: Metadata = {
@@ -45,7 +46,7 @@ export default async function RootLayout({
         <ColorSchemeScript
           nonce={nonce}
           suppressHydrationWarning
-          // defaultColorScheme="dark"
+          defaultColorScheme={defaultTheme}
         />
       </head>
       <body className={GeistSans.className}>
