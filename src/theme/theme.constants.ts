@@ -4,6 +4,6 @@ export enum ThemeKey {
   DARK = 'dark',
 }
 
-export const defaultTheme = ThemeKey.AUTO;
+export const defaultTheme = ThemeKey.DARK;
 
 export const localStorageThemeKey = '@wayne/color-scheme';
