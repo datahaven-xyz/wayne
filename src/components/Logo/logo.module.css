@@ -1,0 +1,29 @@
+.logo-container {
+  position: relative;
+  display: inline-block;
+}
+
+.logo {
+  width: 100%;
+  height: auto;
+}
+
+.logo-light {
+  @mixin light {
+    display: block;
+  }
+
+  @mixin dark {
+    display: none;
+  }
+}
+
+.logo-dark {
+  @mixin light {
+    display: none;
+  }
+
+  @mixin dark {
+    display: block;
+  }
+}

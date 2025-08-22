@@ -3,9 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { useIsDark } from '@/hooks/theme/useIsDark';
 import dark from '@/images/logo-dark.svg';
 import white from '@/images/logo-white.svg';
+import classes from './logo.module.css';
 
 interface Props {
   width?: number | string;
@@ -22,20 +22,35 @@ export function Logo({
   style,
   onClick,
 }: Props) {
-  const isDark = useIsDark();
   const img = (
-    <Image
-      src={isDark ? white : dark}
-      alt={'DataHaven'}
-      width={typeof width === 'number' ? width : 400}
-      height={height}
-      style={{
-        width: typeof width === 'string' ? width : undefined,
-        height: 'auto',
-        ...style,
-      }}
-      priority
-    />
+    <div className={classes['logo-container']}>
+      <Image
+        src={dark}
+        alt={'DataHaven'}
+        width={typeof width === 'number' ? width : 400}
+        height={height}
+        style={{
+          width: typeof width === 'string' ? width : undefined,
+          height: 'auto',
+          ...style,
+        }}
+        priority
+        className={`${classes.logo} ${classes['logo-light']}`}
+      />
+      <Image
+        src={white}
+        alt={'DataHaven'}
+        width={typeof width === 'number' ? width : 400}
+        height={height}
+        style={{
+          width: typeof width === 'string' ? width : undefined,
+          height: 'auto',
+          ...style,
+        }}
+        priority
+        className={`${classes.logo} ${classes['logo-dark']}`}
+      />
+    </div>
   );
 
   if (!withLink) {
