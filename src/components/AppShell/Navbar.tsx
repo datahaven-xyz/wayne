@@ -14,9 +14,8 @@ export function Navbar() {
           borderBottomLeftRadius: 0,
         }}
       >
-        {/* <Logo width={200} style={{ marginLeft: isMobile ? 0 : 10 }} /> */}
         <Center mb={'lg'}>
-          <Logo width={200} />
+          <Logo />
         </Center>
         <NavLinks />
       </Card>
