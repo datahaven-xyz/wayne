@@ -12,7 +12,6 @@ import {
 } from '@/config/reownWagmiConfig';
 import { env } from '@/env';
 import { useIsDark } from '@/hooks/theme/useIsDark';
-import { defaultTheme } from '@/theme/theme.constants';
 
 const queryClient = new QueryClient();
 
@@ -29,7 +28,7 @@ const modal = createAppKit({
   projectId,
   networks: reownNetworks,
   metadata,
-  themeMode: defaultTheme,
+  themeMode: 'light',
   siweConfig: siweConfig,
 });
 
