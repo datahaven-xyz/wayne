@@ -7,7 +7,7 @@ export function Navbar() {
     <MantineAppShell.Navbar>
       <Card
         mt={'xl'}
-        h="100%"
+        h="90%"
         style={{
           backgroundColor: 'var(--mantine-color-other-navbar-background)',
           borderTopLeftRadius: 0,

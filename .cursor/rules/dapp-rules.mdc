@@ -36,7 +36,7 @@ Syntax and Formatting
 
 UI and Styling
 
-- Use Mantine for UI components and styling.
+- Use Mantine for UI components and styling. The project uses Mantine v8.x.x.
 - Implement responsive design.
 - Ensure styling consistency between.
 - Utilize Mantine's theming capabilities for consistent design.

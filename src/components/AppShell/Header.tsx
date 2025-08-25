@@ -7,6 +7,7 @@ export const Header = (): JSX.Element => {
   return (
     <MantineAppShell.Header>
       <Group
+        pt={'xl'}
         justify={'space-between'}
         align={'center'}
         wrap={'nowrap'}
@@ -14,7 +15,7 @@ export const Header = (): JSX.Element => {
         h={'100%'}
       >
         <MobileMenuButton />
-        <Group justify={'end'} gap={'md'} h={'100%'} w={'100%'}>
+        <Group justify={'end'} gap={'md'} h={'100%'} w={'100%'} pt={0}>
           <ConnectButton />
         </Group>
       </Group>

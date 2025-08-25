@@ -6,6 +6,6 @@ export const MobileMenuButton = (): JSX.Element => {
   const { isOpen, toggle } = useMobileNavbar();
 
   return (
-    <Burger opened={isOpen} onClick={toggle} size={'sm'} hiddenFrom={'sm'} />
+    <Burger opened={isOpen} onClick={toggle} size={'lg'} hiddenFrom={'sm'} />
   );
 };
