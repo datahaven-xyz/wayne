@@ -7,6 +7,7 @@ import {
   createTheme,
   NavLink,
   Notification,
+  rem,
 } from '@mantine/core';
 import classes from '../styles/theme.module.css';
 
@@ -68,6 +69,7 @@ export const theme = createTheme({
     dhBlue: colors.dhBlue,
   },
   other: {
+    navWidth: rem(230),
     colors: {
       dhLightBlue: colors.dhLightBlue,
       dhLilac: colors.dhLilac,
@@ -152,6 +154,7 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-gray-1': theme.colors.gray[1],
     '--mantine-color-black': theme.black,
     '--mantine-color-white': theme.white,
+    '--nav-width': theme.other.navWidth,
   },
   dark: {
     '--mantine-color-other-background-color': darkColors.backgroundColor,

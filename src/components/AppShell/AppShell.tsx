@@ -28,7 +28,7 @@ export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
     <MantineAppShell
       layout={'alt'}
       navbar={{
-        width: 230,
+        width: 'var(--nav-width)',
         breakpoint: 'sm',
         collapsed: { mobile: !isOpen },
       }}
