@@ -43,13 +43,24 @@ const colors = {
     '#3d89b9', // 8
     '#206fa1', // 9 - darkest
   ] as const,
+  dhGreen: [
+    '#f0f7ed', // 0 - lightest
+    '#e8f3e0', // 1
+    '#e0efd3', // 2
+    '#d8ebc6', // 3
+    '#d0e7b9', // 4
+    '#c8e3ac', // 5
+    '#BED5B3', // 6 - primary button color
+    '#a8c99a', // 7
+    '#92bd81', // 8
+    '#7cb168', // 9 - darkest
+  ] as const,
   dhLilac: '#C294B0',
   dhSalmon: '#F7A492',
   dhRed: '#D95441', // Fixed the double # typo
   dhBeige: '#E2CDB0',
   dhSoil: '#6E6151',
   dhYellow: '#EEDD8D',
-  dhGreen: '#485249',
   dhLightGreen: '#BED5B3',
   dhBrown: '#2A1605',
   dhLightBlue: '#9ACCF3',
@@ -68,8 +79,10 @@ const lightColors = {
 };
 
 export const theme = createTheme({
+  primaryColor: 'dhGreen',
   colors: {
     dhBlue: colors.dhBlue,
+    dhGreen: colors.dhGreen,
   },
   other: {
     headerHeight: rem(80),
@@ -82,12 +95,10 @@ export const theme = createTheme({
       dhBeige: colors.dhBeige,
       dhSoil: colors.dhSoil,
       dhYellow: colors.dhYellow,
-      dhGreen: colors.dhGreen,
       dhLightGreen: colors.dhLightGreen,
       dhBrown: colors.dhBrown,
     },
   },
-  primaryColor: 'dhBlue',
   components: {
     AppShell: AppShell.extend({
       defaultProps: {
@@ -148,7 +159,7 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-dhBeige': theme.other.colors.dhBeige,
     '--mantine-color-other-dhSoil': theme.other.colors.dhSoil,
     '--mantine-color-other-dhYellow': theme.other.colors.dhYellow,
-    '--mantine-color-other-dhGreen': theme.other.colors.dhGreen,
+    // '--mantine-color-other-dhGreen': theme.other.colors.dhGreen, // Removed - now using palette
     '--mantine-color-other-dhLightGreen': theme.other.colors.dhLightGreen,
     '--mantine-color-other-dhBrown': theme.other.colors.dhBrown,
     '--mantine-color-other-dhLightBlue': theme.other.colors.dhLightBlue,
