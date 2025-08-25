@@ -88,8 +88,6 @@ export const theme = createTheme({
       dhGreen: colors.dhGreen,
       dhLightGreen: colors.dhLightGreen,
       dhBrown: colors.dhBrown,
-      // backgroundColor: colors.backgroundColor,
-      // navbarBackground: colors.navbarBackground,
     },
   },
   primaryColor: 'dhBlue',
@@ -159,15 +157,13 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-dhLightBlue': theme.other.colors.dhLightBlue,
     '--mantine-color-other-background-color':
       theme.other.colors.backgroundColor,
-    // '--navbar-card-background':
-    //   theme.other.colors.navbarBackground,
     '--mantine-color-gray-1': theme.colors.gray[1],
     '--mantine-color-black': theme.black,
     '--mantine-color-white': theme.white,
   },
   dark: {
     '--mantine-color-other-background-color': darkColors.backgroundColor,
-    '--navbar-card-background': darkColors.navbarCardBackground,
+    '--mantine-color--navbar-card-background': darkColors.navbarCardBackground,
     '--nl-color': darkColors.navbarText,
     '--mantine-color-gray-1': theme.colors.gray[9],
     '--mantine-color-black': theme.black,
@@ -175,7 +171,7 @@ export const resolver: CSSVariablesResolver = (theme) => ({
   },
   light: {
     '--mantine-color-other-background-color': lightColors.backgroundColor,
-    '--navbar-card-background': lightColors.navbarCardBackground,
+    '--mantine-color--navbar-card-background': lightColors.navbarCardBackground,
     '--mantine-color-gray-1': theme.colors.gray[1],
     '--mantine-color-black': theme.black,
     '--mantine-color-white': theme.white,
