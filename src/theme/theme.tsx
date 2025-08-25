@@ -54,7 +54,7 @@ const colors = {
   dhBrown: '#2A1605',
   dhLightBlue: '#9ACCF3',
   backgroundColor: '#fef6ec',
-  navbarBackground: '#f5f0e8', // Light beige for navbar
+  navbarBackground: '#ffffff',
 };
 
 // Dark mode color variants
