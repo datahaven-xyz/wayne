@@ -32,6 +32,9 @@ export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
         breakpoint: 'sm',
         collapsed: { mobile: !isOpen },
       }}
+      header={{
+        height: 'var(--header-height)',
+      }}
     >
       <Header />
       <Navbar />

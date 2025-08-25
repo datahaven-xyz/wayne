@@ -69,6 +69,7 @@ export const theme = createTheme({
     dhBlue: colors.dhBlue,
   },
   other: {
+    headerHeight: rem(80),
     navWidth: rem(230),
     colors: {
       dhLightBlue: colors.dhLightBlue,
@@ -137,6 +138,9 @@ export const theme = createTheme({
 
 export const resolver: CSSVariablesResolver = (theme) => ({
   variables: {
+    '--nav-width': theme.other.navWidth,
+    '--header-height': theme.other.headerHeight,
+    // other colors
     '--mantine-color-other-dhLilac': theme.other.colors.dhLilac,
     '--mantine-color-other-dhSalmon': theme.other.colors.dhSalmon,
     '--mantine-color-other-dhRed': theme.other.colors.dhRed,
@@ -154,7 +158,6 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-gray-1': theme.colors.gray[1],
     '--mantine-color-black': theme.black,
     '--mantine-color-white': theme.white,
-    '--nav-width': theme.other.navWidth,
   },
   dark: {
     '--mantine-color-other-background-color': darkColors.backgroundColor,
