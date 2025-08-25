@@ -10,6 +10,8 @@ import { SelectLabel } from '@/components/pages/settings/SelectTheme/SelectLabel
 import { useDappTheme } from '@/hooks/theme/useTheme';
 import { ThemeKey } from '@/theme/theme.constants';
 
+const iconSize = '16';
+
 export const SelectTheme = (): JSX.Element => {
   const { setColorScheme, colorScheme } = useDappTheme();
 
@@ -29,18 +31,22 @@ export const SelectTheme = (): JSX.Element => {
             value: ThemeKey.AUTO,
             label: (
               <SelectLabel
-                icon={<IconDeviceLaptop size={16} />}
+                icon={<IconDeviceLaptop size={iconSize} />}
                 label="System"
               />
             ),
           },
           {
             value: ThemeKey.LIGHT,
-            label: <SelectLabel icon={<IconSun size={16} />} label="Light" />,
+            label: (
+              <SelectLabel icon={<IconSun size={iconSize} />} label="Light" />
+            ),
           },
           {
             value: ThemeKey.DARK,
-            label: <SelectLabel icon={<IconMoon size={16} />} label="Dark" />,
+            label: (
+              <SelectLabel icon={<IconMoon size={iconSize} />} label="Dark" />
+            ),
           },
         ]}
         radius="md"
