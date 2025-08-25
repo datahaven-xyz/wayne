@@ -159,7 +159,6 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-dhBeige': theme.other.colors.dhBeige,
     '--mantine-color-other-dhSoil': theme.other.colors.dhSoil,
     '--mantine-color-other-dhYellow': theme.other.colors.dhYellow,
-    // '--mantine-color-other-dhGreen': theme.other.colors.dhGreen, // Removed - now using palette
     '--mantine-color-other-dhLightGreen': theme.other.colors.dhLightGreen,
     '--mantine-color-other-dhBrown': theme.other.colors.dhBrown,
     '--mantine-color-other-dhLightBlue': theme.other.colors.dhLightBlue,
