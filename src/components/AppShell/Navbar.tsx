@@ -9,7 +9,7 @@ export function Navbar() {
         mt={'xl'}
         h="90%"
         style={{
-          backgroundColor: 'var(--mantine-color-other-navbar-background)',
+          backgroundColor: 'var(--navbar-card-background)',
           borderTopLeftRadius: 0,
           borderBottomLeftRadius: 0,
         }}

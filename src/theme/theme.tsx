@@ -53,14 +53,20 @@ const colors = {
   dhLightGreen: '#BED5B3',
   dhBrown: '#2A1605',
   dhLightBlue: '#9ACCF3',
-  backgroundColor: '#fef6ec',
-  navbarBackground: '#ffffff',
+  // backgroundColor: '#fef6ec',
+  // navbarBackground: '#ffffff',
 };
 
 // Dark mode color variants
 const darkColors = {
   backgroundColor: '#000000',
-  navbarBackground: '#5c3c22',
+  navbarCardBackground: '#5c3c22',
+  navbarText: '#ffffff',
+};
+
+const lightColors = {
+  backgroundColor: '#fef6ec',
+  navbarCardBackground: '#ffffff',
   navbarText: '#ffffff',
 };
 
@@ -82,8 +88,8 @@ export const theme = createTheme({
       dhGreen: colors.dhGreen,
       dhLightGreen: colors.dhLightGreen,
       dhBrown: colors.dhBrown,
-      backgroundColor: colors.backgroundColor,
-      navbarBackground: colors.navbarBackground,
+      // backgroundColor: colors.backgroundColor,
+      // navbarBackground: colors.navbarBackground,
     },
   },
   primaryColor: 'dhBlue',
@@ -153,23 +159,23 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-dhLightBlue': theme.other.colors.dhLightBlue,
     '--mantine-color-other-background-color':
       theme.other.colors.backgroundColor,
-    '--mantine-color-other-navbar-background':
-      theme.other.colors.navbarBackground,
+    // '--navbar-card-background':
+    //   theme.other.colors.navbarBackground,
     '--mantine-color-gray-1': theme.colors.gray[1],
     '--mantine-color-black': theme.black,
     '--mantine-color-white': theme.white,
   },
   dark: {
     '--mantine-color-other-background-color': darkColors.backgroundColor,
-    '--mantine-color-other-navbar-background': darkColors.navbarBackground,
+    '--navbar-card-background': darkColors.navbarCardBackground,
     '--nl-color': darkColors.navbarText,
     '--mantine-color-gray-1': theme.colors.gray[9],
     '--mantine-color-black': theme.black,
     '--mantine-color-white': theme.white,
   },
   light: {
-    '--mantine-color-other-background-color': colors.backgroundColor,
-    '--mantine-color-other-navbar-background': colors.navbarBackground,
+    '--mantine-color-other-background-color': lightColors.backgroundColor,
+    '--navbar-card-background': lightColors.navbarCardBackground,
     '--mantine-color-gray-1': theme.colors.gray[1],
     '--mantine-color-black': theme.black,
     '--mantine-color-white': theme.white,
