@@ -17,11 +17,9 @@
 }
 
 .logo-dark {
+  display: block;
+    
   @mixin light {
     display: none;
-  }
-
-  @mixin dark {
-    display: block;
   }
 }
