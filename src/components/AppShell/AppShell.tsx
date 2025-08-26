@@ -39,7 +39,7 @@ export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
       styles={{
         main: {
           background: `url(${bgImage.src}) no-repeat center bottom`,
-          backgroundSize: '100% 50%',
+          backgroundSize: '100vw 50%',
         },
         header: {
           backgroundColor: 'transparent',
