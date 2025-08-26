@@ -162,10 +162,10 @@ export const resolver: CSSVariablesResolver = (theme) => ({
   },
   dark: {
     '--mantine-color-other-background-color': darkColors.backgroundColor,
-    '--mantine-color--navbar-card-background': darkColors.navbarCardBackground,
+    '--mantine-color-navbar-card-background': darkColors.navbarCardBackground,
   },
   light: {
     '--mantine-color-other-background-color': lightColors.backgroundColor,
-    '--mantine-color--navbar-card-background': lightColors.navbarCardBackground,
+    '--mantine-color-navbar-card-background': lightColors.navbarCardBackground,
   },
 });

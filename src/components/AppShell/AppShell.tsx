@@ -6,6 +6,7 @@ import { AppShellMain } from '@/components/AppShell/AppShellMain';
 import { Header } from '@/components/AppShell/Header';
 import { Navbar } from '@/components/AppShell/Navbar';
 import { useIsAuth } from '@/hooks/auth/useIsAuth';
+import bgImage from '@/images/background.png';
 import { useMobileNavbar } from '@/state/mobileNavbar';
 
 interface Props {
@@ -34,6 +35,18 @@ export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
       }}
       header={{
         height: 'var(--header-height)',
+      }}
+      styles={{
+        main: {
+          background: `url(${bgImage.src}) no-repeat center center fixed`,
+          backgroundSize: 'cover',
+        },
+        header: {
+          backgroundColor: 'transparent',
+        },
+        navbar: {
+          backgroundColor: 'transparent',
+        },
       }}
     >
       <Header />
