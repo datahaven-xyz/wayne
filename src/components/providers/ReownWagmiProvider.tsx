@@ -30,6 +30,9 @@ const modal = createAppKit({
   metadata,
   themeMode: 'light',
   siweConfig: siweConfig,
+  themeVariables: {
+    '--w3m-z-index': 100000,
+  },
 });
 
 export function ReownWagmiProvider({
