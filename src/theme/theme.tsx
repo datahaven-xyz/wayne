@@ -24,8 +24,6 @@ declare module '@mantine/core' {
       dhLightGreen: string;
       dhBrown: string;
       dhLightBlue: string;
-      backgroundColor: string;
-      navbarBackground: string;
     };
   }
 }
@@ -86,7 +84,7 @@ export const theme = createTheme({
   },
   other: {
     headerHeight: rem(80),
-    navWidth: rem(230),
+    navWidth: rem(300),
     colors: {
       dhLightBlue: colors.dhLightBlue,
       dhLilac: colors.dhLilac,
@@ -162,8 +160,6 @@ export const resolver: CSSVariablesResolver = (theme) => ({
     '--mantine-color-other-dhLightGreen': theme.other.colors.dhLightGreen,
     '--mantine-color-other-dhBrown': theme.other.colors.dhBrown,
     '--mantine-color-other-dhLightBlue': theme.other.colors.dhLightBlue,
-    '--mantine-color-other-background-color':
-      theme.other.colors.backgroundColor,
   },
   dark: {
     '--mantine-color-other-background-color': darkColors.backgroundColor,
