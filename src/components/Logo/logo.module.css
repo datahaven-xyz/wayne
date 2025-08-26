@@ -9,9 +9,7 @@
 }
 
 .logo-light {
-  @mixin light {
-    display: block;
-  }
+  display: block;
 
   @mixin dark {
     display: none;
