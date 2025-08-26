@@ -1,15 +1,18 @@
 'use client';
 
 import type { JSX } from 'react';
-import { Overview } from '@/components/pages/home/Overview';
 import { SignInPage } from '@/components/pages/home/SignInPage';
 import { useIsAuth } from '@/hooks/auth/useIsAuth';
 
 type Props = {
   isAuthSSR: boolean;
+  children: React.ReactNode;
 };
 
-export const HomePageContent = ({ isAuthSSR }: Props): JSX.Element => {
+export const PageAuthWrapper = ({
+  isAuthSSR,
+  children,
+}: Props): JSX.Element => {
   const isAuthClient = useIsAuth();
   const isUserAuthenticated = isAuthSSR || isAuthClient;
 
@@ -17,5 +20,5 @@ export const HomePageContent = ({ isAuthSSR }: Props): JSX.Element => {
     return <SignInPage />;
   }
 
-  return <Overview />;
+  return <>{children}</>;
 };

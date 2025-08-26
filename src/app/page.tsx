@@ -1,14 +1,35 @@
+import { Container } from '@mantine/core';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { PageAuthWrapper } from '@/components/PageAuthWrapper/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
-import { HomePageContent } from '@/components/pages/home/HomePageContent';
+import { Overview } from '@/components/pages/home/Overview';
 import { checkAuthentication } from '@/utils/auth';
+
+const pageTitle = 'Home';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const title = pageTitle;
+  const description = pageTitle;
+
+  return {
+    title,
+    description,
+    openGraph: { title, description },
+    twitter: { title, description },
+  };
+}
 
 export default async function Home() {
   const isAuthenticated = await checkAuthentication();
 
   return (
-    <Suspense fallback={<PageLoader />}>
-      <HomePageContent isAuthSSR={isAuthenticated} />
-    </Suspense>
+    <PageAuthWrapper isAuthSSR={isAuthenticated}>
+      <Container>
+        <Suspense fallback={<PageLoader />}>
+          <Overview />
+        </Suspense>
+      </Container>
+    </PageAuthWrapper>
   );
 }
