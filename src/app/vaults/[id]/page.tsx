@@ -24,9 +24,11 @@ export default async function VaultsInfoPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
+  const [{ id }, isAuthenticated] = await Promise.all([
+    params,
+    checkAuthentication(),
+  ]);
   const title = `Vault: ${id}`;
-  const isAuthenticated = await checkAuthentication();
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>

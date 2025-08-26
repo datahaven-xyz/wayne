@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export async function VaultsPage() {
+export default async function VaultsPage() {
   const isAuthenticated = await checkAuthentication();
 
   return (
