@@ -8,7 +8,9 @@ import { IconDeviceLaptop, IconMoon, IconSun } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { SelectLabel } from '@/components/pages/settings/SelectTheme/SelectLabel';
 import { useDappTheme } from '@/hooks/theme/useTheme';
-import { ThemeKey } from '@/theme';
+import { THEME_KEYS } from '@/theme/theme.constants';
+
+const iconSize = '16';
 
 export const SelectTheme = (): JSX.Element => {
   const { setColorScheme, colorScheme } = useDappTheme();
@@ -26,21 +28,25 @@ export const SelectTheme = (): JSX.Element => {
         w="fit-content"
         data={[
           {
-            value: ThemeKey.AUTO,
+            value: THEME_KEYS.AUTO,
             label: (
               <SelectLabel
-                icon={<IconDeviceLaptop size={16} />}
+                icon={<IconDeviceLaptop size={iconSize} />}
                 label="System"
               />
             ),
           },
           {
-            value: ThemeKey.LIGHT,
-            label: <SelectLabel icon={<IconSun size={16} />} label="Light" />,
+            value: THEME_KEYS.LIGHT,
+            label: (
+              <SelectLabel icon={<IconSun size={iconSize} />} label="Light" />
+            ),
           },
           {
-            value: ThemeKey.DARK,
-            label: <SelectLabel icon={<IconMoon size={16} />} label="Dark" />,
+            value: THEME_KEYS.DARK,
+            label: (
+              <SelectLabel icon={<IconMoon size={iconSize} />} label="Dark" />
+            ),
           },
         ]}
         radius="md"

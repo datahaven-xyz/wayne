@@ -6,6 +6,7 @@ import {
   IconUser,
 } from '@tabler/icons-react';
 import { type INavLink, NavLink } from '@/components/NavBarMenu/NavLink';
+import { useMobileNavbar } from '@/state/mobileNavbar';
 
 const NAV_ITEMS = [
   { label: 'Home', path: '/', icon: IconHome },
@@ -16,10 +17,12 @@ const NAV_ITEMS = [
 ] satisfies INavLink[];
 
 export function NavLinks() {
+  const { close } = useMobileNavbar();
+
   return (
     <>
       {NAV_ITEMS.map((link) => {
-        return <NavLink key={link.label} {...link} />;
+        return <NavLink key={link.label} {...link} onClick={close} />;
       })}
     </>
   );

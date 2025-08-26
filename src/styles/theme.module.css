@@ -11,7 +11,7 @@
 .navLink {
   position: relative;
   background-color: transparent;
-  color: light-dark(var(--mantine-color-texts), var(--mantine-color-dark-text));
+  color: light-dark(var(--mantine-color-texts), var(--mantine-color-white));
 }
 
 .navLink::before {

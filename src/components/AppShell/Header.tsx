@@ -1,29 +1,21 @@
-import { Burger, Group, AppShell as MantineAppShell } from '@mantine/core';
+import { Group, AppShell as MantineAppShell } from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton/';
-import { Logo } from '@/components/Logo';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { MobileMenuButton } from '@/components/MobileMenuButton/MobileMenuButton';
 
-type Props = {
-  opened: boolean;
-  toggle: () => void;
-};
-
-export const Header = ({ opened, toggle }: Props): JSX.Element => {
-  const { base: isMobile } = useMediaQuery();
-
+export const Header = (): JSX.Element => {
   return (
     <MantineAppShell.Header>
       <Group
+        pt={'xl'}
         justify={'space-between'}
         align={'center'}
         wrap={'nowrap'}
-        pr={'md'}
+        px={'md'}
         h={'100%'}
       >
-        <Burger opened={opened} onClick={toggle} hiddenFrom={'md'} />
-        <Logo width={200} style={{ marginLeft: isMobile ? 0 : 10 }} />
-        <Group justify={'end'} gap={'md'} h={'100%'} w={'100%'}>
+        <MobileMenuButton />
+        <Group justify={'end'} gap={'md'} h={'100%'} w={'100%'} pt={0}>
           <ConnectButton />
         </Group>
       </Group>

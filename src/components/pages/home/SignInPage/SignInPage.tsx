@@ -20,7 +20,7 @@ export const SignInPage = (): JSX.Element => {
         >
           <Stack gap="xl" align="center" justify="center">
             <Box className={styles.logo}>
-              <Logo width="100%" />
+              <Logo />
             </Box>
             <Stack gap="md" align="center">
               <Title order={1} ta="center">
