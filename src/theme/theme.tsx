@@ -68,7 +68,6 @@ const colors = {
 const darkColors = {
   backgroundColor: '#000000',
   navbarCardBackground: '#5c3c22',
-  navBarLinksColor: '#ffffff',
 };
 
 const lightColors = {
@@ -164,7 +163,6 @@ export const resolver: CSSVariablesResolver = (theme) => ({
   dark: {
     '--mantine-color-other-background-color': darkColors.backgroundColor,
     '--mantine-color--navbar-card-background': darkColors.navbarCardBackground,
-    '--nl-color': darkColors.navBarLinksColor,
   },
   light: {
     '--mantine-color-other-background-color': lightColors.backgroundColor,
