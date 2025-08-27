@@ -9,7 +9,7 @@ export function SelectedChainButtons() {
   return (
     <SegmentedControl
       radius={'md'}
-      withItemsBorders={true}
+      bg={'transparent'}
       size="lg"
       fz={1}
       value={selectedChain}
@@ -18,6 +18,14 @@ export function SelectedChainButtons() {
         { label: ChainKey.MAINNET.toUpperCase(), value: ChainKey.MAINNET },
         { label: ChainKey.TESTNET.toUpperCase(), value: ChainKey.TESTNET },
       ]}
+      styles={{
+        indicator: {
+          background: 'var(--mantine-color-body)',
+        },
+        innerLabel: {
+          fontSize: 14,
+        },
+      }}
     />
   );
 }

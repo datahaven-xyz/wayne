@@ -26,6 +26,17 @@ export const SelectTheme = (): JSX.Element => {
         value={colorScheme}
         onChange={handleThemeChange}
         w="fit-content"
+        styles={{
+          root: {
+            background: 'transparent',
+          },
+          label: {
+            padding: 20,
+          },
+          indicator: {
+            background: 'var(--mantine-color-dhGreen-filled)',
+          },
+        }}
         data={[
           {
             value: THEME_KEYS.AUTO,
