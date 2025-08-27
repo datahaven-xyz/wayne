@@ -8,6 +8,7 @@ import {
   NavLink,
   Notification,
   rem,
+  SegmentedControl,
 } from '@mantine/core';
 import classes from '../styles/theme.module.css';
 
@@ -81,6 +82,7 @@ export const theme = createTheme({
     dhBlue: colors.dhBlue,
     dhGreen: colors.dhGreen,
   },
+
   other: {
     headerHeight: rem(80),
     navWidth: rem(300),
@@ -140,6 +142,21 @@ export const theme = createTheme({
     Container: Container.extend({
       defaultProps: {
         size: 'lg',
+      },
+    }),
+    SegmentedControl: SegmentedControl.extend({
+      defaultProps: {
+        size: 'md',
+      },
+      styles: {
+        root: {
+          padding: 0,
+          border: '1px solid var(--mantine-color-gray-6)!important',
+          borderRadius: 4,
+        },
+        indicator: {
+          borderRadius: 0,
+        },
       },
     }),
   },
