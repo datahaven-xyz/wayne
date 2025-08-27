@@ -13,32 +13,8 @@ exports[`security headers test > General headers should match snapshot 1`] = `
     "value": "1; mode=block",
   },
   {
-    "key": "X-Frame-Options",
-    "value": "SAMEORIGIN",
-  },
-  {
-    "key": "X-Content-Type-Options",
-    "value": "nosniff",
-  },
-  {
-    "key": "Referrer-Policy",
-    "value": "strict-origin-when-cross-origin",
-  },
-  {
-    "key": "Cross-Origin-Resource-Policy",
-    "value": "same-origin",
-  },
-  {
     "key": "Permissions-Policy",
     "value": "microphone=(), geolocation=(), fullscreen=(), camera=()",
-  },
-  {
-    "key": "Cross-Origin-Opener-Policy",
-    "value": "same-origin-allow-popups",
-  },
-  {
-    "key": "Cross-Origin-Embedder-Policy",
-    "value": "credentialless",
   },
   {
     "key": "Cache-Control",
@@ -51,6 +27,22 @@ exports[`security headers test > General headers should match snapshot 1`] = `
   {
     "key": "Expires",
     "value": "0",
+  },
+  {
+    "key": "X-Frame-Options",
+    "value": "SAMEORIGIN",
+  },
+  {
+    "key": "X-Content-Type-Options",
+    "value": "nosniff",
+  },
+  {
+    "key": "Referrer-Policy",
+    "value": "strict-origin-when-cross-origin",
+  },
+  {
+    "key": "Cross-Origin-Opener-Policy",
+    "value": "same-origin-allow-popups",
   },
 ]
 `;

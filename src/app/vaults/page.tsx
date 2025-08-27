@@ -2,8 +2,10 @@ import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { MainTitle } from '@/components/MainTitle';
+import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
 import { VaultsPageContent } from '@/components/pages/vaults/VaultsPageContent';
+import { checkAuthentication } from '@/utils/auth';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Vaults';
@@ -18,12 +20,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function VaultsPage() {
+  const isAuthenticated = await checkAuthentication();
+
   return (
-    <Container>
-      <MainTitle title="Vaults" tooltip="Vaults" />
-      <Suspense fallback={<PageLoader />}>
-        <VaultsPageContent />
-      </Suspense>
-    </Container>
+    <PageAuthWrapper isAuthSSR={isAuthenticated}>
+      <Container>
+        <MainTitle title="Vaults" tooltip="Vaults" />
+        <Suspense fallback={<PageLoader />}>
+          <VaultsPageContent />
+        </Suspense>
+      </Container>
+    </PageAuthWrapper>
   );
 }

@@ -11,6 +11,7 @@ import {
   wagmiAdapter,
 } from '@/config/reownWagmiConfig';
 import { env } from '@/env';
+import { useIsDark } from '@/hooks/theme/useIsDark';
 
 const queryClient = new QueryClient();
 
@@ -22,7 +23,6 @@ const metadata = {
 };
 
 // Create the modal
-// biome-ignore lint/correctness/noUnusedVariables: from Reown docs: <https://docs.reown.com/appkit/next/core/installation>
 const modal = createAppKit({
   adapters: [wagmiAdapter],
   projectId,
@@ -30,6 +30,9 @@ const modal = createAppKit({
   metadata,
   themeMode: 'light',
   siweConfig: siweConfig,
+  themeVariables: {
+    '--w3m-z-index': 100000,
+  },
 });
 
 export function ReownWagmiProvider({
@@ -43,6 +46,9 @@ export function ReownWagmiProvider({
     wagmiAdapter.wagmiConfig as Config,
     cookies,
   );
+
+  const isDark = useIsDark();
+  modal.setThemeMode(isDark ? 'dark' : 'light');
 
   return (
     <WagmiProvider

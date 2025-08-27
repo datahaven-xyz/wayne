@@ -1,6 +1,9 @@
 'use client';
 
-import { MantineProvider as MProvider } from '@mantine/core';
+import {
+  localStorageColorSchemeManager,
+  MantineProvider as MProvider,
+} from '@mantine/core';
 import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { NavigationProgress } from '@mantine/nprogress';
@@ -13,7 +16,7 @@ import {
   shareVaultModalId,
   VaultShareModal,
 } from '@/components/modals/VaultShareModal';
-import { resolver, theme } from '@/theme';
+import { resolver, theme } from '@/theme/theme';
 
 interface Props {
   children: ReactNode;
@@ -29,7 +32,8 @@ export function MantineProvider({ children }: Props) {
     <MProvider
       theme={theme}
       cssVariablesResolver={resolver}
-      defaultColorScheme={'light'}
+      defaultColorScheme="auto"
+      colorSchemeManager={localStorageColorSchemeManager()}
     >
       <NavigationProgress stepInterval={1000} />
       <Notifications position={'top-right'} autoClose={10000} />

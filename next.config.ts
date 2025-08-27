@@ -1,12 +1,5 @@
 import type { NextConfig } from 'next';
-import { mainHeaders } from '@/config/securityHeaders';
-/**
- * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially useful
- * for Docker builds.
- */
-import { env } from './src/env.js';
-
-console.log('* env.SOURCE_MAPS_ENABLED =', env.SOURCE_MAPS_ENABLED);
+import { headers } from '@/config/securityHeaders';
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -16,17 +9,16 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/:path*',
-        headers: mainHeaders,
+        headers: headers,
       },
     ];
   },
   turbopack: {},
-  // commented out for now, because using TURBO
-  // webpack: (config) => {
-  //   // Reown AppKit related dependencies
-  //   config.externals.push('pino-pretty', 'lokijs', 'encoding');
-  //   return config;
-  // },
+  // for REOWN AppKit
+  webpack: (config) => {
+    config.externals.push('pino-pretty', 'lokijs', 'encoding');
+    return config;
+  },
 };
 
 export default nextConfig;
