@@ -35,3 +35,11 @@ export function formatDate(
 
   return new Intl.DateTimeFormat(locale, options).format(normalizedDate);
 }
+
+export function dayDiffFromToday(target: Date) {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const t = new Date(target);
+  t.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.ceil((t.getTime() - start.getTime()) / 86_400_000));
+}
