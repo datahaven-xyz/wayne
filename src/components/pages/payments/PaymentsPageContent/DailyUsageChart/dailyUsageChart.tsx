@@ -19,20 +19,6 @@ type DailyUsageSectionProps = {
   panelBg?: string;
 };
 
-const fmtLabel = (d: string | Date) => {
-  const date = d instanceof Date ? d : new Date(d);
-  return new Intl.DateTimeFormat(undefined, {
-    month: 'short',
-    day: '2-digit',
-  }).format(date);
-};
-
-const normalize = (points: UsagePoint[]) =>
-  points.map((p) => ({
-    label: fmtLabel(p.date),
-    value: p.value,
-  }));
-
 export function DailyUsageSection({
   title = 'Daily Usage',
   tokenSymbol = '$HAVE',
@@ -91,3 +77,17 @@ export function DailyUsageSection({
     </Card>
   );
 }
+
+const formatLabel = (d: string | Date) => {
+  const date = d instanceof Date ? d : new Date(d);
+  return new Intl.DateTimeFormat(undefined, {
+    month: 'short',
+    day: '2-digit',
+  }).format(date);
+};
+
+const normalize = (points: UsagePoint[]) =>
+  points.map((p) => ({
+    label: formatLabel(p.date),
+    value: p.value,
+  }));
