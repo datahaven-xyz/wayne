@@ -1,5 +1,6 @@
 import { Box, Button, Card, Divider, Group, Text } from '@mantine/core';
 import { IconCircleFilled } from '@tabler/icons-react';
+import { formatToken, formatUSD } from '@/utils/currency';
 import { BigAmount } from './BigAmount';
 
 type BalanceLine = {
@@ -15,17 +16,6 @@ type BalanceCardProps = {
   iconColor?: string;
   dividerColor?: string;
 };
-
-const formatToken = (n: number) =>
-  new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(n);
-
-const formatUSD = (n?: number) =>
-  n == null
-    ? null
-    : new Intl.NumberFormat(undefined, {
-        style: 'currency',
-        currency: 'USD',
-      }).format(n);
 
 export const BalanceCard = ({
   tokenSymbol = '$HAVE',
