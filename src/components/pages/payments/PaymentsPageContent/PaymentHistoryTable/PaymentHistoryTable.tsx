@@ -129,8 +129,8 @@ export function PaymentHistoryTable({
         </Group>
       </Group>
 
-      <Group mb="xl" mt={'lg'} gap="sm">
-        <IconBell size={36} strokeWidth={1} />
+      <Group mb={64} mt={'lg'} gap="sm">
+        <IconBell size={32} strokeWidth={1} />
         <Text ml={12}>This is a test environment – transactions not real.</Text>
       </Group>
 
