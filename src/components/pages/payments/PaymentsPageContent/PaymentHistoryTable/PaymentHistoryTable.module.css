@@ -1,0 +1,7 @@
+.tab{
+	:where([data-active]) {
+		border-bottom-width: 5px;
+		font-weight: 500;
+		padding-bottom: 7px;
+	}
+}

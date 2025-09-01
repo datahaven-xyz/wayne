@@ -43,3 +43,12 @@ export function dayDiffFromToday(target: Date) {
   t.setHours(0, 0, 0, 0);
   return Math.max(0, Math.ceil((t.getTime() - start.getTime()) / 86_400_000));
 }
+
+export const toDate = (value: string | Date) =>
+  value instanceof Date ? value : new Date(value);
+
+export const addDays = (date: Date, days: number) => {
+  const copy = new Date(date);
+  copy.setDate(copy.getDate() + days);
+  return copy;
+};
