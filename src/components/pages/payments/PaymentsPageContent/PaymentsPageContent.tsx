@@ -5,6 +5,7 @@ import type { JSX } from 'react';
 import { BalanceCard } from './BalanceCard/BalanceCard';
 import { DailyUsageSection } from './DailyUsageChart/dailyUsageChart';
 import { DepletionEstimationCard } from './DepletionEstimationCard/DepletionEstimationCard';
+import { PaymentHistoryTable } from './PaymentHistoryTable/PaymentHistoryTable';
 
 export const PaymentsPageContent = (): JSX.Element => {
   return (
@@ -35,6 +36,9 @@ export const PaymentsPageContent = (): JSX.Element => {
             { date: '2025-03-29', value: 85 },
           ]}
         />
+      </Grid.Col>
+      <Grid.Col span={12}>
+        <PaymentHistoryTable />
       </Grid.Col>
     </Grid>
   );
