@@ -17,6 +17,10 @@ import {
   VaultShareModal,
 } from '@/components/modals/VaultShareModal';
 import { resolver, theme } from '@/theme/theme';
+import {
+  AddFundsModal,
+  addFundsModalId,
+} from '../modals/AddFundsModal/AddFundsModal';
 
 interface Props {
   children: ReactNode;
@@ -25,6 +29,7 @@ interface Props {
 const modals = {
   [shareVaultModalId]: VaultShareModal,
   [fileInfoModalId]: FileInfoModal,
+  [addFundsModalId]: AddFundsModal,
 };
 
 export function MantineProvider({ children }: Props) {

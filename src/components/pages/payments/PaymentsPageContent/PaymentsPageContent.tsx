@@ -2,12 +2,21 @@
 
 import { Grid } from '@mantine/core';
 import type { JSX } from 'react';
+import { openAddFundsModal } from '@/components/modals/AddFundsModal/AddFundsModal';
 import { BalanceCard } from './BalanceCard/BalanceCard';
 import { DailyUsageSection } from './DailyUsageChart/dailyUsageChart';
 import { DepletionEstimationCard } from './DepletionEstimationCard/DepletionEstimationCard';
 import { PaymentHistoryTable } from './PaymentHistoryTable/PaymentHistoryTable';
 
 export const PaymentsPageContent = (): JSX.Element => {
+  const onAddFundsClick = () =>
+    openAddFundsModal({
+      tokenSymbol: '$HAVE',
+      defaultAmount: '0',
+      usdPerToken: 1,
+      onTransfer: () => {},
+    });
+
   return (
     <Grid gutter="xl">
       <Grid.Col span={{ base: 12, md: 6 }}>
@@ -25,7 +34,7 @@ export const PaymentsPageContent = (): JSX.Element => {
       <Grid.Col span={12}>
         <DailyUsageSection
           tokenSymbol="$HAVE"
-          onAddClick={() => console.log('Add clicked')}
+          onAddClick={() => onAddFundsClick()}
           data={[
             { date: '2025-03-22', value: 115 },
             { date: '2025-03-23', value: 60 },
