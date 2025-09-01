@@ -2,6 +2,7 @@ import { Group, AppShell as MantineAppShell } from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton/';
 import { MobileMenuButton } from '@/components/MobileMenuButton/MobileMenuButton';
+import { SelectedChainButtons } from '../SelectChain/SelectChainButtons';
 
 export const Header = (): JSX.Element => {
   return (
@@ -15,7 +16,14 @@ export const Header = (): JSX.Element => {
         h={'100%'}
       >
         <MobileMenuButton />
-        <Group justify={'end'} gap={'md'} h={'100%'} w={'100%'} pt={0}>
+        <Group
+          justify={'space-between'}
+          gap={'md'}
+          h={'100%'}
+          w={'100%'}
+          pt={0}
+        >
+          <SelectedChainButtons />
           <ConnectButton />
         </Group>
       </Group>
