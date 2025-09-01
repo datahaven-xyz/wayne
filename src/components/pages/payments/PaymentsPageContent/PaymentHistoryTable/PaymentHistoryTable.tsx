@@ -23,6 +23,7 @@ import {
   type TransactionTab,
   useTransactionsFilter,
 } from './hooks/useTransactionsFilter';
+import classes from './PaymentHistoryTable.module.css';
 
 type PaymentHistoryTableProps = {
   title?: string;
@@ -128,16 +129,16 @@ export function PaymentHistoryTable({
         </Group>
       </Group>
 
-      <Group mb="lg" gap="sm">
-        <IconBell size={22} />
-        <Text>This is a test environment – transactions not real.</Text>
+      <Group mb="xl" mt={'lg'} gap="sm">
+        <IconBell size={36} strokeWidth={1} />
+        <Text ml={12}>This is a test environment – transactions not real.</Text>
       </Group>
 
       <Tabs
         value={activeTab}
         onChange={(v) => setActiveTab((v as TransactionTab) ?? 'All')}
       >
-        <Tabs.List mb="xs">
+        <Tabs.List className={classes.tab} mb="xs">
           <Tabs.Tab value="All">Summary</Tabs.Tab>
           <Tabs.Tab value="storage">Storage</Tabs.Tab>
           <Tabs.Tab value="bandwidth">Bandwidth</Tabs.Tab>
@@ -195,6 +196,7 @@ export function PaymentHistoryTable({
                               component="a"
                               href={row.link}
                               target="_blank"
+                              color="black"
                             >
                               <IconExternalLink size={16} />
                             </ActionIcon>
@@ -213,11 +215,11 @@ export function PaymentHistoryTable({
                       <Table.Td style={{ width: 64 }}>
                         <Group wrap="nowrap" gap="xs">
                           <ActionIcon variant="subtle">
-                            <IconReceipt size={18} />
+                            <IconReceipt color="black" size={18} />
                           </ActionIcon>
                           <Menu position="bottom-end" withinPortal>
                             <Menu.Target>
-                              <ActionIcon variant="subtle">
+                              <ActionIcon color="black" variant="subtle">
                                 <IconDotsVertical size={18} />
                               </ActionIcon>
                             </Menu.Target>
