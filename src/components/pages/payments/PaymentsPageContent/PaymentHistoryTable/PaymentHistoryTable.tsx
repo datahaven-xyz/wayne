@@ -110,7 +110,9 @@ export function PaymentHistoryTable({
             label="Start Date"
             placeholder="MM/DD/YYYY"
             value={dateFilter[0]}
-            onChange={(d) => d && setDateFilter([new Date(d), dateFilter[1]])}
+            onChange={(d) =>
+              setDateFilter([d ? new Date(d) : null, dateFilter[1]])
+            }
             radius="md"
             size="md"
             styles={{ input: { width: 200 } }}
@@ -120,7 +122,9 @@ export function PaymentHistoryTable({
             label="End Date"
             placeholder="MM/DD/YYYY"
             value={dateFilter[1]}
-            onChange={(d) => d && setDateFilter([dateFilter[0], new Date(d)])}
+            onChange={(d) =>
+              setDateFilter([dateFilter[0], d ? new Date(d) : null])
+            }
             radius="md"
             size="md"
             styles={{ input: { width: 200 } }}
