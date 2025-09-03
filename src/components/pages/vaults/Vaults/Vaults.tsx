@@ -25,6 +25,14 @@ const initialVaults: Vault[] = [
 export const Vaults = (): JSX.Element => {
   const [vaults, _setVaults] = useState<Vault[]>(initialVaults);
   const { data, isLoading } = useBucketList();
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ Vaults.tsx:28 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* data = ');
+  console.log(data);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
   console.log(data);
 
   const rows = vaults.map((element, index) => (
