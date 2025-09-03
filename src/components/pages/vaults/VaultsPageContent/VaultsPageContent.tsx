@@ -1,3 +1,4 @@
+'use client';
 import { Group } from '@mantine/core';
 import type { JSX } from 'react';
 import { CreateVaultButton } from '@/components/pages/vaults/CreateVaultButton';
