@@ -36,6 +36,8 @@
     "@reown/appkit": "1.8.2",
     "@reown/appkit-adapter-wagmi": "1.8.2",
     "@reown/appkit-siwe": "1.8.2",
+    "@storagehub-sdk/core": "0.0.2",
+    "@storagehub-sdk/msp-client": "0.0.2",
     "@t3-oss/env-nextjs": "0.13.8",
     "@tabler/icons-react": "3.34.1",
     "@tanstack/react-query": "5.85.9",
