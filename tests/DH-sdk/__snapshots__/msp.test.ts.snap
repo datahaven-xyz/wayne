@@ -59,3 +59,19 @@ exports[`DH SDK > MSP Client > method list 1`] = `
   "downloadByLocation",
 ]
 `;
+
+exports[`DH SDK > MSP Client > nonce 1`] = `
+{
+  "message": "example.com wants you to sign in with your Ethereum account:
+0x1234567890123456789012345678901234567890
+
+Sign in to access your account.
+
+URI: https://example.com
+Version: 1
+Chain ID: 1
+Nonce: aBcDeF12345
+Issued At: 2024-01-01T00:00:00Z",
+  "nonce": "aBcDeF12345",
+}
+`;

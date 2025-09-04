@@ -3,7 +3,7 @@ import { MspClient } from '@storagehub-sdk/msp-client';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 const baseUrl = 'http://127.0.0.1:8080';
-// const chainId = 1; // reserved for future auth tests
+const chainId = 1;
 
 describe('DH SDK', () => {
   let client: MspClient;
@@ -37,6 +37,29 @@ describe('DH SDK', () => {
       const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(client));
 
       expect(methods).toMatchSnapshot();
+    });
+
+    it('nonce', async () => {
+      const result = await client.getNonce(
+        '0x1234567890123456789012345678901234567890',
+        chainId,
+      );
+      expect(result).toMatchSnapshot();
+    });
+
+    it('listBuckets without auth', async () => {
+      (client as unknown as { token?: string }).token = undefined;
+
+      await expect(client.listBuckets()).rejects.toMatchObject({
+        name: 'HttpError',
+        status: 400,
+        message: expect.stringContaining('GET http://127.0.0.1:8080/buckets'),
+      });
+
+      await expect(client.listBuckets()).rejects.toHaveProperty(
+        'body',
+        'Header of type `authorization` was missing',
+      );
     });
 
     it('setToken and withAuth behavior', () => {
