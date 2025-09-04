@@ -1,20 +1,21 @@
-import { initWasm } from '@storagehub-sdk/core';
+import { initWasm, LocalWallet } from '@storagehub-sdk/core';
 import { MspClient } from '@storagehub-sdk/msp-client';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 const baseUrl = 'http://127.0.0.1:8080';
 const chainId = 1;
+const TEST_PK =
+  '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
 
 describe('DH SDK', () => {
+  let client: MspClient;
+
+  beforeAll(async () => {
+    await initWasm();
+
+    client = await MspClient.connect({ baseUrl });
+  });
   describe('MSP Client', async () => {
-    let client: MspClient;
-
-    beforeEach(async () => {
-      await initWasm();
-
-      client = await MspClient.connect({ baseUrl });
-    });
-
     it('client', async () => {
       expect(client).toBeDefined();
       expect(client).toMatchSnapshot();
@@ -111,6 +112,30 @@ describe('DH SDK', () => {
       const original = new Blob([new Uint8Array([7, 8])]);
       const b4 = await client.coerceToFormPart(original);
       expect(b4).toBe(original);
+    });
+
+    it('authenticate via nonce + verify and set token', async () => {
+      const wallet = LocalWallet.fromPrivateKey(TEST_PK);
+      const address = await wallet.getAddress();
+
+      const { message } = (await client.getNonce(address, chainId)) as {
+        message: string;
+      };
+      const signature = await wallet.signMessage(message);
+      const verified = (await client.verify(message, signature)) as {
+        token: string;
+        user?: unknown;
+      };
+
+      expect(typeof verified.token).toBe('string');
+      client.setToken(verified.token);
+
+      expect(verified).toMatchSnapshot();
+    });
+
+    it('listBuckets with valid auth', async () => {
+      const result = await client.listBuckets();
+      expect(result).toMatchSnapshot();
     });
   });
 });

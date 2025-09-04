@@ -1,5 +1,14 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`DH SDK > MSP Client > authenticate via nonce + verify and set token 1`] = `
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjk5OTk5OTk5OTksImlhdCI6MTcwNDA2NzIwMCwic3ViIjoiMHgxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwIn0.bW9ja19zaWduYXR1cmU",
+  "user": {
+    "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  },
+}
+`;
+
 exports[`DH SDK > MSP Client > client 1`] = `
 e {
   "config": {
@@ -40,6 +49,38 @@ exports[`DH SDK > MSP Client > health 1`] = `
   "lastChecked": StringMatching /\\^\\\\d\\{4\\}-\\\\d\\{2\\}-\\\\d\\{2\\}T\\\\d\\{2\\}:\\\\d\\{2\\}:\\\\d\\{2\\}\\\\\\.\\\\d\\+Z\\$/,
   "status": "healthy",
 }
+`;
+
+exports[`DH SDK > MSP Client > listBuckets with valid auth 1`] = `
+[
+  {
+    "bucketId": "d8793e4187f5642e96016a96fb33849a7e03eda91358b311bbd426ed38b26692",
+    "fileCount": 12,
+    "isPublic": false,
+    "name": "Documents",
+    "root": "3de0c6d1959ece558ec030f37292e383a9c95f497e8235b89701b914be9bd1fb",
+    "sizeBytes": 12345678,
+    "valuePropId": "f32282ba18056b02cf2feb4cea92aa4552131617cdb7da03acaa554e4e736c32",
+  },
+  {
+    "bucketId": "a1234e4187f5642e96016a96fb33849a7e03eda91358b311bbd426ed38b26693",
+    "fileCount": 156,
+    "isPublic": true,
+    "name": "Photos",
+    "root": "4ef1d7e2070fd659bd1d060b3096f38b5a1d65e608347ca90802c0a1b9bde2fc",
+    "sizeBytes": 987654321,
+    "valuePropId": "a12345ba18056b02cf2feb4cea92aa4552131617cdb7da03acaa554e4e736c45",
+  },
+  {
+    "bucketId": "b5678e4187f5642e96016a96fb33849a7e03eda91358b311bbd426ed38b26694",
+    "fileCount": 34,
+    "isPublic": false,
+    "name": "Projects",
+    "root": "5af2e8f3181ge770ce2e161c4107g49c6b2e76f719458db01913d1c1c9ce3gd",
+    "sizeBytes": 45678901,
+    "valuePropId": "f32282ba18056b02cf2feb4cea92aa4552131617cdb7da03acaa554e4e736c32",
+  },
+]
 `;
 
 exports[`DH SDK > MSP Client > method list 1`] = `
