@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Polkadot Service > MSP Client > client 1`] = `
+e {
+  "config": {
+    "baseUrl": "http://127.0.0.1:8080",
+  },
+  "http": I {
+    "baseUrl": "http://127.0.0.1:8080",
+    "defaultHeaders": {
+      "Accept": "application/json",
+    },
+    "fetchImpl": [Function],
+    "timeoutMs": 30000,
+  },
+  "token": undefined,
+}
+`;
