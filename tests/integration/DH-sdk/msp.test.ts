@@ -146,5 +146,10 @@ describe('DH SDK', () => {
       const result = await client.getFiles('test-bucket');
       expect(result).toMatchSnapshot('MSP_GET_FILES');
     });
+
+    it('getFiles in Thesis folder', async () => {
+      const result = await client.getFiles('test-bucket', { path: 'Thesis' });
+      expect(result).toMatchSnapshot('MSP_GET_FILES_THESES');
+    });
   });
 });
