@@ -151,5 +151,67 @@ describe('DH SDK', () => {
       const result = await client.getFiles('test-bucket', { path: 'Thesis' });
       expect(result).toMatchSnapshot('MSP_GET_FILES_THESES');
     });
+
+    it('downloadByKey', async () => {
+      // Using a file key from the getFiles test data
+      const fileKey =
+        'e901c8d212325fe2f18964fd2ea6e7375e2f90835b638ddb3c08692edd7840f7';
+      const result = await client.downloadByKey('test-bucket', fileKey);
+
+      expect(result).toHaveProperty('stream');
+      expect(result.stream).toBeInstanceOf(ReadableStream);
+      expect(result).toHaveProperty('status', 200);
+      expect(result).toHaveProperty('contentType', 'application/octet-stream');
+      expect(result).toHaveProperty('contentRange', null); // not sure
+      expect(result).toHaveProperty('contentLength', null); // not sure
+
+      // Read the entire stream
+      const reader = result.stream.getReader();
+      const chunks: Uint8Array[] = [];
+      let done = false;
+
+      while (!done) {
+        const { value, done: readerDone } = await reader.read();
+        done = readerDone;
+        if (value) {
+          chunks.push(value);
+        }
+      }
+
+      // Combine all chunks into a single buffer
+      const totalLength = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+      const fileBuffer = new Uint8Array(totalLength);
+      let offset = 0;
+      for (const chunk of chunks) {
+        fileBuffer.set(chunk, offset);
+        offset += chunk.length;
+      }
+
+      // Convert to string to see the content
+      const fileContent = new TextDecoder().decode(fileBuffer);
+      expect(fileContent).toBe('Mock file content for download');
+
+      // expect(result).toMatchSnapshot('MSP_DOWNLOAD_BY_KEY');
+    });
+
+    // it('downloadByLocation', async () => {
+    //   // Using a file location path from the getFiles test data
+    //   const bucketId = 'test-bucket';
+    //   const filePath = 'README.md';
+    //   const result = await client.downloadByLocation(bucketId, filePath);
+
+    //   console.log(
+    //     '\x1b[34m████████████████████▓▓▒▒░ msp.test.ts:180 ░▒▒▓▓████████████████████\x1b[0m',
+    //   );
+    //   console.log('* result = ');
+    //   console.log(result);
+    //   console.log(
+    //     '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    //   );
+
+    //   expect(result).toBeInstanceOf(Blob);
+    //   expect(result.size).toBeGreaterThan(0);
+    //   expect(result).toMatchSnapshot('MSP_DOWNLOAD_BY_LOCATION');
+    // });
   });
 });
