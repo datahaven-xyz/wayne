@@ -3,7 +3,7 @@ import { MspClient } from '@storagehub-sdk/msp-client';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 const baseUrl = 'http://127.0.0.1:8080';
-const chainId = 1;
+// const chainId = 1; // reserved for future auth tests
 
 describe('DH SDK', () => {
   let client: MspClient;
@@ -37,6 +37,43 @@ describe('DH SDK', () => {
       const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(client));
 
       expect(methods).toMatchSnapshot();
+    });
+
+    it('setToken and withAuth behavior', () => {
+      // no token yields passthrough
+      (client as unknown as { token?: string }).token = undefined;
+      expect(client.withAuth()).toBeUndefined();
+
+      client.setToken('test-token');
+      const headers = client.withAuth();
+      expect(headers).toEqual({ Authorization: 'Bearer test-token' });
+
+      const merged = client.withAuth({ 'X-Test': '1' });
+      expect(merged).toEqual({
+        'X-Test': '1',
+        Authorization: 'Bearer test-token',
+      });
+    });
+
+    it('coerceToFormPart returns a Blob for various inputs', async () => {
+      // string
+      const b1 = await client.coerceToFormPart('hello');
+      expect(b1).toBeInstanceOf(Blob);
+
+      // Uint8Array
+      const b2 = await client.coerceToFormPart(new Uint8Array([1, 2, 3]));
+      expect(b2).toBeInstanceOf(Blob);
+
+      // ArrayBuffer
+      const b3 = await client.coerceToFormPart(
+        new Uint8Array([4, 5, 6]).buffer,
+      );
+      expect(b3).toBeInstanceOf(Blob);
+
+      // Blob passthrough
+      const original = new Blob([new Uint8Array([7, 8])]);
+      const b4 = await client.coerceToFormPart(original);
+      expect(b4).toBe(original);
     });
   });
 });
