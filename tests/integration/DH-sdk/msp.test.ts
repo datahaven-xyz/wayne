@@ -1,3 +1,5 @@
+import { createReadStream } from 'node:fs';
+import { join } from 'node:path';
 import { initWasm, LocalWallet } from '@storagehub-sdk/core';
 import { MspClient } from '@storagehub-sdk/msp-client';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -234,6 +236,26 @@ describe('DH SDK', () => {
       // Convert to string to see the content
       const fileContent = new TextDecoder().decode(fileBuffer);
       expect(fileContent).toBe('Mock file content for download');
+    });
+
+    it('uploadFile', async () => {
+      const testFilePath = join(
+        process.cwd(),
+        'tests/integration/data/hello.txt',
+      );
+
+      // Upload
+      const bucketId = 'test-bucket';
+      const fileKey = '0xFileKey';
+      const receipt = await client.uploadFile(
+        bucketId,
+        fileKey,
+        createReadStream(testFilePath) as unknown as ReadableStream,
+      );
+
+      // Verify the upload was successful
+      expect(receipt).toBeDefined();
+      expect(receipt).toMatchSnapshot('MSP_UPLOAD_FILE');
     });
   });
 });

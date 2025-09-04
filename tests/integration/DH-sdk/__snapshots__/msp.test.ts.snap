@@ -192,3 +192,13 @@ Issued At: 2024-01-01T00:00:00Z",
   "nonce": "aBcDeF12345",
 }
 `;
+
+exports[`DH SDK > MSP Client > uploadFile > MSP_UPLOAD_FILE 1`] = `
+{
+  "bucketId": "test-bucket",
+  "fileKey": "0xFileKey",
+  "fingerprint": "5d7a3700e1f7d973c064539f1b18c988dace6b4f1a57650165e9b58305db090f",
+  "location": "/files/test-bucket/file",
+  "status": "upload_successful",
+}
+`;
