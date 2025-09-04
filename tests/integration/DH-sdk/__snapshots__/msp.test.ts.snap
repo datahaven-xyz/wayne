@@ -42,6 +42,40 @@ e {
 }
 `;
 
+exports[`DH SDK > MSP Client > getBucket > MSP_GET_BUCKET 1`] = `
+{
+  "bucketId": "test-bucket",
+  "fileCount": 12,
+  "isPublic": false,
+  "name": "Documents",
+  "root": "3de0c6d1959ece558ec030f37292e383a9c95f497e8235b89701b914be9bd1fb",
+  "sizeBytes": 12345678,
+  "valuePropId": "f32282ba18056b02cf2feb4cea92aa4552131617cdb7da03acaa554e4e736c32",
+}
+`;
+
+exports[`DH SDK > MSP Client > getFiles > MSP_GET_FILES 1`] = `
+{
+  "bucketId": "test-bucket",
+  "files": [
+    {
+      "name": "Thesis",
+      "type": "folder",
+    },
+    {
+      "name": "Reports",
+      "type": "folder",
+    },
+    {
+      "fileKey": "e901c8d212325fe2f18964fd2ea6e7375e2f90835b638ddb3c08692edd7840f7",
+      "name": "README.md",
+      "sizeBytes": 2048,
+      "type": "file",
+    },
+  ],
+}
+`;
+
 exports[`DH SDK > MSP Client > health 1`] = `
 {
   "components": {

@@ -138,5 +138,13 @@ describe('DH SDK', () => {
       const result = await client.listBuckets();
       expect(result).toMatchSnapshot('MSP_LIST_BUCKETS');
     });
+    it('getBucket', async () => {
+      const result = await client.getBucket('test-bucket');
+      expect(result).toMatchSnapshot('MSP_GET_BUCKET');
+    });
+    it('getFiles', async () => {
+      const result = await client.getFiles('test-bucket');
+      expect(result).toMatchSnapshot('MSP_GET_FILES');
+    });
   });
 });
