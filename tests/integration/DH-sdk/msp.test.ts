@@ -33,7 +33,7 @@ describe('DH SDK', () => {
     it('method list', async () => {
       const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(client));
 
-      expect(methods).toMatchSnapshot();
+      expect(methods).toMatchSnapshot('MSP_CLIENT_METHODS');
     });
 
     it('nonce', async () => {
@@ -41,7 +41,7 @@ describe('DH SDK', () => {
         '0x1234567890123456789012345678901234567890',
         chainId,
       );
-      expect(result).toMatchSnapshot();
+      expect(result).toMatchSnapshot('MSP_NONCE');
     });
 
     it('listBuckets without auth', async () => {
@@ -118,11 +118,11 @@ describe('DH SDK', () => {
       const wallet = LocalWallet.fromPrivateKey(TEST_PK);
       const address = await wallet.getAddress();
 
-      const { message } = (await client.getNonce(address, chainId)) as {
+      const nonce = (await client.getNonce(address, chainId)) as {
         message: string;
       };
-      const signature = await wallet.signMessage(message);
-      const verified = (await client.verify(message, signature)) as {
+      const signature = await wallet.signMessage(nonce.message);
+      const verified = (await client.verify(nonce.message, signature)) as {
         token: string;
         user?: unknown;
       };
@@ -130,12 +130,13 @@ describe('DH SDK', () => {
       expect(typeof verified.token).toBe('string');
       client.setToken(verified.token);
 
-      expect(verified).toMatchSnapshot();
+      expect(verified).toMatchSnapshot('MSP_SIGNATURE_VERIFY');
+      expect(nonce).toMatchSnapshot('MSP_NONCE');
     });
 
     it('listBuckets with valid auth', async () => {
       const result = await client.listBuckets();
-      expect(result).toMatchSnapshot();
+      expect(result).toMatchSnapshot('MSP_LIST_BUCKETS');
     });
   });
 });

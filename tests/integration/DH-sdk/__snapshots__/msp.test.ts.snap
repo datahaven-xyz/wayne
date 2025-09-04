@@ -1,6 +1,22 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`DH SDK > MSP Client > authenticate via nonce + verify and set token 1`] = `
+exports[`DH SDK > MSP Client > authenticate via nonce + verify and set token > MSP_NONCE 1`] = `
+{
+  "message": "example.com wants you to sign in with your Ethereum account:
+0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+
+Sign in to access your account.
+
+URI: https://example.com
+Version: 1
+Chain ID: 1
+Nonce: aBcDeF12345
+Issued At: 2024-01-01T00:00:00Z",
+  "nonce": "aBcDeF12345",
+}
+`;
+
+exports[`DH SDK > MSP Client > authenticate via nonce + verify and set token > MSP_SIGNATURE_VERIFY 1`] = `
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjk5OTk5OTk5OTksImlhdCI6MTcwNDA2NzIwMCwic3ViIjoiMHgxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwIn0.bW9ja19zaWduYXR1cmU",
   "user": {
@@ -51,7 +67,7 @@ exports[`DH SDK > MSP Client > health 1`] = `
 }
 `;
 
-exports[`DH SDK > MSP Client > listBuckets with valid auth 1`] = `
+exports[`DH SDK > MSP Client > listBuckets with valid auth > MSP_LIST_BUCKETS 1`] = `
 [
   {
     "bucketId": "d8793e4187f5642e96016a96fb33849a7e03eda91358b311bbd426ed38b26692",
@@ -83,7 +99,7 @@ exports[`DH SDK > MSP Client > listBuckets with valid auth 1`] = `
 ]
 `;
 
-exports[`DH SDK > MSP Client > method list 1`] = `
+exports[`DH SDK > MSP Client > method list > MSP_CLIENT_METHODS 1`] = `
 [
   "constructor",
   "getHealth",
@@ -101,7 +117,7 @@ exports[`DH SDK > MSP Client > method list 1`] = `
 ]
 `;
 
-exports[`DH SDK > MSP Client > nonce 1`] = `
+exports[`DH SDK > MSP Client > nonce > MSP_NONCE 1`] = `
 {
   "message": "example.com wants you to sign in with your Ethereum account:
 0x1234567890123456789012345678901234567890
