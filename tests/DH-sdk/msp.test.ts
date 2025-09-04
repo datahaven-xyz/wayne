@@ -62,6 +62,20 @@ describe('DH SDK', () => {
       );
     });
 
+    it('listBuckets with fake token', async () => {
+      client.setToken('fake-token');
+
+      await expect(client.listBuckets()).rejects.toMatchObject({
+        name: 'HttpError',
+        status: 401,
+        message: expect.stringContaining('GET http://127.0.0.1:8080/buckets'),
+      });
+
+      await expect(client.listBuckets()).rejects.toHaveProperty('body', {
+        error: 'JWT decode error: InvalidToken',
+      });
+    });
+
     it('setToken and withAuth behavior', () => {
       // no token yields passthrough
       (client as unknown as { token?: string }).token = undefined;
