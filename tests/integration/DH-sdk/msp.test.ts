@@ -153,7 +153,7 @@ describe('DH SDK', () => {
     });
 
     it('downloadByKey', async () => {
-      // Using a file key from the getFiles test data
+      // Using a file key from the getFiles test data (README.md)
       const fileKey =
         'e901c8d212325fe2f18964fd2ea6e7375e2f90835b638ddb3c08692edd7840f7';
       const result = await client.downloadByKey('test-bucket', fileKey);
@@ -191,7 +191,9 @@ describe('DH SDK', () => {
       const fileContent = new TextDecoder().decode(fileBuffer);
       expect(fileContent).toBe('Mock file content for download');
 
-      // expect(result).toMatchSnapshot('MSP_DOWNLOAD_BY_KEY');
+      // Save the downloaded README.md file
+      // const outputPath = join(process.cwd(), 'downloaded-README.md');
+      // writeFileSync(outputPath, fileBuffer);
     });
 
     // it('downloadByLocation', async () => {
