@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 const baseUrl = 'http://127.0.0.1:8080';
 const chainId = 1;
 
-describe('Polkadot Service', () => {
+describe('DH SDK', () => {
   let client: MspClient;
 
   beforeAll(async () => {
@@ -26,17 +26,17 @@ describe('Polkadot Service', () => {
 
     it('health', async () => {
       const result = await client.getHealth();
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ msp.test.ts:29 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* result = ');
-      console.log(result);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
       expect(result).toMatchSnapshot({
-        lastChecked: expect.any(Date),
+        lastChecked: expect.stringMatching(
+          /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z$/,
+        ),
       });
+    });
+
+    it('method list', async () => {
+      const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(client));
+
+      expect(methods).toMatchSnapshot();
     });
   });
 });

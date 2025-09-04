@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Polkadot Service > MSP Client > client 1`] = `
+exports[`DH SDK > MSP Client > client 1`] = `
 e {
   "config": {
     "baseUrl": "http://127.0.0.1:8080",
@@ -15,4 +15,47 @@ e {
   },
   "token": undefined,
 }
+`;
+
+exports[`DH SDK > MSP Client > health 1`] = `
+{
+  "components": {
+    "database": {
+      "details": "PostgreSQL connection active",
+      "status": "healthy",
+    },
+    "diskSpace": {
+      "details": "80% capacity available",
+      "status": "healthy",
+    },
+    "mspClient": {
+      "details": "Connected to StorageHub MSP client",
+      "status": "healthy",
+    },
+    "storageHubNetwork": {
+      "details": "Node synced with network",
+      "status": "healthy",
+    },
+  },
+  "lastChecked": StringMatching /\\^\\\\d\\{4\\}-\\\\d\\{2\\}-\\\\d\\{2\\}T\\\\d\\{2\\}:\\\\d\\{2\\}:\\\\d\\{2\\}\\\\\\.\\\\d\\+Z\\$/,
+  "status": "healthy",
+}
+`;
+
+exports[`DH SDK > MSP Client > method list 1`] = `
+[
+  "constructor",
+  "getHealth",
+  "getNonce",
+  "verify",
+  "setToken",
+  "withAuth",
+  "listBuckets",
+  "getBucket",
+  "getFiles",
+  "uploadFile",
+  "coerceToFormPart",
+  "downloadByKey",
+  "downloadByLocation",
+]
 `;
