@@ -17,6 +17,7 @@ describe('DH SDK Core', () => {
       const webStream = Readable.toWeb(nodeStream);
 
       const fm = new FileManager({ size, stream: () => webStream });
+      // Stream the file's contents, feed every 1 kB chunk into a new FileTrie, and return the resulting Merkle root.
       const fingerprint = await fm.getFingerprint();
 
       expect(fingerprint).toBeDefined();
