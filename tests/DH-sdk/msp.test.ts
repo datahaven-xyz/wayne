@@ -92,6 +92,10 @@ describe('DH SDK', () => {
       });
     });
 
+    // coerceToFormPart converts supported inputs into a Blob suitable for FormData uploads.
+    // - string → Blob([string])
+    // - Uint8Array / ArrayBuffer → Blob([bytes])
+    // - Blob → returned as-is
     it('coerceToFormPart returns a Blob for various inputs', async () => {
       // string
       const b1 = await client.coerceToFormPart('hello');
