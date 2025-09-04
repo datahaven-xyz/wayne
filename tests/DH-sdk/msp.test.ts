@@ -1,24 +1,20 @@
 import { initWasm } from '@storagehub-sdk/core';
 import { MspClient } from '@storagehub-sdk/msp-client';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 const baseUrl = 'http://127.0.0.1:8080';
 const chainId = 1;
 
 describe('DH SDK', () => {
-  let client: MspClient;
-
-  beforeAll(async () => {
-    await initWasm();
-
-    client = await MspClient.connect({ baseUrl });
-  });
-
-  // afterAll(async () => {
-  //   await polkadotService.disconnect();
-  // });
-
   describe('MSP Client', async () => {
+    let client: MspClient;
+
+    beforeEach(async () => {
+      await initWasm();
+
+      client = await MspClient.connect({ baseUrl });
+    });
+
     it('client', async () => {
       expect(client).toBeDefined();
       expect(client).toMatchSnapshot();
