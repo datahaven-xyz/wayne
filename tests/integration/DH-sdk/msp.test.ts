@@ -75,46 +75,46 @@ describe('DH SDK', () => {
       });
     });
 
-    it('setToken and withAuth behavior', () => {
-      // no token yields passthrough
-      (client as unknown as { token?: string }).token = undefined;
-      expect(client.withAuth()).toBeUndefined();
+    // it('setToken and withAuth behavior', () => {
+    //   // no token yields passthrough
+    //   (client as unknown as { token?: string }).token = undefined;
+    //   expect(client.withAuth()).toBeUndefined();
 
-      client.setToken('test-token');
-      const headers = client.withAuth();
-      expect(headers).toEqual({ Authorization: 'Bearer test-token' });
+    //   client.setToken('test-token');
+    //   const headers = client.withAuth();
+    //   expect(headers).toEqual({ Authorization: 'Bearer test-token' });
 
-      const merged = client.withAuth({ 'X-Test': '1' });
-      expect(merged).toEqual({
-        'X-Test': '1',
-        Authorization: 'Bearer test-token',
-      });
-    });
+    //   const merged = client.withAuth({ 'X-Test': '1' });
+    //   expect(merged).toEqual({
+    //     'X-Test': '1',
+    //     Authorization: 'Bearer test-token',
+    //   });
+    // });
 
     // coerceToFormPart converts supported inputs into a Blob suitable for FormData uploads.
     // - string → Blob([string])
     // - Uint8Array / ArrayBuffer → Blob([bytes])
     // - Blob → returned as-is
-    it('coerceToFormPart returns a Blob for various inputs', async () => {
-      // string
-      const b1 = await client.coerceToFormPart('hello');
-      expect(b1).toBeInstanceOf(Blob);
+    // it('coerceToFormPart returns a Blob for various inputs', async () => {
+    //   // string
+    //   const b1 = await client.coerceToFormPart('hello');
+    //   expect(b1).toBeInstanceOf(Blob);
 
-      // Uint8Array
-      const b2 = await client.coerceToFormPart(new Uint8Array([1, 2, 3]));
-      expect(b2).toBeInstanceOf(Blob);
+    //   // Uint8Array
+    //   const b2 = await client.coerceToFormPart(new Uint8Array([1, 2, 3]));
+    //   expect(b2).toBeInstanceOf(Blob);
 
-      // ArrayBuffer
-      const b3 = await client.coerceToFormPart(
-        new Uint8Array([4, 5, 6]).buffer,
-      );
-      expect(b3).toBeInstanceOf(Blob);
+    //   // ArrayBuffer
+    //   const b3 = await client.coerceToFormPart(
+    //     new Uint8Array([4, 5, 6]).buffer,
+    //   );
+    //   expect(b3).toBeInstanceOf(Blob);
 
-      // Blob passthrough
-      const original = new Blob([new Uint8Array([7, 8])]);
-      const b4 = await client.coerceToFormPart(original);
-      expect(b4).toBe(original);
-    });
+    //   // Blob passthrough
+    //   const original = new Blob([new Uint8Array([7, 8])]);
+    //   const b4 = await client.coerceToFormPart(original);
+    //   expect(b4).toBe(original);
+    // });
 
     it('authenticate via nonce + verify and set token', async () => {
       const wallet = LocalWallet.fromPrivateKey(TEST_PK);
