@@ -1,7 +1,7 @@
 import { createSIWEConfig } from '@reown/appkit-siwe';
 import { getSession, signIn, signOut } from 'next-auth/react';
 import { reownNetworkIDs } from '@/config/reownWagmiConfig';
-import { fetchNonce } from '@/shared/services/MspAuth/MspAuth';
+import { getNonce } from '@/services/dhSdkService';
 
 export const siweConfig = createSIWEConfig({
   getMessageParams: async () => ({
@@ -26,7 +26,7 @@ export const siweConfig = createSIWEConfig({
     try {
       // ! have to understand how to ge the chain ID from the user
       const chainId = reownNetworkIDs[0] || 1289;
-      const mspNonceResponse = await fetchNonce(address, chainId);
+      const mspNonceResponse = await getNonce(address, chainId);
 
       return JSON.stringify(mspNonceResponse);
     } catch (error) {
