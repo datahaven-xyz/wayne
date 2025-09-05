@@ -4,20 +4,14 @@ import { type Bucket, MspClient } from '@storagehub-sdk/msp-client';
 export const getBucketList = async () => {
   const client = await authenticate();
   const buckets = await client.listBuckets();
-  console.log('Buckets:', buckets);
-
-  console.log('TODO: StorageHubSDK.listBuckets()');
 
   return Promise.resolve(buckets ?? []); // empty by design
 };
 
-// ts-unused-exports:disable-next-line
 export const getFileList = async (bucketId: string) => {
   const client = await authenticate();
 
   const files = await client.getFiles(bucketId);
-
-  console.log('TODO: StorageHubSDK.listBuckets()');
 
   return Promise.resolve(files ?? []); // empty by design
 };

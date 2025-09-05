@@ -7,7 +7,6 @@ import commonClasses from '@/styles/common.module.css';
 
 export const Vaults = (): JSX.Element => {
   const { data, isLoading } = useBucketList();
-  console.log(data);
 
   const rows = data?.map((bucket, index) => (
     <VaultsRow
