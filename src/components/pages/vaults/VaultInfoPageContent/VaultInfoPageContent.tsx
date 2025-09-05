@@ -1,6 +1,7 @@
 'use client';
 
 import { Box, Group, Skeleton, Stack } from '@mantine/core';
+import type { FileWithPath } from '@mantine/dropzone';
 import { IconUpload, IconX } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
@@ -18,6 +19,7 @@ export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
   const { data: files, isLoading: isFilesLoading } = useFileList(id);
+  const [file, setFile] = useState<FileWithPath>();
 
   const isLoading = isBucketLoading || isFilesLoading;
 
@@ -55,6 +57,8 @@ export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
 
         {isUploadOpen && (
           <FileDropZone
+            selectedFile={file}
+            setFile={setFile}
             radius={'lg'}
             title="Upload Assets"
             description="Your bucket is ready. Add files to get started."
