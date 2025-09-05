@@ -23,7 +23,6 @@ export const VaultInfoPageContent = ({ id, path }: Props): JSX.Element => {
   const [file, setFile] = useState<FileWithPath>();
 
   const isLoading = isBucketLoading || isFilesLoading;
-  console.log(path);
 
   return isFilesLoading ? (
     <PageLoader />
