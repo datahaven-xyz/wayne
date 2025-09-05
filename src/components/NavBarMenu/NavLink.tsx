@@ -10,7 +10,9 @@ export interface INavLink {
   path?: string;
 }
 
-interface Props extends INavLink, Omit<NavLinkProps, 'label'> {}
+interface Props extends INavLink, Omit<NavLinkProps, 'label'> {
+  onClick?: () => void;
+}
 
 export function NavLink({
   path = '',
@@ -34,6 +36,22 @@ export function NavLink({
       active={isActive}
       leftSection={icon}
       onClick={onClick}
+      autoContrast
+      styles={{
+        root: {
+          textTransform: 'uppercase',
+          fontSize: 'var(--mantine-font-size-lg)',
+          fontWeight: 500,
+          marginBottom: 'var(--mantine-spacing-md)',
+          '&:last-child': {
+            marginBottom: 0,
+          },
+        },
+        label: {
+          fontSize: 'inherit',
+          fontWeight: 'inherit',
+        },
+      }}
       {...other}
     />
   );

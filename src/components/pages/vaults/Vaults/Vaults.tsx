@@ -3,6 +3,7 @@ import { Card, ScrollArea, Table } from '@mantine/core';
 import { type JSX, useState } from 'react';
 import { VaultsRow } from '@/components/pages/vaults/VaultsRow';
 import type { Vault } from '@/components/pages/vaults/vaults.types';
+import { useBucketList } from '@/hooks/useDhSdk';
 import commonClasses from '@/styles/common.module.css';
 
 // decided to hardcode here for now. No idea where we get them
@@ -23,6 +24,8 @@ const initialVaults: Vault[] = [
 
 export const Vaults = (): JSX.Element => {
   const [vaults, _setVaults] = useState<Vault[]>(initialVaults);
+  const { data, isLoading } = useBucketList();
+  console.log(data);
 
   const rows = vaults.map((element, index) => (
     <VaultsRow key={element.id} vault={element} index={index} />
@@ -43,6 +46,7 @@ export const Vaults = (): JSX.Element => {
           <Table.Tbody>{rows}</Table.Tbody>
         </Table>
       </ScrollArea>
+      {isLoading ? 'Loading Buckets...' : 'List of buckets ready'}
     </Card>
   );
 };

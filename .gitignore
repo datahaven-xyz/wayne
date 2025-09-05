@@ -55,3 +55,7 @@ cdk.out
 
 # Optional stylelint cache
 .stylelintcache
+
+
+# Ignore kluster.ai Verify Code rules
+.cursor/rules/kluster-code-verify.mdc

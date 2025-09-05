@@ -20,6 +20,7 @@ import { Suspense } from 'react';
 import { AppShell } from '@/components/AppShell';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
+import { checkAuthentication } from '@/utils/auth';
 
 export const metadata: Metadata = {
   title: 'DataHaven Storage Dapp',
@@ -30,7 +31,10 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [headersObj] = await Promise.all([headers()]);
+  const [headersObj, isAuthenticated] = await Promise.all([
+    headers(),
+    checkAuthentication(),
+  ]);
 
   const nonce = headersObj.get('x-nonce') ?? undefined;
   const cookies = headersObj.get('cookie');
@@ -41,12 +45,12 @@ export default async function RootLayout({
         <ColorSchemeScript
           nonce={nonce}
           suppressHydrationWarning
-          defaultColorScheme="light"
+          defaultColorScheme="auto"
         />
       </head>
       <body className={GeistSans.className}>
-        <MantineProvider>
-          <SessionProvider>
+        <SessionProvider>
+          <MantineProvider>
             <ReownWagmiProvider cookies={cookies}>
               <Suspense
                 fallback={
@@ -55,11 +59,13 @@ export default async function RootLayout({
                   </Center>
                 }
               >
-                <AppShell>{children}</AppShell>
+                <AppShell isAuthenticated={isAuthenticated}>
+                  {children}
+                </AppShell>
               </Suspense>
             </ReownWagmiProvider>
-          </SessionProvider>
-        </MantineProvider>
+          </MantineProvider>
+        </SessionProvider>
       </body>
     </html>
   );

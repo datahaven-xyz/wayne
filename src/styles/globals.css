@@ -1,6 +1,7 @@
 html,
 body {
   background-color: var(--mantine-color-other-background-color);
+  color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
   padding: 0;
   margin: 0;
   font-family:
