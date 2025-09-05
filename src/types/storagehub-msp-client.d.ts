@@ -6,6 +6,23 @@ declare module '@storagehub-sdk/msp-client' {
     fetchImpl?: typeof fetch;
   }
 
+  export interface Bucket {
+    bucketId: string;
+    fileCount: number;
+    isPublic: boolean;
+    name: string;
+    root: string;
+    sizeBytes: number;
+    valuePropId: string;
+  }
+
+  export interface File {
+    fileKey?: string;
+    name: string;
+    sizeBytes?: number;
+    type: string;
+  }
+
   export interface RangeOption {
     start: number;
     end?: number;
@@ -31,18 +48,18 @@ declare module '@storagehub-sdk/msp-client' {
     static connect(options: ConnectOptions): Promise<MspClient>;
 
     getHealth(options?: RequestOptions): Promise<unknown>;
-    getNonce(address: string, chainId: number, options?: RequestOptions): Promise<unknown>;
-    verify(message: string, signature: string, options?: RequestOptions): Promise<unknown>;
+    getNonce(address: string, chainId: number, options?: RequestOptions): Promise<{ message: string }>;
+    verify(message: string, signature: string, options?: RequestOptions): Promise<{ token: string; user: unknown }>;
 
     setToken(token: string): void;
     withAuth(headers?: Record<string, string>): Record<string, string> | undefined;
 
-    listBuckets(options?: RequestOptions): Promise<unknown>;
-    getBucket(bucketId: string, options?: RequestOptions): Promise<unknown>;
+    listBuckets(options?: RequestOptions): Promise<Bucket[]>;
+    getBucket(bucketId: string, options?: RequestOptions): Promise<Bucket>;
     getFiles(
       bucketId: string,
       options?: RequestOptions & { path?: string },
-    ): Promise<unknown>;
+    ): Promise<{ files: File[], bucketId: string }>;
 
     uploadFile(
       bucketId: string,

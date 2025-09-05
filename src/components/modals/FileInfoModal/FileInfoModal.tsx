@@ -1,30 +1,14 @@
-import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
+import type { File } from '@storagehub-sdk/msp-client';
 import { FileInfoModalContent } from '@/components/modals/FileInfoModal/FileInfoModalContent';
 import type { VaultFile } from '@/components/pages/vaults/vaults.types';
-import { getIconForMimeType } from '@/utils/fileIcons';
 
 export const fileInfoModalId = 'fileInfoModal';
 
-const getTitle = (fileInfo: VaultFile) => {
-  const Icon = getIconForMimeType(fileInfo.mimeType);
-  return (
-    <>
-      <Group align="center" gap="sm" mb="xs">
-        <Icon size={24} />
-        <Text fw={700} fz="lg">
-          {fileInfo.name}
-        </Text>
-      </Group>
-      <Text>Asset Information</Text>
-    </>
-  );
-};
-
-export const openFileInfoModal = (fileInfo: VaultFile) => {
+export const openFileInfoModal = (fileInfo: File) => {
   modals.openContextModal({
     modal: fileInfoModalId,
-    title: getTitle(fileInfo),
+    title: fileInfo.name,
     size: 'lg',
     radius: 'lg',
     innerProps: {

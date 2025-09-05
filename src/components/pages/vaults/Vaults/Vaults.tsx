@@ -1,34 +1,25 @@
 'use client';
 import { Card, ScrollArea, Table } from '@mantine/core';
-import { type JSX, useState } from 'react';
+import type { JSX } from 'react';
 import { VaultsRow } from '@/components/pages/vaults/VaultsRow';
-import type { Vault } from '@/components/pages/vaults/vaults.types';
 import { useBucketList } from '@/hooks/useDhSdk';
 import commonClasses from '@/styles/common.module.css';
 
-// decided to hardcode here for now. No idea where we get them
-const initialVaults: Vault[] = [
-  {
-    id: 1,
-    name: 'Vault 1',
-    modifiedAt: 1699959825123, // random unix timestamp in ms
-    createdAt: 1696153950123, // random unix timestamp in ms
-  },
-  {
-    id: 2,
-    name: 'Vault 2',
-    modifiedAt: 1699959825123, // random unix timestamp in ms
-    createdAt: 1696153950123, // random unix timestamp in ms
-  },
-];
-
 export const Vaults = (): JSX.Element => {
-  const [vaults, _setVaults] = useState<Vault[]>(initialVaults);
   const { data, isLoading } = useBucketList();
   console.log(data);
 
-  const rows = vaults.map((element, index) => (
-    <VaultsRow key={element.id} vault={element} index={index} />
+  const rows = data?.map((bucket, index) => (
+    <VaultsRow
+      key={bucket.bucketId}
+      vault={{
+        id: bucket.bucketId,
+        name: bucket.name,
+        modifiedAt: new Date().getDate(),
+        createdAt: new Date().getDate(),
+      }}
+      index={index}
+    />
   ));
 
   return (

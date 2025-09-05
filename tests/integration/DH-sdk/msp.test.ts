@@ -136,6 +136,7 @@ describe('DH SDK', () => {
 
     it('listBuckets with valid auth', async () => {
       const result = await client.listBuckets();
+      console.log(result);
       expect(result).toMatchSnapshot('MSP_LIST_BUCKETS');
     });
   });
