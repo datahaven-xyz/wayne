@@ -13,15 +13,17 @@ import { useBucket, useFileList } from '@/hooks/useDhSdk';
 
 type Props = {
   id: string;
+  path?: string;
 };
 
-export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
+export const VaultInfoPageContent = ({ id, path }: Props): JSX.Element => {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
-  const { data: files, isLoading: isFilesLoading } = useFileList(id);
+  const { data: files, isLoading: isFilesLoading } = useFileList(id, path);
   const [file, setFile] = useState<FileWithPath>();
 
   const isLoading = isBucketLoading || isFilesLoading;
+  console.log(path);
 
   return isFilesLoading ? (
     <PageLoader />
@@ -33,7 +35,7 @@ export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
         </Box>
       ) : (
         <MainTitle
-          title={bucket?.name ?? 'Vault'}
+          title={path ? path : (bucket?.name ?? 'Vault')}
           tooltip={`Vault info page for the vault ${id}`}
         />
       )}

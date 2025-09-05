@@ -22,10 +22,10 @@ export function useBucket(id: string) {
 }
 
 // ts-unused-exports:disable-next-line
-export function useFileList(bucketId: string) {
+export function useFileList(bucketId: string, path?: string) {
   return useQuery({
     queryKey: dhSdkQueryKeys.files(bucketId),
-    queryFn: () => dhSdkService.getFileList(bucketId),
+    queryFn: () => dhSdkService.getFileList(bucketId, path),
     enabled: !!bucketId,
   });
 }

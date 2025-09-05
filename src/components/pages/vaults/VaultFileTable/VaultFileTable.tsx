@@ -16,8 +16,6 @@ export const VaultFileTable = ({ files }: { files: File[] }): JSX.Element => {
     );
   });
 
-  console.log(files);
-
   return (
     <Card mt={'md'}>
       <ScrollArea>

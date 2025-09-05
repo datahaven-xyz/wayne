@@ -8,10 +8,10 @@ export const getBucketList = async () => {
   return Promise.resolve(buckets ?? []); // empty by design
 };
 
-export const getFileList = async (bucketId: string) => {
+export const getFileList = async (bucketId: string, path?: string) => {
   const client = await authenticate();
 
-  const files = await client.getFiles(bucketId);
+  const files = await client.getFiles(bucketId, { path });
 
   return Promise.resolve(files ?? []); // empty by design
 };
