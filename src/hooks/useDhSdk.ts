@@ -14,6 +14,13 @@ export function useBucketList() {
   });
 }
 
+export function useBucket(id: string) {
+  return useQuery({
+    queryKey: dhSdkQueryKeys.buckets(),
+    queryFn: () => dhSdkService.getBucket(id),
+  });
+}
+
 // ts-unused-exports:disable-next-line
 export function useFileList(bucketId: string) {
   return useQuery({

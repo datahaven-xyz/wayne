@@ -1,5 +1,5 @@
 export type Vault = {
-  id: number;
+  id: string;
   name: string;
   modifiedAt: number;
   createdAt: number;

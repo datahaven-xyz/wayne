@@ -1,12 +1,15 @@
 'use client';
 
-import { Group, Stack } from '@mantine/core';
+import { Box, Group, Skeleton, Stack } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import { IconUpload, IconX } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { FileDropZone } from '@/components/FileDropZone';
+import { MainTitle } from '@/components/MainTitle';
+import { PageLoader } from '@/components/PageLoader';
 import { VaultFileTable } from '@/components/pages/vaults/VaultFileTable';
+import { useBucket, useFileList } from '@/hooks/useDhSdk';
 
 type Props = {
   id: string;
@@ -14,38 +17,56 @@ type Props = {
 
 export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
+  const { data: files, isLoading: isFilesLoading } = useFileList(id);
   const [file, setFile] = useState<FileWithPath>();
 
-  console.log(id);
+  const isLoading = isBucketLoading || isFilesLoading;
 
-  return (
-    <Stack>
-      <Group justify="flex-end">
-        <ActionButton
-          leftSection={
-            isUploadOpen ? (
-              <IconX size={20} stroke={1.5} />
-            ) : (
-              <IconUpload size={20} stroke={1.5} />
-            )
-          }
-          onClick={() => setIsUploadOpen(!isUploadOpen)}
-        >
-          {isUploadOpen ? 'Close' : 'Upload'}
-        </ActionButton>
-      </Group>
-
-      {isUploadOpen && (
-        <FileDropZone
-          selectedFile={file}
-          setFile={setFile}
-          radius={'lg'}
-          title="Upload Assets"
-          description="Your bucked is ready. Add files to get started."
+  return isFilesLoading ? (
+    <PageLoader />
+  ) : (
+    <>
+      {isBucketLoading ? (
+        <Box mb={'lg'}>
+          <Skeleton height={44} width={320} radius="md" />
+        </Box>
+      ) : (
+        <MainTitle
+          title={bucket?.name ?? 'Vault'}
+          tooltip={`Vault info page for the vault ${id}`}
         />
       )}
-      {file && <ActionButton>Upload</ActionButton>}
-      <VaultFileTable />
-    </Stack>
+
+      <Stack gap="md">
+        <Group justify="flex-end">
+          <ActionButton
+            leftSection={
+              isUploadOpen ? (
+                <IconX size={20} stroke={1.5} />
+              ) : (
+                <IconUpload size={20} stroke={1.5} />
+              )
+            }
+            onClick={() => setIsUploadOpen((v) => !v)}
+            disabled={isLoading}
+          >
+            {isUploadOpen ? 'Close' : 'Upload'}
+          </ActionButton>
+        </Group>
+
+        {isUploadOpen && (
+          <FileDropZone
+            selectedFile={file}
+            setFile={setFile}
+            radius={'lg'}
+            title="Upload Assets"
+            description="Your bucket is ready. Add files to get started."
+          />
+        )}
+
+        {files?.files && <VaultFileTable files={files.files} />}
+      </Stack>
+    </>
   );
 };
