@@ -1,7 +1,6 @@
 import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { MainTitle } from '@/components/MainTitle';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
 import { VaultInfoPageContent } from '@/components/pages/vaults/VaultInfoPageContent';
@@ -28,15 +27,10 @@ export default async function VaultsInfoPage({
     params,
     checkAuthentication(),
   ]);
-  const title = `Vault: ${id}`;
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
-        <MainTitle
-          title={title}
-          tooltip={`Vault info page for the vault ${id}`}
-        />
         <Suspense fallback={<PageLoader />}>
           <VaultInfoPageContent id={id} />
         </Suspense>

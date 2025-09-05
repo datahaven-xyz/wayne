@@ -26,11 +26,11 @@ exports[`DH SDK > MSP Client > authenticate via nonce + verify and set token > M
 `;
 
 exports[`DH SDK > MSP Client > client 1`] = `
-e {
+m {
   "config": {
     "baseUrl": "http://127.0.0.1:8080",
   },
-  "http": I {
+  "http": R {
     "baseUrl": "http://127.0.0.1:8080",
     "defaultHeaders": {
       "Accept": "application/json",

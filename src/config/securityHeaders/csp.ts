@@ -18,6 +18,7 @@ const walletConnectReown = [
 ];
 
 const connectSrcUrls = [
+  'http://127.0.0.1:8080',
   'wss://*.moonbeam.network',
   'wss://*.moondev.network',
   'wss://*.ol-infra.network',
@@ -57,9 +58,9 @@ export function getContentSecurityPolicy(nonce: string) {
     'upgrade-insecure-requests',
     `frame-ancestors 'self' ${frameAncestorsUrls.join(' ')}`,
     `frame-src 'self' ${frameSrcUrls.join(' ')}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval' ${scriptSrcUrls.join(' ')}`,
     `connect-src 'self' ${connectSrcUrls.join(' ')}`,
     "default-src 'none'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${scriptSrcUrls.join(' ')}`,
     `style-src 'self' 'unsafe-inline' ${styleSrcUrls.join(' ')}`,
     `img-src 'self' blob: data: ${imgSrcUrls.join(' ')}`,
     "base-uri 'none'",
