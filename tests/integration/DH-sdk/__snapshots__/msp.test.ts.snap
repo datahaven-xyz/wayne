@@ -26,11 +26,11 @@ exports[`DH SDK > MSP Client > authenticate via nonce + verify and set token > M
 `;
 
 exports[`DH SDK > MSP Client > client 1`] = `
-e {
+m {
   "config": {
     "baseUrl": "http://127.0.0.1:8080",
   },
-  "http": I {
+  "http": R {
     "baseUrl": "http://127.0.0.1:8080",
     "defaultHeaders": {
       "Accept": "application/json",
@@ -39,6 +39,66 @@ e {
     "timeoutMs": 30000,
   },
   "token": undefined,
+}
+`;
+
+exports[`DH SDK > MSP Client > getBucket > MSP_GET_BUCKET 1`] = `
+{
+  "bucketId": "test-bucket",
+  "fileCount": 12,
+  "isPublic": false,
+  "name": "Documents",
+  "root": "3de0c6d1959ece558ec030f37292e383a9c95f497e8235b89701b914be9bd1fb",
+  "sizeBytes": 12345678,
+  "valuePropId": "f32282ba18056b02cf2feb4cea92aa4552131617cdb7da03acaa554e4e736c32",
+}
+`;
+
+exports[`DH SDK > MSP Client > getFiles > MSP_GET_FILES 1`] = `
+{
+  "bucketId": "test-bucket",
+  "files": [
+    {
+      "name": "Thesis",
+      "type": "folder",
+    },
+    {
+      "name": "Reports",
+      "type": "folder",
+    },
+    {
+      "fileKey": "e901c8d212325fe2f18964fd2ea6e7375e2f90835b638ddb3c08692edd7840f7",
+      "name": "README.md",
+      "sizeBytes": 2048,
+      "type": "file",
+    },
+  ],
+}
+`;
+
+exports[`DH SDK > MSP Client > getFiles in Thesis folder > MSP_GET_FILES_THESES 1`] = `
+{
+  "bucketId": "test-bucket",
+  "files": [
+    {
+      "fileKey": "d298c8d212325fe2f18964fd2ea6e7375e2f90835b638ddb3c08692edd7840f2",
+      "name": "Initial_results.png",
+      "sizeBytes": 54321,
+      "type": "file",
+    },
+    {
+      "fileKey": "a123c8d212325fe2f18964fd2ea6e7375e2f90835b638ddb3c08692edd7840f3",
+      "name": "chapter1.pdf",
+      "sizeBytes": 234567,
+      "type": "file",
+    },
+    {
+      "fileKey": "b456c8d212325fe2f18964fd2ea6e7375e2f90835b638ddb3c08692edd7840f4",
+      "name": "references.docx",
+      "sizeBytes": 45678,
+      "type": "file",
+    },
+  ],
 }
 `;
 
@@ -130,5 +190,15 @@ Chain ID: 1
 Nonce: aBcDeF12345
 Issued At: 2024-01-01T00:00:00Z",
   "nonce": "aBcDeF12345",
+}
+`;
+
+exports[`DH SDK > MSP Client > uploadFile > MSP_UPLOAD_FILE 1`] = `
+{
+  "bucketId": "test-bucket",
+  "fileKey": "0xFileKey",
+  "fingerprint": "5d7a3700e1f7d973c064539f1b18c988dace6b4f1a57650165e9b58305db090f",
+  "location": "/files/test-bucket/file",
+  "status": "upload_successful",
 }
 `;
