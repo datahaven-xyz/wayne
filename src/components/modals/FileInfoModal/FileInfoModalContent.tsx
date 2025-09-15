@@ -1,12 +1,12 @@
 import { Divider, Stack } from '@mantine/core';
-import type { File } from '@storagehub-sdk/msp-client';
+import type { FileEntry } from '@storagehub-sdk/msp-client';
 import type { JSX } from 'react';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
 import { formatDate } from '@/utils/date/date';
 
 interface Props {
   close: () => void;
-  fileInfo: File;
+  fileInfo: FileEntry;
 }
 
 export function FileInfoModalContent({ fileInfo }: Props): JSX.Element {
