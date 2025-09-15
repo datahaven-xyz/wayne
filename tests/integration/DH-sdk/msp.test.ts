@@ -1,21 +1,18 @@
 import { createReadStream } from 'node:fs';
 import { join } from 'node:path';
-import { initWasm, LocalWallet } from '@storagehub-sdk/core';
-import { MspClient } from '@storagehub-sdk/msp-client';
+import { LocalWallet } from '@storagehub-sdk/core';
+import { mspService } from '@/services/dhSdkService';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-const baseUrl = 'http://127.0.0.1:8080';
 const chainId = 1;
 const TEST_PK =
   '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
 
 describe('DH SDK', () => {
-  let client: MspClient;
+  let client: Awaited<ReturnType<typeof mspService.createClient>>;
 
   beforeAll(async () => {
-    await initWasm();
-
-    client = await MspClient.connect({ baseUrl });
+    client = await mspService.createMockClient();
   });
   describe('MSP Client', async () => {
     it('client', async () => {
