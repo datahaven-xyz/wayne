@@ -1,39 +1,53 @@
 import { type QueryKey, useMutation, useQuery } from '@tanstack/react-query';
-import * as dhSdkService from '@/services/dhSdkService';
+import { mspService } from '@/services/dhSdkService';
 
-// ts-unused-exports:disable-next-line
-export const dhSdkQueryKeys = {
+const dhSdkQueryKeys = {
   buckets: (): QueryKey => ['buckets'],
   files: (bucketId: string): QueryKey => ['files', bucketId],
 } as const;
 
+function useMspClient() {
+  const { data } = useQuery({
+    queryKey: ['mspClient'],
+    queryFn: () => mspService.createMockClient(), // TODO: change to createClient when MSP is ready
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: Number.POSITIVE_INFINITY,
+  });
+  return data;
+}
+
 export function useBucketList() {
+  const client = useMspClient();
   return useQuery({
     queryKey: dhSdkQueryKeys.buckets(),
-    queryFn: dhSdkService.getBucketList,
+    queryFn: () => mspService.getBucketList(client!),
+    enabled: !!client,
   });
 }
 
 export function useBucket(id: string) {
+  const client = useMspClient();
   return useQuery({
     queryKey: dhSdkQueryKeys.buckets(),
-    queryFn: () => dhSdkService.getBucket(id),
+    queryFn: () => mspService.getBucket(client!, id),
+    enabled: !!client && !!id,
   });
 }
 
-// ts-unused-exports:disable-next-line
 export function useFileList(bucketId: string, path?: string) {
+  const client = useMspClient();
   return useQuery({
     queryKey: dhSdkQueryKeys.files(bucketId),
-    queryFn: () => dhSdkService.getFileList(bucketId, path),
-    enabled: !!bucketId,
+    queryFn: () => mspService.getFileList(client!, bucketId, path),
+    enabled: !!client && !!bucketId,
   });
 }
 
 // ts-unused-exports:disable-next-line
 export function useUploadFile() {
+  const client = useMspClient();
   return useMutation({
     mutationFn: ({ bucketId, file }: { bucketId: string; file: File }) =>
-      dhSdkService.uploadFile(bucketId, file),
+      mspService.uploadFile(client!, bucketId, file),
   });
 }
