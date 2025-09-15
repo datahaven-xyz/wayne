@@ -5,6 +5,7 @@ import type { FileWithPath } from '@mantine/dropzone';
 import { IconUpload, IconX } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
+import { BackButton } from '@/components/BackButton/BackButton';
 import { FileDropZone } from '@/components/FileDropZone';
 import { MainTitle } from '@/components/MainTitle';
 import { PageLoader } from '@/components/PageLoader';
@@ -40,7 +41,8 @@ export const VaultInfoPageContent = ({ id, path }: Props): JSX.Element => {
       )}
 
       <Stack gap="md">
-        <Group justify="flex-end">
+        <Group justify="space-between">
+          <BackButton />
           <ActionButton
             leftSection={
               isUploadOpen ? (
