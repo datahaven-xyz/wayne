@@ -12,7 +12,6 @@ const allowedPaths: (string | RegExp)[] = [
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
-  console.log(pathname);
 
   if (!isPathAllowed(pathname)) {
     return redirectHome(request);
