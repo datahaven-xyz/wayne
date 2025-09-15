@@ -1,9 +1,13 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
-import type { File } from '@storagehub-sdk/msp-client';
+import type { FileEntry } from '@storagehub-sdk/msp-client';
 import type { JSX } from 'react';
 import { VaultFileTableRow } from '@/components/pages/vaults/VaultFileTableRow';
 
-export const VaultFileTable = ({ files }: { files: File[] }): JSX.Element => {
+export const VaultFileTable = ({
+  files,
+}: {
+  files: FileEntry[];
+}): JSX.Element => {
   const rows = files?.map((element, index) => {
     if (element.type === 'folder') {
       return (

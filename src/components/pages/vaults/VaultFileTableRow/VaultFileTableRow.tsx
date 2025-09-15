@@ -1,5 +1,5 @@
 import { Group, Table, Text } from '@mantine/core';
-import type { File } from '@storagehub-sdk/msp-client';
+import type { FileEntry } from '@storagehub-sdk/msp-client';
 import { IconFolder } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
@@ -8,7 +8,7 @@ import { FileRowActionIcon } from '@/components/pages/vaults/FileRowActionIcon';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
-  file: File;
+  file: FileEntry;
   index: number;
 };
 
