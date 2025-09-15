@@ -5,6 +5,7 @@ import type { FileWithPath } from '@mantine/dropzone';
 import { IconUpload, IconX } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
+import { BackButton } from '@/components/BackButton/BackButton';
 import { FileDropZone } from '@/components/FileDropZone';
 import { MainTitle } from '@/components/MainTitle';
 import { PageLoader } from '@/components/PageLoader';
@@ -13,12 +14,13 @@ import { useBucket, useFileList } from '@/hooks/useDhSdk';
 
 type Props = {
   id: string;
+  path?: string;
 };
 
-export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
+export const VaultInfoPageContent = ({ id, path }: Props): JSX.Element => {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
-  const { data: files, isLoading: isFilesLoading } = useFileList(id);
+  const { data: files, isLoading: isFilesLoading } = useFileList(id, path);
   const [file, setFile] = useState<FileWithPath>();
 
   const isLoading = isBucketLoading || isFilesLoading;
@@ -33,13 +35,14 @@ export const VaultInfoPageContent = ({ id }: Props): JSX.Element => {
         </Box>
       ) : (
         <MainTitle
-          title={bucket?.name ?? 'Vault'}
+          title={path ? path : (bucket?.name ?? 'Vault')}
           tooltip={`Vault info page for the vault ${id}`}
         />
       )}
 
       <Stack gap="md">
-        <Group justify="flex-end">
+        <Group justify="space-between">
+          <BackButton />
           <ActionButton
             leftSection={
               isUploadOpen ? (

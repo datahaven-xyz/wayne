@@ -1,6 +1,7 @@
 import { Group, Table, Text } from '@mantine/core';
 import type { File } from '@storagehub-sdk/msp-client';
 import { IconFolder } from '@tabler/icons-react';
+import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/vaults/FileRowActionIcon';
@@ -22,10 +23,16 @@ const getIcon = (type: string) => {
 export const VaultFileTableRow = ({ file, index }: Props): JSX.Element => {
   const Icon = getIcon(file.type);
   const isFolder = file.type === 'folder';
+  const router = useRouter();
+  const pathName = usePathname();
 
   const handleClick = (e: React.MouseEvent<HTMLTableRowElement>) => {
     const target = e.target as HTMLElement;
-    if (isFolder || target.closest('[data-file-row-action-icon="true"]')) {
+    if (isFolder) {
+      router.push(`${pathName}/${file.name}`);
+      return;
+    }
+    if (target.closest('[data-file-row-action-icon="true"]')) {
       return;
     }
     openFileInfoModal(file);
