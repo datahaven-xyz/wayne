@@ -1,21 +1,37 @@
 import { Group, Table, Text } from '@mantine/core';
+import type { FileEntry } from '@storagehub-sdk/msp-client';
+import { IconFolder } from '@tabler/icons-react';
+import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/vaults/FileRowActionIcon';
-import type { VaultFile } from '@/components/pages/vaults/vaults.types';
-import { formatDate } from '@/utils/date/date';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
-  file: VaultFile;
+  file: FileEntry;
   index: number;
 };
 
+const getIcon = (type: string) => {
+  if (type === 'folder') {
+    return IconFolder;
+  }
+
+  return getIconForMimeType(type);
+};
+
 export const VaultFileTableRow = ({ file, index }: Props): JSX.Element => {
-  const Icon = getIconForMimeType(file.mimeType);
+  const Icon = getIcon(file.type);
+  const isFolder = file.type === 'folder';
+  const router = useRouter();
+  const pathName = usePathname();
 
   const handleClick = (e: React.MouseEvent<HTMLTableRowElement>) => {
     const target = e.target as HTMLElement;
+    if (isFolder) {
+      router.push(`${pathName}/${file.name}`);
+      return;
+    }
     if (target.closest('[data-file-row-action-icon="true"]')) {
       return;
     }
@@ -36,10 +52,10 @@ export const VaultFileTableRow = ({ file, index }: Props): JSX.Element => {
           <Text fw={500}>{file.name}</Text>
         </Group>
       </Table.Td>
-      <Table.Td>{file.size}</Table.Td>
-      <Table.Td>{formatDate(file.uploadedAt)}</Table.Td>
+      <Table.Td>{file.sizeBytes}</Table.Td>
+      <Table.Td>{new Date().getDate()}</Table.Td>
       <Table.Td>
-        <Text>{file.cid}</Text>
+        <Text>{file.fileKey}</Text>
       </Table.Td>
       <Table.Td>
         <FileRowActionIcon />
