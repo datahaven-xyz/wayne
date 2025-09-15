@@ -1,18 +1,17 @@
 import { type QueryKey, useMutation, useQuery } from '@tanstack/react-query';
 import { mspService } from '@/services/dhSdkService';
 
-
-export const dhSdkQueryKeys = {
+const dhSdkQueryKeys = {
   buckets: (): QueryKey => ['buckets'],
   files: (bucketId: string): QueryKey => ['files', bucketId],
 } as const;
 
-export function useMspClient() {
+function useMspClient() {
   const { data } = useQuery({
     queryKey: ['mspClient'],
     queryFn: () => mspService.createMockClient(), // TODO: change to createClient when MSP is ready
-    staleTime: Infinity,
-    gcTime: Infinity,
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: Number.POSITIVE_INFINITY,
   });
   return data;
 }
@@ -35,7 +34,6 @@ export function useBucket(id: string) {
   });
 }
 
-// ts-unused-exports:disable-next-line
 export function useFileList(bucketId: string, path?: string) {
   const client = useMspClient();
   return useQuery({

@@ -5,7 +5,7 @@ import {
   MspClient,
 } from '@storagehub-sdk/msp-client';
 
-export async function createMockClient(): Promise<MspClient> {
+async function createMockClient(): Promise<MspClient> {
   await initWasm();
 
   const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:8080';
@@ -25,16 +25,16 @@ export async function createMockClient(): Promise<MspClient> {
   return client;
 }
 
-export async function createClient(baseUrl: string): Promise<MspClient> {
+async function createClient(baseUrl: string): Promise<MspClient> {
   return await MspClient.connect({ baseUrl });
 }
 
-export async function getBucketList(client: MspClient) {
+async function getBucketList(client: MspClient) {
   const buckets = await client.listBuckets();
   return buckets ?? [];
 }
 
-export async function getFileList(
+async function getFileList(
   client: MspClient,
   bucketId: string,
   path?: string,
@@ -43,22 +43,45 @@ export async function getFileList(
   return files ?? [];
 }
 
-// ts-unused-exports:disable-next-line
-export async function uploadFile(
+async function uploadFile(
   client: MspClient,
   bucketId: string,
   file: File,
 ): Promise<void> {
+  console.log('client', client);
   console.log('TODO: StorageHubSDK.uploadFile()', { bucketId, file });
   return Promise.resolve();
 }
 
-export async function getBucket(
-  client: MspClient,
-  bucketId: string,
-): Promise<Bucket> {
+async function getBucket(client: MspClient, bucketId: string): Promise<Bucket> {
   const bucket = await client.getBucket(bucketId);
   return bucket;
+}
+
+async function getNonce(client: MspClient, address: string, chainId: number) {
+  return client.getNonce(address, chainId);
+}
+
+async function verifySignature(
+  client: MspClient,
+  message: string,
+  signature: string,
+) {
+  return client.verify(message, signature);
+}
+
+async function authenticateWithPrivateKey(
+  client: MspClient,
+  privateKey: string,
+  chainId: number,
+) {
+  const wallet = LocalWallet.fromPrivateKey(privateKey);
+  const address = await wallet.getAddress();
+  const { message } = await client.getNonce(address, chainId);
+  const signature = await wallet.signMessage(message);
+  const verified = await client.verify(message, signature);
+  client.setToken(verified.token);
+  return verified;
 }
 
 export const mspService = {
@@ -68,4 +91,7 @@ export const mspService = {
   getFileList,
   getBucket,
   uploadFile,
+  getNonce,
+  verifySignature,
+  authenticateWithPrivateKey,
 } as const;
