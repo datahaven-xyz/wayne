@@ -3,6 +3,8 @@ import { getSession, signIn, signOut } from 'next-auth/react';
 import { reownNetworkIDs } from '@/config/reownWagmiConfig';
 import { mspService } from '@/services/dhSdkService';
 
+let lastKnownSession: { address: string; chainId: number } | null = null;
+
 export const siweConfig = createSIWEConfig({
   getMessageParams: async () => ({
     domain: typeof window !== 'undefined' ? window.location.host : '',
@@ -24,10 +26,14 @@ export const siweConfig = createSIWEConfig({
     }
 
     try {
-      // ! have to understand how to ge the chain ID from the user
-      const chainId = reownNetworkIDs[0] || 1289;
+      // Temporary fixed chain id; replace when chain selection is wired
+      const chainId = 1289;
       const client = await mspService.createMockClient();
-      const mspNonceResponse = await mspService.getNonce(client, address, chainId);
+      const mspNonceResponse = await mspService.getNonce(
+        client,
+        address,
+        chainId,
+      );
 
       return JSON.stringify(mspNonceResponse);
     } catch (error) {
@@ -38,7 +44,17 @@ export const siweConfig = createSIWEConfig({
 
   getSession: async () => {
     try {
-      const session = await getSession();
+      // Retry a few times to allow NextAuth to hydrate on reload
+      let session = await getSession();
+      if (!session?.address) {
+        for (let attempt = 0; attempt < 8; attempt++) {
+          await new Promise((r) => setTimeout(r, 125));
+          session = await getSession();
+          if (session?.address) {
+            break;
+          }
+        }
+      }
 
       console.log('SIWE getSession called, session:', session);
 
@@ -48,16 +64,31 @@ export const siweConfig = createSIWEConfig({
         session.address !== '' &&
         typeof session.address === 'string'
       ) {
-        return {
+        const chainId =
+          typeof session.chainId === 'number' && !Number.isNaN(session.chainId)
+            ? session.chainId
+            : reownNetworkIDs[0] || 1;
+        const current = {
           address: session.address,
-          chainId: session.chainId,
+          chainId,
         };
+        lastKnownSession = current;
+        return current;
+      }
+
+      if (lastKnownSession?.address) {
+        console.log('Returning lastKnownSession to avoid re-prompt on reload');
+        return lastKnownSession;
       }
 
       console.log('No valid session found, returning null');
       return null;
     } catch (error) {
       console.error('Error in SIWE getSession:', error);
+      if (lastKnownSession?.address) {
+        console.log('Returning lastKnownSession after error');
+        return lastKnownSession;
+      }
       return null;
     }
   },

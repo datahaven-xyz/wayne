@@ -7,13 +7,14 @@ import {
 import type { NextAuthConfig } from 'next-auth';
 import credentialsProvider from 'next-auth/providers/credentials';
 import { env } from '@/env';
-import { verifySignature as mspVerifySignature } from '@/shared/services/MspAuth/MspAuth';
+import { mspService } from '@/services/dhSdkService';
 
 declare module 'next-auth' {
   interface Session extends SIWESession {
     address: string;
     chainId: number;
-    mspToken?: string; // Add MSP token to session
+    mspToken?: string; // Current chain MSP token
+    mspTokens?: Record<number, string>; // All MSP tokens keyed by chainId
   }
 }
 
@@ -47,8 +48,11 @@ const providers = [
           return null;
         }
 
+        console.log('\x1b[34m[NextAuth][authorize] start\x1b[0m');
         const address = getAddressFromMessage(message);
         const chainId = getChainIdFromMessage(message);
+        // For MSP token storage, use a fixed chain id for now
+        const effectiveChainId = 1289;
 
         const isValid = await reownVerifySignature({
           address,
@@ -59,14 +63,34 @@ const providers = [
         });
 
         if (isValid) {
-          // Also verify with MSP API to get the token
-          const mspResponse = await mspVerifySignature(message, signature);
+          // Also verify with MSP API to get the token using mock client
+          const client = await mspService.createMockClient();
+          const mspResponse = await mspService.verifySignature(
+            client,
+            message,
+            signature,
+          );
+
+          console.log(
+            '\x1b[34m████████████████████▓▓▒▒░ config.ts:71 ░▒▒▓▓████████████████████\x1b[0m',
+          );
+          console.log('* mspResponse = ');
+          console.log(mspResponse);
+          console.log(
+            '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+          );
 
           return {
-            id: `${chainId}:${address}`,
+            // Use a stable 3-part id so we can reliably parse it later
+            id: `user:${effectiveChainId}:${address}`,
             address,
-            chainId: Number(chainId),
-            mspToken: mspResponse?.token,
+            chainId: effectiveChainId,
+            mspToken: (mspResponse as { token?: string })?.token,
+          } as {
+            id: string;
+            address: string;
+            chainId: number;
+            mspToken?: string;
           };
         }
 
@@ -87,21 +111,66 @@ export const authConfig = {
     maxAge: 60 * 60 * 24, // 1 day // ! TODO: Check this when there will an MSP
   },
   callbacks: {
-    jwt({ token }) {
+    jwt({ token, user }) {
+      console.log('\x1b[34m[NextAuth][jwt][in]\x1b[0m', {
+        sub: token.sub,
+        hasUser: !!user,
+        mspTokens: (token as unknown as { mspTokens?: Record<number, string> })
+          .mspTokens,
+      });
+      // When user is present, this is the sign-in flow. Merge MSP token by chain.
+      if (user && typeof user === 'object') {
+        const u = user as unknown as {
+          chainId?: number;
+          mspToken?: string;
+          address?: string;
+        };
+        const chainId = typeof u.chainId === 'number' ? u.chainId : undefined;
+        const mspToken =
+          typeof u.mspToken === 'string' ? u.mspToken : undefined;
+        const address = typeof u.address === 'string' ? u.address : undefined;
+
+        const existing =
+          (token as unknown as { mspTokens?: Record<number, string> })
+            .mspTokens ?? {};
+        const nextTokens = { ...existing } as Record<number, string>;
+        if (chainId && mspToken) {
+          nextTokens[chainId] = mspToken;
+        }
+
+        (token as unknown as { mspTokens?: Record<number, string> }).mspTokens =
+          nextTokens;
+        (token as unknown as { address?: string }).address = address;
+        (token as unknown as { chainId?: number }).chainId = chainId;
+      }
+
+      console.log('\x1b[34m[NextAuth][jwt][out]\x1b[0m', {
+        sub: token.sub,
+        address: (token as unknown as { address?: string }).address,
+        chainId: (token as unknown as { chainId?: number }).chainId,
+        mspTokens: (token as unknown as { mspTokens?: Record<number, string> })
+          .mspTokens,
+      });
+
       return token;
     },
     session({ session, token }) {
-      if (!token.sub) {
-        return session;
+      const t = token as unknown as {
+        address?: string;
+        chainId?: number;
+        mspTokens?: Record<number, string>;
+      };
+      session.address = t.address ?? session.address;
+      session.chainId =
+        typeof t.chainId === 'number' ? t.chainId : session.chainId;
+      if (t.mspTokens) {
+        session.mspTokens = t.mspTokens;
+        if (typeof session.chainId === 'number') {
+          session.mspToken = t.mspTokens[session.chainId];
+        }
       }
 
-      const [, chainId, address] = token.sub.split(':');
-      if (chainId && address) {
-        session.address = address;
-        session.chainId = Number.parseInt(chainId, 10);
-        session.mspToken = token.mspToken as string;
-      }
-
+      console.log('\x1b[34m[NextAuth][session]\x1b[0m', session);
       return session;
     },
   },
