@@ -14,7 +14,9 @@ describe('DH SDK Core', () => {
       const filePath = join(process.cwd(), 'tests/integration/data/hello.txt');
       const size = statSync(filePath).size;
       const nodeStream = createReadStream(filePath);
-      const webStream = Readable.toWeb(nodeStream);
+      const webStream = Readable.toWeb(
+        nodeStream,
+      ) as unknown as ReadableStream<Uint8Array>;
 
       const fm = new FileManager({ size, stream: () => webStream });
       // Stream the file's contents, feed every 1 kB chunk into a new FileTrie, and return the resulting Merkle root.
@@ -32,11 +34,15 @@ describe('DH SDK Core', () => {
 
       // Create two FileManager instances with the same file
       const nodeStream1 = createReadStream(filePath);
-      const webStream1 = Readable.toWeb(nodeStream1);
+      const webStream1 = Readable.toWeb(
+        nodeStream1,
+      ) as unknown as ReadableStream<Uint8Array>;
       const fm1 = new FileManager({ size, stream: () => webStream1 });
 
       const nodeStream2 = createReadStream(filePath);
-      const webStream2 = Readable.toWeb(nodeStream2);
+      const webStream2 = Readable.toWeb(
+        nodeStream2,
+      ) as unknown as ReadableStream<Uint8Array>;
       const fm2 = new FileManager({ size, stream: () => webStream2 });
 
       const fingerprint1 = await fm1.getFingerprint();

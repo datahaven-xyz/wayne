@@ -1,5 +1,9 @@
 import { initWasm, LocalWallet } from '@storagehub-sdk/core';
-import { type Bucket, MspClient } from '@storagehub-sdk/msp-client';
+import {
+  type Bucket,
+  type FileListResponse,
+  MspClient,
+} from '@storagehub-sdk/msp-client';
 
 export const getBucketList = async () => {
   const client = await authenticate();
@@ -8,12 +12,15 @@ export const getBucketList = async () => {
   return Promise.resolve(buckets ?? []); // empty by design
 };
 
-export const getFileList = async (bucketId: string, path?: string) => {
+export const getFileList = async (
+  bucketId: string,
+  path?: string,
+): Promise<FileListResponse> => {
   const client = await authenticate();
 
   const files = await client.getFiles(bucketId, { path });
 
-  return Promise.resolve(files ?? []); // empty by design
+  return files ?? []; // empty by design
 };
 
 // ts-unused-exports:disable-next-line
