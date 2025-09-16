@@ -1,11 +1,10 @@
-import type { MspClient } from '@storagehub-sdk/msp-client';
 import { useMutation } from '@tanstack/react-query';
 import { useChainId, useSignMessage } from 'wagmi';
+import { useMspClient } from '@/hooks/msp/useMspClient';
 import { useWallet } from '@/hooks/wallet/useWallet';
 import { mspService } from '@/services/dhSdkService';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
-import { useMspClient } from './useDhSdk';
 
 export interface UseMspAuthResult {
   signIn: () => Promise<{ token: string; user?: unknown } | undefined>;
@@ -15,7 +14,7 @@ export interface UseMspAuthResult {
 }
 
 export function useMspAuth(): UseMspAuthResult {
-  const client = useMspClient() as MspClient | undefined;
+  const client = useMspClient();
   const setMspAuth = useSetMspAuth();
   const chainKey = useSelectedChainKey();
   const { address, isConnected } = useWallet();

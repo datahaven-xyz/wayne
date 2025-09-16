@@ -1,21 +1,11 @@
 import { type QueryKey, useMutation, useQuery } from '@tanstack/react-query';
+import { useMspClient } from '@/hooks/msp/useMspClient';
 import { mspService } from '@/services/dhSdkService';
 
 const dhSdkQueryKeys = {
   buckets: (): QueryKey => ['buckets'],
   files: (bucketId: string): QueryKey => ['files', bucketId],
 } as const;
-
-export function useMspClient() {
-  const { data } = useQuery({
-    queryKey: ['mspClient'],
-    // queryFn: () => mspService.createMockClient(), // TODO: change to createClient when MSP is ready
-    queryFn: () => mspService.createClient('http://127.0.0.1:8080'), // TODO: change to createClient when MSP is ready
-    staleTime: Number.POSITIVE_INFINITY,
-    gcTime: Number.POSITIVE_INFINITY,
-  });
-  return data;
-}
 
 export function useBucketList() {
   const client = useMspClient();
