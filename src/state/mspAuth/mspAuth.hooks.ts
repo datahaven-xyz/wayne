@@ -2,13 +2,15 @@ import { useAtomValue, useSetAtom } from 'jotai/react';
 import type { ChainKey } from '@/config/index';
 import { useIsMounted } from '@/hooks/useIsMounted';
 import {
-  loadableSelectedNetworkAtom,
+  loadableSelectedMspAuthAtom,
+  mspAuthByChainAtom,
+  safeSelectedMspAuthAtom,
   selectedMspAuthAtom,
 } from './mspAuth.atoms';
 import type { MspAuth } from './mspAuth.interfaces';
 
 export function useMspAuth(): MspAuth | undefined {
-  const loadable = useAtomValue(loadableSelectedNetworkAtom);
+  const loadable = useAtomValue(loadableSelectedMspAuthAtom);
   const mounted = useIsMounted();
 
   if (!mounted || loadable.state !== 'hasData') {
@@ -20,10 +22,18 @@ export function useMspAuth(): MspAuth | undefined {
 
 export function useSetMspAuth() {
   const setMspAuth = useSetAtom(selectedMspAuthAtom);
-  const selectedMspAuth = useAtomValue(selectedMspAuthAtom);
+  const selected = useAtomValue(safeSelectedMspAuthAtom);
 
   return (token: string, chainKey: ChainKey) => {
-    const newMspAuth = { ...selectedMspAuth, [chainKey]: token };
-    setMspAuth({ ...selectedMspAuth, [chainKey]: token });
+    setMspAuth({ ...selected, [chainKey]: token });
   };
+}
+
+// Fine-grained per-chain hooks
+export function useMspAuthToken(chainKey: ChainKey): string | undefined {
+  return useAtomValue(mspAuthByChainAtom(chainKey));
+}
+
+export function useSetMspAuthToken(chainKey: ChainKey) {
+  return useSetAtom(mspAuthByChainAtom(chainKey));
 }

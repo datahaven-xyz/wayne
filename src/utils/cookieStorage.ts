@@ -35,22 +35,19 @@ function createUsingCookies(expires: number): AsyncStringStorage {
   return {
     getItem: async (key) => {
       const { default: Cookies } = await import('js-cookie');
-
       return Cookies.get(key) ?? null;
     },
     setItem: async (key, value) => {
       const { default: Cookies } = await import('js-cookie');
-      const clean = value.replaceAll(/"/g, '');
-
-      Cookies.set(key, clean, {
+      Cookies.set(key, value, {
         expires: new Date(Date.now() + expires),
         path: '/',
         sameSite: 'strict',
+        secure: true,
       });
     },
     removeItem: async (key) => {
       const { default: Cookies } = await import('js-cookie');
-
       Cookies.remove(key, { path: '/' });
     },
   };
@@ -60,12 +57,12 @@ function createCookieStore(expires: number): AsyncStringStorage {
   return {
     getItem: async (key) => {
       const cookie = await window.cookieStore?.get(key);
-      return cookie ? `"${cookie.value as string}"` : null;
+      return cookie?.value ?? null;
     },
     setItem: async (key, value) => {
       await window.cookieStore?.set({
         name: key,
-        value: JSON.parse(value),
+        value, // value is a JSON string from jotai createJSONStorage
         expires: Date.now() + expires,
         sameSite: 'strict',
       });
