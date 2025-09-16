@@ -12,6 +12,7 @@ export const selectedMspAuthAtom = atomWithStorage<MspAuth>(
   key,
   {},
   cookieStorage,
+  { getOnInit: true },
 );
 
 // Helpers
@@ -60,5 +61,31 @@ export const mspAuthByChainAtom = atomFamily((chainKey: ChainKey) =>
 
 // SSR-safe loadable
 export const loadableSelectedMspAuthAtom = loadable(
-  atom<Promise<MspAuth>>(async (get) => get(safeSelectedMspAuthAtom)),
+  atom<Promise<MspAuth>>(async (get) => {
+    // First, try the currently hydrated atom value
+    const current = sanitizeMspAuth(get(selectedMspAuthAtom));
+    if (Object.keys(current).length > 0) {
+      return current;
+    }
+
+    // Fallback: read raw cookie directly to avoid initial {} before async hydration
+    if (typeof window !== 'undefined') {
+      try {
+        const { default: Cookies } = await import('js-cookie');
+        const raw = Cookies.get(key);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw) as unknown;
+            return sanitizeMspAuth(parsed);
+          } catch {
+            // ignore parse error and fall through
+          }
+        }
+      } catch {
+        // ignore dynamic import errors
+      }
+    }
+
+    return {} as MspAuth;
+  }),
 );

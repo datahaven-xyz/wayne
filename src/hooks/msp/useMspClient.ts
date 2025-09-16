@@ -27,6 +27,8 @@ export function useMspClient() {
     '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
   );
 
+  console.log({ chainKey, keys: Object.keys(test ?? {}) });
+
   const { data } = useQuery({
     queryKey: ['mspClient', chainKey],
     // queryFn: () => mspService.createMockClient(), // TODO: change to createClient when MSP is ready
