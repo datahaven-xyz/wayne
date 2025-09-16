@@ -7,19 +7,20 @@ import {
   IconUser,
 } from '@tabler/icons-react';
 import { type INavLink, NavLink } from '@/components/NavBarMenu/NavLink';
+import { useSelectedChain } from '@/state/chain/chain.hooks';
 import { useMobileNavbar } from '@/state/mobileNavbar';
-
-const NAV_ITEMS = [
-  { label: 'Home', path: '/', icon: IconHome },
-  { label: 'Vaults', path: '/vaults', icon: IconBrandMinecraft },
-  { label: 'Storage', path: '/storage', icon: IconDatabase },
-  { label: 'Payments', path: '/payments', icon: IconCreditCard },
-  { label: 'Settings', path: '/settings', icon: IconUser },
-  { label: 'Trash', path: '/trash', icon: IconTrash },
-] satisfies INavLink[];
-
 export function NavLinks() {
+  const chainKey = useSelectedChain();
   const { close } = useMobileNavbar();
+
+  const NAV_ITEMS = [
+    { label: 'Home', path: '/', icon: IconHome },
+    { label: 'Vaults', path: `/${chainKey}/vaults`, icon: IconBrandMinecraft },
+    { label: 'Storage', path: `/${chainKey}/storage`, icon: IconDatabase },
+    { label: 'Payments', path: `/${chainKey}/payments`, icon: IconCreditCard },
+    { label: 'Settings', path: '/settings', icon: IconUser },
+    { label: 'Trash', path: `/${chainKey}/trash`, icon: IconTrash },
+  ] satisfies INavLink[];
 
   return (
     <>

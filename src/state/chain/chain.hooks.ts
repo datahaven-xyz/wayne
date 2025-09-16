@@ -1,17 +1,45 @@
-import { useAtomValue, useSetAtom } from 'jotai/react';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useCallback } from 'react';
 import type { ChainKey } from '@/config/config.constants';
 import { defaultChain, selectedChainKeyAtom } from './chain.atoms';
+import { isChainKeyValid } from './chain.utils';
+
+const firstSegment = (pathname: string): string | undefined =>
+  pathname.split('/').filter(Boolean)[0];
 
 export function useSelectedChain(): ChainKey {
+  const pathname = usePathname();
   const storedKey = useAtomValue(selectedChainKeyAtom);
 
-  return storedKey || defaultChain;
+  const fromPath = firstSegment(pathname);
+  const key = isChainKeyValid(fromPath) ? (fromPath as ChainKey) : undefined;
+
+  return key ?? storedKey ?? defaultChain;
 }
 
-export function useSetChain(): (key: ChainKey) => void {
+export function useSetChain(shouldPush = true): (key: ChainKey) => void {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const setChainKey = useSetAtom(selectedChainKeyAtom);
 
-  return (key: ChainKey) => {
-    setChainKey(key);
-  };
+  return useCallback(
+    (key: ChainKey) => {
+      setChainKey(key);
+      if (!shouldPush) return;
+
+      const parts = pathname.split('/').filter(Boolean);
+      const current = parts[0];
+
+      if (current === key) return;
+
+      parts[0] = key;
+      const query = searchParams?.toString();
+      const nextPath = `/${parts.join('/')}${query ? `?${query}` : ''}`;
+
+      router.push(nextPath);
+    },
+    [pathname, router, searchParams, setChainKey, shouldPush],
+  );
 }
