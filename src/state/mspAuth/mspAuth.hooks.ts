@@ -4,7 +4,6 @@ import { useIsMounted } from '@/hooks/useIsMounted';
 import {
   loadableSelectedMspAuthAtom,
   mspAuthByChainAtom,
-  safeSelectedMspAuthAtom,
   selectedMspAuthAtom,
 } from './mspAuth.atoms';
 import type { MspAuth } from './mspAuth.interfaces';
@@ -22,7 +21,7 @@ export function useMspAuth(): MspAuth | undefined {
 
 export function useSetMspAuth() {
   const setMspAuth = useSetAtom(selectedMspAuthAtom);
-  const selected = useAtomValue(safeSelectedMspAuthAtom);
+  const selected = useAtomValue(selectedMspAuthAtom);
 
   return (token: string, chainKey: ChainKey) => {
     setMspAuth({ ...selected, [chainKey]: token });
