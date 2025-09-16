@@ -2,6 +2,7 @@ import { BackgroundImage, Box, Card, Stack, Text, Title } from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
+import { MspSignInButton } from '@/components/MspSignInButton';
 import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
@@ -30,8 +31,8 @@ export const SignInPage = (): JSX.Element => {
                 Connect your wallet to get started
               </Text>
             </Stack>
-
             <ConnectButton />
+            <MspSignInButton />
           </Stack>
         </Card>
       </Box>
