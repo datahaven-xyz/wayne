@@ -3,6 +3,8 @@ import { useMutation } from '@tanstack/react-query';
 import { useChainId, useSignMessage } from 'wagmi';
 import { useWallet } from '@/hooks/wallet/useWallet';
 import { mspService } from '@/services/dhSdkService';
+import { useSelectedChainKey } from '@/state/chain/chain.hooks';
+import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
 import { useMspClient } from './useDhSdk';
 
 export interface UseMspAuthResult {
@@ -14,16 +16,8 @@ export interface UseMspAuthResult {
 
 export function useMspAuth(): UseMspAuthResult {
   const client = useMspClient() as MspClient | undefined;
-
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useMspAuth.ts:18 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* client = ');
-  console.log(client);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
+  const setMspAuth = useSetMspAuth();
+  const chainKey = useSelectedChainKey();
   const { address, isConnected } = useWallet();
   const chainId = useChainId();
   const { signMessageAsync } = useSignMessage();
@@ -80,6 +74,9 @@ export function useMspAuth(): UseMspAuthResult {
       );
 
       client.setToken(verified.token);
+
+      setMspAuth(verified.token, chainKey);
+
       return verified;
     },
   });

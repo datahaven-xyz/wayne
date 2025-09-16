@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { JSX } from 'react';
 import { VaultRowActionIcon } from '@/components/pages/vaults/VaultRowActionIcon';
 import type { Vault } from '@/components/pages/vaults/vaults.types';
-import { useSelectedChain } from '@/state/chain/chain.hooks';
+import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { formatDate } from '@/utils/date/date';
 
 type Props = {
@@ -13,7 +13,7 @@ type Props = {
 };
 
 export const VaultsRow = ({ vault, index }: Props): JSX.Element => {
-  const chainKey = useSelectedChain();
+  const chainKey = useSelectedChainKey();
   const vaultPath = `/${chainKey}/vaults/${vault.id}`;
 
   return (

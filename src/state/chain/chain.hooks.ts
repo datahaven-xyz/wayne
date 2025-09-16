@@ -8,7 +8,7 @@ import { isChainKeyValid } from './chain.utils';
 const firstSegment = (pathname: string): string | undefined =>
   pathname.split('/').filter(Boolean)[0];
 
-export function useSelectedChain(): ChainKey {
+export function useSelectedChainKey(): ChainKey {
   const pathname = usePathname();
   const storedKey = useAtomValue(selectedChainKeyAtom);
 
@@ -18,7 +18,7 @@ export function useSelectedChain(): ChainKey {
   return key ?? storedKey ?? defaultChain;
 }
 
-export function useSetChain(shouldPush = true): (key: ChainKey) => void {
+export function useSetChainKey(shouldPush = true): (key: ChainKey) => void {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
