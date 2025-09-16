@@ -6,10 +6,11 @@ const dhSdkQueryKeys = {
   files: (bucketId: string): QueryKey => ['files', bucketId],
 } as const;
 
-function useMspClient() {
+export function useMspClient() {
   const { data } = useQuery({
     queryKey: ['mspClient'],
-    queryFn: () => mspService.createMockClient(), // TODO: change to createClient when MSP is ready
+    // queryFn: () => mspService.createMockClient(), // TODO: change to createClient when MSP is ready
+    queryFn: () => mspService.createClient('http://127.0.0.1:8080'), // TODO: change to createClient when MSP is ready
     staleTime: Number.POSITIVE_INFINITY,
     gcTime: Number.POSITIVE_INFINITY,
   });

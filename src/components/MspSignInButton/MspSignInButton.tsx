@@ -1,20 +1,19 @@
 'use client';
 
 import { Box } from '@mantine/core';
-import { IconWallet } from '@tabler/icons-react';
+// import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
+import { useMspAuth } from '@/hooks/msp/useMspAuth';
 import { useIsMounted } from '@/hooks/useIsMounted';
 import { useWallet } from '@/hooks/wallet/useWallet';
 
 // TODO: Add Tooltip explaining MPS button sign in
 export const MspSignInButton = (): JSX.Element => {
-  const { address, isConnected } = useWallet();
+  const { isConnected } = useWallet();
   const isMounted = useIsMounted();
-
-  const sign = () => {};
-
-  const icon = <IconWallet size={20} stroke={1.5} />;
+  const { signIn, isSigning } = useMspAuth();
+  // const icon = <IconWallet size={20} stroke={1.5} />;
 
   return (
     <Box>
@@ -36,9 +35,9 @@ export const MspSignInButton = (): JSX.Element => {
         // h={42}
         // leftSection={icon}
         withArrow={false}
-        onClick={sign}
+        onClick={signIn}
         disabled={!isMounted || !isConnected}
-        loading={!isMounted}
+        isLoading={!isMounted || isSigning}
       >
         Sign in with MSP
       </ActionButton>
