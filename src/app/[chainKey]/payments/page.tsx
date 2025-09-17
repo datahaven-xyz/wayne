@@ -5,6 +5,7 @@ import { MainTitle } from '@/components/MainTitle';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
 import { PaymentsPageContent } from '@/components/pages/payments/PaymentsPageContent';
+import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,8 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function PaymentsPage() {
-  const isAuthenticated = await checkAuthentication();
+export default async function PaymentsPage({
+  params,
+}: {
+  params: Promise<{ chainKey: ChainKey }>;
+}) {
+  const { chainKey } = await params;
+  const isAuthenticated = await checkAuthentication(chainKey);
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>

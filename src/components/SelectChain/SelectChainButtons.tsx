@@ -1,10 +1,10 @@
 import { SegmentedControl } from '@mantine/core';
 import { ChainKey } from '@/config/config.constants';
-import { useSelectedChain, useSetChain } from '@/state/chain/chain.hooks';
+import { useSelectedChainKey, useSetChainKey } from '@/state/chain/chain.hooks';
 
 export function SelectedChainButtons() {
-  const selectedChain = useSelectedChain();
-  const setChain = useSetChain();
+  const selectedChain = useSelectedChainKey();
+  const setChain = useSetChainKey();
 
   return (
     <SegmentedControl

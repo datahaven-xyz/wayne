@@ -45,6 +45,7 @@ const styleSrcUrls = ['https://fonts.googleapis.com'];
 const fontSrcUrls = [
   'https://fonts.googleapis.com',
   'https://fonts.gstatic.com',
+  'https://fonts.reown.com',
 ];
 
 const imgSrcUrls = [

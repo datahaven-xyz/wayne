@@ -1,6 +1,7 @@
 import type { UnionToTuple } from 'type-fest';
 
 export enum ChainKey {
+  STAGENET = 'stagenet',
   TESTNET = 'testnet',
   MAINNET = 'mainnet',
 }
