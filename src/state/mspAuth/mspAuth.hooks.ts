@@ -29,21 +29,6 @@ export function useSetMspAuth() {
 
 export function useMspAuthToken(chainKey: ChainKey): string | undefined {
   const auth = useMspAuth();
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ mspAuth.hooks.ts:32 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* chainKey = ');
-  console.log(chainKey);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ mspAuth.hooks.ts:32 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* auth = ');
-  console.log(auth);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
+
   return auth?.[chainKey];
 }
