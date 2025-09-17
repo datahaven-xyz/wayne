@@ -13,6 +13,7 @@ export interface ChainConfig {
   ss58Format: number;
   ws: string;
   http: string;
+  mspUrl: string;
   getTransactionUrl: (blockHash: string, txHash: string) => string;
   getAssetAmount: (amount?: bigint | number) => AssetAmount;
 }

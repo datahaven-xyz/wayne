@@ -1,22 +1,21 @@
 import type { MspClient } from '@storagehub-sdk/msp-client';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
+import { useChain } from '@/hooks/useChain';
 import { mspService } from '@/services/dhSdkService';
-import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
 
 export function useMspClient(): MspClient | undefined {
-  const chainKey = useSelectedChainKey();
-  const token = useMspAuthToken(chainKey);
+  const chain = useChain();
+  const token = useMspAuthToken(chain?.key);
 
   const { data: client } = useQuery({
-    queryKey: ['mspClient', chainKey],
-    queryFn: () => mspService.createClient('http://127.0.0.1:8080'),
+    queryKey: ['mspClient', chain?.mspUrl],
+    queryFn: () => mspService.createClient(chain?.mspUrl),
     staleTime: Number.POSITIVE_INFINITY,
     gcTime: Number.POSITIVE_INFINITY,
+    enabled: !!chain,
   });
-
-  console.log(Object.keys(client ?? {}));
 
   useEffect(() => {
     // biome-ignore lint/suspicious/noExplicitAny: for now there is no possibility to check if there is a token

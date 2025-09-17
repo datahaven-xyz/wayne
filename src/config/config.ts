@@ -20,10 +20,13 @@ export const stagenet: ChainConfig = {
   getTransactionUrl: (blockHash: string) =>
     // `${EXPLORERS.subscanDancebox.url}/extrinsic/${txHash}`,
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
+  mspUrl: 'http://127.0.0.1:8080',
 };
 
+// TODO: add configs for mainnet and testnet
 export const chains = new Map<ChainKey, ChainConfig>([
-  [stagenet.key, stagenet],
+  [ChainKey.TESTNET, stagenet],
+  [ChainKey.MAINNET, stagenet],
 ]);
 
-export const DEFAULT_CHAIN_KEY = ChainKey.STAGENET;
+export const DEFAULT_CHAIN_KEY = ChainKey.TESTNET;
