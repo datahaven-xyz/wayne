@@ -26,14 +26,5 @@ export default async function ChainLayout({
   const { chainKey } = await params;
   const isAuthenticated = await checkAuthentication(chainKey);
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ layout.tsx:29 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* isAuthenticated = ');
-  console.log(isAuthenticated);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   return <AppShell isAuthenticated={isAuthenticated}>{children}</AppShell>;
 }
