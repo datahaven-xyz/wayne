@@ -1,16 +1,21 @@
 import { createJSONStorage } from 'jotai/utils';
 import type { AsyncStringStorage } from 'jotai/vanilla/utils/atomWithStorage';
-import Cookies from 'js-cookie';
 import { isWindowDefined } from './window';
 
 export const createCookieStorage = <Value = string | undefined>(
   expires = 24 * 60 * 60 * 1000,
 ) =>
-  createJSONStorage<Value>(() =>
-    isWindowDefined()
-      ? createAsyncCookieStorage(expires)
-      : createInMemoryStore(),
-  );
+  createJSONStorage<Value>(() => {
+    if (!isWindowDefined()) {
+      return createInMemoryStore();
+    }
+
+    if (!window.cookieStore) {
+      return createUsingCookies(expires);
+    }
+
+    return createCookieStore(expires);
+  });
 
 function createInMemoryStore(): AsyncStringStorage {
   const store = new Map<string, string>();
@@ -26,21 +31,49 @@ function createInMemoryStore(): AsyncStringStorage {
   };
 }
 
-function createAsyncCookieStorage(expires: number): AsyncStringStorage {
+function createUsingCookies(expires: number): AsyncStringStorage {
   return {
-    getItem: async (key) => Cookies.get(key) ?? null,
+    getItem: async (key) => {
+      const { default: Cookies } = await import('js-cookie');
+
+      return Cookies.get(key) ?? null;
+    },
     setItem: async (key, value) => {
-      const isHttps =
-        typeof window !== 'undefined' && window.location.protocol === 'https:';
+      const { default: Cookies } = await import('js-cookie');
       Cookies.set(key, value, {
         expires: new Date(Date.now() + expires),
         path: '/',
         sameSite: 'strict',
-        secure: isHttps,
       });
     },
     removeItem: async (key) => {
+      const { default: Cookies } = await import('js-cookie');
+
       Cookies.remove(key, { path: '/' });
+    },
+  };
+}
+
+function createCookieStore(expires: number): AsyncStringStorage {
+  return {
+    getItem: async (key) => {
+      const cookie = await window.cookieStore?.get(key);
+      return cookie ? (cookie.value as string) : null;
+    },
+    setItem: async (key, value) => {
+      await window.cookieStore?.set({
+        name: key,
+        value,
+        expires: Date.now() + expires,
+        sameSite: 'strict',
+      });
+    },
+    removeItem: async (key) => {
+      await window.cookieStore?.set({
+        name: key,
+        value: '',
+        expires: 0,
+      });
     },
   };
 }
