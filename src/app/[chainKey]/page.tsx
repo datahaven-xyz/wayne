@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
 import { Overview } from '@/components/pages/home/Overview';
+import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 
 const pageTitle = 'Home';
@@ -20,8 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function Home() {
-  const isAuthenticated = await checkAuthentication();
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ chainKey: ChainKey }>;
+}) {
+  const { chainKey } = await params;
+  const isAuthenticated = await checkAuthentication(chainKey);
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>

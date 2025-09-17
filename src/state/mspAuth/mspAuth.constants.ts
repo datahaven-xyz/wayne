@@ -1,1 +1,1 @@
-export const key = '@wayne/msp-auth';
+export const mspAuthCookieKey = '@wayne/msp-auth';

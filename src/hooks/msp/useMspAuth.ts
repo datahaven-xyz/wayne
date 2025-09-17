@@ -24,9 +24,6 @@ export function useMspAuth(): UseMspAuthResult {
   const mutation = useMutation({
     mutationKey: ['mspAuth', address, chainId],
     mutationFn: async () => {
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ useMspAuth.ts:25 ░▒▒▓▓████████████████████\x1b[0m',
-      );
       if (!client) throw new Error('MSP client not ready');
       if (!isConnected || !address) throw new Error('Wallet not connected');
       if (!chainId) throw new Error('Missing chainId');
@@ -37,25 +34,7 @@ export function useMspAuth(): UseMspAuthResult {
         Number(chainId),
       )) as { message: string };
 
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ useMspAuth.ts:35 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* message = ');
-      console.log(message);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
-
       const signature = await signMessageAsync({ message });
-
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ useMspAuth.ts:48 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* signature = ');
-      console.log(signature);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
 
       const verified = (await mspService.verifySignature(
         client,
@@ -63,17 +42,7 @@ export function useMspAuth(): UseMspAuthResult {
         signature,
       )) as { token: string; user?: unknown };
 
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ useMspAuth.ts:64 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* verified = ');
-      console.log(verified);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
-
       client.setToken(verified.token);
-
       setMspAuth(verified.token, chainKey);
 
       return verified;

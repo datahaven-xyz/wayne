@@ -1,11 +1,11 @@
 import { useSession } from 'next-auth/react';
-import { useChain } from '@/hooks/useChain';
+import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
 
 export function useIsAuth(): boolean {
   const { data: session, status } = useSession();
-  const chain = useChain();
-  const token = useMspAuthToken(chain?.key);
+  const chainKey = useSelectedChainKey();
+  const token = useMspAuthToken(chainKey);
 
   return status === 'authenticated' && Boolean(session?.address) && !!token;
 }

@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
 import { VaultInfoPageContent } from '@/components/pages/vaults/VaultInfoPageContent';
+import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,12 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function VaultsInfoPage({
   params,
 }: {
-  params: Promise<{ id: string; path: string }>;
+  params: Promise<{ chainKey: ChainKey; id: string; path: string }>;
 }) {
-  const [{ id, path }, isAuthenticated] = await Promise.all([
-    params,
-    checkAuthentication(),
-  ]);
+  const { id, path, chainKey } = await params;
+  const isAuthenticated = await checkAuthentication(chainKey);
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>

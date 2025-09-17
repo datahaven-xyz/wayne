@@ -4,5 +4,7 @@ import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 
 export function useChain(): ChainConfig {
   const chainKey = useSelectedChainKey();
-  return chains.get(chainKey) ?? chains.get(DEFAULT_CHAIN_KEY)!;
+  const currentChain = chains.get(chainKey);
+
+  return currentChain ?? chains.get(DEFAULT_CHAIN_KEY)!;
 }

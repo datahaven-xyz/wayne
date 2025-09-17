@@ -3,13 +3,13 @@ import { atomFamily, atomWithStorage, loadable } from 'jotai/utils';
 
 import type { ChainKey } from '@/config/config.constants';
 import { createCookieStorage } from '@/utils/cookieStorage';
-import { key } from './mspAuth.constants';
+import { mspAuthCookieKey } from './mspAuth.constants';
 import type { MspAuth } from './mspAuth.interfaces';
 
 const cookieStorage = createCookieStorage<MspAuth>();
 
 export const selectedMspAuthAtom = atomWithStorage<MspAuth>(
-  key,
+  mspAuthCookieKey,
   {},
   cookieStorage,
   { getOnInit: true },
