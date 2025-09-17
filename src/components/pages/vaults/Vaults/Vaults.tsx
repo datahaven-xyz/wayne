@@ -3,7 +3,7 @@ import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
 import { PageLoader } from '@/components/PageLoader';
 import { VaultsRow } from '@/components/pages/vaults/VaultsRow';
-import { useBucketList } from '@/hooks/useDhSdk';
+import { useBucketList } from '@/hooks/msp/useDhSdk';
 import commonClasses from '@/styles/common.module.css';
 
 export const Vaults = (): JSX.Element => {
