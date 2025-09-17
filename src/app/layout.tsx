@@ -17,11 +17,8 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { SessionProvider } from 'next-auth/react';
 import { Suspense } from 'react';
-import { AppShell } from '@/components/AppShell';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
-import { checkAuthentication } from '@/utils/auth';
-
 export const metadata: Metadata = {
   title: 'DataHaven Storage Dapp',
   description: 'DataHaven Storage Dapp',
@@ -30,12 +27,10 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
-  const [headersObj, isAuthenticated] = await Promise.all([
-    headers(),
-    checkAuthentication(),
-  ]);
-
+}: {
+  children: React.ReactNode;
+}) {
+  const headersObj = await headers();
   const nonce = headersObj.get('x-nonce') ?? undefined;
   const cookies = headersObj.get('cookie');
 
@@ -59,9 +54,7 @@ export default async function RootLayout({
                   </Center>
                 }
               >
-                <AppShell isAuthenticated={isAuthenticated}>
-                  {children}
-                </AppShell>
+                {children}
               </Suspense>
             </ReownWagmiProvider>
           </MantineProvider>

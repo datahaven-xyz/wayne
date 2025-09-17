@@ -7,7 +7,7 @@ import type { MspAuth } from '@/state/mspAuth/mspAuth.interfaces';
 import { getCookie } from '@/utils/cookie';
 
 export async function checkAuthentication(
-  chainKey?: ChainKey,
+  chainKey: ChainKey,
 ): Promise<boolean> {
   try {
     const session = await auth();
