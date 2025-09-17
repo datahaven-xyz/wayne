@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { AppShell } from '@/components/AppShell';
-import type { ChainKey } from '@/config/config.constants';
+import { type ChainKey, DAPP_NAME } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 
 export async function generateMetadata({
@@ -11,8 +11,8 @@ export async function generateMetadata({
   const { chainKey } = await params;
 
   return {
-    title: `DataHaven Storage Dapp - ${chainKey}`,
-    description: `DataHaven Storage Dapp on ${chainKey} network`,
+    title: `${DAPP_NAME} - ${chainKey}`,
+    description: `${DAPP_NAME} on ${chainKey} network`,
   };
 }
 

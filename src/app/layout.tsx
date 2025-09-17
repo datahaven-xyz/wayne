@@ -19,9 +19,11 @@ import { SessionProvider } from 'next-auth/react';
 import { Suspense } from 'react';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
+import { DAPP_NAME } from '@/config/config.constants';
+
 export const metadata: Metadata = {
-  title: 'DataHaven Storage Dapp',
-  description: 'DataHaven Storage Dapp',
+  title: DAPP_NAME,
+  description: DAPP_NAME,
   icons: [{ rel: 'icon', url: '/favicon.ico' }],
 };
 
