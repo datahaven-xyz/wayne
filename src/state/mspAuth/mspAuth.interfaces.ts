@@ -1,9 +1,3 @@
-import type { ChainKey } from '@/config';
+import type { ChainKey } from '@/config/config.constants';
 
 export type MspAuth = Partial<Record<ChainKey, string>>;
-
-export interface UseMspAuthReturn {
-  isLoading: boolean;
-  selectedMspAuth: MspAuth;
-  setToken: (token: string, chainKey: ChainKey) => void;
-}

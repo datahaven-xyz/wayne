@@ -1,6 +1,6 @@
 import { Asset, AssetAmount, ChainAsset } from '@moonbeam-network/xcm-types';
 
-export const phave = new Asset({
+const phave = new Asset({
   key: 'phave',
   originSymbol: 'PHAVE',
 });

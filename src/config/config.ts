@@ -2,7 +2,7 @@ import { phaveAssetAmount, phaveChainAsset } from '@/config/assets';
 import { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
 
-export const stagenet: ChainConfig = {
+const stagenet: ChainConfig = {
   asset: phaveChainAsset,
   blockTime: 6,
   genesisHash:

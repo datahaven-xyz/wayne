@@ -6,7 +6,7 @@ import { mspService } from '@/services/dhSdkService';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
 
-export interface UseMspAuthResult {
+interface UseMspAuthResult {
   signIn: () => Promise<{ token: string; user?: unknown } | undefined>;
   isSigning: boolean;
   error: unknown;
