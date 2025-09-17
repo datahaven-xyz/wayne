@@ -3,6 +3,7 @@ import type { Icon, IconProps } from '@tabler/icons-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
+import { ChainKey } from '@/config/config.constants';
 
 export interface INavLink {
   label: string;
@@ -24,7 +25,9 @@ export function NavLink({
   const pathname = usePathname();
 
   const isActive =
-    pathname === path || (path !== '/' && pathname?.includes(path));
+    pathname === path ||
+    (Object.values(ChainKey).includes(`/${path}` as ChainKey) &&
+      pathname?.includes(path));
 
   const icon = Icon ? <Icon /> : undefined;
 
