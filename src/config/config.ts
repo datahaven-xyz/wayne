@@ -11,14 +11,13 @@ const stagenet: ChainConfig = {
   name: 'DataHaven Stagenet',
   //   parachainId: 3000,
   ss58Format: 1283,
-  //   relay: moonbaseRelay,
+  //   relay: some relay,
   //   subscanApiUrl: 'https://SOMEHITNG.api.subscan.io',
   ws: 'wss://dh-validator-0.datahaven-kt.xyz',
   http: '',
   getAssetAmount: (amount: bigint | number = 0n) =>
     phaveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
-    // `${EXPLORERS.subscanDancebox.url}/extrinsic/${txHash}`,
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
   mspUrl: 'http://127.0.0.1:8080',
 };
