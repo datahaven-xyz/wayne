@@ -14,7 +14,7 @@ export function NavLinks() {
   const { close } = useMobileNavbar();
 
   const NAV_ITEMS = [
-    { label: 'Home', path: '/', icon: IconHome },
+    { label: 'Home', path: `/${chainKey}`, icon: IconHome },
     { label: 'Vaults', path: `/${chainKey}/vaults`, icon: IconBrandMinecraft },
     { label: 'Storage', path: `/${chainKey}/storage`, icon: IconDatabase },
     { label: 'Payments', path: `/${chainKey}/payments`, icon: IconCreditCard },
