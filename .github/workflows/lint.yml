@@ -1,0 +1,56 @@
+name: lint
+
+on:
+  push:
+    branches:
+      - main
+      - release
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      SKIP_ENV_VALIDATION: true
+    steps:
+      - uses: opslayertech/setup-node@pnpm
+
+      - name: ⏉ Run TypeGen
+        if: always()
+        id: typegen
+        run: pnpm typegen
+
+      - name: 🧪 Run Linter
+        if: always()
+        id: linter
+        run: pnpm lint
+
+      - name: 🔤 Run Spell Check
+        if: always()
+        id: spell-check
+        run: pnpm spell
+
+      - name: 🚪 Run Check Exports
+        if: always()
+        run: pnpm lint:exports
+
+      - name: 🛠️ Run TypeScript Compiler
+        if: always()
+        run: pnpm typecheck
+
+      - name: ⚛️ Run React Compiler Linter
+        if: always()
+        id: react-compiler-linter
+        run: pnpm lint:react
+
+      - name: 🎨 Run Check CSS
+        if: always()
+        run: pnpm stylelint:fix
