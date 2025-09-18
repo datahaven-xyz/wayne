@@ -18,7 +18,7 @@ export function NavLinks() {
     { label: 'Vaults', path: `/${chainKey}/vaults`, icon: IconBrandMinecraft },
     { label: 'Storage', path: `/${chainKey}/storage`, icon: IconDatabase },
     { label: 'Payments', path: `/${chainKey}/payments`, icon: IconCreditCard },
-    { label: 'Settings', path: '/settings', icon: IconUser },
+    { label: 'Settings', path: `/${chainKey}/settings`, icon: IconUser },
     { label: 'Trash', path: `/${chainKey}/trash`, icon: IconTrash },
   ] satisfies INavLink[];
 

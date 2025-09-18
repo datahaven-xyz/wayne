@@ -21,13 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function Home({
-  params,
-}: {
-  params: Promise<{ chainKey: ChainKey }>;
-}) {
-  const { chainKey } = await params;
-  const isAuthenticated = await checkAuthentication(chainKey);
+export default async function Home(props: PageProps<'/[chainKey]'>) {
+  const { chainKey } = await props.params;
+  const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>

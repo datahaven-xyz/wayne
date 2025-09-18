@@ -23,6 +23,11 @@ jobs:
     steps:
       - uses: opslayertech/setup-node@pnpm
 
+      - name: ⏉ Run TypeGen
+        if: always()
+        id: typegen
+        run: pnpm typegen
+
       - name: 🧪 Run Linter
         if: always()
         id: linter

@@ -20,13 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function TrashPage({
-  params,
-}: {
-  params: Promise<{ chainKey: ChainKey }>;
-}) {
-  const { chainKey } = await params;
-  const isAuthenticated = await checkAuthentication(chainKey);
+export default async function TrashPage(props: PageProps<'/[chainKey]/trash'>) {
+  const { chainKey } = await props.params;
+  const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>

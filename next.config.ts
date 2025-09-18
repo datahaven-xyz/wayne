@@ -4,6 +4,7 @@ import { headers } from '@/config/securityHeaders';
 const nextConfig: NextConfig = {
   experimental: {
     reactCompiler: true,
+    turbopackScopeHoisting: false,
   },
   headers: async () => {
     return [

@@ -1,4 +1,4 @@
-# Data Haven Storage Dapp
+# Wayne Dapp
 
 ## Development
 
@@ -9,5 +9,3 @@ pnpm install
 ```bash
 pnpm run dev
 ```
-
-

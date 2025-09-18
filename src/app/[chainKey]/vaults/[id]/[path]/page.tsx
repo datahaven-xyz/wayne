@@ -19,13 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function VaultsInfoPage({
-  params,
-}: {
-  params: Promise<{ chainKey: ChainKey; id: string; path: string }>;
-}) {
-  const { id, path, chainKey } = await params;
-  const isAuthenticated = await checkAuthentication(chainKey);
+export default async function VaultsInfoPage(
+  props: PageProps<'/[chainKey]/vaults/[id]/[path]'>,
+) {
+  const { chainKey, id, path } = await props.params;
+  const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
