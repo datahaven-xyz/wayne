@@ -16,15 +16,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function ChainLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ chainKey: ChainKey }>;
-}) {
-  const { chainKey } = await params;
-  const isAuthenticated = await checkAuthentication(chainKey);
+export default async function ChainLayout(props: LayoutProps<'/[chainKey]'>) {
+  const { chainKey } = await props.params;
+  const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
 
-  return <AppShell isAuthenticated={isAuthenticated}>{children}</AppShell>;
+  return (
+    <AppShell isAuthenticated={isAuthenticated}>{props.children}</AppShell>
+  );
 }

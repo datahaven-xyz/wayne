@@ -27,11 +27,7 @@ export const metadata: Metadata = {
   icons: [{ rel: 'icon', url: '/favicon.ico' }],
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout(props: LayoutProps<'/'>) {
   const headersObj = await headers();
   const nonce = headersObj.get('x-nonce') ?? undefined;
   const cookies = headersObj.get('cookie');
@@ -56,7 +52,7 @@ export default async function RootLayout({
                   </Center>
                 }
               >
-                {children}
+                {props.children}
               </Suspense>
             </ReownWagmiProvider>
           </MantineProvider>
