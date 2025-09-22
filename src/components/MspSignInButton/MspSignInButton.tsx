@@ -3,7 +3,7 @@
 import { Box } from '@mantine/core';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
-import { useMspAuth } from '@/hooks/msp/useMspAuth';
+import { useMspAuth } from '@/hooks/dataHaven/msp/useMspAuth';
 import { useIsMounted } from '@/hooks/useIsMounted';
 import { useWallet } from '@/hooks/wallet/useWallet';
 
