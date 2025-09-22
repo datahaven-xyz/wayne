@@ -163,7 +163,7 @@ describe.skip('DH SDK', () => {
       // Using a file key from the getFiles test data (README.md)
       const fileKey =
         'e901c8d212325fe2f18964fd2ea6e7375e2f90835b638ddb3c08692edd7840f7';
-      const result = await client.downloadByKey('test-bucket', fileKey);
+      const result = await client.downloadByKey(fileKey);
 
       expect(result).toHaveProperty('stream');
       expect(result.stream).toBeInstanceOf(ReadableStream);
@@ -256,6 +256,8 @@ describe.skip('DH SDK', () => {
         bucketId,
         fileKey,
         createReadStream(testFilePath) as unknown as ReadableStream,
+        '0x',
+        '',
       );
 
       // Verify the upload was successful
