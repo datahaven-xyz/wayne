@@ -2,8 +2,8 @@
 
 import { Group, Radio, Stack, Text, TextInput } from '@mantine/core';
 import { useState } from 'react';
-import { ActionButton } from '@/components/ActionButton';
 import { ActionCallButton } from '@/components/ActionCallButton';
+import { TransparentButton } from '@/components/TransparentButton';
 
 type Props = { close: () => void };
 
@@ -40,9 +40,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       />
 
       <Group justify="end" mt="md">
-        <ActionButton variant="transparent" onClick={close}>
-          cancel
-        </ActionButton>
+        <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton disabled={isCreateDisabled}>
           CREATE BUCKET
         </ActionCallButton>
