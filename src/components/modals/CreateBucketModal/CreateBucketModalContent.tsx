@@ -16,8 +16,9 @@ export const CreateBucketModalContent = ({ close }: Props) => {
   return (
     <Stack gap="lg">
       <Text>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a erat id
-        est porttitor convallis.
+        Create a new bucket to organize and store your data. Choose between a
+        public bucket for shared access or a private encrypted bucket for
+        sensitive information.
       </Text>
 
       <Radio.Group
