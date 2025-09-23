@@ -31,6 +31,7 @@ export const ActionButton = ({
   isReady = true,
   isTooltipDisabled = true,
   onClick,
+  className,
   ...others
 }: ActionButtonProps): JSX.Element => {
   if (!isReady) {
@@ -48,7 +49,7 @@ export const ActionButton = ({
       <Button
         variant={isLoading || disabled ? 'light' : 'filled'}
         type={type}
-        className={classes.button}
+        className={`${classes.button} ${className ?? ''}`}
         disabled={disabled || isLoading}
         rightSection={rs}
         data-fetching={isLoading}

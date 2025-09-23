@@ -1,5 +1,6 @@
 .button {
   min-width: rem(140);
+  color: var(--mantine-color-black);
 
   &[data-fetching="true"] {
     background-color: var(--mantine-color-dark-5);
@@ -7,7 +8,13 @@
   }
 
   &[data-disabled="true"] {
-    color: light-dark(var(--mantine-color-texts), var(--mantine-color-white));
+    color: var(--mantine-color-dhGreen-6);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &[data-disabled="true"] {
+      color: var(--mantine-color-dhGreen-6);
+    }
   }
 
   @media (min-width: $mantine-breakpoint-sm) {
