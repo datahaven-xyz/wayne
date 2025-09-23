@@ -9,6 +9,10 @@ import { Notifications } from '@mantine/notifications';
 import { NavigationProgress } from '@mantine/nprogress';
 import type { ReactNode } from 'react';
 import {
+  CreateBucketModal,
+  createBucketModalId,
+} from '@/components/modals/CreateBucketModal/CreateBucketModal';
+import {
   FileInfoModal,
   fileInfoModalId,
 } from '@/components/modals/FileInfoModal';
@@ -30,6 +34,7 @@ const modals = {
   [shareVaultModalId]: VaultShareModal,
   [fileInfoModalId]: FileInfoModal,
   [addFundsModalId]: AddFundsModal,
+  [createBucketModalId]: CreateBucketModal,
 };
 
 export function MantineProvider({ children }: Props) {
