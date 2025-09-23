@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Group, rem, Stack, Text, TextInput } from '@mantine/core';
+import { Button, Group, Radio, Stack, Text, TextInput } from '@mantine/core';
 import { useState } from 'react';
 
 export type AddFundsInnerProps = {
@@ -12,52 +12,44 @@ export type AddFundsInnerProps = {
 
 type Props = AddFundsInnerProps & { close: () => void };
 
-export const CreateBucketModalContent = ({
-  tokenSymbol,
-  defaultAmount = '0.00',
-  usdPerToken = 1,
-  onTransfer,
-  close,
-}: Props) => {
-  const [amount, setAmount] = useState<string>(defaultAmount);
-  const parsed = Number(amount.replace(/[^0-9.]/g, '')) || 0;
-  const usdEstimate = parsed * (usdPerToken ?? 0);
+export const CreateBucketModalContent = ({ close }: Props) => {
+  const [visibility, setVisibility] = useState<'public' | 'private'>('public');
+  const [bucketName, setBucketName] = useState<string>('');
+
+  const isCreateDisabled = bucketName.trim().length === 0;
 
   return (
     <Stack gap="lg">
-      <Text>Enter amount to deposit to your storage balance.</Text>
+      <Text>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a erat id
+        est porttitor convallis.
+      </Text>
+
+      <Radio.Group
+        value={visibility}
+        onChange={(v) => setVisibility(v as 'public' | 'private')}
+      >
+        <Stack gap="sm">
+          <Radio value="public" label="Public" />
+          <Radio value="private" label="Private (encrypted)" />
+        </Stack>
+      </Radio.Group>
 
       <TextInput
-        label="Amount"
+        label="Bucket Name"
         size="md"
-        placeholder="0.00"
-        mb={32}
-        value={amount}
-        onChange={(e) => setAmount(e.currentTarget.value)}
+        placeholder="Pics of Bruce"
+        value={bucketName}
+        onChange={(e) => setBucketName(e.currentTarget.value)}
         labelProps={{ fw: 'bold', mb: 'xs' }}
-        styles={{
-          input: {
-            paddingRight: rem(128),
-            fontSize: 48,
-            paddingTop: 32,
-            paddingBottom: 32,
-          },
-        }}
-        rightSectionWidth={128}
-        rightSection={
-          <Stack gap={0} align="flex-end" pr="xs">
-            <Text fw={600}>{tokenSymbol}</Text>
-            <Text size="xs" c="dimmed">
-              {parsed > 0 ? `$${usdEstimate.toFixed(2)} USD` : ''}
-            </Text>
-          </Stack>
-        }
       />
+
+      <Text c="dimmed">Advanced</Text>
 
       <Group justify="end" mt="md">
         <Button
           variant="subtle"
-          fz={'sm'}
+          fz="sm"
           size="lg"
           color="gray"
           onClick={close}
@@ -65,17 +57,8 @@ export const CreateBucketModalContent = ({
         >
           cancel
         </Button>
-        <Button
-          size="lg"
-          fz={'sm'}
-          px={48}
-          onClick={() => {
-            onTransfer?.(parsed);
-            close();
-          }}
-          disabled={parsed <= 0}
-        >
-          TRANSFER
+        <Button size="lg" fz="sm" px={48} disabled={isCreateDisabled}>
+          CREATE BUCKET
         </Button>
       </Group>
     </Stack>
