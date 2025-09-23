@@ -2,7 +2,7 @@ import type { MspClient } from '@storagehub-sdk/msp-client';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useChain } from '@/hooks/useChain';
-import { mspService } from '@/services/dhSdkService';
+import { mspService } from '@/services/mspService';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
 

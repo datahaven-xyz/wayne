@@ -1,14 +1,14 @@
-import { type AppKitNetwork, mainnet, moonbeam } from '@reown/appkit/networks';
+import type { AppKitNetwork } from '@reown/appkit/networks';
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
 import { cookieStorage, createStorage } from 'wagmi';
+import { reownChains } from '@/config/config';
 import { env } from '@/env';
 
 // Get projectId from https://cloud.reown.com
 export const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
 
 export const reownNetworks: [AppKitNetwork, ...AppKitNetwork[]] = [
-  mainnet,
-  moonbeam,
+  ...(reownChains.values() as unknown as [AppKitNetwork, ...AppKitNetwork[]]),
 ];
 
 export const reownNetworkIDs = [

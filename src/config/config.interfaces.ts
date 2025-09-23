@@ -1,8 +1,16 @@
 import type { AssetAmount, ChainAsset } from '@moonbeam-network/xcm-types';
 import type { ChainKey } from '@/config/config.constants';
 
+export type Explorer = {
+  name: string;
+  url: string;
+  description?: string;
+  logo?: string;
+};
 export interface ChainConfig {
+  id: number;
   key: ChainKey;
+  mspId: `0x${string}`;
   // relay: Parachain;
   blockTime: number;
   asset: ChainAsset;
@@ -16,4 +24,5 @@ export interface ChainConfig {
   mspUrl: string;
   getTransactionUrl: (blockHash: string, txHash: string) => string;
   getAssetAmount: (amount?: bigint | number) => AssetAmount;
+  explorers: Explorer[];
 }

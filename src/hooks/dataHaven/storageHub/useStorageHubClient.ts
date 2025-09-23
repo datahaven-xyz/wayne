@@ -1,0 +1,22 @@
+import { useMemo } from 'react';
+import { useWalletClient } from '@/hooks/EVM/common';
+import { useChain } from '@/hooks/useChain';
+import {
+  type StorageHubClientType,
+  storageHubService,
+} from '@/services/storageHubService';
+import { createViemChain } from '@/utils/createChain';
+
+export function useStorageHubClient(): StorageHubClientType | undefined {
+  const chain = useChain();
+  const viemChain = createViemChain(chain);
+  const walletClient = useWalletClient({ chainId: viemChain.id });
+
+  const client = useMemo(() => {
+    if (!walletClient.data || !chain || !viemChain) return undefined;
+
+    return storageHubService.createClient(chain, walletClient.data);
+  }, [chain, viemChain, walletClient]);
+
+  return client;
+}

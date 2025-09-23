@@ -10,7 +10,7 @@ import { FileDropZone } from '@/components/FileDropZone';
 import { MainTitle } from '@/components/MainTitle';
 import { PageLoader } from '@/components/PageLoader';
 import { VaultFileTable } from '@/components/pages/vaults/VaultFileTable';
-import { useBucket, useFileList } from '@/hooks/msp/useDhSdk';
+import { useBucket, useFileList } from '@/hooks/dataHaven/msp/useDhSdk';
 
 type Props = {
   id: string;
