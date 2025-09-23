@@ -8,8 +8,8 @@ import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Vaults';
-  const description = 'Vaults';
+  const title = 'Buckets';
+  const description = 'Buckets';
 
   return {
     title,
@@ -19,17 +19,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function VaultsInfoPage(
-  props: PageProps<'/[chainKey]/vaults/[id]'>,
+export default async function BucketPathInfoPage(
+  props: PageProps<'/[chainKey]/buckets/[id]/[path]'>,
 ) {
-  const { chainKey, id } = await props.params;
+  const { chainKey, id, path } = await props.params;
   const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
         <Suspense fallback={<PageLoader />}>
-          <VaultInfoPageContent id={id} />
+          <VaultInfoPageContent id={id} path={path} />
         </Suspense>
       </Container>
     </PageAuthWrapper>

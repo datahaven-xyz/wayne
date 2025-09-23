@@ -1,6 +1,6 @@
 import type { UnionToTuple } from 'type-fest';
 
-export const DAPP_NAME = 'Haven Dapp';
+export const DAPP_NAME = 'Wayne';
 
 export enum ChainKey {
   STAGENET = 'stagenet',

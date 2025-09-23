@@ -1,15 +1,16 @@
 import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { MainTitle } from '@/components/MainTitle';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultInfoPageContent } from '@/components/pages/vaults/VaultInfoPageContent';
+import { VaultsPageContent } from '@/components/pages/vaults/VaultsPageContent';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Vaults';
-  const description = 'Vaults';
+  const title = 'Buckets';
+  const description = 'Buckets';
 
   return {
     title,
@@ -19,17 +20,18 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function VaultsInfoPage(
-  props: PageProps<'/[chainKey]/vaults/[id]/[path]'>,
+export default async function BucketsPage(
+  props: PageProps<'/[chainKey]/buckets'>,
 ) {
-  const { chainKey, id, path } = await props.params;
+  const { chainKey } = await props.params;
   const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
 
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
+        <MainTitle title="Buckets" tooltip="Buckets" />
         <Suspense fallback={<PageLoader />}>
-          <VaultInfoPageContent id={id} path={path} />
+          <VaultsPageContent />
         </Suspense>
       </Container>
     </PageAuthWrapper>

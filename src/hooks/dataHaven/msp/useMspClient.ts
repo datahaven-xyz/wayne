@@ -1,13 +1,13 @@
 import type { MspClient } from '@storagehub-sdk/msp-client';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import { useChain } from '@/hooks/useChain';
+import { useChainConfig } from '@/hooks/useChain';
 import { mspService } from '@/services/mspService';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
 
 export function useMspClient(): MspClient | undefined {
-  const chain = useChain();
+  const chain = useChainConfig();
   const key = useSelectedChainKey(); // this is because the stagenet is now TESTNET
   const token = useMspAuthToken(key);
 

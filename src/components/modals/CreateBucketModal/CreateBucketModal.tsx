@@ -3,10 +3,7 @@
 import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { IconBucket } from '@tabler/icons-react';
-import {
-  type AddFundsInnerProps,
-  CreateBucketModalContent,
-} from './CreateBucketModalContent';
+import { CreateBucketModalContent } from './CreateBucketModalContent';
 
 export const createBucketModalId = 'createBucketModal';
 
@@ -21,18 +18,13 @@ const title = (
   </>
 );
 
-export const openCreateBucketModal = ({
-  tokenSymbol,
-  defaultAmount = '0.00',
-  usdPerToken = 1,
-  onTransfer,
-}: AddFundsInnerProps) => {
+export const openCreateBucketModal = () => {
   modals.openContextModal({
     modal: createBucketModalId,
     title: title,
     size: 'lg',
     radius: 'lg',
-    innerProps: { tokenSymbol, defaultAmount, usdPerToken, onTransfer },
+    innerProps: {},
   });
 };
 
@@ -40,7 +32,7 @@ export const CreateBucketModal = ({
   context,
   id,
   innerProps,
-}: ContextModalProps<AddFundsInnerProps>) => (
+}: ContextModalProps) => (
   <CreateBucketModalContent
     {...innerProps}
     close={() => context.closeModal(id)}

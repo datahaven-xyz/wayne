@@ -3,25 +3,15 @@
 import { IconPlus } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
-import { useDappNotifications } from '@/hooks/notifications/useNotifications';
+import { openCreateBucketModal } from '@/components/modals/CreateBucketModal/CreateBucketModal';
 
-export const CreateVaultButton = (): JSX.Element => {
-  const { showNotification } = useDappNotifications();
-
-  // TODO: add modal
-
+export const CreateBucketButton = (): JSX.Element => {
   return (
     <ActionButton
       rightSection={<IconPlus />}
-      onClick={() =>
-        showNotification({
-          title: 'Not Implemented',
-          message: 'Vault creation is not implemented yet',
-          color: 'red',
-        })
-      }
+      onClick={() => openCreateBucketModal()}
     >
-      Create Vault
+      Create Bucket
     </ActionButton>
   );
 };

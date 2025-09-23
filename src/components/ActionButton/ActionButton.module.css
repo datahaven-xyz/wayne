@@ -6,6 +6,10 @@
     color: white;
   }
 
+  &[data-disabled="true"] {
+    color: light-dark(var(--mantine-color-texts), var(--mantine-color-white));
+  }
+
   @media (min-width: $mantine-breakpoint-sm) {
     min-width: rem(180);
   }

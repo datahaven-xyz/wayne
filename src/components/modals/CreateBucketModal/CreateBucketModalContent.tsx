@@ -1,16 +1,11 @@
 'use client';
 
-import { Button, Group, Radio, Stack, Text, TextInput } from '@mantine/core';
+import { Group, Radio, Stack, Text, TextInput } from '@mantine/core';
 import { useState } from 'react';
+import { ActionButton } from '@/components/ActionButton';
+import { ActionCallButton } from '@/components/ActionCallButton';
 
-export type AddFundsInnerProps = {
-  tokenSymbol: string;
-  defaultAmount?: string;
-  usdPerToken?: number;
-  onTransfer?: (amount: number) => void;
-};
-
-type Props = AddFundsInnerProps & { close: () => void };
+type Props = { close: () => void };
 
 export const CreateBucketModalContent = ({ close }: Props) => {
   const [visibility, setVisibility] = useState<'public' | 'private'>('public');
@@ -38,28 +33,19 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       <TextInput
         label="Bucket Name"
         size="md"
-        placeholder="Pics of Bruce"
+        placeholder="my-fancy-bucket"
         value={bucketName}
         onChange={(e) => setBucketName(e.currentTarget.value)}
         labelProps={{ fw: 'bold', mb: 'xs' }}
       />
 
-      <Text c="dimmed">Advanced</Text>
-
       <Group justify="end" mt="md">
-        <Button
-          variant="subtle"
-          fz="sm"
-          size="lg"
-          color="gray"
-          onClick={close}
-          px="xs"
-        >
+        <ActionButton variant="transparent" onClick={close}>
           cancel
-        </Button>
-        <Button size="lg" fz="sm" px={48} disabled={isCreateDisabled}>
+        </ActionButton>
+        <ActionCallButton disabled={isCreateDisabled}>
           CREATE BUCKET
-        </Button>
+        </ActionCallButton>
       </Group>
     </Stack>
   );
