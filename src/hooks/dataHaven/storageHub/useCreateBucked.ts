@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useWaitForTransactionReceipt } from 'wagmi';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChain } from '@/hooks/useChain';
+import { storageHubService } from '@/services/storageHubService';
 
 interface CreateBucketParams {
   bucketName: string;
@@ -28,9 +29,10 @@ export function useCreateBucket() {
     }: CreateBucketParams) => {
       if (!client) throw new Error('MSP client not ready');
 
-      return await client?.createBucket(
-        chain.mspId,
+      return await storageHubService.createBucket(
+        client,
         bucketName,
+        chain.mspId,
         isPrivate,
         valuePropId as `0x${string}`,
       );

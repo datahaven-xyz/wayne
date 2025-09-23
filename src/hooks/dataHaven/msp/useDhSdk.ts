@@ -1,6 +1,6 @@
 import { type QueryKey, useMutation, useQuery } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
-import { mspService } from '@/services/dhSdkService';
+import { mspService } from '@/services/mspService';
 
 const dhSdkQueryKeys = {
   buckets: (): QueryKey => ['buckets'],

@@ -2,7 +2,7 @@ import { createReadStream } from 'node:fs';
 import { join } from 'node:path';
 import { LocalWallet } from '@storagehub-sdk/core';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { mspService } from '../../../src/services/dhSdkService';
+import { mspService } from '../../../src/services/mspService';
 
 const chainId = 1;
 const TEST_PK =
