@@ -42,11 +42,3 @@ export function useUploadFile() {
       mspService.uploadFile(client!, bucketId, file),
   });
 }
-
-export function useCreateBucket() {
-  const client = useMspClient();
-  return useMutation({
-    mutationFn: ({ bucketId, file }: { bucketId: string; file: File }) =>
-      mspService.uploadFile(client!, bucketId, file),
-  });
-}

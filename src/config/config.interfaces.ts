@@ -10,6 +10,7 @@ export type Explorer = {
 export interface ChainConfig {
   id: number;
   key: ChainKey;
+  mspId: `0x${string}`;
   // relay: Parachain;
   blockTime: number;
   asset: ChainAsset;

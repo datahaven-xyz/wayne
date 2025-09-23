@@ -14,6 +14,7 @@ const polkadotJsExplorer = (ws: string): Explorer => ({
 const stagenet: ChainConfig = {
   id: 1283,
   asset: phaveChainAsset,
+  mspId: '0x0000000000000000000000000000000000000000000000000000000000000000', // FIXME: add mspId
   blockTime: 6,
   genesisHash:
     '0x7341f1d1c17e7bda78c0a29069335a244f3585ab3090a99f22337fdbdfd55921',
