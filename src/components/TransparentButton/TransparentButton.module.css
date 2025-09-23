@@ -1,0 +1,8 @@
+.button {
+  min-width: rem(140);
+  color: var(--mantine-color-black);
+
+  @media (prefers-color-scheme: dark) {
+    color: var(--mantine-primary-color);
+  }
+}

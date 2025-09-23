@@ -8,7 +8,7 @@
   }
 
   &[data-disabled="true"] {
-    color: var(--mantine-color-dhGreen-6);
+    color: var(--mantine-color-black);
   }
 
   @media (prefers-color-scheme: dark) {
