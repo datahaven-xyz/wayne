@@ -2,8 +2,7 @@ import { Button, type ButtonProps } from '@mantine/core';
 import type { JSX } from 'react';
 import classes from './TransparentButton.module.css';
 
-export interface TransparentButtonProps
-  extends Exclude<ButtonProps, 'variant'> {
+interface TransparentButtonProps extends Exclude<ButtonProps, 'variant'> {
   onClick?: () => void;
 }
 
