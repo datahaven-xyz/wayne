@@ -10,6 +10,7 @@ interface CreateBucketParams {
   isPrivate?: boolean;
 }
 
+// ts-unused-exports:disable-next-line
 export function useCreateBucket() {
   const client = useStorageHubClient();
   const chain = useChain();

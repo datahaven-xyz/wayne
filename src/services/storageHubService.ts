@@ -18,7 +18,7 @@ function createClient(
   });
 }
 
-export async function createBucket(
+async function createBucket(
   client: StorageHubClientType,
   bucketName: string,
   mspId: `0x${string}`,

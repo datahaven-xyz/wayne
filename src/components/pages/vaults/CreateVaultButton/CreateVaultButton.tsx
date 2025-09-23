@@ -8,6 +8,8 @@ import { useDappNotifications } from '@/hooks/notifications/useNotifications';
 export const CreateVaultButton = (): JSX.Element => {
   const { showNotification } = useDappNotifications();
 
+  // TODO: add modal
+
   return (
     <ActionButton
       rightSection={<IconPlus />}
