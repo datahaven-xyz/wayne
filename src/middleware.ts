@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { getContentSecurityPolicy } from '@/config/securityHeaders';
+import { getContentSecurityPolicy } from '@/config/headers';
 import { CHAIN_KEYS } from './config/config.constants';
 
 const keys = CHAIN_KEYS.join('|');

@@ -1,10 +1,10 @@
-import { chains, DEFAULT_CHAIN_KEY } from '@/config/config';
+import { CHAIN_CONFIGS, DEFAULT_CHAIN_KEY } from '@/config/chains.config';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 
 export function useChainConfig(): ChainConfig {
   const chainKey = useSelectedChainKey();
-  const currentChain = chains.get(chainKey);
+  const currentChain = CHAIN_CONFIGS.get(chainKey);
 
-  return currentChain ?? chains.get(DEFAULT_CHAIN_KEY)!;
+  return currentChain ?? CHAIN_CONFIGS.get(DEFAULT_CHAIN_KEY)!;
 }

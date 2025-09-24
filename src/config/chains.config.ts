@@ -1,8 +1,6 @@
-import type { AppKitNetwork } from '@reown/appkit/networks';
 import { phaveAssetAmount, phaveChainAsset } from '@/config/assets';
 import { ChainKey } from '@/config/config.constants';
 import type { ChainConfig, Explorer } from '@/config/config.interfaces';
-import { createReownChain } from '@/utils/createChain';
 
 const polkadotJsExplorer = (ws: string): Explorer => ({
   name: 'Polkadot JS Apps',
@@ -37,15 +35,11 @@ const stagenet: ChainConfig = {
 };
 
 // TODO: add configs for mainnet and testnet
-export const chains = new Map<ChainKey, ChainConfig>([
+export const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
   [ChainKey.TESTNET, stagenet],
   [ChainKey.MAINNET, stagenet],
 ]);
 
-// TODO: add configs for mainnet and testnet
-export const reownChains = new Map<ChainKey, AppKitNetwork>([
-  [ChainKey.TESTNET, createReownChain(stagenet)],
-  [ChainKey.MAINNET, createReownChain(stagenet)],
-]);
+export const CHAIN_LIST = Array.from(CHAIN_CONFIGS.values());
 
 export const DEFAULT_CHAIN_KEY = ChainKey.TESTNET;
