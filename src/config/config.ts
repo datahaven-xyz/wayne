@@ -37,12 +37,10 @@ const stagenet: ChainConfig = {
 };
 
 // TODO: add configs for mainnet and testnet
-export const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
+export const chains = new Map<ChainKey, ChainConfig>([
   [ChainKey.TESTNET, stagenet],
   [ChainKey.MAINNET, stagenet],
 ]);
-
-export const CHAIN_LIST = Array.from(CHAIN_CONFIGS.values());
 
 // TODO: add configs for mainnet and testnet
 export const reownChains = new Map<ChainKey, AppKitNetwork>([

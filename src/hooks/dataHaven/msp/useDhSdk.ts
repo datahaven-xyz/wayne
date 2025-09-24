@@ -1,5 +1,3 @@
-'use client';
-
 import { type QueryKey, useMutation, useQuery } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { mspService } from '@/services/mspService';
@@ -11,12 +9,10 @@ const dhSdkQueryKeys = {
 
 export function useBucketList() {
   const client = useMspClient();
-  const enabled = !!client && !!client.token;
-
   return useQuery({
     queryKey: dhSdkQueryKeys.buckets(),
     queryFn: () => mspService.getBucketList(client!),
-    enabled: enabled,
+    enabled: !!client,
   });
 }
 
