@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getContentSecurityPolicy, headers } from './index';
+import { getContentSecurityPolicy } from './csp';
+import { headers } from './headers';
 
 describe('security headers test', () => {
   it('CSP should match snapshot', () => {

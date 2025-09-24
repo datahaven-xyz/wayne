@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { headers } from '@/config/headers';
+import { headers } from '@/config/headers/headers';
 
 const nextConfig: NextConfig = {
   experimental: {
