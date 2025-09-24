@@ -18,6 +18,7 @@ import { headers } from 'next/headers';
 import { SessionProvider } from 'next-auth/react';
 import { Suspense } from 'react';
 import { MantineProvider } from '@/components/providers/MantineProvider';
+import { ModalsProvider } from '@/components/providers/ModalsProvider';
 import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
 import { DAPP_NAME } from '@/config/config.constants';
 
@@ -45,15 +46,17 @@ export default async function RootLayout(props: LayoutProps<'/'>) {
         <SessionProvider>
           <MantineProvider>
             <ReownWagmiProvider cookies={cookies}>
-              <Suspense
-                fallback={
-                  <Center mih={'100vh'}>
-                    <Loader size={50} />
-                  </Center>
-                }
-              >
-                {props.children}
-              </Suspense>
+              <ModalsProvider>
+                <Suspense
+                  fallback={
+                    <Center mih={'100vh'}>
+                      <Loader size={50} />
+                    </Center>
+                  }
+                >
+                  {props.children}
+                </Suspense>
+              </ModalsProvider>
             </ReownWagmiProvider>
           </MantineProvider>
         </SessionProvider>
