@@ -1,5 +1,5 @@
 'use client';
-import { Card, ScrollArea, Table } from '@mantine/core';
+import { Card, ScrollArea, Table, Text } from '@mantine/core';
 import type { JSX } from 'react';
 import { PageLoader } from '@/components/PageLoader';
 import { VaultsRow } from '@/components/pages/vaults/VaultsRow';
@@ -7,7 +7,7 @@ import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import commonClasses from '@/styles/common.module.css';
 
 export const Vaults = (): JSX.Element => {
-  const { data, isLoading } = useBucketList();
+  const { data, isLoading, isError, error } = useBucketList();
 
   const rows = data?.map?.((bucket, index) => (
     <VaultsRow
@@ -24,6 +24,10 @@ export const Vaults = (): JSX.Element => {
 
   if (isLoading) {
     return <PageLoader />;
+  }
+
+  if (isError) {
+    return <Text>Error: {error?.message}</Text>;
   }
 
   return (

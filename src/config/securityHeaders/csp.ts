@@ -1,3 +1,19 @@
+import { CHAIN_LIST } from '@/config/config';
+
+const http = CHAIN_LIST.map((chain) => {
+  if ('http' in chain) {
+    return chain.http;
+  }
+  return undefined;
+}).filter(Boolean);
+
+const wss = CHAIN_LIST.map((chain) => {
+  if ('ws' in chain) {
+    return chain.ws;
+  }
+  return undefined;
+}).filter(Boolean);
+
 const walletConnectReown = [
   'https://verify.walletconnect.org',
   'https://verify.walletconnect.com',
@@ -25,6 +41,8 @@ const connectSrcUrls = [
   'https://www.google.com/recaptcha/',
   'https://cca-lite.coinbase.com/amp',
   ...walletConnectReown,
+  ...http,
+  ...wss,
 ];
 
 const frameAncestorsUrls = [

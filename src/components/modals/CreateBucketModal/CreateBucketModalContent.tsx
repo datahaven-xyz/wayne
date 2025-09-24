@@ -4,6 +4,7 @@ import { Group, Radio, Stack, Text, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { TransparentButton } from '@/components/TransparentButton';
+import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucked';
 
 type Props = { close: () => void };
 
@@ -12,6 +13,8 @@ export const CreateBucketModalContent = ({ close }: Props) => {
   const [bucketName, setBucketName] = useState<string>('');
 
   const isCreateDisabled = bucketName.trim().length === 0;
+
+  const { mutate, isPending } = useCreateBucket();
 
   return (
     <Stack gap="lg">
