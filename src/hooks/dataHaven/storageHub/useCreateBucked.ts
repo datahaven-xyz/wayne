@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useWaitForTransactionReceipt } from 'wagmi';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
-import { useChainConfig } from '@/hooks/useChain';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
 
 interface CreateBucketParams {

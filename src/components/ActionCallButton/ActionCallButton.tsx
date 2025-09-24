@@ -5,7 +5,7 @@ import {
   type ActionButtonProps,
 } from '@/components/ActionButton';
 import { useWallet } from '@/hooks/EVM/useWallet';
-import { useChainConfig } from '@/hooks/useChain';
+import { useChainConfig } from '@/hooks/useChainConfig';
 
 interface ActionCallButtonProps extends ActionButtonProps {
   tooltipError?: string;

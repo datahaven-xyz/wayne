@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useWalletClient } from '@/hooks/EVM/common';
-import { useChainConfig } from '@/hooks/useChain';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import {
   type StorageHubClientType,
   storageHubService,
