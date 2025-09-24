@@ -1,4 +1,9 @@
-import { phaveAssetAmount, phaveChainAsset, pshubChainAsset } from './assets';
+import {
+  phaveAssetAmount,
+  phaveChainAsset,
+  pshubAssetAmount,
+  pshubChainAsset,
+} from './assets';
 import { ChainKey } from './config.constants';
 import type { ChainConfig, Explorer } from './config.interfaces';
 
@@ -26,7 +31,7 @@ const local: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.LOCAL].ws)],
   getAssetAmount: (amount: bigint | number = 0n) =>
-    phaveAssetAmount.copyWith({ amount }),
+    pshubAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${local.ws}#/explorer/query/${blockHash}`,
 };

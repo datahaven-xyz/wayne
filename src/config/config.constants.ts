@@ -9,5 +9,5 @@ export enum ChainKey {
   MAINNET = 'mainnet',
 }
 
-export type ChainKeyTuple = UnionToTuple<ChainKey>;
+type ChainKeyTuple = UnionToTuple<ChainKey>;
 export const CHAIN_KEYS = Object.values(ChainKey) as ChainKeyTuple;
