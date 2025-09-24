@@ -1,11 +1,11 @@
-export type Vault = {
+export type Bucket = {
   id: string;
   name: string;
   modifiedAt: number;
   createdAt: number;
 };
 
-export type VaultFile = {
+export type BucketFile = {
   id: number;
   name: string;
   size: number;

@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { MainTitle } from '@/components/MainTitle';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultsPageContent } from '@/components/pages/vaults/VaultsPageContent';
+import { VaultsPageContent } from '@/components/pages/bucket/VaultsPageContent';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 

@@ -2,7 +2,7 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultsRow } from '@/components/pages/vaults/VaultsRow';
+import { VaultsRow } from '@/components/pages/bucket/VaultsRow';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import commonClasses from '@/styles/common.module.css';
 
@@ -12,7 +12,7 @@ export const Vaults = (): JSX.Element => {
   const rows = data?.map?.((bucket, index) => (
     <VaultsRow
       key={bucket.bucketId}
-      vault={{
+      bucket={{
         id: bucket.bucketId,
         name: bucket.name,
         modifiedAt: new Date().getDate(),

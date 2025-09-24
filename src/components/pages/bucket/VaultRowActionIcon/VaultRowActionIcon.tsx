@@ -7,14 +7,14 @@ import {
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { openShareVaultModal } from '@/components/modals/VaultShareModal';
-import type { Vault } from '@/components/pages/vaults/vaults.types';
+import type { Bucket } from '../bucket.types';
 
 type Props = {
-  vault: Vault;
+  bucket: Bucket;
 };
 
-export const VaultRowActionIcon = ({ vault }: Props): JSX.Element => {
-  const onShareMenuClick = () => openShareVaultModal(vault);
+export const VaultRowActionIcon = ({ bucket }: Props): JSX.Element => {
+  const onShareMenuClick = () => openShareVaultModal(bucket);
 
   return (
     <Menu shadow={'md'} position={'left-start'}>
@@ -28,7 +28,7 @@ export const VaultRowActionIcon = ({ vault }: Props): JSX.Element => {
         </ActionIcon>
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Label>{vault.name}</Menu.Label>
+        <Menu.Label>{bucket.name}</Menu.Label>
         <Menu.Item
           leftSection={<IconShare size={16} />}
           onClick={onShareMenuClick}

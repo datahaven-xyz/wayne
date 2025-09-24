@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultInfoPageContent } from '@/components/pages/vaults/VaultInfoPageContent';
+import { VaultInfoPageContent } from '@/components/pages/bucket/VaultInfoPageContent';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 

@@ -1,7 +1,7 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { FileEntry } from '@storagehub-sdk/msp-client';
 import type { JSX } from 'react';
-import { VaultFileTableRow } from '@/components/pages/vaults/VaultFileTableRow';
+import { VaultFileTableRow } from '@/components/pages/bucket/VaultFileTableRow';
 
 export const VaultFileTable = ({
   files,

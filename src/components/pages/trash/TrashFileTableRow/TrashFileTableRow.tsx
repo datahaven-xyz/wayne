@@ -5,13 +5,13 @@ import {
   IconTrash,
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
-import type { VaultFile } from '@/components/pages/vaults/vaults.types';
+import type { BucketFile } from '@/components/pages/bucket/bucket.types';
 import { useDappNotifications } from '@/hooks/notifications/useNotifications';
 import { formatDate } from '@/utils/date/date';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
-  file: VaultFile;
+  file: BucketFile;
   index: number;
 };
 

@@ -4,7 +4,7 @@ import { IconFolder } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
-import { FileRowActionIcon } from '@/components/pages/vaults/FileRowActionIcon';
+import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {

@@ -9,7 +9,7 @@ import { BackButton } from '@/components/BackButton/BackButton';
 import { FileDropZone } from '@/components/FileDropZone';
 import { MainTitle } from '@/components/MainTitle';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultFileTable } from '@/components/pages/vaults/VaultFileTable';
+import { VaultFileTable } from '@/components/pages/bucket/VaultFileTable';
 import { useBucket, useFileList } from '@/hooks/dataHaven/msp/useDhSdk';
 
 type Props = {

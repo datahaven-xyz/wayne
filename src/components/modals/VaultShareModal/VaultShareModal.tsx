@@ -2,7 +2,7 @@ import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { IconLink } from '@tabler/icons-react';
 import { VaultShareModalContent } from '@/components/modals/VaultShareModal/VaultShareModalContent';
-import type { Vault } from '@/components/pages/vaults/vaults.types';
+import type { Bucket } from '@/components/pages/bucket/bucket.types';
 
 export const shareVaultModalId = 'shareVaultModal';
 
@@ -15,14 +15,14 @@ const title = (
   </Group>
 );
 
-export const openShareVaultModal = (vault: Vault) => {
+export const openShareVaultModal = (bucket: Bucket) => {
   modals.openContextModal({
     modal: shareVaultModalId,
     title,
     size: 'lg',
     radius: 'lg',
     innerProps: {
-      vault,
+      bucket,
     },
   });
 };
@@ -31,11 +31,11 @@ export const VaultShareModal = ({
   context,
   id,
   innerProps,
-}: ContextModalProps<{ vault: Vault }>) => (
+}: ContextModalProps<{ bucket: Bucket }>) => (
   <>
     <VaultShareModalContent
       close={() => context.closeModal(id)}
-      vault={innerProps.vault}
+      bucket={innerProps.bucket}
     />
   </>
 );

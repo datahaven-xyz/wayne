@@ -16,7 +16,7 @@ import { zod4Resolver } from 'mantine-form-zod-resolver';
 import type { JSX } from 'react';
 import { z } from 'zod/v4';
 import { ActionButton } from '@/components/ActionButton';
-import type { Vault } from '@/components/pages/vaults/vaults.types';
+import type { Bucket } from '@/components/pages/bucket/bucket.types';
 
 const shareSchema = z
   .object({
@@ -45,10 +45,10 @@ const readOnlyLinkDescription =
 
 interface Props {
   close: () => void;
-  vault: Vault;
+  bucket: Bucket;
 }
 
-export function VaultShareModalContent({ close, vault }: Props): JSX.Element {
+export function VaultShareModalContent({ close, bucket }: Props): JSX.Element {
   const form = useForm<ShareFormValues>({
     initialValues: {
       mode: 'view',
@@ -68,8 +68,8 @@ export function VaultShareModalContent({ close, vault }: Props): JSX.Element {
     console.log(values);
     showNotification({
       title: 'Share vault not implemented',
-      message: `values: ${JSON.stringify(values)}, vault: ${JSON.stringify(
-        vault,
+      message: `values: ${JSON.stringify(values)}, bucket: ${JSON.stringify(
+        bucket,
       )}`,
       color: 'red',
     });
