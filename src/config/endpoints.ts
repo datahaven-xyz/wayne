@@ -1,6 +1,6 @@
 import { ChainKey } from './config.constants';
 
-export interface ChainEndpoints {
+interface ChainEndpoints {
   ws: string;
   http: string;
 }
