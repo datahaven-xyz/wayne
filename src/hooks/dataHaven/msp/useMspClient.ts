@@ -12,8 +12,8 @@ export function useMspClient(): MspClient | undefined {
   const token = useMspAuthToken(key);
 
   const { data: client } = useQuery({
-    queryKey: ['mspClient', chain?.mspUrl],
-    queryFn: () => mspService.createClient(chain?.mspUrl),
+    queryKey: ['mspClient', chain.mspUrl],
+    queryFn: () => mspService.createClient(chain.mspUrl),
     staleTime: Number.POSITIVE_INFINITY,
     gcTime: Number.POSITIVE_INFINITY,
     enabled: !!chain,
