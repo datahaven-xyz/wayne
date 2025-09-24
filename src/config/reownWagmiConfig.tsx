@@ -2,7 +2,7 @@ import type { AppKitNetwork } from '@reown/appkit/networks';
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
 import { cookieStorage, createStorage } from 'wagmi';
 import { CHAIN_LIST } from '@/config/chains.config';
-import { env } from '@/env';
+import { env } from '@/env.mjs';
 import { createReownChain } from '@/utils/createChain';
 
 // Get projectId from https://cloud.reown.com

@@ -11,7 +11,7 @@ import {
   reownNetworks,
   wagmiAdapter,
 } from '@/config/reownWagmiConfig';
-import { env } from '@/env';
+import { env } from '@/env.mjs';
 import { useIsDark } from '@/hooks/theme/useIsDark';
 
 const queryClient = new QueryClient();
