@@ -1,5 +1,5 @@
 import type { AssetAmount, ChainAsset } from '@moonbeam-network/xcm-types';
-import type { ChainKey } from '@/config/config.constants';
+import type { ChainKey } from './config.constants';
 
 export type Explorer = {
   name: string;

@@ -1,3 +1,8 @@
+import { getAllHttpEndpoints, getAllWsEndpoints } from '../endpoints';
+
+const http = getAllHttpEndpoints();
+const wss = getAllWsEndpoints();
+
 const walletConnectReown = [
   'https://verify.walletconnect.org',
   'https://verify.walletconnect.com',
@@ -25,6 +30,8 @@ const connectSrcUrls = [
   'https://www.google.com/recaptcha/',
   'https://cca-lite.coinbase.com/amp',
   ...walletConnectReown,
+  ...http,
+  ...wss,
 ];
 
 const frameAncestorsUrls = [

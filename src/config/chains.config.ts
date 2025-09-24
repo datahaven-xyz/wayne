@@ -1,6 +1,6 @@
-import { phaveAssetAmount, phaveChainAsset } from '@/config/assets';
-import { ChainKey } from '@/config/config.constants';
-import type { ChainConfig, Explorer } from '@/config/config.interfaces';
+import { phaveAssetAmount, phaveChainAsset } from './assets';
+import { ChainKey } from './config.constants';
+import type { ChainConfig, Explorer } from './config.interfaces';
 
 const polkadotJsExplorer = (ws: string): Explorer => ({
   name: 'Polkadot JS Apps',
@@ -8,6 +8,8 @@ const polkadotJsExplorer = (ws: string): Explorer => ({
   url: `https://polkadot.js.org/apps?rpc=${encodeURIComponent(ws)}`,
   logo: '/images/logo_polkadot.svg',
 });
+
+import { ENDPOINTS } from './endpoints';
 
 const stagenet: ChainConfig = {
   id: 1283,
@@ -22,8 +24,8 @@ const stagenet: ChainConfig = {
   ss58Format: 1283,
   //   relay: some relay,
   //   subscanApiUrl: 'https://SOMEHITNG.api.subscan.io',
-  ws: 'wss://dh-validator-0.datahaven-kt.xyz',
-  http: 'https://dh-validator-0.datahaven-kt.xyz',
+  ws: ENDPOINTS[ChainKey.STAGENET].ws,
+  http: ENDPOINTS[ChainKey.STAGENET].http,
   getAssetAmount: (amount: bigint | number = 0n) =>
     phaveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
