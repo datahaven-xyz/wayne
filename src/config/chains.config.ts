@@ -14,7 +14,7 @@ import { ENDPOINTS } from './endpoints';
 const local: ChainConfig = {
   id: 181222,
   asset: pshubChainAsset,
-  mspId: '0x0000000000000000000000000000000000000000000000000000000000000000', // FIXME: add mspId
+  mspId: '0x0000000000000000000000000000000000000000000000000000000000000300',
   blockTime: 6,
   genesisHash:
     '0x343438f3340e2240a4f8a52b50c189dd961332fbc377d94baac8fc9c6f95b4a0',
