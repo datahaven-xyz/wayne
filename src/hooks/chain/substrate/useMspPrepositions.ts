@@ -13,6 +13,7 @@ const MspPrepositionSchema = z.object({
   id: z.string(),
   valueProp: ValuePropSchema,
 });
+const MspPrepositionArraySchema = z.array(MspPrepositionSchema).optional();
 
 type MspPreposition = z.infer<typeof MspPrepositionSchema>;
 
@@ -20,7 +21,7 @@ export function useMspPrepositions() {
   const api = useApi();
   const { mspId } = useChainConfig();
 
-  const { data, ...rest } = useQuery({
+  const { data, isError, error, ...rest } = useQuery({
     queryKey: ['msp-prepositions', api, mspId],
     queryFn: () =>
       api?.call.storageProvidersApi.queryValuePropositionsForMsp(mspId),
@@ -30,20 +31,19 @@ export function useMspPrepositions() {
   });
 
   const jsonData = data?.toJSON() as unknown as MspPreposition[];
+  const parsedData = MspPrepositionArraySchema.safeParse(jsonData);
 
-  const parsedData = jsonData.map((item) => MspPrepositionSchema.parse(item));
-
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useMspPrepositions.ts:44 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* parsedData = ');
-  console.log(parsedData);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
+  if (parsedData.error || isError) {
+    console.error(
+      'Got error while Getting queryValuePropositionsForMsp',
+      parsedData.error || error,
+    );
+  }
 
   return {
-    data: parsedData,
+    mspPreposition: parsedData.data?.[0],
+    isError: isError || parsedData.error,
+    error: error || parsedData.error,
     ...rest,
   };
 }

@@ -15,7 +15,7 @@ interface CreateBucketParams {
 export function useCreateBucket() {
   const client = useStorageHubClient();
   const chain = useChainConfig();
-  const valueProps = useMspPrepositions();
+  const { mspPreposition, isLoading } = useMspPrepositions();
 
   const {
     data: hash,
@@ -27,7 +27,6 @@ export function useCreateBucket() {
   } = useMutation({
     mutationFn: async ({
       bucketName,
-      valuePropId,
       isPrivate = false,
     }: CreateBucketParams) => {
       if (!client) throw new Error('MSP client not ready');
@@ -37,7 +36,7 @@ export function useCreateBucket() {
         bucketName,
         chain.mspId,
         isPrivate,
-        valuePropId as `0x${string}`,
+        mspPreposition?.id as `0x${string}`,
       );
     },
   });
@@ -47,28 +46,10 @@ export function useCreateBucket() {
     chainId: chain.id,
   });
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useCreateBucked.ts:48 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* isPending = ');
-  console.log(isPending);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useCreateBucked.ts:48 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* receipt = ');
-  console.log(receipt);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   return {
     hash,
     createBucket: mutate,
-    isPending: isPending, // receipt.isPending is always true
+    isLoading: isPending || isLoading, // receipt.isPending is always true
     error,
     isSuccess: receipt.isSuccess || isSuccess,
     isError: receipt.isError || isError,

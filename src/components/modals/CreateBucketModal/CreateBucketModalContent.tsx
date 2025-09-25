@@ -14,8 +14,13 @@ export const CreateBucketModalContent = ({ close }: Props) => {
 
   const isCreateDisabled = bucketName.trim().length === 0;
 
-  const { createBucket, isPending, isError, isSuccess, error } =
-    useCreateBucket();
+  const {
+    createBucket,
+    isLoading: isPending,
+    isError,
+    isSuccess,
+    error,
+  } = useCreateBucket();
 
   return (
     <Stack gap="lg">

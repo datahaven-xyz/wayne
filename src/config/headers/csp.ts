@@ -20,6 +20,7 @@ const walletConnectReown = [
   'wss://rpc.walletconnect.com',
   'wss://rpc.walletconnect.org',
   'https://api.web3modal.org',
+  'https://registry.npmjs.org/@reown/appkit/latest',
 ];
 
 const connectSrcUrls = [
