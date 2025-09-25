@@ -2,7 +2,7 @@ import {
   useAppKit,
   useAppKitAccount,
   useAppKitNetwork,
-} from '@/hooks/EVM/common';
+} from '@/hooks/chain/EVM/common';
 
 interface UseWalletResult {
   openConnect: () => void;

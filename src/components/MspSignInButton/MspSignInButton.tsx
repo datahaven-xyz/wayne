@@ -3,8 +3,8 @@
 import { Box } from '@mantine/core';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
+import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspAuth } from '@/hooks/dataHaven/msp/useMspAuth';
-import { useWallet } from '@/hooks/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
 
 // TODO: Add Tooltip explaining MPS button sign in

@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useWaitForTransactionReceipt } from 'wagmi';
+import { useMspPrepositions } from '@/hooks/chain/substrate/useMspPrepositions';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
@@ -14,6 +15,7 @@ interface CreateBucketParams {
 export function useCreateBucket() {
   const client = useStorageHubClient();
   const chain = useChainConfig();
+  const valueProps = useMspPrepositions();
 
   const {
     data: hash,
