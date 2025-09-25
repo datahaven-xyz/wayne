@@ -15,7 +15,11 @@ export function NavLinks() {
 
   const NAV_ITEMS = [
     { label: 'Home', path: `/${chainKey}`, icon: IconHome },
-    { label: 'Vaults', path: `/${chainKey}/vaults`, icon: IconBrandMinecraft },
+    {
+      label: 'Buckets',
+      path: `/${chainKey}/buckets`,
+      icon: IconBrandMinecraft,
+    },
     { label: 'Storage', path: `/${chainKey}/storage`, icon: IconDatabase },
     { label: 'Payments', path: `/${chainKey}/payments`, icon: IconCreditCard },
     { label: 'Settings', path: `/${chainKey}/settings`, icon: IconUser },

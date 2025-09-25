@@ -1,14 +1,13 @@
 import type { UnionToTuple } from 'type-fest';
 
-export const DAPP_NAME = 'Haven Dapp';
+export const DAPP_NAME = 'Wayne';
 
 export enum ChainKey {
+  LOCAL = 'local',
   STAGENET = 'stagenet',
   TESTNET = 'testnet',
   MAINNET = 'mainnet',
 }
 
-// ts-unused-exports:disable-next-line
-export type ChainKeyTuple = UnionToTuple<ChainKey>;
-// ts-unused-exports:disable-next-line
+type ChainKeyTuple = UnionToTuple<ChainKey>;
 export const CHAIN_KEYS = Object.values(ChainKey) as ChainKeyTuple;

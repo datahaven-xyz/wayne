@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useWalletClient } from '@/hooks/EVM/common';
-import { useChain } from '@/hooks/useChain';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import {
   type StorageHubClientType,
   storageHubService,
@@ -8,7 +8,7 @@ import {
 import { createViemChain } from '@/utils/createChain';
 
 export function useStorageHubClient(): StorageHubClientType | undefined {
-  const chain = useChain();
+  const chain = useChainConfig();
   const viemChain = createViemChain(chain);
   const walletClient = useWalletClient({ chainId: viemChain.id });
 

@@ -1,0 +1,68 @@
+'use client';
+
+import { Group, Radio, Stack, Text, TextInput } from '@mantine/core';
+import { useState } from 'react';
+import { ActionCallButton } from '@/components/ActionCallButton';
+import { TransparentButton } from '@/components/TransparentButton';
+import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucked';
+
+type Props = { close: () => void };
+
+export const CreateBucketModalContent = ({ close }: Props) => {
+  const [visibility, setVisibility] = useState<'public' | 'private'>('public');
+  const [bucketName, setBucketName] = useState<string>('');
+
+  const isCreateDisabled = bucketName.trim().length === 0;
+
+  const { createBucket, isPending, isError, isSuccess, error } =
+    useCreateBucket();
+
+  return (
+    <Stack gap="lg">
+      <Text>
+        Create a new bucket to organize and store your data. Choose between a
+        public bucket for shared access or a private encrypted bucket for
+        sensitive information.
+      </Text>
+
+      <Radio.Group
+        value={visibility}
+        onChange={(v) => setVisibility(v as 'public' | 'private')}
+      >
+        <Stack gap="sm">
+          <Radio value="public" label="Public" />
+          <Radio value="private" label="Private (encrypted)" />
+        </Stack>
+      </Radio.Group>
+
+      <TextInput
+        label="Bucket Name"
+        size="md"
+        placeholder="my-fancy-bucket"
+        value={bucketName}
+        onChange={(e) => setBucketName(e.currentTarget.value)}
+        labelProps={{ fw: 'bold', mb: 'xs' }}
+      />
+
+      {isError && <Text c="red">{error?.message}</Text>}
+      {isSuccess && <Text c="green">Bucket created successfully</Text>}
+
+      <Group justify="end" mt="md">
+        <TransparentButton onClick={close}>cancel</TransparentButton>
+        <ActionCallButton
+          isLoading={isPending}
+          disabled={isCreateDisabled}
+          onClick={() =>
+            createBucket({
+              bucketName,
+              valuePropId: '',
+              isPrivate: visibility === 'private',
+            })
+          }
+        >
+          CREATE BUCKET
+        </ActionCallButton>
+      </Group>
+    </Stack>
+  );
+};

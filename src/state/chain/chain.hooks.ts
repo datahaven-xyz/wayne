@@ -1,8 +1,9 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback } from 'react';
+import { DEFAULT_CHAIN_KEY } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
-import { defaultChain, selectedChainKeyAtom } from './chain.atoms';
+import { selectedChainKeyAtom } from './chain.atoms';
 import { isChainKeyValid } from './chain.utils';
 
 const firstSegment = (pathname: string): string | undefined =>
@@ -15,7 +16,7 @@ export function useSelectedChainKey(): ChainKey {
   const fromPath = firstSegment(pathname);
   const key = isChainKeyValid(fromPath) ? (fromPath as ChainKey) : undefined;
 
-  return key ?? storedKey ?? defaultChain;
+  return key ?? storedKey ?? DEFAULT_CHAIN_KEY;
 }
 
 export function useSetChainKey(shouldPush = true): (key: ChainKey) => void {

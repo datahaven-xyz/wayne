@@ -1,13 +1,12 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { getContentSecurityPolicy } from '@/config/securityHeaders';
+import { getContentSecurityPolicy } from '@/config/headers/csp';
 import { CHAIN_KEYS } from './config/config.constants';
 
 const keys = CHAIN_KEYS.join('|');
 const allowedPaths: (string | RegExp)[] = [
-  '/settings',
   new RegExp(`^/(${keys})$`),
-  new RegExp(`^/(${keys})/(storage|vaults|payments|trash)$`),
-  new RegExp(`^/(${keys})/vaults(?:/.*)?$`),
+  new RegExp(`^/(${keys})/(storage|buckets|payments|trash|settings)$`),
+  new RegExp(`^/(${keys})/buckets(?:/.*)?$`),
 ];
 
 export async function middleware(request: NextRequest) {

@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useWaitForTransactionReceipt } from 'wagmi';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
-import { useChain } from '@/hooks/useChain';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
 
 interface CreateBucketParams {
@@ -13,7 +13,7 @@ interface CreateBucketParams {
 // ts-unused-exports:disable-next-line
 export function useCreateBucket() {
   const client = useStorageHubClient();
-  const chain = useChain();
+  const chain = useChainConfig();
 
   const {
     data: hash,
@@ -45,10 +45,28 @@ export function useCreateBucket() {
     chainId: chain.id,
   });
 
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ useCreateBucked.ts:48 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* isPending = ');
+  console.log(isPending);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ useCreateBucked.ts:48 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* receipt = ');
+  console.log(receipt);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
   return {
     hash,
-    mutate,
-    isPending: receipt.isPending || isPending,
+    createBucket: mutate,
+    isPending: isPending, // receipt.isPending is always true
     error,
     isSuccess: receipt.isSuccess || isSuccess,
     isError: receipt.isError || isError,
