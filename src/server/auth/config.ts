@@ -6,7 +6,7 @@ import {
 } from '@reown/appkit-siwe';
 import type { NextAuthConfig } from 'next-auth';
 import credentialsProvider from 'next-auth/providers/credentials';
-import { env } from '@/env';
+import { env } from '@/env.mjs';
 
 declare module 'next-auth' {
   interface Session extends SIWESession {

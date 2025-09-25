@@ -118,7 +118,7 @@ export const theme = createTheme({
       defaultProps: {
         radius: 'md',
         size: 'md',
-        c: 'black',
+        // c: 'black',
         fw: 500,
         loaderProps: { type: 'oval' },
         tt: 'uppercase',

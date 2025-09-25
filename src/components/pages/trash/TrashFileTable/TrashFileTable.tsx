@@ -1,9 +1,9 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
+import type { BucketFile } from '@/components/pages/bucket/bucket.types';
 import { TrashFileTableRow } from '@/components/pages/trash/TrashFileTableRow';
-import type { VaultFile } from '@/components/pages/vaults/vaults.types';
 
-const files: VaultFile[] = [
+const files: BucketFile[] = [
   {
     id: 1,
     name: 'File-1.png',

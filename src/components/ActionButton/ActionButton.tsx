@@ -9,7 +9,7 @@ import { IconArrowRight } from '@tabler/icons-react';
 import type { JSX, ReactNode } from 'react';
 import classes from './ActionButton.module.css';
 
-interface ActionButtonProps extends ButtonProps {
+export interface ActionButtonProps extends ButtonProps {
   type?: 'button' | 'submit' | 'reset';
   isReady?: boolean;
   isLoading?: boolean;
@@ -31,6 +31,7 @@ export const ActionButton = ({
   isReady = true,
   isTooltipDisabled = true,
   onClick,
+  className,
   ...others
 }: ActionButtonProps): JSX.Element => {
   if (!isReady) {
@@ -48,7 +49,7 @@ export const ActionButton = ({
       <Button
         variant={isLoading || disabled ? 'light' : 'filled'}
         type={type}
-        className={classes.button}
+        className={`${classes.button} ${className ?? ''}`}
         disabled={disabled || isLoading}
         rightSection={rs}
         data-fetching={isLoading}
