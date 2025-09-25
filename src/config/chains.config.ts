@@ -37,7 +37,7 @@ const local: ChainConfig = {
 };
 
 const stagenet: ChainConfig = {
-  id: 1283,
+  id: 1284,
   asset: phaveChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000000', // FIXME: add mspId
   blockTime: 6,
@@ -45,10 +45,7 @@ const stagenet: ChainConfig = {
     '0x7341f1d1c17e7bda78c0a29069335a244f3585ab3090a99f22337fdbdfd55921',
   key: ChainKey.STAGENET,
   name: 'DataHaven Stagenet',
-  //   parachainId: 3000,
   ss58Format: 1283,
-  //   relay: some relay,
-  //   subscanApiUrl: 'https://SOMEHITNG.api.subscan.io',
   ws: ENDPOINTS[ChainKey.STAGENET].ws,
   http: ENDPOINTS[ChainKey.STAGENET].http,
   getAssetAmount: (amount: bigint | number = 0n) =>

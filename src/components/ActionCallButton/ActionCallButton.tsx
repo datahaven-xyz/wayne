@@ -1,25 +1,16 @@
-import { Box, Tooltip } from '@mantine/core';
+import { Box, Button, Tooltip } from '@mantine/core';
 import { useMemo } from 'react';
-import {
-  ActionButton,
-  type ActionButtonProps,
-} from '@/components/ActionButton';
+import type { ActionButtonProps } from '@/components/ActionButton';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
 interface ActionCallButtonProps extends ActionButtonProps {
   tooltipError?: string;
   tooltipZIndex?: number;
-  checkChain?: boolean;
 }
 
 export const ActionCallButton = (props: ActionCallButtonProps) => {
-  const {
-    checkChain: checkMoonChain = false,
-    tooltipError,
-    tooltipZIndex,
-    ...restProps
-  } = props;
+  const { tooltipError, tooltipZIndex = 1000, onClick, ...restProps } = props;
 
   const { isConnected, chainId: accChainId } = useWallet();
   const { name, id } = useChainConfig();
@@ -30,10 +21,6 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
       return tooltipError;
     }
 
-    if (!checkMoonChain) {
-      return;
-    }
-
     if (!isConnected) {
       return 'Not connected';
     }
@@ -41,14 +28,14 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
     if (isWrongChain) {
       return `You are connected to the wrong network. Please connect to the ${name} network in your wallet`;
     }
-  }, [tooltipError, isConnected, isWrongChain, checkMoonChain, name]);
+  }, [tooltipError, isConnected, isWrongChain, name]);
 
-  const disabled = !isConnected || isWrongChain || !!tooltipError;
+  const disabled = props.disabled || Boolean(tooltipError) || !isConnected;
 
   return (
-    <Tooltip disabled={!disabled} label={label} zIndex={tooltipZIndex}>
+    <Tooltip label={label} zIndex={tooltipZIndex} disabled={!label}>
       <Box>
-        <ActionButton {...restProps} disabled={disabled || props.disabled} />
+        <Button {...restProps} disabled={disabled} onClick={onClick} />
       </Box>
     </Tooltip>
   );

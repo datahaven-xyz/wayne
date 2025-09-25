@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { useWaitForTransactionReceipt } from 'wagmi';
+import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useMspPrepositions } from '@/hooks/chain/substrate/useMspPrepositions';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
@@ -11,8 +11,12 @@ interface CreateBucketParams {
   isPrivate?: boolean;
 }
 
+type Props = {
+  onSuccess?: () => void;
+};
+
 // ts-unused-exports:disable-next-line
-export function useCreateBucket() {
+export function useCreateBucket({ onSuccess }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
   const { mspPreposition, isLoading } = useMspPrepositions();
@@ -41,9 +45,12 @@ export function useCreateBucket() {
     },
   });
 
-  const receipt = useWaitForTransactionReceipt({
-    hash: hash,
-    chainId: chain.id,
+  const receipt = useWaitForTxAndConfirm({
+    hash,
+    onSuccess: onSuccess,
+    onError: () => {
+      console.log('Transaction failed');
+    },
   });
 
   return {
@@ -51,7 +58,7 @@ export function useCreateBucket() {
     createBucket: mutate,
     isLoading: isPending || isLoading, // receipt.isPending is always true
     error,
-    isSuccess: receipt.isSuccess || isSuccess,
+    isSuccess: receipt.isSuccess && isSuccess,
     isError: receipt.isError || isError,
     receipt,
   };

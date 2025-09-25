@@ -25,7 +25,6 @@ export function useMspPrepositions() {
     queryKey: ['msp-prepositions', api, mspId],
     queryFn: () =>
       api?.call.storageProvidersApi.queryValuePropositionsForMsp(mspId),
-    staleTime: Number.POSITIVE_INFINITY,
     retry: 3,
     enabled: Boolean(api) && Boolean(mspId),
   });
@@ -41,9 +40,9 @@ export function useMspPrepositions() {
   }
 
   return {
+    ...rest,
     mspPreposition: parsedData.data?.[0],
     isError: isError || parsedData.error,
     error: error || parsedData.error,
-    ...rest,
   };
 }

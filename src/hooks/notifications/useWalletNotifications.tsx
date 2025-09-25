@@ -1,0 +1,190 @@
+import { Text, useMantineTheme } from '@mantine/core';
+import { showNotification } from '@mantine/notifications';
+import { useCallback, useMemo } from 'react';
+import { OffsiteLink } from '@/components/OffsiteLink';
+import { useChainConfig } from '@/hooks/useChainConfig';
+
+interface SuccessParams {
+  blockHash?: string;
+  color?: string;
+  message?: string;
+  title?: string;
+  txHash?: string;
+  url?: string;
+}
+interface SubmittedParams {
+  color?: string;
+  message?: string;
+  title?: string;
+  txHash?: string;
+  url?: string;
+}
+interface ErrorParams
+  extends Partial<Pick<SuccessParams, 'txHash' | 'blockHash' | 'url'>> {
+  error?: Error;
+  source?: string;
+}
+
+export interface WalletNotifications {
+  transactionSuccess: (params: SuccessParams) => void;
+  transactionSubmitted: (params: SubmittedParams) => void;
+  transactionError: (params: ErrorParams) => void;
+}
+
+export const useWalletNotifications = (): WalletNotifications => {
+  const theme = useMantineTheme();
+  const config = useChainConfig();
+
+  const errorNotification = useCallback(
+    ({
+      title,
+      message,
+      txHash,
+      blockHash,
+      url,
+    }: Partial<SuccessParams> & {
+      title: string;
+      message?: string;
+    }) =>
+      showNotification({
+        title,
+        message:
+          txHash && blockHash
+            ? getTransactionInfo({
+                txHash,
+                blockHash,
+                message,
+                url: url || config?.getTransactionUrl?.(blockHash, txHash),
+              })
+            : message,
+        color: 'red',
+      }),
+    [config],
+  );
+
+  return useMemo(
+    () => ({
+      transactionSuccess: ({
+        txHash,
+        blockHash,
+        message,
+        title = 'Transaction successful',
+        url,
+      }) =>
+        showNotification({
+          title,
+          message: getTransactionInfo({
+            txHash,
+            blockHash,
+            message,
+            color: theme.colors.blue[7],
+            url:
+              url ||
+              (blockHash &&
+                txHash &&
+                config?.getTransactionUrl?.(blockHash, txHash)),
+          }),
+          color: 'blue.7',
+        }),
+      transactionSubmitted: ({
+        title = 'Transaction submitted',
+        message = 'Waiting for transaction finalization...',
+        txHash,
+        url,
+      }) =>
+        showNotification({
+          title,
+          message: getTransactionInfo({
+            message,
+            color: theme.colors.yellow[7],
+            url: url || (txHash && config?.getTransactionUrl?.('', txHash)),
+          }),
+          color: 'yellow.7',
+        }),
+
+      transactionError: ({ error, source, ...txDetails }) => {
+        console.error({ error, source, ...txDetails });
+
+        if (error?.message === 'Cancelled') {
+          errorNotification({
+            title: 'User rejected the request',
+            message: `You rejected the request in your ${source} wallet.`,
+            ...txDetails,
+          });
+
+          return;
+        }
+
+        if (error?.message.includes('balances.InsufficientBalance')) {
+          errorNotification({
+            title: 'Transaction failed',
+            message:
+              "You don't have enough balance to execute this transaction.",
+            ...txDetails,
+          });
+
+          return;
+        }
+
+        errorNotification({
+          title: 'Transaction failed',
+          message: `${error?.message.split('.')[0]}.`,
+        });
+      },
+    }),
+    [config, errorNotification, theme],
+  );
+};
+
+function getTransactionInfo({
+  txHash,
+  blockHash,
+  message,
+  color,
+  url,
+}: SuccessParams & {
+  message?: string;
+  url?: string;
+}) {
+  return (
+    <>
+      {message && (
+        <Text span display="block" mt="xs" size="sm" c="dark.2">
+          {message}
+        </Text>
+      )}
+      {url ? (
+        <OffsiteLink
+          label="View transaction in explorer"
+          c={color}
+          url={url}
+          withConfirm={false}
+        />
+      ) : (
+        <>
+          {txHash && (
+            <Text
+              span
+              display="block"
+              mt="xs"
+              size="sm"
+              style={{ wordBreak: 'break-all' }}
+            >
+              {`Transaction hash: ${txHash}`}
+            </Text>
+          )}
+          {blockHash && (
+            <Text
+              span
+              display="block"
+              size="sm"
+              style={{ wordBreak: 'break-all' }}
+            >
+              {`Block hash: ${blockHash}`}
+            </Text>
+          )}
+        </>
+      )}
+    </>
+  );
+}

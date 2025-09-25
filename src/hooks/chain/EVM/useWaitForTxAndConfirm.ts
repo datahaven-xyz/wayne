@@ -1,0 +1,75 @@
+import { useEffect } from 'react';
+import { useWaitForTransactionReceipt } from '@/hooks/chain/EVM/common';
+import { useWalletNotifications } from '@/hooks/notifications/useWalletNotifications';
+import { useChainConfig } from '@/hooks/useChainConfig';
+
+type Props = {
+  hash: `0x${string}` | undefined;
+  onSuccess?: () => void;
+  onError?: () => void;
+  title?: string;
+  message?: string;
+};
+
+export function useWaitForTxAndConfirm({
+  hash,
+  onSuccess,
+  onError,
+  title,
+  message,
+}: Props) {
+  const chain = useChainConfig();
+  const { transactionSuccess, transactionSubmitted, transactionError } =
+    useWalletNotifications();
+
+  const receipt = useWaitForTransactionReceipt({
+    hash: hash,
+    chainId: chain.id,
+  });
+
+  useEffect(() => {
+    if (receipt?.status === 'success') {
+      transactionSuccess({
+        txHash: hash,
+        blockHash: receipt?.data.blockHash,
+        url: chain.getTransactionUrl(
+          receipt?.data.blockHash,
+          hash as `0x${string}`,
+        ),
+        title,
+        message,
+      });
+      onSuccess?.();
+    }
+  }, [
+    receipt,
+    hash,
+    transactionSuccess,
+    title,
+    message,
+    chain.getTransactionUrl,
+    onSuccess,
+  ]);
+
+  useEffect(() => {
+    if (receipt?.error) {
+      transactionError({
+        error: receipt?.error,
+        source: 'useWaitForTxAndConfirm',
+      });
+      onError?.();
+    }
+  }, [transactionError, onError, receipt?.error]);
+
+  useEffect(() => {
+    if (receipt?.fetchStatus === 'fetching') {
+      transactionSubmitted({
+        txHash: hash,
+        title,
+        message,
+      });
+    }
+  }, [transactionSubmitted, title, message, hash, receipt?.fetchStatus]);
+
+  return receipt;
+}

@@ -1,4 +1,5 @@
 import {
+  Box,
   Button,
   type ButtonProps,
   Loader,
@@ -46,18 +47,21 @@ export const ActionButton = ({
 
   return (
     <Tooltip label={tooltipLabel} disabled={isTooltipDisabled} zIndex={1000}>
-      <Button
-        variant={isLoading || disabled ? 'light' : 'filled'}
-        type={type}
-        className={`${classes.button} ${className ?? ''}`}
-        disabled={disabled || isLoading}
-        rightSection={rs}
-        data-fetching={isLoading}
-        onClick={onClick}
-        {...others}
-      >
-        {children}
-      </Button>
+      <Box>
+        <Button
+          variant={isLoading || disabled ? 'light' : 'filled'}
+          type={type}
+          className={`${classes.button} ${className ?? ''}`}
+          disabled={disabled}
+          loading={isLoading}
+          rightSection={rs}
+          data-fetching={isLoading}
+          onClick={onClick}
+          {...others}
+        >
+          {children}
+        </Button>
+      </Box>
     </Tooltip>
   );
 };
