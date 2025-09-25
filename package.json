@@ -37,13 +37,19 @@
     "@moonbeam-network/xcm-config": "4.4.4",
     "@moonbeam-network/xcm-types": "4.2.2",
     "@moonbeam-network/xcm-utils": "4.1.2",
+    "@polkadot/api-augment": "16.4.8",
+    "@polkadot/api-base": "16.4.8",
     "@polkadot/api": "16.4.8",
+    "@polkadot/keyring": "13.5.6",
+    "@polkadot/rpc-core": "16.4.8",
+    "@polkadot/rpc-provider": "16.4.8",
+    "@polkadot/types-codec": "16.4.8",
     "@polkadot/types": "16.4.8",
-    "@polkadot/util": "13.5.6",
     "@polkadot/util-crypto": "13.5.6",
-    "@reown/appkit": "1.8.6",
-    "@reown/appkit-adapter-wagmi": "1.8.6",
-    "@reown/appkit-siwe": "1.8.6",
+    "@polkadot/util": "13.5.6",
+    "@reown/appkit": "1.8.7",
+    "@reown/appkit-adapter-wagmi": "1.8.7",
+    "@reown/appkit-siwe": "1.8.7",
     "@storagehub-sdk/core": "0.1.0",
     "@storagehub-sdk/msp-client": "0.1.0",
     "@storagehub/api-augment": "0.2.1",
@@ -65,7 +71,7 @@
     "server-only": "0.0.1",
     "superjson": "2.2.2",
     "viem": "2.37.8",
-    "wagmi": "2.17.2",
+    "wagmi": "2.17.4",
     "zod": "4.1.11"
   },
   "devDependencies": {
@@ -100,6 +106,16 @@
   },
   "pnpm": {
     "overrides": {
+      "@polkadot/api-augment": "16.4.8",
+      "@polkadot/api-base": "16.4.8",
+      "@polkadot/api": "16.4.8",
+      "@polkadot/keyring": "13.5.6",
+      "@polkadot/rpc-core": "16.4.8",
+      "@polkadot/rpc-provider": "16.4.8",
+      "@polkadot/types-codec": "16.4.8",
+      "@polkadot/types": "16.4.8",
+      "@polkadot/util-crypto": "13.5.6",
+      "@polkadot/util": "13.5.6",
       "minimatch": ">=10.0.3"
     }
   }
