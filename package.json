@@ -46,6 +46,8 @@
     "@reown/appkit-siwe": "1.8.6",
     "@storagehub-sdk/core": "0.1.0",
     "@storagehub-sdk/msp-client": "0.1.0",
+    "@storagehub/api-augment": "0.2.1",
+    "@storagehub/types-bundle": "0.2.1",
     "@t3-oss/env-nextjs": "0.13.8",
     "@tabler/icons-react": "3.35.0",
     "@tanstack/react-query": "5.90.1",

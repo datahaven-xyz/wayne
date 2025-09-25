@@ -1,9 +1,9 @@
 'use client';
 
-import { getPolkadotApi } from '@moonbeam-network/xcm-utils';
 import type { ApiPromise } from '@polkadot/api';
 import { useQuery } from '@tanstack/react-query';
 import { useChainConfig } from '@/hooks/useChainConfig';
+import { getPolkadotApi } from '@/utils/polkadot';
 
 type UseApiParams = {
   ws?: string[];
