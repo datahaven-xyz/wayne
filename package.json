@@ -12,7 +12,7 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:react": "eslint ./src",
-    "lint:exports": "ts-unused-exports tsconfig.json --excludePathsFromReport='.next;styles/fonts.ts;eslint.config.mjs;layout.tsx;middleware.ts;page.tsx;./src/hooks/EVM/common.ts' --exitWithCount",
+    "lint:exports": "ts-unused-exports tsconfig.json --excludePathsFromReport='.next;styles/fonts.ts;eslint.config.mjs;layout.tsx;middleware.ts;page.tsx;./src/hooks/chain/EVM/common.ts' --exitWithCount",
     "stylelint": "stylelint '**/*.css'",
     "stylelint:fix": "stylelint '**/*.css' --fix",
     "spell": "cspell --quiet -c cspell.config.cjs 'src/**' 'tests/**' 'scripts/**'",

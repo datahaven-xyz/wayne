@@ -5,11 +5,11 @@ import { modals } from '@mantine/modals';
 import { IconExternalLink } from '@tabler/icons-react';
 import { type ReactNode, useMemo } from 'react';
 
-export function isTrustedUrl(url: string): boolean {
+function isTrustedUrl(url: string): boolean {
   return [].some((u) => new URL(url).hostname.endsWith(u));
 }
 
-export interface Props extends AnchorProps {
+interface Props extends AnchorProps {
   label?: string;
   url: string;
   withConfirm?: boolean;

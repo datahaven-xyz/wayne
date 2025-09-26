@@ -103,7 +103,7 @@ function unsubscribe(tracker: TrackerRef): void {
     tracker.current.subscriber = null;
   }
 }
-
+// ts-unused-exports:disable-next-line
 export function useApiCall<T>(
   fn: QueryFn | undefined,
   params: unknown[] = [],

@@ -25,7 +25,7 @@ interface ErrorParams
   source?: string;
 }
 
-export interface WalletNotifications {
+interface WalletNotifications {
   transactionSuccess: (params: SuccessParams) => void;
   transactionSubmitted: (params: SubmittedParams) => void;
   transactionError: (params: ErrorParams) => void;

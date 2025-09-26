@@ -1,3 +1,4 @@
+// ts-unused-exports:disable-next-line
 export function isDefined<T>(param: T | null | undefined): param is T {
   return param !== undefined && param !== null;
 }
