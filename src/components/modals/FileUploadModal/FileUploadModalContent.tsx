@@ -1,9 +1,11 @@
-import { Stack, Text } from '@mantine/core';
+import { Group, Stack } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import type { Bucket } from '@storagehub-sdk/msp-client';
 import { type JSX, useState } from 'react';
 import type { Address } from 'viem';
+import { ActionCallButton } from '@/components/ActionCallButton';
 import { FileDropZone } from '@/components/FileDropZone';
+import { TransparentButton } from '@/components/TransparentButton';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
 
 export interface FileUploadModalContentProps {
@@ -25,8 +27,7 @@ export function FileUploadModalContent({
   });
 
   return (
-    <Stack>
-      <Text>File Upload Modal</Text>
+    <Stack gap="lg">
       <FileDropZone
         selectedFile={file}
         setFile={setFile}
@@ -34,6 +35,22 @@ export function FileUploadModalContent({
         title="Upload Assets"
         description="Your bucket is ready. Add files to get started."
       />
+      <Group justify="end" mt="md">
+        <TransparentButton onClick={close}>cancel</TransparentButton>
+        <ActionCallButton
+        // isLoading={isLoading}
+        // disabled={isCreateDisabled}
+        // onClick={() =>
+        //   createBucket({
+        //     bucketName,
+        //     valuePropId: '',
+        //     isPrivate: visibility === 'private',
+        //   })
+        // }
+        >
+          Create Storage Request
+        </ActionCallButton>
+      </Group>
     </Stack>
   );
 }
