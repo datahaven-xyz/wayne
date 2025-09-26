@@ -2,25 +2,29 @@ import type { FileWithPath } from '@mantine/dropzone';
 import { useMutation } from '@tanstack/react-query';
 import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
+import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
 
 type Props = {
   onSuccess?: () => void;
-  path?: string;
+  pathToUpload?: string;
   bucketId: Address;
   fileWithPath: FileWithPath | undefined;
 };
 
 export function useStorageRequest({
   onSuccess,
-  path,
+  pathToUpload: path,
   bucketId,
   fileWithPath,
 }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
+  const { fileManager } = useFileManager({
+    file: fileWithPath,
+  });
 
   const {
     data: hash,

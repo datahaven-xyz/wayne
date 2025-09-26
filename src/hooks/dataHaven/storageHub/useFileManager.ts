@@ -1,19 +1,39 @@
 'use client';
 
+import type { FileWithPath } from '@mantine/dropzone';
+import type { H256 } from '@polkadot/types/interfaces';
 import { FileManager } from '@storagehub-sdk/core';
+import { useQuery } from '@tanstack/react-query';
 
 interface Props {
-  path: string;
-  size: number;
+  file: FileWithPath | undefined;
 }
 
-export function useFileManager({ path, size }: Props) {
-  const fileManager = new FileManager({
-    size,
-    stream: () => new ReadableStream(),
+type Return = {
+  fileManager: FileManager | null;
+  fingerprint: H256 | undefined;
+  fileSize: bigint;
+};
+
+export function useFileManager({ file }: Props): Return {
+  const fileManager = file
+    ? new FileManager({
+        size: file.size,
+        stream: () => file.stream(),
+      })
+    : null;
+
+  const { data: fingerprint } = useQuery({
+    queryKey: ['fingerprint', file?.path],
+    queryFn: async () => await fileManager?.getFingerprint(),
+    enabled: !!fileManager,
   });
+
+  const fileSize = BigInt(fileManager?.getFileSize() ?? 0);
 
   return {
     fileManager,
+    fingerprint,
+    fileSize,
   };
 }

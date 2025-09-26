@@ -10,19 +10,19 @@ import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageReques
 
 export interface FileUploadModalContentProps {
   close: () => void;
-  path: string;
+  currentPathInBucket: string;
   bucket: Bucket;
 }
 
 export function FileUploadModalContent({
-  path,
+  currentPathInBucket: path,
   bucket,
   close,
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
   const { createStorageRequest } = useStorageRequest({
     bucketId: bucket.bucketId as Address,
-    path: path,
+    pathToUpload: path,
     fileWithPath: file,
   });
 

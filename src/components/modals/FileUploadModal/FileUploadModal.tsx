@@ -44,7 +44,7 @@ export const FileUploadModal = ({
   <>
     <FileUploadModalContent
       close={() => context.closeModal(id)}
-      path={innerProps.path}
+      currentPathInBucket={innerProps.currentPathInBucket}
       bucket={innerProps.bucket}
     />
   </>
