@@ -10,7 +10,7 @@ type Props = {
   onSuccess?: () => void;
   path?: string;
   bucketId: Address;
-  fileWithPath: FileWithPath;
+  fileWithPath: FileWithPath | undefined;
 };
 
 export function useStorageRequest({
