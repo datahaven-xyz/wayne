@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useChainId, useSignMessage } from 'wagmi';
+import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
-import { useWallet } from '@/hooks/EVM/useWallet';
 import { mspService } from '@/services/mspService';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';

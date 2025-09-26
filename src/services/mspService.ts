@@ -31,7 +31,14 @@ async function createClient(baseUrl: string): Promise<MspClient> {
 
 async function getBucketList(client: MspClient) {
   const buckets = await client.listBuckets();
-  return buckets ?? [];
+
+  return buckets;
+}
+
+async function getHealth(client: MspClient) {
+  const buckets = await client.getHealth();
+
+  return buckets;
 }
 
 async function getFileList(
@@ -67,7 +74,9 @@ async function verifySignature(
   message: string,
   signature: string,
 ) {
-  return client.verify(message, signature);
+  const token = await client.verify(message, signature);
+
+  return token;
 }
 
 async function authenticateWithPrivateKey(
@@ -86,6 +95,7 @@ async function authenticateWithPrivateKey(
 
 export const mspService = {
   createClient,
+  getHealth,
   createMockClient,
   getBucketList,
   getFileList,

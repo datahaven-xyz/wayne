@@ -14,8 +14,12 @@ export const CreateBucketModalContent = ({ close }: Props) => {
 
   const isCreateDisabled = bucketName.trim().length === 0;
 
-  const { createBucket, isPending, isError, isSuccess, error } =
-    useCreateBucket();
+  const { createBucket, isLoading, isError, isSuccess, error } =
+    useCreateBucket({
+      onSuccess: () => {
+        close();
+      },
+    });
 
   return (
     <Stack gap="lg">
@@ -50,7 +54,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       <Group justify="end" mt="md">
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton
-          isLoading={isPending}
+          isLoading={isLoading}
           disabled={isCreateDisabled}
           onClick={() =>
             createBucket({

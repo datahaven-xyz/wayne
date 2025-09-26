@@ -4,7 +4,7 @@ import { ActionIcon, Box } from '@mantine/core';
 import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
-import { useWallet } from '@/hooks/EVM/useWallet';
+import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
 import { ellipsis } from '@/utils/address';
 import styles from './ConnectButton.module.css';

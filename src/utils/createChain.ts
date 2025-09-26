@@ -10,8 +10,8 @@ export function createReownChain(chain: ChainConfig): AppKitNetwork {
     id: chain.id,
     name: chain.name,
     nativeCurrency: {
-      name: chain.asset.symbol as string,
-      symbol: chain.asset.symbol as string,
+      name: chain.asset.getSymbol(),
+      symbol: chain.asset.getSymbol(),
       decimals: 18,
     },
     rpcUrls: { default: { http: [chain.http] } },
@@ -25,8 +25,8 @@ export function createViemChain(chain: ChainConfig): Chain {
     id: chain.id,
     name: chain.name,
     nativeCurrency: {
-      name: chain.asset.symbol as string,
-      symbol: chain.asset.symbol as string,
+      name: chain.asset.getSymbol(),
+      symbol: chain.asset.getSymbol(),
       decimals: 18,
     },
     rpcUrls: { default: { http: [chain.http] } },

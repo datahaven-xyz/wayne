@@ -42,3 +42,12 @@ export function useUploadFile() {
       mspService.uploadFile(client!, bucketId, file),
   });
 }
+
+export function useMspHealth() {
+  const client = useMspClient();
+  return useQuery({
+    queryKey: ['mspHealth', client?.config.baseUrl],
+    queryFn: () => mspService.getHealth(client!),
+    enabled: !!client,
+  });
+}
