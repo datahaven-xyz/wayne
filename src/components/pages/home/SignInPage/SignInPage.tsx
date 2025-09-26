@@ -1,11 +1,41 @@
-import { BackgroundImage, Box, Card, Stack, Text, Title } from '@mantine/core';
+'use client';
+
+import {
+  BackgroundImage,
+  Box,
+  Card,
+  Group,
+  Skeleton,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
+import { IconCircleFilled, IconX } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
 import { MspSignInButton } from '@/components/MspSignInButton';
+import { useMspHealth } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
+  const {
+    data: health,
+    isLoading: isLoadingHealth,
+    isPending: isPendingHealth,
+  } = useMspHealth();
+  const { mspUrl } = useChainConfig();
+  const status = health?.status;
+  const isHealthy = status === 'healthy';
+  const loader = <Skeleton height={20} width={100} />;
+  const statusIcon =
+    isLoadingHealth || isPendingHealth ? null : isHealthy ? (
+      <IconCircleFilled size={20} color="green" />
+    ) : (
+      <IconX size={20} color="red" />
+    );
+
   return (
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
@@ -33,6 +63,13 @@ export const SignInPage = (): JSX.Element => {
             </Stack>
             <ConnectButton />
             <MspSignInButton />
+            <Stack gap="xs" align="center">
+              <Text>Main Storage Provider: {mspUrl}</Text>
+              <Group gap="xs">
+                <Text>Status: {status ?? loader}</Text>
+                {statusIcon}
+              </Group>
+            </Stack>
           </Stack>
         </Card>
       </Box>

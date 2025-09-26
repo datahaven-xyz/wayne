@@ -13,7 +13,13 @@ export function useMspClient(): MspClient | undefined {
 
   const { data: client } = useQuery({
     queryKey: ['mspClient', chain.mspUrl],
-    queryFn: () => mspService.createClient(chain.mspUrl),
+    queryFn: async () => {
+      const client = await mspService.createClient(chain.mspUrl);
+      if (token) {
+        client.setToken(token);
+      }
+      return client;
+    },
     staleTime: Number.POSITIVE_INFINITY,
     gcTime: Number.POSITIVE_INFINITY,
     enabled: !!chain,
