@@ -1,5 +1,5 @@
 import { StorageHubClient } from '@storagehub-sdk/core';
-import type { WalletClient } from 'viem';
+import type { Address, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { createViemChain } from '@/utils/createChain';
 
@@ -33,7 +33,43 @@ async function createBucket(
   );
 }
 
+interface IssueStorageRequestParams {
+  client: StorageHubClientType;
+  mspId: Address;
+  bucketId: Address;
+  fileLocation: string;
+  fingerprint: Address;
+  fileSize: bigint;
+  peerIds: Address[];
+  replicationLevel: number;
+  replicas: number;
+}
+
+async function issueStorageRequest({
+  client,
+  bucketId,
+  fileLocation,
+  fingerprint,
+  fileSize,
+  mspId,
+  peerIds,
+  replicationLevel,
+  replicas,
+}: IssueStorageRequestParams): Promise<Address> {
+  return await client.issueStorageRequest(
+    bucketId,
+    fileLocation,
+    fingerprint,
+    fileSize,
+    mspId,
+    peerIds,
+    replicationLevel,
+    replicas,
+  );
+}
+
 export const storageHubService = {
   createClient,
   createBucket,
+  issueStorageRequest,
 } as const;

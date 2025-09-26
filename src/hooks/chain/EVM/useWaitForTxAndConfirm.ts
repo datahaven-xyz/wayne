@@ -6,7 +6,7 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 type Props = {
   hash: `0x${string}` | undefined;
   onSuccess?: () => void;
-  onError?: () => void;
+  onError?: (message: string) => void;
   title?: string;
   message?: string;
 };
@@ -57,7 +57,7 @@ export function useWaitForTxAndConfirm({
         error: receipt?.error,
         source: 'useWaitForTxAndConfirm',
       });
-      onError?.();
+      onError?.(receipt?.error.message);
     }
   }, [transactionError, onError, receipt?.error]);
 
