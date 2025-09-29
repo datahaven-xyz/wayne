@@ -16,7 +16,6 @@ export const MspSignInButton = (): JSX.Element => {
   return (
     <Box>
       <ActionButton
-        withArrow={false}
         onClick={signIn}
         disabled={!isMounted || !isConnected}
         isLoading={!isMounted || isSigning}

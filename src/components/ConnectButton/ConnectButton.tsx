@@ -44,7 +44,6 @@ export const ConnectButton = (): JSX.Element => {
         w={180}
         h={42}
         leftSection={icon}
-        withArrow={false}
         onClick={openModal}
         disabled={!isMounted}
         loading={!isMounted}

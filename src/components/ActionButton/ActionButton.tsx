@@ -6,7 +6,6 @@ import {
   Skeleton,
   Tooltip,
 } from '@mantine/core';
-import { IconArrowRight } from '@tabler/icons-react';
 import type { JSX, ReactNode } from 'react';
 import classes from './ActionButton.module.css';
 
@@ -16,7 +15,6 @@ export interface ActionButtonProps extends ButtonProps {
   isLoading?: boolean;
   tooltipLabel?: string;
   isTooltipDisabled?: boolean;
-  withArrow?: boolean;
   children?: ReactNode;
   onClick?: () => void;
 }
@@ -28,7 +26,6 @@ export const ActionButton = ({
   children,
   rightSection,
   tooltipLabel,
-  withArrow = false,
   isReady = true,
   isTooltipDisabled = true,
   onClick,
@@ -41,9 +38,7 @@ export const ActionButton = ({
 
   const rs = isLoading ? (
     <Loader color={'gray.1'} size={20} type={'oval'} />
-  ) : (
-    withArrow && (rightSection || <IconArrowRight size={20} stroke={1.5} />)
-  );
+  ) : null;
 
   return (
     <Tooltip label={tooltipLabel} disabled={isTooltipDisabled} zIndex={1000}>
@@ -54,7 +49,7 @@ export const ActionButton = ({
           className={`${classes.button} ${className ?? ''}`}
           disabled={disabled}
           loading={isLoading}
-          rightSection={rs}
+          leftSection={rs}
           data-fetching={isLoading}
           onClick={onClick}
           {...others}
