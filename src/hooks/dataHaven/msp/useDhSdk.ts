@@ -51,15 +51,6 @@ export function useUploadFile({
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
   const { fileKey } = useFileKey({ file, bucketId, fileLocation });
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useDhSdk.ts:54 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* fileKey = ');
-  console.log(fileKey);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   const isDisabled = !client || !address || !fileManager || !fileKey;
 
   const { mutate, isPending, ...rest } = useMutation({

@@ -25,6 +25,11 @@ export function FileUploadModalContent({
     `${currentPathInBucket ?? ''}/`,
   );
 
+  // STUPID HACK .....
+  const bucketIdWith0x = bucket.bucketId.startsWith('0x')
+    ? bucket.bucketId
+    : (`0x${bucket.bucketId}` as Address);
+
   const {
     createStorageRequest,
     isLoading: isStorageRequestLoading,
@@ -32,7 +37,7 @@ export function FileUploadModalContent({
     error: storageRequestError,
     isSuccess,
   } = useStorageRequest({
-    bucketId: bucket.bucketId as Address,
+    bucketId: bucketIdWith0x as Address,
     fileLocation,
     file: file,
   });
@@ -43,7 +48,7 @@ export function FileUploadModalContent({
     isError: isUploadError,
     error: uploadError,
   } = useUploadFile({
-    bucketId: bucket.bucketId as Address,
+    bucketId: bucketIdWith0x as Address,
     fileLocation,
     file: file,
   });

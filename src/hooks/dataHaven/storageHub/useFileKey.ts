@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
-import { createOwner } from '@/utils/polkadotTypes';
+import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
 
 interface Props {
   file: FileWithPath | undefined;
@@ -32,7 +32,7 @@ export function useFileKey({ file, bucketId, fileLocation }: Props): Return {
 
   const bucketIdH256 = useMemo(() => {
     if (bucketId) {
-      // return createBucketIdH256(bucketId);
+      return createBucketIdH256(bucketId);
     }
   }, [bucketId]);
 
