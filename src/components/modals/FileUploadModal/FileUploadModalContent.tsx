@@ -1,7 +1,7 @@
-import { Group, Stack, Text } from '@mantine/core';
+import { Group, Stack, Text, TextInput } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import type { Bucket } from '@storagehub-sdk/msp-client';
-import { type JSX, useState } from 'react';
+import { type JSX, useEffect, useState } from 'react';
 import type { Address } from 'viem';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { FileDropZone } from '@/components/FileDropZone';
@@ -15,17 +15,26 @@ export interface FileUploadModalContentProps {
 }
 
 export function FileUploadModalContent({
-  currentPathInBucket: path,
+  currentPathInBucket,
   bucket,
   close,
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
+  const [fileLocation, setFileLocation] = useState<string>(
+    `${currentPathInBucket ?? ''}/`,
+  );
   const { createStorageRequest, isLoading, isDisabled, isError, error } =
     useStorageRequest({
       bucketId: bucket.bucketId as Address,
-      pathToUpload: path,
+      fileLocation,
       file: file,
     });
+
+  useEffect(() => {
+    if (file?.name) {
+      setFileLocation(`${currentPathInBucket ?? ''}/${file?.name}`);
+    }
+  }, [file?.name, currentPathInBucket]);
 
   return (
     <Stack gap="lg">
@@ -35,6 +44,14 @@ export function FileUploadModalContent({
         radius={'lg'}
         title="Upload Assets"
         description="Your bucket is ready. Add files to get started."
+      />
+      <TextInput
+        label="File Location"
+        description="The location of the file in the bucke"
+        placeholder="/example/file.txt"
+        value={fileLocation}
+        onChange={(e) => setFileLocation(e.currentTarget.value)}
+        labelProps={{ fw: 'bold', mb: 'xs' }}
       />
       <Group justify="end" mt="md">
         <TransparentButton onClick={close}>cancel</TransparentButton>
@@ -46,6 +63,7 @@ export function FileUploadModalContent({
           Create Storage Request
         </ActionCallButton>
       </Group>
+
       {isError && <Text c="red">{error?.message}</Text>}
     </Stack>
   );

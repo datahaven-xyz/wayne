@@ -10,14 +10,14 @@ import { storageHubService } from '@/services/storageHubService';
 
 type Props = {
   onSuccess?: () => void;
-  pathToUpload?: string;
+  fileLocation: string;
   bucketId: Address;
   file: FileWithPath | undefined;
 };
 
 export function useStorageRequest({
   onSuccess,
-  pathToUpload,
+  fileLocation,
   bucketId,
   file,
 }: Props) {
@@ -26,15 +26,13 @@ export function useStorageRequest({
   const {
     fingerprint,
     fileSize,
-    name,
     isError: isFileManagerError,
     error: fileManagerError,
   } = useFileManager({
     file,
   });
 
-  const finalPathToUpload = pathToUpload ?? name;
-  const isDisabled = !client || !fingerprint || !finalPathToUpload || !bucketId;
+  const isDisabled = !client || !fingerprint || !fileLocation || !bucketId;
 
   const {
     data: hash,
@@ -47,13 +45,13 @@ export function useStorageRequest({
     mutationFn: async () => {
       if (!client) throw new Error('MSP client not ready');
       if (!fingerprint) throw new Error('Fingerprint not found');
-      if (!finalPathToUpload) throw new Error('Path to upload not found');
+      if (!fileLocation) throw new Error('Path to upload not found');
 
       return await storageHubService.issueStorageRequest({
         client,
         mspId: chain.mspId,
         bucketId,
-        fileLocation: finalPathToUpload,
+        fileLocation,
         fingerprint: fingerprint.toHex(),
         fileSize,
         peerIds: chain.peerIds,
