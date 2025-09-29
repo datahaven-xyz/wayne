@@ -6,6 +6,7 @@ import type { Address } from 'viem';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TransparentButton } from '@/components/TransparentButton';
+import { useUploadFile } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
 
 export interface FileUploadModalContentProps {
@@ -23,12 +24,33 @@ export function FileUploadModalContent({
   const [fileLocation, setFileLocation] = useState<string>(
     `${currentPathInBucket ?? ''}/`,
   );
-  const { createStorageRequest, isLoading, isDisabled, isError, error } =
-    useStorageRequest({
-      bucketId: bucket.bucketId as Address,
-      fileLocation,
-      file: file,
-    });
+
+  const {
+    createStorageRequest,
+    isLoading: isStorageRequestLoading,
+    isError: isStorageRequestError,
+    error: storageRequestError,
+    isSuccess,
+  } = useStorageRequest({
+    bucketId: bucket.bucketId as Address,
+    fileLocation,
+    file: file,
+  });
+
+  const {
+    uploadFile,
+    isLoading: isUploadLoading,
+    isError: isUploadError,
+    error: uploadError,
+  } = useUploadFile({
+    bucketId: bucket.bucketId as Address,
+    fileLocation,
+    file: file,
+  });
+
+  const isLoading = isStorageRequestLoading || isUploadLoading;
+  const isError = isStorageRequestError || isUploadError;
+  const error = storageRequestError || uploadError;
 
   useEffect(() => {
     if (file?.name) {
@@ -47,7 +69,7 @@ export function FileUploadModalContent({
       />
       <TextInput
         label="File Location"
-        description="The location of the file in the bucke"
+        description="The location of the file in the bucket (e.g. /example/file.txt)"
         placeholder="/example/file.txt"
         value={fileLocation}
         onChange={(e) => setFileLocation(e.currentTarget.value)}
@@ -57,10 +79,9 @@ export function FileUploadModalContent({
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton
           isLoading={isLoading}
-          disabled={isDisabled}
-          onClick={() => createStorageRequest()}
+          onClick={() => (isSuccess ? uploadFile() : createStorageRequest())}
         >
-          Create Storage Request
+          {isSuccess ? 'Upload File' : 'Create Storage Request'}
         </ActionCallButton>
       </Group>
 

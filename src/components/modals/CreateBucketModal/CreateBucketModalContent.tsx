@@ -24,15 +24,6 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       },
     });
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ CreateBucketModalContent.tsx:27 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* isLoading = ');
-  console.log(isLoading);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   return (
     <Stack gap="lg">
       <Text>

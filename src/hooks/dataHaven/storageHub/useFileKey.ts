@@ -1,11 +1,12 @@
 'use client';
 
 import type { FileWithPath } from '@mantine/dropzone';
-import { TypeRegistry } from '@polkadot/types';
-import type { AccountId20, H256 } from '@polkadot/types/interfaces';
+import type { H256 } from '@polkadot/types/interfaces';
 import { useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
+import { createOwner } from '@/utils/polkadotTypes';
 
 interface Props {
   file: FileWithPath | undefined;
@@ -22,11 +23,20 @@ type Return = {
 export function useFileKey({ file, bucketId, fileLocation }: Props): Return {
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
-  const registry = new TypeRegistry();
-  const owner = registry.createType('AccountId20', address) as AccountId20;
-  const bucketIdH256 = registry.createType('H256', bucketId) as H256;
 
-  const enabled = !!fileManager && !!address && !!bucketId && !!fileLocation;
+  const owner = useMemo(() => {
+    if (address) {
+      return createOwner(address);
+    }
+  }, [address]);
+
+  const bucketIdH256 = useMemo(() => {
+    if (bucketId) {
+      // return createBucketIdH256(bucketId);
+    }
+  }, [bucketId]);
+
+  const enabled = !!fileManager && !!owner && !!bucketIdH256 && !!fileLocation;
 
   const {
     data: fileKey,
@@ -34,8 +44,13 @@ export function useFileKey({ file, bucketId, fileLocation }: Props): Return {
     error,
   } = useQuery({
     queryKey: ['useFileKey', file?.path, bucketId, fileLocation],
-    queryFn: async () =>
-      await fileManager?.computeFileKey(owner, bucketIdH256, fileLocation),
+    queryFn: async () => {
+      return await fileManager?.computeFileKey(
+        owner!,
+        bucketIdH256!,
+        fileLocation,
+      );
+    },
     enabled: enabled,
   });
 

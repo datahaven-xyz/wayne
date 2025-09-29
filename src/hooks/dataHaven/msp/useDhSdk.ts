@@ -51,17 +51,18 @@ export function useUploadFile({
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
   const { fileKey } = useFileKey({ file, bucketId, fileLocation });
-
   console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useDhSdk.ts:55 ░▒▒▓▓████████████████████\x1b[0m',
+    '\x1b[34m████████████████████▓▓▒▒░ useDhSdk.ts:54 ░▒▒▓▓████████████████████\x1b[0m',
   );
-  console.log('* fileKye = ');
+  console.log('* fileKey = ');
   console.log(fileKey);
   console.log(
     '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
   );
 
-  return useMutation({
+  const isDisabled = !client || !address || !fileManager || !fileKey;
+
+  const { mutate, isPending, ...rest } = useMutation({
     mutationFn: () => {
       if (!client) throw new Error('MSP client not ready');
       if (!address) throw new Error('Address not ready');
@@ -78,6 +79,13 @@ export function useUploadFile({
       });
     },
   });
+
+  return {
+    uploadFile: mutate,
+    isLoading: isPending,
+    isDisabled,
+    ...rest,
+  };
 }
 
 export function useMspHealth() {
