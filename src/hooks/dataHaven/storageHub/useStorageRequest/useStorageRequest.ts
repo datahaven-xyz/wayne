@@ -23,20 +23,20 @@ export function useStorageRequest({
 }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
-  const { fingerprint, fileSize, name } = useFileManager({
+  const {
+    fingerprint,
+    fileSize,
+    name,
+    isError: isFileManagerError,
+    error: fileManagerError,
+  } = useFileManager({
     file: fileWithPath,
   });
 
-  const finalPathToUpload = pathToUpload ?? name;
-
+  // 126.151 bytes (127 KB on disk)
+  // const finalPathToUpload = pathToUpload ?? name;
+  const finalPathToUpload = '/test/mooonbeam-logo-full.png';
   const isDisabled = !client || !fingerprint || !finalPathToUpload || !bucketId;
-
-  console.log('isDisabled', isDisabled);
-  // console.log('client', client);
-  console.log('fingerprint', fingerprint);
-  console.log('finalPathToUpload', finalPathToUpload);
-  console.log('bucketId', bucketId);
-  console.log('fileWithPath', fileWithPath);
 
   const {
     data: hash,
@@ -50,20 +50,6 @@ export function useStorageRequest({
       if (!client) throw new Error('MSP client not ready');
       if (!fingerprint) throw new Error('Fingerprint not found');
       if (!finalPathToUpload) throw new Error('Path to upload not found');
-
-      console.log('useStorageRequest', {
-        finalPathToUpload,
-        bucketId,
-        fingerprint,
-        fileSize,
-      });
-      console.log('chain', chain);
-      console.log('client', client);
-      console.log('fingerprint', fingerprint);
-      console.log('fileSize', fileSize);
-      console.log('path', pathToUpload);
-      console.log('bucketId', bucketId);
-      console.log('peerIds', chain.peerIds);
 
       return await storageHubService.issueStorageRequest({
         client,
@@ -79,7 +65,12 @@ export function useStorageRequest({
     },
   });
 
-  const { receipt, isLoading } = useWaitForTxAndConfirm({
+  const {
+    receipt,
+    isLoading,
+    isError: isWaitForTxAndConfirmError,
+    error: waitForTxAndConfirmError,
+  } = useWaitForTxAndConfirm({
     hash,
     onSuccess: onSuccess,
     onError: (message) => {
@@ -87,13 +78,17 @@ export function useStorageRequest({
     },
   });
 
+  const isStorageError =
+    isFileManagerError || isError || isWaitForTxAndConfirmError;
+  const storageError = fileManagerError || error || waitForTxAndConfirmError;
+
   return {
     hash,
     createStorageRequest: mutate,
     isLoading: isPending || isLoading,
-    error,
+    error: storageError,
+    isError: isStorageError,
     isSuccess: receipt.isSuccess && isSuccess,
-    isError: receipt.isError || isError,
     isDisabled,
     receipt,
   };

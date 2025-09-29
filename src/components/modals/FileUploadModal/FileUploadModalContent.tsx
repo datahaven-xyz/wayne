@@ -1,4 +1,4 @@
-import { Group, Stack } from '@mantine/core';
+import { Group, Stack, Text } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import type { Bucket } from '@storagehub-sdk/msp-client';
 import { type JSX, useState } from 'react';
@@ -20,11 +20,12 @@ export function FileUploadModalContent({
   close,
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
-  const { createStorageRequest, isLoading, isDisabled } = useStorageRequest({
-    bucketId: bucket.bucketId as Address,
-    pathToUpload: path,
-    fileWithPath: file,
-  });
+  const { createStorageRequest, isLoading, isDisabled, isError, error } =
+    useStorageRequest({
+      bucketId: bucket.bucketId as Address,
+      pathToUpload: path,
+      fileWithPath: file,
+    });
 
   return (
     <Stack gap="lg">
@@ -45,6 +46,7 @@ export function FileUploadModalContent({
           Create Storage Request
         </ActionCallButton>
       </Group>
+      {isError && <Text c="red">{error?.message}</Text>}
     </Stack>
   );
 }

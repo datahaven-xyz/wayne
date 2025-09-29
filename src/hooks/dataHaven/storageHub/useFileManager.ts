@@ -14,6 +14,8 @@ type Return = {
   fileManager: FileManager | null;
   fingerprint: H256 | undefined;
   fileSize: bigint;
+  isError: boolean;
+  error: Error | null;
 };
 
 export function useFileManager({ file }: Props): Return {
@@ -24,7 +26,11 @@ export function useFileManager({ file }: Props): Return {
       })
     : null;
 
-  const { data: fingerprint } = useQuery({
+  const {
+    data: fingerprint,
+    isError,
+    error,
+  } = useQuery({
     queryKey: ['fingerprint', file?.path],
     queryFn: async () => await fileManager?.getFingerprint(),
     enabled: !!fileManager,
@@ -37,5 +43,7 @@ export function useFileManager({ file }: Props): Return {
     fileManager,
     fingerprint,
     fileSize,
+    isError,
+    error,
   };
 }

@@ -9,6 +9,7 @@ import {
   Notification,
   rem,
   SegmentedControl,
+  Text,
 } from '@mantine/core';
 import classes from '../styles/theme.module.css';
 
@@ -99,6 +100,11 @@ export const theme = createTheme({
     },
   },
   components: {
+    Text: Text.extend({
+      defaultProps: {
+        style: { wordBreak: 'break-word' },
+      },
+    }),
     AppShell: AppShell.extend({
       defaultProps: {
         padding: 'md',

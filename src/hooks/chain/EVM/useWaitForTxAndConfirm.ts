@@ -73,5 +73,5 @@ export function useWaitForTxAndConfirm({
     }
   }, [transactionSubmitted, title, message, hash, isLoading]);
 
-  return { receipt, isLoading };
+  return { receipt, isLoading, isError: receipt?.error, error: receipt?.error };
 }
