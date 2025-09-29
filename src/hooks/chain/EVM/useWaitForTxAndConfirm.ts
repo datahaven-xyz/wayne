@@ -27,6 +27,8 @@ export function useWaitForTxAndConfirm({
     chainId: chain.id,
   });
 
+  const isLoading = receipt?.fetchStatus === 'fetching';
+
   useEffect(() => {
     if (receipt?.status === 'success') {
       transactionSuccess({
@@ -62,14 +64,14 @@ export function useWaitForTxAndConfirm({
   }, [transactionError, onError, receipt?.error]);
 
   useEffect(() => {
-    if (receipt?.fetchStatus === 'fetching') {
+    if (isLoading) {
       transactionSubmitted({
         txHash: hash,
         title,
         message,
       });
     }
-  }, [transactionSubmitted, title, message, hash, receipt?.fetchStatus]);
+  }, [transactionSubmitted, title, message, hash, isLoading]);
 
-  return receipt;
+  return { receipt, isLoading };
 }

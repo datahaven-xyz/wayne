@@ -4,6 +4,7 @@ import { Group, Radio, Stack, Text, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { TransparentButton } from '@/components/TransparentButton';
+import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucked';
 
 type Props = { close: () => void };
@@ -11,15 +12,26 @@ type Props = { close: () => void };
 export const CreateBucketModalContent = ({ close }: Props) => {
   const [visibility, setVisibility] = useState<'public' | 'private'>('public');
   const [bucketName, setBucketName] = useState<string>('');
+  const { refetch } = useBucketList();
 
   const isCreateDisabled = bucketName.trim().length === 0;
 
   const { createBucket, isLoading, isError, isSuccess, error } =
     useCreateBucket({
       onSuccess: () => {
+        refetch();
         close();
       },
     });
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ CreateBucketModalContent.tsx:27 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* isLoading = ');
+  console.log(isLoading);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
 
   return (
     <Stack gap="lg">

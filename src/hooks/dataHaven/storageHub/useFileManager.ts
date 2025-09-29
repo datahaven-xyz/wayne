@@ -10,6 +10,7 @@ interface Props {
 }
 
 type Return = {
+  name: string | undefined;
   fileManager: FileManager | null;
   fingerprint: H256 | undefined;
   fileSize: bigint;
@@ -32,6 +33,7 @@ export function useFileManager({ file }: Props): Return {
   const fileSize = BigInt(fileManager?.getFileSize() ?? 0);
 
   return {
+    name: file?.name,
     fileManager,
     fingerprint,
     fileSize,

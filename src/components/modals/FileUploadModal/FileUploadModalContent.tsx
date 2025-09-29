@@ -20,7 +20,7 @@ export function FileUploadModalContent({
   close,
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
-  const { createStorageRequest } = useStorageRequest({
+  const { createStorageRequest, isLoading, isDisabled } = useStorageRequest({
     bucketId: bucket.bucketId as Address,
     pathToUpload: path,
     fileWithPath: file,
@@ -38,15 +38,9 @@ export function FileUploadModalContent({
       <Group justify="end" mt="md">
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton
-        // isLoading={isLoading}
-        // disabled={isCreateDisabled}
-        // onClick={() =>
-        //   createBucket({
-        //     bucketName,
-        //     valuePropId: '',
-        //     isPrivate: visibility === 'private',
-        //   })
-        // }
+          isLoading={isLoading}
+          disabled={isDisabled}
+          onClick={() => createStorageRequest()}
         >
           Create Storage Request
         </ActionCallButton>

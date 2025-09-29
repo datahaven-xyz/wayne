@@ -17,15 +17,26 @@ type Props = {
 
 export function useStorageRequest({
   onSuccess,
-  pathToUpload: path,
+  pathToUpload,
   bucketId,
   fileWithPath,
 }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
-  const { fingerprint, fileSize } = useFileManager({
+  const { fingerprint, fileSize, name } = useFileManager({
     file: fileWithPath,
   });
+
+  const finalPathToUpload = pathToUpload ?? name;
+
+  const isDisabled = !client || !fingerprint || !finalPathToUpload || !bucketId;
+
+  console.log('isDisabled', isDisabled);
+  // console.log('client', client);
+  console.log('fingerprint', fingerprint);
+  console.log('finalPathToUpload', finalPathToUpload);
+  console.log('bucketId', bucketId);
+  console.log('fileWithPath', fileWithPath);
 
   const {
     data: hash,
@@ -38,12 +49,27 @@ export function useStorageRequest({
     mutationFn: async () => {
       if (!client) throw new Error('MSP client not ready');
       if (!fingerprint) throw new Error('Fingerprint not found');
+      if (!finalPathToUpload) throw new Error('Path to upload not found');
+
+      console.log('useStorageRequest', {
+        finalPathToUpload,
+        bucketId,
+        fingerprint,
+        fileSize,
+      });
+      console.log('chain', chain);
+      console.log('client', client);
+      console.log('fingerprint', fingerprint);
+      console.log('fileSize', fileSize);
+      console.log('path', pathToUpload);
+      console.log('bucketId', bucketId);
+      console.log('peerIds', chain.peerIds);
 
       return await storageHubService.issueStorageRequest({
         client,
         mspId: chain.mspId,
         bucketId,
-        fileLocation: path ?? '',
+        fileLocation: finalPathToUpload,
         fingerprint: fingerprint.toHex(),
         fileSize,
         peerIds: chain.peerIds,
@@ -53,16 +79,7 @@ export function useStorageRequest({
     },
   });
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useStorageRequest.ts:56 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* isPending = ');
-  console.log(isPending);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
-  const receipt = useWaitForTxAndConfirm({
+  const { receipt, isLoading } = useWaitForTxAndConfirm({
     hash,
     onSuccess: onSuccess,
     onError: (message) => {
@@ -73,10 +90,11 @@ export function useStorageRequest({
   return {
     hash,
     createStorageRequest: mutate,
-    // isLoading: isPending || isLoading, // receipt.isPending is always true
+    isLoading: isPending || isLoading,
     error,
     isSuccess: receipt.isSuccess && isSuccess,
     isError: receipt.isError || isError,
+    isDisabled,
     receipt,
   };
 }
