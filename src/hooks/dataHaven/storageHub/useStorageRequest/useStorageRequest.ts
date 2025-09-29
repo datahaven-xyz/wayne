@@ -12,14 +12,14 @@ type Props = {
   onSuccess?: () => void;
   pathToUpload?: string;
   bucketId: Address;
-  fileWithPath: FileWithPath | undefined;
+  file: FileWithPath | undefined;
 };
 
 export function useStorageRequest({
   onSuccess,
   pathToUpload,
   bucketId,
-  fileWithPath,
+  file,
 }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
@@ -30,12 +30,10 @@ export function useStorageRequest({
     isError: isFileManagerError,
     error: fileManagerError,
   } = useFileManager({
-    file: fileWithPath,
+    file,
   });
 
-  // 126.151 bytes (127 KB on disk)
-  // const finalPathToUpload = pathToUpload ?? name;
-  const finalPathToUpload = '/test/mooonbeam-logo-full.png';
+  const finalPathToUpload = pathToUpload ?? name;
   const isDisabled = !client || !fingerprint || !finalPathToUpload || !bucketId;
 
   const {

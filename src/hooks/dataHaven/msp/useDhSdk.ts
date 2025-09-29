@@ -1,5 +1,9 @@
+import type { FileWithPath } from '@mantine/dropzone';
 import { type QueryKey, useMutation, useQuery } from '@tanstack/react-query';
+import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
+import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
+import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
 import { mspService } from '@/services/mspService';
 
 const dhSdkQueryKeys = {
@@ -34,12 +38,45 @@ export function useFileList(bucketId: string, path?: string) {
   });
 }
 
-// ts-unused-exports:disable-next-line
-export function useUploadFile() {
+export function useUploadFile({
+  file,
+  bucketId,
+  fileLocation,
+}: {
+  file: FileWithPath | undefined;
+  bucketId: string;
+  fileLocation: string;
+}) {
   const client = useMspClient();
+  const { address } = useWallet();
+  const { fileManager } = useFileManager({ file });
+  const { fileKey } = useFileKey({ file, bucketId, fileLocation });
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ useDhSdk.ts:55 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* fileKye = ');
+  console.log(fileKey);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
   return useMutation({
-    mutationFn: ({ bucketId, file }: { bucketId: string; file: File }) =>
-      mspService.uploadFile(client!, bucketId, file),
+    mutationFn: () => {
+      if (!client) throw new Error('MSP client not ready');
+      if (!address) throw new Error('Address not ready');
+      if (!fileManager) throw new Error('File manager not ready');
+      if (!fileKey) throw new Error('File key not ready');
+
+      return mspService.uploadFile({
+        client: client!,
+        bucketId,
+        fileKey,
+        fileManager: fileManager!,
+        address: address!,
+        fileLocation,
+      });
+    },
   });
 }
 

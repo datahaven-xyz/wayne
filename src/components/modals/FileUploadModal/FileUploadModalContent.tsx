@@ -24,7 +24,7 @@ export function FileUploadModalContent({
     useStorageRequest({
       bucketId: bucket.bucketId as Address,
       pathToUpload: path,
-      fileWithPath: file,
+      file: file,
     });
 
   return (
