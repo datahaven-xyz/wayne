@@ -1,8 +1,10 @@
-import { initWasm, LocalWallet } from '@storagehub-sdk/core';
+import type { H256 } from '@polkadot/types/interfaces';
+import { type FileManager, initWasm, LocalWallet } from '@storagehub-sdk/core';
 import {
   type Bucket,
   type FileListResponse,
   MspClient,
+  type UploadReceipt,
 } from '@storagehub-sdk/msp-client';
 
 async function createMockClient(): Promise<MspClient> {
@@ -50,14 +52,35 @@ async function getFileList(
   return files ?? [];
 }
 
-async function uploadFile(
-  client: MspClient,
-  bucketId: string,
-  file: File,
-): Promise<void> {
-  console.log('client', client);
-  console.log('TODO: StorageHubSDK.uploadFile()', { bucketId, file });
-  return Promise.resolve();
+async function uploadFile({
+  client,
+  bucketId,
+  fileKey,
+  address,
+  fileLocation,
+  fileManager,
+}: {
+  client: MspClient;
+  bucketId: string;
+  fileKey: H256;
+  address: string;
+  fileLocation: string;
+  fileManager: FileManager;
+}): Promise<UploadReceipt> {
+  try {
+    const uploadResponse = await client?.uploadFile(
+      bucketId,
+      fileKey.toHex(),
+      await fileManager.getFileBlob(),
+      address,
+      fileLocation,
+    );
+
+    return uploadResponse;
+  } catch (error) {
+    console.error('Upload file failed', error);
+    throw error;
+  }
 }
 
 async function getBucket(client: MspClient, bucketId: string): Promise<Bucket> {
@@ -79,20 +102,6 @@ async function verifySignature(
   return token;
 }
 
-async function authenticateWithPrivateKey(
-  client: MspClient,
-  privateKey: string,
-  chainId: number,
-) {
-  const wallet = LocalWallet.fromPrivateKey(privateKey);
-  const address = await wallet.getAddress();
-  const { message } = await client.getNonce(address, chainId);
-  const signature = await wallet.signMessage(message);
-  const verified = await client.verify(message, signature);
-  client.setToken(verified.token);
-  return verified;
-}
-
 export const mspService = {
   createClient,
   getHealth,
@@ -103,5 +112,4 @@ export const mspService = {
   uploadFile,
   getNonce,
   verifySignature,
-  authenticateWithPrivateKey,
 } as const;
