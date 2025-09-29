@@ -1,4 +1,5 @@
 import type { FileWithPath } from '@mantine/dropzone';
+import { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
@@ -22,7 +23,7 @@ export function useStorageRequest({
 }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
-  const { fileManager } = useFileManager({
+  const { fingerprint, fileSize } = useFileManager({
     file: fileWithPath,
   });
 
@@ -36,20 +37,30 @@ export function useStorageRequest({
   } = useMutation({
     mutationFn: async () => {
       if (!client) throw new Error('MSP client not ready');
+      if (!fingerprint) throw new Error('Fingerprint not found');
 
       return await storageHubService.issueStorageRequest({
         client,
         mspId: chain.mspId,
         bucketId,
         fileLocation: path ?? '',
-        fingerprint,
+        fingerprint: fingerprint.toHex(),
         fileSize,
-        peerIds,
-        replicationLevel,
-        replicas,
+        peerIds: chain.peerIds,
+        replicationLevel: ReplicationLevel.Basic,
+        replicas: 0, // Used only when ReplicationLevel = Custom
       });
     },
   });
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ useStorageRequest.ts:56 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* isPending = ');
+  console.log(isPending);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
 
   const receipt = useWaitForTxAndConfirm({
     hash,

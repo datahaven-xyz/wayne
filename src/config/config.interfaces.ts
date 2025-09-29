@@ -22,6 +22,7 @@ export interface ChainConfig {
   ws: string;
   http: string;
   mspUrl: string;
+  peerIds: string[];
   getTransactionUrl: (blockHash: string, txHash: string) => string;
   getAssetAmount: (amount?: bigint | number) => AssetAmount;
   explorers: Explorer[];

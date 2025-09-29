@@ -40,7 +40,7 @@ interface IssueStorageRequestParams {
   fileLocation: string;
   fingerprint: Address;
   fileSize: bigint;
-  peerIds: Address[];
+  peerIds: string[];
   replicationLevel: number;
   replicas: number;
 }

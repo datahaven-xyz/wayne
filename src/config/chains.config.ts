@@ -29,6 +29,7 @@ const local: ChainConfig = {
   ws: ENDPOINTS[ChainKey.LOCAL].ws,
   http: ENDPOINTS[ChainKey.LOCAL].http,
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
+  peerIds: ['12D3KooWMvbhtYjbhgjoDzbnf71SFznJAKBBkSGYEUtnpES1y9tM'],
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.LOCAL].ws)],
   getAssetAmount: (amount: bigint | number = 0n) =>
     pshubAssetAmount.copyWith({ amount }),
@@ -48,11 +49,12 @@ const stagenet: ChainConfig = {
   ss58Format: 1283,
   ws: ENDPOINTS[ChainKey.STAGENET].ws,
   http: ENDPOINTS[ChainKey.STAGENET].http,
+  mspUrl: 'http://127.0.0.1:8080',
+  peerIds: [], // FIXME: add peerIds
   getAssetAmount: (amount: bigint | number = 0n) =>
     phaveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
-  mspUrl: 'http://127.0.0.1:8080',
   explorers: [
     polkadotJsExplorer('wss://services.example-testnet.network/testnet'),
   ],
