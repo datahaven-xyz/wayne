@@ -4,7 +4,6 @@ import type { FileWithPath } from '@mantine/dropzone';
 import type { H256 } from '@polkadot/types/interfaces';
 import { FileManager } from '@storagehub-sdk/core';
 import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
 
 interface Props {
   file: FileWithPath | undefined;
@@ -20,14 +19,12 @@ type Return = {
 };
 
 export function useFileManager({ file }: Props): Return {
-  const fileManager = useMemo(() => {
-    return file
-      ? new FileManager({
-          size: file.size,
-          stream: () => file.stream(),
-        })
-      : null;
-  }, [file]);
+  const fileManager = file
+    ? new FileManager({
+        size: file.size,
+        stream: () => file.stream(),
+      })
+    : null;
 
   const {
     data: fingerprint,

@@ -1,7 +1,7 @@
 import { Text, useMantineTheme } from '@mantine/core';
-import { showNotification } from '@mantine/notifications';
 import { useCallback, useMemo, useRef } from 'react';
 import { OffsiteLink } from '@/components/OffsiteLink';
+import { useDappNotifications } from '@/hooks/notifications/useNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
 interface SuccessParams {
@@ -36,6 +36,7 @@ export const useWalletNotifications = (): WalletNotifications => {
   const submittedSentRef = useRef<Record<string, boolean>>({});
   const theme = useMantineTheme();
   const config = useChainConfig();
+  const { showNotification } = useDappNotifications();
 
   const errorNotification = useCallback(
     ({
@@ -61,7 +62,7 @@ export const useWalletNotifications = (): WalletNotifications => {
             : message,
         color: 'red',
       }),
-    [config],
+    [config, showNotification],
   );
 
   return useMemo(
@@ -140,7 +141,7 @@ export const useWalletNotifications = (): WalletNotifications => {
         });
       },
     }),
-    [config, errorNotification, theme],
+    [config, errorNotification, showNotification, theme],
   );
 };
 

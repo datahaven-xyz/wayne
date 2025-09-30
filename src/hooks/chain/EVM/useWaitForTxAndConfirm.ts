@@ -27,10 +27,10 @@ export function useWaitForTxAndConfirm({
     chainId: chain.id,
   });
 
-  const isLoading = receipt?.fetchStatus === 'fetching';
+  const isLoading = receipt?.isFetching;
 
   useEffect(() => {
-    if (receipt?.status === 'success') {
+    if (receipt?.isSuccess) {
       transactionSuccess({
         txHash: hash,
         blockHash: receipt?.data.blockHash,

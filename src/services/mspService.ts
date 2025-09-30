@@ -14,15 +14,6 @@ async function createClient(baseUrl: string): Promise<MspClient> {
 async function getBucketList(client: MspClient) {
   const buckets = await client.listBuckets();
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:17 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* buckets = ');
-  console.log(buckets);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   return buckets;
 }
 
@@ -35,18 +26,17 @@ async function getHealth(client: MspClient) {
 async function getFileList(
   client: MspClient,
   bucketId: string,
-  _path?: string,
+  path?: string,
 ): Promise<FileListResponse> {
-  const files = await client.getFiles(bucketId);
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:41 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* files = ');
-  console.log(files);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-  return files;
+  try {
+    const pathParam = path ?? '/';
+    const result = await client.getFiles(bucketId, { path: pathParam });
+
+    return result;
+  } catch (error) {
+    console.error('Get files failed', error);
+    throw error;
+  }
 }
 
 async function uploadFile({
