@@ -5,6 +5,10 @@ import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
 
 export function useUploadFile({
@@ -20,6 +24,7 @@ export function useUploadFile({
   onSuccess?: () => void;
   onError?: (error: Error) => void;
 }) {
+  const { successNotification, errorNotification } = useMspNotifications();
   const client = useMspClient();
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
@@ -47,15 +52,23 @@ export function useUploadFile({
 
   useEffect(() => {
     if (isSuccess) {
+      successNotification({
+        action: MSP_ACTIONS.UPLOAD_FILE,
+        message: 'File uploaded successfully',
+      });
       onSuccess?.();
     }
-  }, [isSuccess, onSuccess]);
+  }, [isSuccess, successNotification, onSuccess]);
 
   useEffect(() => {
     if (isError) {
+      errorNotification({
+        action: MSP_ACTIONS.UPLOAD_FILE,
+        message: error.message,
+      });
       onError?.(error);
     }
-  }, [onError, isError, error]);
+  }, [onError, isError, error, errorNotification]);
 
   return {
     data,

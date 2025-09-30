@@ -99,11 +99,6 @@ export const theme = createTheme({
     },
   },
   components: {
-    // Text: Text.extend({
-    //   defaultProps: {
-    //     style: { wordBreak: 'break-word' },
-    //   },
-    // }),
     AppShell: AppShell.extend({
       defaultProps: {
         padding: 'md',

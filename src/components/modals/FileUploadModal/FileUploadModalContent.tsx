@@ -6,6 +6,7 @@ import { ActionCallButton } from '@/components/ActionCallButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TransparentButton } from '@/components/TransparentButton';
+import { useFileList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 
 export interface FileUploadModalContentProps {
@@ -21,6 +22,7 @@ export function FileUploadModalContent({
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
   const [fileLocation, setFileLocation] = useState<string>('');
+  const { refetch } = useFileList(bucket.bucketId);
 
   const {
     createStorageRequest,
@@ -35,6 +37,7 @@ export function FileUploadModalContent({
     file,
     onSuccess: () => {
       close();
+      refetch();
     },
   });
 

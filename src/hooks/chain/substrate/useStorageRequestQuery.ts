@@ -10,6 +10,7 @@ import { useApi } from '@/hooks/chain/substrate/useApi';
 //   | undefined;
 
 // FIXME: this doesn't work
+// ts-unused-exports:disable-next-line
 export function useStorageRequestQuery(fileKey: H256 | undefined) {
   const api = useApi();
 
