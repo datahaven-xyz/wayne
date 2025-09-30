@@ -18,10 +18,7 @@ type Props = {
 
 export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
-  const { data: filesResult, isLoading: isFilesLoading } = useFileList(
-    id,
-    path,
-  );
+  const { data: files, isLoading: isFilesLoading } = useFileList(id, path);
 
   const isLoading = isBucketLoading || isFilesLoading;
 
@@ -51,7 +48,7 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
             Upload
           </ActionButton>
         </Group>
-        {filesResult?.files && <VaultFileTable files={filesResult.files} />}
+        {files && <VaultFileTable files={files} />}
       </Stack>
     </>
   );

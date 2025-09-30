@@ -80,7 +80,9 @@ export function useStorageRequest({
   });
 
   const isStorageError =
-    isFileManagerError || isError || isWaitForTxAndConfirmError;
+    Boolean(isFileManagerError) ||
+    Boolean(isError) ||
+    Boolean(isWaitForTxAndConfirmError);
   const storageError = fileManagerError || error || waitForTxAndConfirmError;
 
   return {

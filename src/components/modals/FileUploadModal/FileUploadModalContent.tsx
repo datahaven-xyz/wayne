@@ -2,16 +2,10 @@ import { Group, Stack, Text, TextInput } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import type { Bucket } from '@storagehub-sdk/msp-client';
 import { type JSX, useEffect, useState } from 'react';
-import type { Address } from 'viem';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TransparentButton } from '@/components/TransparentButton';
-import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
-import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
-import {
-  MSP_ACTIONS,
-  useMspNotifications,
-} from '@/hooks/notifications/useMspNotifications';
+import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 
 export interface FileUploadModalContentProps {
   close: () => void;
@@ -26,55 +20,22 @@ export function FileUploadModalContent({
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
   const [fileLocation, setFileLocation] = useState<string>('');
-  const { successNotification, errorNotification } = useMspNotifications();
-
-  // STUPID HACK .....
-  const bucketIdWith0x = bucket.bucketId.startsWith('0x')
-    ? bucket.bucketId
-    : (`0x${bucket.bucketId}` as Address);
 
   const {
     createStorageRequest,
-    isLoading: isStorageRequestLoading,
-    isError: isStorageRequestError,
-    error: storageRequestError,
-    isSuccess,
-  } = useStorageRequest({
-    bucketId: bucketIdWith0x as Address,
-    fileLocation,
-    file: file,
-    onSuccess: () => {
-      // uploadFile();
-    },
-  });
-
-  const {
     uploadFile,
-    isLoading: isUploadLoading,
-    isError: isUploadError,
-    error: uploadError,
-  } = useUploadFile({
-    bucketId: bucketIdWith0x as Address,
+    isLoading,
+    isError,
+    error,
+    isStorageRequestSuccess,
+  } = useDhFileUpload({
+    bucket,
     fileLocation,
-    file: file,
+    file,
     onSuccess: () => {
-      successNotification({
-        action: MSP_ACTIONS.UPLOAD_FILE,
-        message: 'File uploaded successfully',
-      });
       close();
     },
-    onError: (error: Error) => {
-      errorNotification({
-        action: MSP_ACTIONS.UPLOAD_FILE,
-        message: error.message,
-      });
-    },
   });
-
-  const isLoading = isStorageRequestLoading || isUploadLoading;
-  const isError = isStorageRequestError || isUploadError;
-  const error = storageRequestError || uploadError;
 
   useEffect(() => {
     if (file?.name) {
@@ -107,9 +68,11 @@ export function FileUploadModalContent({
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton
           isLoading={isLoading}
-          onClick={() => (isSuccess ? uploadFile() : createStorageRequest())}
+          onClick={() =>
+            isStorageRequestSuccess ? uploadFile() : createStorageRequest()
+          }
         >
-          {isSuccess ? 'Upload File' : 'Create Storage Request'}
+          {isStorageRequestSuccess ? 'Upload File' : 'Create Storage Request'}
         </ActionCallButton>
       </Group>
 

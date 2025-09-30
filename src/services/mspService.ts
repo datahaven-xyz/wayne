@@ -2,7 +2,7 @@ import type { H256 } from '@polkadot/types/interfaces';
 import type { FileManager } from '@storagehub-sdk/core';
 import {
   type Bucket,
-  type FileListResponse,
+  type FileEntry,
   MspClient,
   type UploadReceipt,
 } from '@storagehub-sdk/msp-client';
@@ -27,12 +27,35 @@ async function getFileList(
   client: MspClient,
   bucketId: string,
   path?: string,
-): Promise<FileListResponse> {
+): Promise<FileEntry[]> {
   try {
-    const pathParam = path ?? '/';
-    const result = await client.getFiles(bucketId, { path: pathParam });
+    // const pathParam = path ?? '/';
+    // const result = await client.getFiles(bucketId, { path: pathParam });
 
-    return result;
+    const result = await client.getFiles(bucketId, { path: path });
+
+    // biome-ignore lint/suspicious/noExplicitAny: looks like the type is not correct
+    const files = result.files[0].children as any as FileEntry[];
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:39 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* files = ');
+    console.log(files);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:38 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* result = ');
+    console.log(result);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    return files;
   } catch (error) {
     console.error('Get files failed', error);
     throw error;
