@@ -9,14 +9,16 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
 
 type Props = {
-  onSuccess?: () => void;
   fileLocation: string;
   bucketId: Address;
   file: FileWithPath | undefined;
+  onSuccess?: () => void;
+  onError?: (error: Error) => void;
 };
 
 export function useStorageRequest({
   onSuccess,
+  onError,
   fileLocation,
   bucketId,
   file,
@@ -73,7 +75,7 @@ export function useStorageRequest({
     hash,
     onSuccess: onSuccess,
     onError: (message) => {
-      console.log('Transaction failed', message);
+      onError?.(new Error(message));
     },
   });
 

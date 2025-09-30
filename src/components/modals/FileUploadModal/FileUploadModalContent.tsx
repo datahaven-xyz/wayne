@@ -6,8 +6,12 @@ import type { Address } from 'viem';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TransparentButton } from '@/components/TransparentButton';
-import { useUploadFile } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 
 export interface FileUploadModalContentProps {
   close: () => void;
@@ -22,6 +26,7 @@ export function FileUploadModalContent({
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
   const [fileLocation, setFileLocation] = useState<string>('');
+  const { successNotification, errorNotification } = useMspNotifications();
 
   // STUPID HACK .....
   const bucketIdWith0x = bucket.bucketId.startsWith('0x')
@@ -38,6 +43,9 @@ export function FileUploadModalContent({
     bucketId: bucketIdWith0x as Address,
     fileLocation,
     file: file,
+    onSuccess: () => {
+      // uploadFile();
+    },
   });
 
   const {
@@ -50,10 +58,17 @@ export function FileUploadModalContent({
     fileLocation,
     file: file,
     onSuccess: () => {
+      successNotification({
+        action: MSP_ACTIONS.UPLOAD_FILE,
+        message: 'File uploaded successfully',
+      });
       close();
     },
-    onError: () => {
-      // close();
+    onError: (error: Error) => {
+      errorNotification({
+        action: MSP_ACTIONS.UPLOAD_FILE,
+        message: error.message,
+      });
     },
   });
 

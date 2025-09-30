@@ -26,5 +26,19 @@ export const useMspNotifications = () => {
     [showNotification],
   );
 
-  return useMemo(() => ({ successNotification }), [successNotification]);
+  const errorNotification = useCallback(
+    ({ action, message }: MspNotification): void => {
+      showNotification({
+        title: action.toUpperCase(),
+        message,
+        color: 'red',
+      });
+    },
+    [showNotification],
+  );
+
+  return useMemo(
+    () => ({ successNotification, errorNotification }),
+    [successNotification, errorNotification],
+  );
 };
