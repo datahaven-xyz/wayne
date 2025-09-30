@@ -29,31 +29,12 @@ async function getFileList(
   path?: string,
 ): Promise<FileEntry[]> {
   try {
-    // const pathParam = path ?? '/';
-    // const result = await client.getFiles(bucketId, { path: pathParam });
+    const pathParam = path ?? '/';
+    const result = await client.getFiles(bucketId, { path: pathParam });
 
-    const result = await client.getFiles(bucketId, { path: path });
-
+    // FIXME: check if this is fixed later
     // biome-ignore lint/suspicious/noExplicitAny: looks like the type is not correct
-    const files = result.files[0].children as any as FileEntry[];
-
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:39 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* files = ');
-    console.log(files);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
-
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:38 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* result = ');
-    console.log(result);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
+    const files = (result.files[0] as any).children as any as FileEntry[];
 
     return files;
   } catch (error) {

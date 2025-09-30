@@ -36,8 +36,7 @@ export function useStorageRequest({
 
   const isDisabled = !client || !fingerprint || !fileLocation || !bucketId;
 
-  // const { fileKey } = useFileKey({ file, bucketId, fileLocation });
-  // const { exists, storageRequest } = useStorageRequestQuery(fileKey);
+  // FIXME: add somehow logic to check if the storage request already exists
 
   const {
     data: hash,

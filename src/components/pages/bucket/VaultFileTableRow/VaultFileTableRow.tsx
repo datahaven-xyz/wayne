@@ -39,15 +39,6 @@ export const VaultFileTableRow = ({ file, index }: Props): JSX.Element => {
     openFileInfoModal(file);
   };
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ VaultFileTableRow.tsx:41 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* file = ');
-  console.log(file);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   return (
     <Table.Tr
       key={file.name}

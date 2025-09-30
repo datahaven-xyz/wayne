@@ -35,7 +35,7 @@ export function useDhFileUpload({
 }: Props): ReturnType {
   const { successNotification, errorNotification } = useMspNotifications();
 
-  // STUPID HACK .....
+  // FIXME: there is some weird thing going on here with the bucketId
   const bucketIdWith0x = bucket.bucketId.startsWith('0x')
     ? bucket.bucketId
     : (`0x${bucket.bucketId}` as Address);

@@ -21,7 +21,7 @@ const getTitle = () => {
 };
 
 export const openFileUploadModal = (
-  path: string | undefined,
+  currentPathInBucket: string | undefined,
   bucket: Bucket,
 ) => {
   modals.openContextModal({
@@ -30,7 +30,7 @@ export const openFileUploadModal = (
     size: 'lg',
     radius: 'lg',
     innerProps: {
-      path,
+      currentPathInBucket,
       bucket,
     },
   });
