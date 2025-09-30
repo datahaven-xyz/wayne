@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
-import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucked';
+import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucket';
 
 type Props = { close: () => void };
 

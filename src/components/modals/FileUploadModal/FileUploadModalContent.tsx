@@ -49,6 +49,12 @@ export function FileUploadModalContent({
     bucketId: bucketIdWith0x as Address,
     fileLocation,
     file: file,
+    onSuccess: () => {
+      close();
+    },
+    onError: () => {
+      // close();
+    },
   });
 
   const isLoading = isStorageRequestLoading || isUploadLoading;

@@ -2,30 +2,25 @@ import { type ReactNode, useCallback, useMemo } from 'react';
 import { useDappNotifications } from '@/hooks/notifications/useNotifications';
 
 export enum MSP_ACTIONS {
-  UPLOAD_FILE = 'uploadFile',
-  DOWNLOAD_FILE = 'downloadFile',
-  DELETE_FILE = 'deleteFile',
-  CREATE_BUCKET = 'createBucket',
-  DELETE_BUCKET = 'deleteBucket',
-  CREATE_PREPOSITION = 'createPreposition',
-  DELETE_PREPOSITION = 'deletePreposition',
+  UPLOAD_FILE = 'Upload File',
+  DOWNLOAD_FILE = 'Download File',
+  DELETE_FILE = 'Delete File',
 }
 
 interface MspNotification {
-  title: string;
+  action: MSP_ACTIONS;
   message: string | undefined | ReactNode;
-  color?: string;
 }
 
 export const useMspNotifications = () => {
   const { showNotification } = useDappNotifications();
 
   const successNotification = useCallback(
-    ({ title, message, color = 'green' }: MspNotification): void => {
+    ({ action, message }: MspNotification): void => {
       showNotification({
-        title,
+        title: action.toUpperCase(),
         message,
-        color,
+        color: 'green',
       });
     },
     [showNotification],
