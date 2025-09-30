@@ -1,8 +1,9 @@
-import { Group, Stack, Text, TextInput } from '@mantine/core';
+import { Group, Stack, TextInput } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import type { Bucket } from '@storagehub-sdk/msp-client';
 import { type JSX, useEffect, useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
+import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
@@ -76,7 +77,7 @@ export function FileUploadModalContent({
         </ActionCallButton>
       </Group>
 
-      {isError && <Text c="red">{error?.message}</Text>}
+      {isError && <ErrorText>{error?.message}</ErrorText>}
     </Stack>
   );
 }
