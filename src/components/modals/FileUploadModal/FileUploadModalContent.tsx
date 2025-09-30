@@ -21,9 +21,7 @@ export function FileUploadModalContent({
   close,
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
-  const [fileLocation, setFileLocation] = useState<string>(
-    `${currentPathInBucket ?? ''}/`,
-  );
+  const [fileLocation, setFileLocation] = useState<string>('');
 
   // STUPID HACK .....
   const bucketIdWith0x = bucket.bucketId.startsWith('0x')
@@ -59,7 +57,11 @@ export function FileUploadModalContent({
 
   useEffect(() => {
     if (file?.name) {
-      setFileLocation(`${currentPathInBucket ?? ''}/${file?.name}`);
+      setFileLocation(
+        currentPathInBucket
+          ? `${currentPathInBucket}/${file?.name}`
+          : file.name,
+      );
     }
   }, [file?.name, currentPathInBucket]);
 

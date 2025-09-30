@@ -34,6 +34,9 @@ export function useStorageRequest({
 
   const isDisabled = !client || !fingerprint || !fileLocation || !bucketId;
 
+  // const { fileKey } = useFileKey({ file, bucketId, fileLocation });
+  // const { exists, storageRequest } = useStorageRequestQuery(fileKey);
+
   const {
     data: hash,
     mutate,
@@ -79,6 +82,8 @@ export function useStorageRequest({
   const storageError = fileManagerError || error || waitForTxAndConfirmError;
 
   return {
+    // exists,
+    // storageRequest,
     hash,
     createStorageRequest: mutate,
     isLoading: isPending || isLoading,

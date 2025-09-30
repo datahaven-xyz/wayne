@@ -35,10 +35,18 @@ async function getHealth(client: MspClient) {
 async function getFileList(
   client: MspClient,
   bucketId: string,
-  path?: string,
+  _path?: string,
 ): Promise<FileListResponse> {
-  const files = await client.getFiles(bucketId, { path });
-  return files ?? [];
+  const files = await client.getFiles(bucketId);
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:41 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* files = ');
+  console.log(files);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+  return files;
 }
 
 async function uploadFile({
@@ -57,12 +65,39 @@ async function uploadFile({
   fileManager: FileManager;
 }): Promise<UploadReceipt> {
   try {
+    const bucketIdParam = bucketId;
+    const fileKeyParam = fileKey.toHex();
+    const fileBlobParam = await fileManager.getFileBlob();
+    const addressParam = address;
+    const fileLocationParam = fileLocation;
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts uploadFile params ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* bucketId = ', bucketIdParam);
+    console.log('* fileKey = ', fileKeyParam);
+    console.log('* fileBlob = ', fileBlobParam);
+    console.log('* address = ', addressParam);
+    console.log('* fileLocation = ', fileLocationParam);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
     const uploadResponse = await client?.uploadFile(
       bucketId,
       fileKey.toHex(),
       await fileManager.getFileBlob(),
       address,
       fileLocation,
+    );
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:68 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* uploadResponse = ');
+    console.log(uploadResponse);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
     );
 
     return uploadResponse;

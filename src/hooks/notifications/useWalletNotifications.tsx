@@ -1,6 +1,6 @@
 import { Text, useMantineTheme } from '@mantine/core';
 import { showNotification } from '@mantine/notifications';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { OffsiteLink } from '@/components/OffsiteLink';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
@@ -32,6 +32,8 @@ interface WalletNotifications {
 }
 
 export const useWalletNotifications = (): WalletNotifications => {
+  const successSentRef = useRef<Record<string, boolean>>({});
+  const submittedSentRef = useRef<Record<string, boolean>>({});
   const theme = useMantineTheme();
   const config = useChainConfig();
 
@@ -70,7 +72,9 @@ export const useWalletNotifications = (): WalletNotifications => {
         message,
         title = 'Transaction successful',
         url,
-      }) =>
+      }) => {
+        if (txHash && successSentRef.current[txHash]) return;
+        if (txHash) successSentRef.current[txHash] = true;
         showNotification({
           title,
           message: getTransactionInfo({
@@ -85,13 +89,16 @@ export const useWalletNotifications = (): WalletNotifications => {
                 config?.getTransactionUrl?.(blockHash, txHash)),
           }),
           color: 'blue.7',
-        }),
+        });
+      },
       transactionSubmitted: ({
         title = 'Transaction submitted',
         message = 'Waiting for transaction finalization...',
         txHash,
         url,
-      }) =>
+      }) => {
+        if (txHash && submittedSentRef.current[txHash]) return;
+        if (txHash) submittedSentRef.current[txHash] = true;
         showNotification({
           title,
           message: getTransactionInfo({
@@ -100,7 +107,8 @@ export const useWalletNotifications = (): WalletNotifications => {
             url: url || (txHash && config?.getTransactionUrl?.('', txHash)),
           }),
           color: 'yellow.7',
-        }),
+        });
+      },
 
       transactionError: ({ error, source, ...txDetails }) => {
         console.error({ error, source, ...txDetails });

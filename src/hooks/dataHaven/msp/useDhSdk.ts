@@ -1,5 +1,6 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import { type QueryKey, useMutation, useQuery } from '@tanstack/react-query';
+import type { Address } from 'viem';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
@@ -30,10 +31,21 @@ export function useBucket(id: string) {
 }
 
 export function useFileList(bucketId: string, path?: string) {
+  const bucketIdWith0x = bucketId.startsWith('0x')
+    ? bucketId
+    : (`0x${bucketId}` as Address);
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ useDhSdk.ts:33 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* bucketId = ');
+  console.log(bucketId);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
   const client = useMspClient();
   return useQuery({
-    queryKey: dhSdkQueryKeys.files(bucketId),
-    queryFn: () => mspService.getFileList(client!, bucketId, path),
+    queryKey: dhSdkQueryKeys.files(bucketIdWith0x),
+    queryFn: () => mspService.getFileList(client!, bucketIdWith0x, path),
     enabled: !!client && !!bucketId,
   });
 }
@@ -53,8 +65,8 @@ export function useUploadFile({
   const { fileKey } = useFileKey({ file, bucketId, fileLocation });
   const isDisabled = !client || !address || !fileManager || !fileKey;
 
-  const { mutate, isPending, ...rest } = useMutation({
-    mutationFn: () => {
+  const { mutate, data, isPending, ...rest } = useMutation({
+    mutationFn: async () => {
       if (!client) throw new Error('MSP client not ready');
       if (!address) throw new Error('Address not ready');
       if (!fileManager) throw new Error('File manager not ready');
@@ -70,6 +82,15 @@ export function useUploadFile({
       });
     },
   });
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ useDhSdk.ts:74 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* data = ');
+  console.log(data);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
 
   return {
     uploadFile: mutate,
