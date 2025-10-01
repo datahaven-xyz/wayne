@@ -1,29 +1,11 @@
-import { initWasm, LocalWallet } from '@storagehub-sdk/core';
+import type { H256 } from '@polkadot/types/interfaces';
+import type { FileManager } from '@storagehub-sdk/core';
 import {
   type Bucket,
-  type FileListResponse,
+  type FileEntry,
   MspClient,
+  type UploadReceipt,
 } from '@storagehub-sdk/msp-client';
-
-async function createMockClient(): Promise<MspClient> {
-  await initWasm();
-
-  const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:8080';
-  const client = await MspClient.connect({ baseUrl });
-
-  const chainId = Number(process.env.CHAIN_ID || '1');
-  const TEST_PK =
-    '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
-  const wallet = LocalWallet.fromPrivateKey(TEST_PK);
-  const address = await wallet.getAddress();
-
-  const { message } = await client.getNonce(address, chainId);
-  const signature = await wallet.signMessage(message);
-  const verified = await client.verify(message, signature);
-  client.setToken(verified.token);
-
-  return client;
-}
 
 async function createClient(baseUrl: string): Promise<MspClient> {
   return await MspClient.connect({ baseUrl });
@@ -45,19 +27,78 @@ async function getFileList(
   client: MspClient,
   bucketId: string,
   path?: string,
-): Promise<FileListResponse> {
-  const files = await client.getFiles(bucketId, { path });
-  return files ?? [];
+): Promise<FileEntry[]> {
+  try {
+    const pathParam = path ?? '/';
+    const result = await client.getFiles(bucketId, { path: pathParam });
+
+    // FIXME: check if this is fixed later
+    // biome-ignore lint/suspicious/noExplicitAny: looks like the type is not correct
+    const files = (result.files[0] as any).children as any as FileEntry[];
+
+    return files;
+  } catch (error) {
+    console.error('Get files failed', error);
+    throw error;
+  }
 }
 
-async function uploadFile(
-  client: MspClient,
-  bucketId: string,
-  file: File,
-): Promise<void> {
-  console.log('client', client);
-  console.log('TODO: StorageHubSDK.uploadFile()', { bucketId, file });
-  return Promise.resolve();
+async function uploadFile({
+  client,
+  bucketId,
+  fileKey,
+  address,
+  fileLocation,
+  fileManager,
+}: {
+  client: MspClient;
+  bucketId: string;
+  fileKey: H256;
+  address: string;
+  fileLocation: string;
+  fileManager: FileManager;
+}): Promise<UploadReceipt> {
+  try {
+    const bucketIdParam = bucketId;
+    const fileKeyParam = fileKey.toHex();
+    const fileBlobParam = await fileManager.getFileBlob();
+    const addressParam = address;
+    const fileLocationParam = fileLocation;
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts uploadFile params ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* bucketId = ', bucketIdParam);
+    console.log('* fileKey = ', fileKeyParam);
+    console.log('* fileBlob = ', fileBlobParam);
+    console.log('* address = ', addressParam);
+    console.log('* fileLocation = ', fileLocationParam);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    const uploadResponse = await client?.uploadFile(
+      bucketId,
+      fileKey.toHex(),
+      await fileManager.getFileBlob(),
+      address,
+      fileLocation,
+    );
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:68 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* uploadResponse = ');
+    console.log(uploadResponse);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    return uploadResponse;
+  } catch (error) {
+    console.error('Upload file failed', error);
+    throw error;
+  }
 }
 
 async function getBucket(client: MspClient, bucketId: string): Promise<Bucket> {
@@ -79,29 +120,34 @@ async function verifySignature(
   return token;
 }
 
-async function authenticateWithPrivateKey(
-  client: MspClient,
-  privateKey: string,
-  chainId: number,
-) {
-  const wallet = LocalWallet.fromPrivateKey(privateKey);
-  const address = await wallet.getAddress();
-  const { message } = await client.getNonce(address, chainId);
-  const signature = await wallet.signMessage(message);
-  const verified = await client.verify(message, signature);
-  client.setToken(verified.token);
-  return verified;
-}
+// async function createMockClient(): Promise<MspClient> {
+//   await initWasm();
+
+//   const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:8080';
+//   const client = await MspClient.connect({ baseUrl });
+
+//   const chainId = Number(process.env.CHAIN_ID || '1');
+//   const TEST_PK =
+//     '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
+//   const wallet = LocalWallet.fromPrivateKey(TEST_PK);
+//   const address = await wallet.getAddress();
+
+//   const { message } = await client.getNonce(address, chainId);
+//   const signature = await wallet.signMessage(message);
+//   const verified = await client.verify(message, signature);
+//   client.setToken(verified.token);
+
+//   return client;
+// }
 
 export const mspService = {
   createClient,
   getHealth,
-  createMockClient,
+  // createMockClient,
   getBucketList,
   getFileList,
   getBucket,
   uploadFile,
   getNonce,
   verifySignature,
-  authenticateWithPrivateKey,
 } as const;

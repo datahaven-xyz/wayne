@@ -11,6 +11,10 @@ import {
   fileInfoModalId,
 } from '@/components/modals/FileInfoModal';
 import {
+  FileUploadModal,
+  fileUploadModalId,
+} from '@/components/modals/FileUploadModal';
+import {
   shareVaultModalId,
   VaultShareModal,
 } from '@/components/modals/VaultShareModal';
@@ -28,6 +32,7 @@ const modals = {
   [fileInfoModalId]: FileInfoModal,
   [addFundsModalId]: AddFundsModal,
   [createBucketModalId]: CreateBucketModal,
+  [fileUploadModalId]: FileUploadModal,
 };
 
 export function ModalsProvider({ children }: Props) {

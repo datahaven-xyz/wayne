@@ -1,6 +1,7 @@
 import { createReadStream } from 'node:fs';
 import { join } from 'node:path';
 import { LocalWallet } from '@storagehub-sdk/core';
+import type { MspClient } from '@storagehub-sdk/msp-client';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { mspService } from '../../../src/services/mspService';
 
@@ -12,7 +13,8 @@ describe.skip('DH SDK', () => {
   let client: Awaited<ReturnType<typeof mspService.createClient>>;
 
   beforeAll(async () => {
-    client = await mspService.createMockClient();
+    // client = await mspService.createMockClient();
+    client = undefined as unknown as MspClient;
   });
   describe('MSP Client', async () => {
     it('client', async () => {

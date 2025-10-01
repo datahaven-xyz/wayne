@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultInfoPageContent } from '@/components/pages/bucket/VaultInfoPageContent';
+import { BucketInfoPageContent } from '@/components/pages/bucket/BucketInfoPageContent';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 
@@ -29,7 +29,7 @@ export default async function BucketsInfoPage(
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
         <Suspense fallback={<PageLoader />}>
-          <VaultInfoPageContent id={id} />
+          <BucketInfoPageContent id={id} />
         </Suspense>
       </Container>
     </PageAuthWrapper>

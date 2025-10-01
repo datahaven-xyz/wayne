@@ -13,7 +13,7 @@ export const MainTitle = ({ title, tooltip }: Props): JSX.Element => {
       <Group gap={2}>
         {title}
         {tooltip && (
-          <Tooltip label={tooltip} withArrow>
+          <Tooltip label={tooltip}>
             <Box>
               <IconInfoCircle size={16} />
             </Box>

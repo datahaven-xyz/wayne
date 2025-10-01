@@ -4,19 +4,22 @@ import { Group, Radio, Stack, Text, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { TransparentButton } from '@/components/TransparentButton';
-import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucked';
+import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucket';
 
 type Props = { close: () => void };
 
 export const CreateBucketModalContent = ({ close }: Props) => {
   const [visibility, setVisibility] = useState<'public' | 'private'>('public');
   const [bucketName, setBucketName] = useState<string>('');
+  const { refetch } = useBucketList();
 
   const isCreateDisabled = bucketName.trim().length === 0;
 
   const { createBucket, isLoading, isError, isSuccess, error } =
     useCreateBucket({
       onSuccess: () => {
+        refetch();
         close();
       },
     });

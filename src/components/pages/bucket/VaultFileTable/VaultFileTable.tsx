@@ -29,7 +29,7 @@ export const VaultFileTable = ({
               <Table.Th w={30}>{'#'}</Table.Th>
               <Table.Th>Name</Table.Th>
               <Table.Th>Size</Table.Th>
-              <Table.Th>Uploaded</Table.Th>
+              {/* <Table.Th>Uploaded</Table.Th> */}
               <Table.Th>CID</Table.Th>
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>

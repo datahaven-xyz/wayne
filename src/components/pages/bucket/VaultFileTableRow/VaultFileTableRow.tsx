@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
+import { ellipsis } from '@/utils/address';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
@@ -53,9 +54,9 @@ export const VaultFileTableRow = ({ file, index }: Props): JSX.Element => {
         </Group>
       </Table.Td>
       <Table.Td>{file.sizeBytes}</Table.Td>
-      <Table.Td>{new Date().getDate()}</Table.Td>
+      {/* <Table.Td>{new Date().getDate()}</Table.Td> */}
       <Table.Td>
-        <Text>{file.fileKey}</Text>
+        <Text>{ellipsis(file.fileKey, 7, 7)}</Text>
       </Table.Td>
       <Table.Td>
         <FileRowActionIcon />

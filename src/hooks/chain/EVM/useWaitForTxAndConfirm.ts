@@ -6,7 +6,7 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 type Props = {
   hash: `0x${string}` | undefined;
   onSuccess?: () => void;
-  onError?: () => void;
+  onError?: (message: string) => void;
   title?: string;
   message?: string;
 };
@@ -27,8 +27,10 @@ export function useWaitForTxAndConfirm({
     chainId: chain.id,
   });
 
+  const isLoading = receipt?.isFetching;
+
   useEffect(() => {
-    if (receipt?.status === 'success') {
+    if (receipt?.isSuccess) {
       transactionSuccess({
         txHash: hash,
         blockHash: receipt?.data.blockHash,
@@ -57,19 +59,19 @@ export function useWaitForTxAndConfirm({
         error: receipt?.error,
         source: 'useWaitForTxAndConfirm',
       });
-      onError?.();
+      onError?.(receipt?.error.message);
     }
   }, [transactionError, onError, receipt?.error]);
 
   useEffect(() => {
-    if (receipt?.fetchStatus === 'fetching') {
+    if (isLoading) {
       transactionSubmitted({
         txHash: hash,
         title,
         message,
       });
     }
-  }, [transactionSubmitted, title, message, hash, receipt?.fetchStatus]);
+  }, [transactionSubmitted, title, message, hash, isLoading]);
 
-  return receipt;
+  return { receipt, isLoading, isError: receipt?.error, error: receipt?.error };
 }

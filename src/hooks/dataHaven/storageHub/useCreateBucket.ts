@@ -19,7 +19,8 @@ type Props = {
 export function useCreateBucket({ onSuccess }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
-  const { mspPreposition, isLoading } = useMspPrepositions();
+  const { mspPreposition, isLoading: isMspPrepositionLoading } =
+    useMspPrepositions();
 
   const {
     data: hash,
@@ -45,7 +46,7 @@ export function useCreateBucket({ onSuccess }: Props) {
     },
   });
 
-  const receipt = useWaitForTxAndConfirm({
+  const { receipt, isLoading } = useWaitForTxAndConfirm({
     hash,
     onSuccess: onSuccess,
     onError: () => {
@@ -56,7 +57,7 @@ export function useCreateBucket({ onSuccess }: Props) {
   return {
     hash,
     createBucket: mutate,
-    isLoading: isPending || isLoading, // receipt.isPending is always true
+    isLoading: isPending || isMspPrepositionLoading || isLoading,
     error,
     isSuccess: receipt.isSuccess && isSuccess,
     isError: receipt.isError || isError,

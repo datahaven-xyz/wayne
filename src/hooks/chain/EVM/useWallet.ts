@@ -1,4 +1,5 @@
 import type { AppKitNetwork } from '@reown/appkit/networks';
+import type { Address } from 'viem';
 import {
   useAppKit,
   useAppKitAccount,
@@ -8,7 +9,7 @@ import {
 interface UseWalletResult {
   openConnect: () => void;
   openAccount: () => void;
-  address: string | undefined;
+  address: Address | undefined;
   isConnected: boolean;
   chainId: string | number | undefined;
   switchNetwork: (network: AppKitNetwork) => void;
@@ -25,7 +26,7 @@ export function useWallet(): UseWalletResult {
   return {
     openConnect,
     openAccount,
-    address,
+    address: address as Address | undefined,
     isConnected,
     chainId,
     switchNetwork,

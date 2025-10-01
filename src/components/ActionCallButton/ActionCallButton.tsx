@@ -1,6 +1,9 @@
-import { Box, Button, Tooltip } from '@mantine/core';
+import { Box, Tooltip } from '@mantine/core';
 import { useMemo } from 'react';
-import type { ActionButtonProps } from '@/components/ActionButton';
+import {
+  ActionButton,
+  type ActionButtonProps,
+} from '@/components/ActionButton';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
@@ -10,7 +13,13 @@ interface ActionCallButtonProps extends ActionButtonProps {
 }
 
 export const ActionCallButton = (props: ActionCallButtonProps) => {
-  const { tooltipError, tooltipZIndex = 1000, onClick, ...restProps } = props;
+  const {
+    tooltipError,
+    tooltipZIndex = 1000,
+    onClick,
+    isLoading,
+    ...restProps
+  } = props;
 
   const { isConnected, chainId: accChainId } = useWallet();
   const { name, id } = useChainConfig();
@@ -35,7 +44,12 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
   return (
     <Tooltip label={label} zIndex={tooltipZIndex} disabled={!label}>
       <Box>
-        <Button {...restProps} disabled={disabled} onClick={onClick} />
+        <ActionButton
+          {...restProps}
+          disabled={disabled || isLoading}
+          isLoading={isLoading}
+          onClick={onClick}
+        />
       </Box>
     </Tooltip>
   );
