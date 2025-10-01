@@ -13,10 +13,9 @@ export const PageAuthWrapper = ({
   isAuthSSR,
   children,
 }: Props): JSX.Element => {
-  const isAuthClient = useIsAuth(isAuthSSR);
-  const isUserAuthenticated = isAuthSSR || isAuthClient;
+  const { isAuthenticated } = useIsAuth(isAuthSSR);
 
-  if (!isUserAuthenticated) {
+  if (!isAuthenticated) {
     return <SignInPage />;
   }
 
