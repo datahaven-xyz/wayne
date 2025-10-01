@@ -23,13 +23,13 @@ export const FileRowActionIcon = (): JSX.Element => {
       <Menu.Dropdown>
         <Menu.Item
           leftSection={<IconDownload size={16} />}
-          onClick={() => console.log('clicked: share vault')}
+          onClick={() => console.log('clicked: share bucket')}
         >
           Download
         </Menu.Item>
         <Menu.Item
           leftSection={<IconPencil size={16} />}
-          onClick={() => console.log('clicked: rename vault')}
+          onClick={() => console.log('clicked: rename bucket')}
         >
           Rename
         </Menu.Item>
@@ -37,7 +37,7 @@ export const FileRowActionIcon = (): JSX.Element => {
         <Menu.Item
           color="red"
           leftSection={<IconTrash size={16} />}
-          onClick={() => console.log('clicked: delete vault')}
+          onClick={() => console.log('clicked: delete bucket')}
         >
           Delete
         </Menu.Item>

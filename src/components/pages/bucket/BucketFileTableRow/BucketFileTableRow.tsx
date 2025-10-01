@@ -21,7 +21,7 @@ const getIcon = (type: string) => {
   return getIconForMimeType(type);
 };
 
-export const VaultFileTableRow = ({ file, index }: Props): JSX.Element => {
+export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
   const Icon = getIcon(file.type);
   const isFolder = file.type === 'folder';
   const router = useRouter();

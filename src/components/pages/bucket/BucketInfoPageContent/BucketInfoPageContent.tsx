@@ -8,7 +8,7 @@ import { BackButton } from '@/components/BackButton/BackButton';
 import { MainTitle } from '@/components/MainTitle';
 import { openFileUploadModal } from '@/components/modals/FileUploadModal';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultFileTable } from '@/components/pages/bucket/VaultFileTable';
+import { BucketFileTable } from '@/components/pages/bucket/BucketFileTable';
 import { useBucket, useFileList } from '@/hooks/dataHaven/msp/useDhSdk';
 
 type Props = {
@@ -32,8 +32,8 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
         </Box>
       ) : (
         <MainTitle
-          title={path ? path : (bucket?.name ?? 'Vault')}
-          tooltip={`Vault info page for the vault ${id}`}
+          title={path ? path : (bucket?.name ?? 'Bucket')}
+          tooltip={`Bucket info page for the bucket ${id}`}
         />
       )}
 
@@ -48,7 +48,7 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
             Upload
           </ActionButton>
         </Group>
-        {files && <VaultFileTable files={files} />}
+        {files && <BucketFileTable files={files} />}
       </Stack>
     </>
   );

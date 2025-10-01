@@ -2,15 +2,15 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultsRow } from '@/components/pages/bucket/VaultsRow';
+import { BucketsRow } from '@/components/pages/bucket/BucketsRow';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import commonClasses from '@/styles/common.module.css';
 
-export const Vaults = (): JSX.Element => {
+export const Buckets = (): JSX.Element => {
   const { data, isLoading } = useBucketList();
 
   const rows = data?.map?.((bucket, index) => (
-    <VaultsRow
+    <BucketsRow
       key={bucket.bucketId}
       bucket={{
         id: bucket.bucketId,

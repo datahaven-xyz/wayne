@@ -39,16 +39,16 @@ type ShareFormValues = z.infer<typeof shareSchema>;
 
 const inputWidth = 250;
 const contributorLinkDescription =
-  'Share this link to allow others to add files, create folders, and rename items within your vault.';
+  'Share this link to allow others to add files, create folders, and rename items within your bucket.';
 const readOnlyLinkDescription =
-  'This link provides view-only access to the contents of your vault, including all files and folders.';
+  'This link provides view-only access to the contents of your bucket, including all files and folders.';
 
 interface Props {
   close: () => void;
   bucket: Bucket;
 }
 
-export function VaultShareModalContent({ close, bucket }: Props): JSX.Element {
+export function BucketShareModalContent({ close, bucket }: Props): JSX.Element {
   const form = useForm<ShareFormValues>({
     initialValues: {
       mode: 'view',
@@ -67,7 +67,7 @@ export function VaultShareModalContent({ close, bucket }: Props): JSX.Element {
   const handleSubmit = (values: ShareFormValues) => {
     console.log(values);
     showNotification({
-      title: 'Share vault not implemented',
+      title: 'Share bucket not implemented',
       message: `values: ${JSON.stringify(values)}, bucket: ${JSON.stringify(
         bucket,
       )}`,
@@ -156,8 +156,8 @@ export function VaultShareModalContent({ close, bucket }: Props): JSX.Element {
               Password
             </Text>
             <Text c="dimmed" fz="sm">
-              Set a password to protect your shared vault. This password will be
-              required to access the vault.
+              Set a password to protect your shared bucket. This password will
+              be required to access the bucket.
             </Text>
           </Box>
           <PasswordInput

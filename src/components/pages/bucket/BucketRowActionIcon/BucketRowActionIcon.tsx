@@ -6,15 +6,15 @@ import {
   IconTrash,
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
-import { openShareVaultModal } from '@/components/modals/VaultShareModal';
+import { openShareBucketModal } from '@/components/modals/BucketShareModal';
 import type { Bucket } from '../bucket.types';
 
 type Props = {
   bucket: Bucket;
 };
 
-export const VaultRowActionIcon = ({ bucket }: Props): JSX.Element => {
-  const onShareMenuClick = () => openShareVaultModal(bucket);
+export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
+  const onShareMenuClick = () => openShareBucketModal(bucket);
 
   return (
     <Menu shadow={'md'} position={'left-start'}>
@@ -33,21 +33,21 @@ export const VaultRowActionIcon = ({ bucket }: Props): JSX.Element => {
           leftSection={<IconShare size={16} />}
           onClick={onShareMenuClick}
         >
-          Share vault
+          Share bucket
         </Menu.Item>
         <Menu.Item
           leftSection={<IconPencil size={16} />}
-          onClick={() => console.log('clicked: rename vault')}
+          onClick={() => console.log('clicked: rename bucket')}
         >
-          Rename vault
+          Rename bucket
         </Menu.Item>
         <Menu.Divider />
         <Menu.Item
           color="red"
           leftSection={<IconTrash size={16} />}
-          onClick={() => console.log('clicked: delete vault')}
+          onClick={() => console.log('clicked: delete bucket')}
         >
-          Delete vault
+          Delete bucket
         </Menu.Item>
       </Menu.Dropdown>
     </Menu>

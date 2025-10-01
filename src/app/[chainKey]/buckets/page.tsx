@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { MainTitle } from '@/components/MainTitle';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
-import { VaultsPageContent } from '@/components/pages/bucket/VaultsPageContent';
+import { BucketsPageContent } from '@/components/pages/bucket/BucketsPageContent';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/utils/auth';
 
@@ -31,7 +31,7 @@ export default async function BucketsPage(
       <Container>
         <MainTitle title="Buckets" tooltip="Buckets" />
         <Suspense fallback={<PageLoader />}>
-          <VaultsPageContent />
+          <BucketsPageContent />
         </Suspense>
       </Container>
     </PageAuthWrapper>
