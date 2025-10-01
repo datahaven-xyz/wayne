@@ -14,13 +14,17 @@ interface Props {
   fileLocation: string;
 }
 
-type Return = {
+type UseFileKeyResult = {
   fileKey: H256 | undefined;
   isError: boolean;
   error: Error | null;
 };
 
-export function useFileKey({ file, bucketId, fileLocation }: Props): Return {
+export function useFileKey({
+  file,
+  bucketId,
+  fileLocation,
+}: Props): UseFileKeyResult {
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
 

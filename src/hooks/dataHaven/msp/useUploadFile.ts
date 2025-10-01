@@ -1,6 +1,5 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import { useMutation } from '@tanstack/react-query';
-import { useEffect } from 'react';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
@@ -48,27 +47,21 @@ export function useUploadFile({
           fileLocation,
         });
       },
+      onSuccess: (_data) => {
+        successNotification({
+          action: MSP_ACTIONS.UPLOAD_FILE,
+          message: 'File uploaded successfully',
+        });
+        onSuccess?.();
+      },
+      onError: (error) => {
+        errorNotification({
+          action: MSP_ACTIONS.UPLOAD_FILE,
+          message: error.message,
+        });
+        onError?.(error);
+      },
     });
-
-  useEffect(() => {
-    if (isSuccess) {
-      successNotification({
-        action: MSP_ACTIONS.UPLOAD_FILE,
-        message: 'File uploaded successfully',
-      });
-      onSuccess?.();
-    }
-  }, [isSuccess, successNotification, onSuccess]);
-
-  useEffect(() => {
-    if (isError) {
-      errorNotification({
-        action: MSP_ACTIONS.UPLOAD_FILE,
-        message: error.message,
-      });
-      onError?.(error);
-    }
-  }, [onError, isError, error, errorNotification]);
 
   return {
     data,
