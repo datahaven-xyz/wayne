@@ -1,4 +1,5 @@
 import { useSession } from 'next-auth/react';
+import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
@@ -8,6 +9,7 @@ export function useIsAuth(isAuthSSR: boolean): {
   isAuthenticated: boolean;
   isLoading: boolean;
 } {
+  useAuthDisconnect();
   const { isConnected } = useWallet();
   const { data: session, status } = useSession();
   const chainKey = useSelectedChainKey();
