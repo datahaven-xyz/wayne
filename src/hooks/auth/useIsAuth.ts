@@ -22,23 +22,5 @@ export function useIsAuth(isAuthSSR: boolean): {
     isConnected;
   const isAuth = isLoading ? isAuthSSR : clientAuthenticated;
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useIsAuth.ts:20 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* clientAuthenticated = ');
-  console.log(clientAuthenticated);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useIsAuth.ts:29 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* token = ');
-  console.log(token);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   return { isAuthenticated: isAuth, isLoading };
 }
