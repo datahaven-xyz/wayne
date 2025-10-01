@@ -2,8 +2,8 @@ import { Box, Group, Table } from '@mantine/core';
 import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
+import { BucketRowActionIcon } from '@/components/pages/bucket/BucketRowActionIcon';
 import type { Bucket } from '@/components/pages/bucket/bucket.types';
-import { VaultRowActionIcon } from '@/components/pages/bucket/VaultRowActionIcon';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { formatDate } from '@/utils/date/date';
 
@@ -12,7 +12,7 @@ type Props = {
   index: number;
 };
 
-export const VaultsRow = ({ bucket, index }: Props): JSX.Element => {
+export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
   const chainKey = useSelectedChainKey();
   const path = `/${chainKey}/buckets/${bucket.id}`;
 
@@ -37,7 +37,7 @@ export const VaultsRow = ({ bucket, index }: Props): JSX.Element => {
         </Link>
       </Table.Td>
       <Table.Td>
-        <VaultRowActionIcon bucket={bucket} />
+        <BucketRowActionIcon bucket={bucket} />
       </Table.Td>
     </Table.Tr>
   );

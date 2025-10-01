@@ -1,10 +1,10 @@
 import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { IconLink } from '@tabler/icons-react';
-import { VaultShareModalContent } from '@/components/modals/VaultShareModal/VaultShareModalContent';
+import { BucketShareModalContent } from '@/components/modals/BucketShareModal/BucketShareModalContent';
 import type { Bucket } from '@/components/pages/bucket/bucket.types';
 
-export const shareVaultModalId = 'shareVaultModal';
+export const shareBucketModalId = 'shareBucketModal';
 
 const title = (
   <Group align="center" gap="sm" mb="xs">
@@ -15,9 +15,9 @@ const title = (
   </Group>
 );
 
-export const openShareVaultModal = (bucket: Bucket) => {
+export const openShareBucketModal = (bucket: Bucket) => {
   modals.openContextModal({
-    modal: shareVaultModalId,
+    modal: shareBucketModalId,
     title,
     size: 'lg',
     radius: 'lg',
@@ -27,13 +27,13 @@ export const openShareVaultModal = (bucket: Bucket) => {
   });
 };
 
-export const VaultShareModal = ({
+export const BucketShareModal = ({
   context,
   id,
   innerProps,
 }: ContextModalProps<{ bucket: Bucket }>) => (
   <>
-    <VaultShareModalContent
+    <BucketShareModalContent
       close={() => context.closeModal(id)}
       bucket={innerProps.bucket}
     />
