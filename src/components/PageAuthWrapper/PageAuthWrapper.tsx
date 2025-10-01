@@ -13,7 +13,7 @@ export const PageAuthWrapper = ({
   isAuthSSR,
   children,
 }: Props): JSX.Element => {
-  const isAuthClient = useIsAuth();
+  const isAuthClient = useIsAuth(isAuthSSR);
   const isUserAuthenticated = isAuthSSR || isAuthClient;
 
   if (!isUserAuthenticated) {
