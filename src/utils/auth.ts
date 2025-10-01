@@ -17,6 +17,7 @@ export async function checkAuthentication(
     if (rawMspAuth) {
       try {
         const parsed = JSON.parse(rawMspAuth) as MspAuth;
+
         token = chainKey ? parsed[chainKey] : undefined;
       } catch {
         token = undefined;

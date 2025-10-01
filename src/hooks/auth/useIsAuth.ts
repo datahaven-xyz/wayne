@@ -17,11 +17,13 @@ export function useIsAuth(isAuthSSR: boolean): {
   const mounted = useIsMounted();
 
   const isLoading = status === 'loading' || !mounted;
+
   const clientAuthenticated =
     status === 'authenticated' &&
     Boolean(session?.address) &&
-    !!token &&
+    Boolean(token) &&
     isConnected;
+
   const isAuth = isLoading ? isAuthSSR : clientAuthenticated;
 
   return { isAuthenticated: isAuth, isLoading };
