@@ -40,15 +40,6 @@ export function useMspAuth(): UseMspAuthResult {
         signature,
       )) as { token: string; user?: unknown };
 
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ useMspAuth.ts:43 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* verified = ');
-      console.log(verified);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
-
       client.setToken(verified.token);
       setMspAuth(verified.token);
 
