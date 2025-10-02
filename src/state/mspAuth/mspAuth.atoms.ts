@@ -32,7 +32,7 @@ function cleanupExpiredTokens(auth: MspAuth): MspAuth {
   return cleaned;
 }
 
-export const selectedMspAuthAtom = atomWithStorage<MspAuth>(
+export const mspAuthAtom = atomWithStorage<MspAuth>(
   mspAuthCookieKey,
   {},
   cookieStorage,
@@ -41,15 +41,15 @@ export const selectedMspAuthAtom = atomWithStorage<MspAuth>(
 
 // Derived atom that automatically cleans up expired tokens
 export const cleanedMspAuthAtom = atom(
-  (get) => {
-    const auth = get(selectedMspAuthAtom) as MspAuth;
+  async (get) => {
+    const auth = (await get(mspAuthAtom)) as MspAuth;
     return cleanupExpiredTokens(auth);
   },
   (_, set, newAuth: MspAuth) => {
-    set(selectedMspAuthAtom, newAuth);
+    set(mspAuthAtom, newAuth);
   },
 );
 
-export const loadableSelectedMspAuthAtom = loadable(
+export const loadableMspAuthAtom = loadable(
   atom<Promise<MspAuth>>(async (get) => get(cleanedMspAuthAtom) as MspAuth),
 );
