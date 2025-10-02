@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BucketPathInfoPage(
-  props: PageProps<'/[chainKey]/buckets/[id]/[path]'>,
+  props: PageProps<'/[chainKey]/buckets/[id]/[...path]'>,
 ) {
   const { chainKey, id, path } = await props.params;
   const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
@@ -29,7 +29,7 @@ export default async function BucketPathInfoPage(
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
         <Suspense fallback={<PageLoader />}>
-          <BucketInfoPageContent id={id} path={path} />
+          <BucketInfoPageContent id={id} path={path.join('/')} />
         </Suspense>
       </Container>
     </PageAuthWrapper>
