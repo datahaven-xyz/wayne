@@ -26,18 +26,6 @@ export function useSetMspAuth() {
   const chainKey = useAtomValue(selectedChainKeyAtom);
 
   return (token: string) => {
-    // Decode JWT to check expiration
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      console.log('JWT payload:', payload);
-      console.log(
-        'JWT expiration:',
-        payload.exp ? new Date(payload.exp * 1000) : 'No expiration',
-      );
-    } catch (error) {
-      console.error('Failed to decode JWT:', error);
-    }
-
     setMspAuth({ ...selected, [chainKey]: createMspAuthToken(token) });
   };
 }
@@ -60,15 +48,3 @@ export function useMspAuthDisconnect() {
     setMspAuth({ ...cloned });
   }, [setMspAuth, selected, chainKey]);
 }
-
-// export function useIsMspAuthTokenExpired(): boolean {
-//   const auth = useMspAuth();
-//   const chainKey = useAtomValue(selectedChainKeyAtom);
-//   const authToken = auth?.[chainKey];
-
-//   if (!authToken) {
-//     return true; // No token means expired
-//   }
-
-//   return isTokenExpired(authToken);
-// }

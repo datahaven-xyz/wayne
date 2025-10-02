@@ -2,6 +2,7 @@ import { atom } from 'jotai';
 import { atomWithStorage, loadable } from 'jotai/utils';
 import { createCookieStorage } from '@/utils/cookieStorage';
 import { isExpired } from '@/utils/date/date';
+import { decodeJwt } from '@/utils/jwt/jwt';
 import { MSP_AUTH_TOKEN_DURATION, mspAuthCookieKey } from './mspAuth.constants';
 import type { MspAuth, MspAuthToken } from './mspAuth.interfaces';
 
@@ -9,10 +10,21 @@ import type { MspAuth, MspAuthToken } from './mspAuth.interfaces';
 // Set to 7 days to ensure we don't lose valid tokens due to cookie expiry
 const cookieStorage = createCookieStorage<MspAuth>(7 * 24 * 60 * 60 * 1000);
 
+type MspDecodedToken = {
+  address: string;
+  exp: number;
+  iat: number;
+};
+
 export function createMspAuthToken(token: string): MspAuthToken {
+  const decodedToken = decodeJwt<MspDecodedToken>(token);
+  const expiresAt = decodedToken?.exp
+    ? decodedToken.exp * 1000
+    : Date.now() + MSP_AUTH_TOKEN_DURATION;
+
   return {
     token,
-    expiresAt: Date.now() + MSP_AUTH_TOKEN_DURATION,
+    expiresAt,
   };
 }
 
@@ -32,7 +44,7 @@ function cleanupExpiredTokens(auth: MspAuth): MspAuth {
   return cleaned;
 }
 
-export const mspAuthAtom = atomWithStorage<MspAuth>(
+const mspAuthAtom = atomWithStorage<MspAuth>(
   mspAuthCookieKey,
   {},
   cookieStorage,
