@@ -117,6 +117,24 @@ async function verifySignature(
 ) {
   const token = await client.verify(message, signature);
 
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:121 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* date.now() = ');
+  console.log(Date.now());
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:120 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* token = ');
+  console.log(token);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
   return token;
 }
 

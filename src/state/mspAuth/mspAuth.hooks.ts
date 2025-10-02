@@ -1,7 +1,7 @@
 import { useAtomValue, useSetAtom } from 'jotai/react';
 import { useCallback } from 'react';
-import type { ChainKey } from '@/config/config.constants';
 import { useIsMounted } from '@/hooks/useIsMounted';
+import { selectedChainKeyAtom } from '@/state/chain/chain.atoms';
 import {
   loadableSelectedMspAuthAtom,
   selectedMspAuthAtom,
@@ -22,25 +22,28 @@ function useMspAuth(): MspAuth | undefined {
 export function useSetMspAuth() {
   const setMspAuth = useSetAtom(selectedMspAuthAtom);
   const selected = useMspAuth();
+  const chainKey = useAtomValue(selectedChainKeyAtom);
 
-  return (token: string, chainKey: ChainKey) => {
+  return (token: string) => {
     setMspAuth({ ...selected, [chainKey]: token });
   };
 }
 
-export function useMspAuthToken(chainKey: ChainKey): string | undefined {
+export function useMspAuthToken(): string | undefined {
   const auth = useMspAuth();
+  const chainKey = useAtomValue(selectedChainKeyAtom);
 
   return auth?.[chainKey];
 }
 
-export function useMspAuthDisconnect(key: ChainKey) {
+export function useMspAuthDisconnect() {
   const setMspAuth = useSetAtom(selectedMspAuthAtom);
   const selected = useMspAuth();
+  const chainKey = useAtomValue(selectedChainKeyAtom);
 
   return useCallback(() => {
     const cloned = structuredClone(selected ?? {});
-    delete cloned[key];
+    delete cloned[chainKey];
     setMspAuth({ ...cloned });
-  }, [setMspAuth, selected, key]);
+  }, [setMspAuth, selected, chainKey]);
 }

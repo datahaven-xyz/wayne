@@ -4,7 +4,8 @@ import { createCookieStorage } from '@/utils/cookieStorage';
 import { mspAuthCookieKey } from './mspAuth.constants';
 import type { MspAuth } from './mspAuth.interfaces';
 
-const cookieStorage = createCookieStorage<MspAuth>();
+// MSP Auth tokens expire in 5 hours (5 * 60 * 60 * 1000 = 18,000,000ms)
+const cookieStorage = createCookieStorage<MspAuth>(5 * 60 * 60 * 1000);
 
 export const selectedMspAuthAtom = atomWithStorage<MspAuth>(
   mspAuthCookieKey,
