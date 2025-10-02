@@ -10,16 +10,7 @@ export const Buckets = (): JSX.Element => {
   const { data, isLoading } = useBucketList();
 
   const rows = data?.map?.((bucket, index) => (
-    <BucketsRow
-      key={bucket.bucketId}
-      bucket={{
-        id: bucket.bucketId,
-        name: bucket.name,
-        modifiedAt: new Date().getDate(),
-        createdAt: new Date().getDate(),
-      }}
-      index={index}
-    />
+    <BucketsRow key={bucket.bucketId} bucket={bucket} index={index} />
   ));
 
   if (isLoading) {

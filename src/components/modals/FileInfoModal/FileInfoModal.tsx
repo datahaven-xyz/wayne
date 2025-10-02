@@ -7,7 +7,7 @@ import { getIconForMimeType } from '@/utils/fileIcons';
 export const fileInfoModalId = 'fileInfoModal';
 
 const getTitle = (fileInfo: FileEntry) => {
-  const Icon = getIconForMimeType(fileInfo.type);
+  const Icon = getIconForMimeType(fileInfo);
   return (
     <>
       <Group align="center" gap="sm" mb="xs">
