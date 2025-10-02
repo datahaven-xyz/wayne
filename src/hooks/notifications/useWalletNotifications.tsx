@@ -1,7 +1,10 @@
 import { Text, useMantineTheme } from '@mantine/core';
 import { useCallback, useMemo, useRef } from 'react';
 import { OffsiteLink } from '@/components/OffsiteLink';
-import { useDappNotifications } from '@/hooks/notifications/useNotifications';
+import {
+  NOTIFICATION_COLORS,
+  useDappNotifications,
+} from '@/hooks/notifications/useNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
 interface SuccessParams {
@@ -60,7 +63,7 @@ export const useWalletNotifications = (): WalletNotifications => {
                 url: url || config?.getTransactionUrl?.(blockHash, txHash),
               })
             : message,
-        color: 'red',
+        color: NOTIFICATION_COLORS.ERROR,
       }),
     [config, showNotification],
   );
@@ -89,7 +92,7 @@ export const useWalletNotifications = (): WalletNotifications => {
                 txHash &&
                 config?.getTransactionUrl?.(blockHash, txHash)),
           }),
-          color: 'blue.7',
+          color: NOTIFICATION_COLORS.SUCCESS,
         });
       },
       transactionSubmitted: ({
@@ -107,7 +110,7 @@ export const useWalletNotifications = (): WalletNotifications => {
             color: theme.colors.yellow[7],
             url: url || (txHash && config?.getTransactionUrl?.('', txHash)),
           }),
-          color: 'yellow.7',
+          color: NOTIFICATION_COLORS.SUBMITTED,
         });
       },
 

@@ -22,6 +22,7 @@ function normalizeDateInput(date: number | Date): Date {
   return new Date(date);
 }
 
+// ts-unused-exports:disable-next-line
 export function formatDate(
   date: number | Date,
   options = DEFAULT_OPTIONS,
