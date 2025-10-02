@@ -1,5 +1,8 @@
 import { type ReactNode, useCallback, useMemo } from 'react';
-import { useDappNotifications } from '@/hooks/notifications/useNotifications';
+import {
+  NOTIFICATION_COLORS,
+  useDappNotifications,
+} from '@/hooks/notifications/useNotifications';
 
 export enum MSP_ACTIONS {
   UPLOAD_FILE = 'Upload File',
@@ -20,7 +23,7 @@ export const useMspNotifications = () => {
       showNotification({
         title: action.toUpperCase(),
         message,
-        color: 'green',
+        color: NOTIFICATION_COLORS.SUCCESS,
       });
     },
     [showNotification],
@@ -31,7 +34,7 @@ export const useMspNotifications = () => {
       showNotification({
         title: action.toUpperCase(),
         message,
-        color: 'red',
+        color: NOTIFICATION_COLORS.ERROR,
       });
     },
     [showNotification],
