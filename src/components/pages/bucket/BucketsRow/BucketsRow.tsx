@@ -1,9 +1,10 @@
 import { Group, Table } from '@mantine/core';
+import type { Bucket } from '@storagehub-sdk/msp-client';
 import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { BucketRowActionIcon } from '@/components/pages/bucket/BucketRowActionIcon';
-import type { Bucket } from '@/components/pages/bucket/bucket.types';
+
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 
 type Props = {
@@ -13,7 +14,7 @@ type Props = {
 
 export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
   const chainKey = useSelectedChainKey();
-  const path = `/${chainKey}/buckets/${bucket.id}`;
+  const path = `/${chainKey}/buckets/${bucket.bucketId}`;
 
   return (
     <Table.Tr key={bucket.name}>

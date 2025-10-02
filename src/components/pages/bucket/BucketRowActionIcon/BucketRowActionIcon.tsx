@@ -1,4 +1,5 @@
 import { ActionIcon, Menu } from '@mantine/core';
+import type { Bucket } from '@storagehub-sdk/msp-client';
 import {
   IconDotsVertical,
   IconPencil,
@@ -7,7 +8,6 @@ import {
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { openShareBucketModal } from '@/components/modals/BucketShareModal';
-import type { Bucket } from '../bucket.types';
 
 type Props = {
   bucket: Bucket;
