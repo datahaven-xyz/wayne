@@ -52,3 +52,7 @@ export const addDays = (date: Date, days: number) => {
   copy.setDate(copy.getDate() + days);
   return copy;
 };
+
+export function isExpired(timestamp: number): boolean {
+  return Date.now() > timestamp;
+}

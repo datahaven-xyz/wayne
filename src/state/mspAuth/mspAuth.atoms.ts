@@ -1,6 +1,7 @@
 import { atom } from 'jotai';
 import { atomWithStorage, loadable } from 'jotai/utils';
 import { createCookieStorage } from '@/utils/cookieStorage';
+import { isExpired } from '@/utils/date/date';
 import { MSP_AUTH_TOKEN_DURATION, mspAuthCookieKey } from './mspAuth.constants';
 import type { MspAuth, MspAuthToken } from './mspAuth.interfaces';
 
@@ -8,16 +9,15 @@ import type { MspAuth, MspAuthToken } from './mspAuth.interfaces';
 // Set to 7 days to ensure we don't lose valid tokens due to cookie expiry
 const cookieStorage = createCookieStorage<MspAuth>(7 * 24 * 60 * 60 * 1000);
 
-// Utility functions for token management
-function createMspAuthToken(token: string): MspAuthToken {
+export function createMspAuthToken(token: string): MspAuthToken {
   return {
     token,
     expiresAt: Date.now() + MSP_AUTH_TOKEN_DURATION,
   };
 }
 
-function isTokenExpired(authToken: MspAuthToken): boolean {
-  return Date.now() > authToken.expiresAt;
+export function isTokenExpired(authToken: MspAuthToken): boolean {
+  return isExpired(authToken.expiresAt);
 }
 
 function cleanupExpiredTokens(auth: MspAuth): MspAuth {
@@ -53,6 +53,3 @@ export const cleanedMspAuthAtom = atom(
 export const loadableSelectedMspAuthAtom = loadable(
   atom<Promise<MspAuth>>(async (get) => get(cleanedMspAuthAtom) as MspAuth),
 );
-
-// Export utility functions for use in hooks
-export { createMspAuthToken, isTokenExpired };
