@@ -5,9 +5,9 @@ import {
 } from '@/hooks/notifications/useNotifications';
 
 export enum MSP_ACTIONS {
-  UPLOAD_FILE = 'Upload File',
-  DOWNLOAD_FILE = 'Download File',
-  DELETE_FILE = 'Delete File',
+  FILE_UPLOAD = 'File Upload',
+  FILE_DOWNLOAD = 'File Download',
+  FILE_DELETE = 'File Deletion',
 }
 
 interface MspNotification {

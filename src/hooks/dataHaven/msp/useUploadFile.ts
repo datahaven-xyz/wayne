@@ -49,14 +49,14 @@ export function useUploadFile({
       },
       onSuccess: (_data) => {
         successNotification({
-          action: MSP_ACTIONS.UPLOAD_FILE,
+          action: MSP_ACTIONS.FILE_UPLOAD,
           message: 'File uploaded successfully',
         });
         onSuccess?.();
       },
       onError: (error) => {
         errorNotification({
-          action: MSP_ACTIONS.UPLOAD_FILE,
+          action: MSP_ACTIONS.FILE_UPLOAD,
           message: error.message,
         });
         onError?.(error);
