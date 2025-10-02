@@ -3,13 +3,11 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { mspService } from '@/services/mspService';
-import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
 
 export function useMspClient(): MspClient | undefined {
   const chain = useChainConfig();
-  const key = useSelectedChainKey(); // this is because the stagenet is now TESTNET
-  const token = useMspAuthToken(key);
+  const token = useMspAuthToken();
 
   const { data: client } = useQuery({
     queryKey: ['mspClient', chain.mspUrl],

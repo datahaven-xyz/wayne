@@ -2,7 +2,6 @@ import { useSession } from 'next-auth/react';
 import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
-import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
 
 export function useIsAuth(isAuthSSR: boolean): {
@@ -12,8 +11,7 @@ export function useIsAuth(isAuthSSR: boolean): {
   useAuthDisconnect();
   const { isConnected } = useWallet();
   const { data: session, status } = useSession();
-  const chainKey = useSelectedChainKey();
-  const token = useMspAuthToken(chainKey);
+  const token = useMspAuthToken();
   const mounted = useIsMounted();
 
   const isLoading = status === 'loading' || !mounted;

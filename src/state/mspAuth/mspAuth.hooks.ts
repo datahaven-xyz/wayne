@@ -1,16 +1,17 @@
 import { useAtomValue, useSetAtom } from 'jotai/react';
 import { useCallback } from 'react';
-import type { ChainKey } from '@/config/config.constants';
 import { useIsMounted } from '@/hooks/useIsMounted';
+import { selectedChainKeyAtom } from '@/state/chain/chain.atoms';
 import {
-  loadableSelectedMspAuthAtom,
-  selectedMspAuthAtom,
+  cleanedMspAuthAtom,
+  createMspAuthToken,
+  loadableMspAuthAtom,
 } from './mspAuth.atoms';
 import type { MspAuth } from './mspAuth.interfaces';
 
 function useMspAuth(): MspAuth | undefined {
   const mounted = useIsMounted();
-  const loadable = useAtomValue(loadableSelectedMspAuthAtom);
+  const loadable = useAtomValue(loadableMspAuthAtom);
 
   if (!mounted || loadable.state !== 'hasData') {
     return undefined;
@@ -20,27 +21,30 @@ function useMspAuth(): MspAuth | undefined {
 }
 
 export function useSetMspAuth() {
-  const setMspAuth = useSetAtom(selectedMspAuthAtom);
+  const setMspAuth = useSetAtom(cleanedMspAuthAtom);
   const selected = useMspAuth();
+  const chainKey = useAtomValue(selectedChainKeyAtom);
 
-  return (token: string, chainKey: ChainKey) => {
-    setMspAuth({ ...selected, [chainKey]: token });
+  return (token: string) => {
+    setMspAuth({ ...selected, [chainKey]: createMspAuthToken(token) });
   };
 }
 
-export function useMspAuthToken(chainKey: ChainKey): string | undefined {
+export function useMspAuthToken(): string | undefined {
   const auth = useMspAuth();
+  const chainKey = useAtomValue(selectedChainKeyAtom);
 
-  return auth?.[chainKey];
+  return auth?.[chainKey]?.token;
 }
 
-export function useMspAuthDisconnect(key: ChainKey) {
-  const setMspAuth = useSetAtom(selectedMspAuthAtom);
+export function useMspAuthDisconnect() {
+  const setMspAuth = useSetAtom(cleanedMspAuthAtom);
   const selected = useMspAuth();
+  const chainKey = useAtomValue(selectedChainKeyAtom);
 
   return useCallback(() => {
     const cloned = structuredClone(selected ?? {});
-    delete cloned[key];
+    delete cloned[chainKey];
     setMspAuth({ ...cloned });
-  }, [setMspAuth, selected, key]);
+  }, [setMspAuth, selected, chainKey]);
 }

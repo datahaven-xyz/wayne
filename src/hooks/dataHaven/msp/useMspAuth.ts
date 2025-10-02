@@ -3,7 +3,6 @@ import { useChainId, useSignMessage } from 'wagmi';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { mspService } from '@/services/mspService';
-import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
 
 interface UseMspAuthResult {
@@ -16,7 +15,6 @@ interface UseMspAuthResult {
 export function useMspAuth(): UseMspAuthResult {
   const client = useMspClient();
   const setMspAuth = useSetMspAuth();
-  const chainKey = useSelectedChainKey();
   const { address, isConnected } = useWallet();
   const chainId = useChainId();
   const { signMessageAsync } = useSignMessage();
@@ -43,7 +41,7 @@ export function useMspAuth(): UseMspAuthResult {
       )) as { token: string; user?: unknown };
 
       client.setToken(verified.token);
-      setMspAuth(verified.token, chainKey);
+      setMspAuth(verified.token);
 
       return verified;
     },

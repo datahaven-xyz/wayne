@@ -1,3 +1,8 @@
 import type { ChainKey } from '@/config/config.constants';
 
-export type MspAuth = Partial<Record<ChainKey, string>>;
+export interface MspAuthToken {
+  token: string;
+  expiresAt: number; // timestamp when token expires
+}
+
+export type MspAuth = Partial<Record<ChainKey, MspAuthToken>>;
