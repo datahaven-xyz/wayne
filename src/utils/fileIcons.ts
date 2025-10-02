@@ -2,10 +2,17 @@ import type { FileEntry } from '@storagehub-sdk/msp-client';
 import {
   IconFile,
   IconFileText,
+  IconFileTypeCsv,
+  IconFileTypeDoc,
   IconFileTypeJpg,
+  IconFileTypePdf,
   IconFileTypePng,
+  IconFileTypePpt,
+  IconFileTypeSvg,
+  IconFileTypeXls,
   IconFileZip,
-  IconPdf,
+  IconJson,
+  IconMarkdown,
 } from '@tabler/icons-react';
 
 // const mimeTypeToIcon = {
@@ -22,9 +29,19 @@ const extensionToIcon = {
   '.png': IconFileTypePng,
   '.jpeg': IconFileTypeJpg,
   '.jpg': IconFileTypeJpg,
-  '.pdf': IconPdf,
+  '.svg': IconFileTypeSvg,
+  '.pdf': IconFileTypePdf,
   '.zip': IconFileZip,
   '.txt': IconFileText,
+  '.csv': IconFileTypeCsv,
+  '.xls': IconFileTypeXls,
+  '.xlsx': IconFileTypeXls,
+  '.doc': IconFileTypeDoc,
+  '.docx': IconFileTypeDoc,
+  '.ppt': IconFileTypePpt,
+  '.pptx': IconFileTypePpt,
+  '.json': IconJson,
+  '.md': IconMarkdown,
 } as const;
 
 export const getIconForMimeType = (file: FileEntry) => {
