@@ -1,11 +1,10 @@
-import { Box, Group, Table } from '@mantine/core';
+import { Group, Table } from '@mantine/core';
 import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { BucketRowActionIcon } from '@/components/pages/bucket/BucketRowActionIcon';
 import type { Bucket } from '@/components/pages/bucket/bucket.types';
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
-import { formatDate } from '@/utils/date/date';
 
 type Props = {
   bucket: Bucket;
@@ -33,7 +32,8 @@ export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
       </Table.Td>
       <Table.Td>
         <Link href={path} className="block p-2">
-          <Box>{formatDate(bucket.modifiedAt)}</Box>
+          {/* <Box>{formatDate(bucket.modifiedAt)}</Box> */}
+          TODO: Add modified date
         </Link>
       </Table.Td>
       <Table.Td>

@@ -13,16 +13,23 @@ type Props = {
   index: number;
 };
 
-const getIcon = (type: string) => {
-  if (type === 'folder') {
-    return IconFolder;
+const getIcon = (file: FileEntry) => {
+  if (file.type === 'folder') {
+    return (
+      <IconFolder
+        size={25}
+        stroke={1.5}
+        color="var(--mantine-primary-color-9)"
+      />
+    );
   }
 
-  return getIconForMimeType(type);
+  const Icon = getIconForMimeType(file);
+  return <Icon size={25} stroke={1.5} />;
 };
 
 export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
-  const Icon = getIcon(file.type);
+  const icon = getIcon(file);
   const isFolder = file.type === 'folder';
   const router = useRouter();
   const pathName = usePathname();
@@ -49,7 +56,7 @@ export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
       <Table.Td>{index + 1}</Table.Td>
       <Table.Td>
         <Group>
-          <Icon size={25} stroke={1.5} />
+          {icon}
           <Text fw={500}>{file.name}</Text>
         </Group>
       </Table.Td>
