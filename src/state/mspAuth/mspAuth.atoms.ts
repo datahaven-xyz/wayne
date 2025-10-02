@@ -7,8 +7,8 @@ import { MSP_AUTH_TOKEN_DURATION, mspAuthCookieKey } from './mspAuth.constants';
 import type { MspAuth, MspAuthToken } from './mspAuth.interfaces';
 
 // Use longer cookie expiry to accommodate multiple tokens with different expiry times
-// Set to 7 days to ensure we don't lose valid tokens due to cookie expiry
-const cookieStorage = createCookieStorage<MspAuth>(7 * 24 * 60 * 60 * 1000);
+// Set to a day to ensure we don't lose valid tokens due to cookie expiry
+const cookieStorage = createCookieStorage<MspAuth>(24 * 60 * 60 * 1000);
 
 type MspDecodedToken = {
   address: string;
