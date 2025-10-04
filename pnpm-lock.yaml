@@ -103,11 +103,11 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(@storagehub-sdk/core@0.1.0(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.11))
       '@storagehub/api-augment':
-        specifier: 0.2.3
-        version: 0.2.3(bufferutil@4.0.9)(utf-8-validate@5.0.10)
+        specifier: 0.2.4
+        version: 0.2.4(bufferutil@4.0.9)(utf-8-validate@5.0.10)
       '@storagehub/types-bundle':
-        specifier: 0.2.3
-        version: 0.2.3(bufferutil@4.0.9)(utf-8-validate@5.0.10)
+        specifier: 0.2.4
+        version: 0.2.4(bufferutil@4.0.9)(utf-8-validate@5.0.10)
       '@t3-oss/env-nextjs':
         specifier: 0.13.8
         version: 0.13.8(typescript@5.9.3)(zod@4.1.11)
@@ -1996,11 +1996,11 @@ packages:
     peerDependencies:
       '@storagehub-sdk/core': '>=0.0.5'
 
-  '@storagehub/api-augment@0.2.3':
-    resolution: {integrity: sha512-sw3efWkI5CtCtWQLAS8ByIWiQEZ1My5s+diWa3/QeEhBJlzhR9jli0gNzygCqYahDaGft+hTJVh6YVG4QxNjnw==}
+  '@storagehub/api-augment@0.2.4':
+    resolution: {integrity: sha512-lSz0pjsDaz6ArA9BbFehkuLoP14ndOGIekROxC7l3PKlo+FXkYciV12l7ub3KcGZ24hkU26Ww4qmLG6+GS+q6Q==}
 
-  '@storagehub/types-bundle@0.2.3':
-    resolution: {integrity: sha512-BvOT2k8F228Wp9c5FOaOd8W3OkRKPo7kPBBVCJ3QDuTcvB5mADre6SYQow2yDLBuqSKUAWf7F83O+GXZJ2lpWw==}
+  '@storagehub/types-bundle@0.2.4':
+    resolution: {integrity: sha512-flMgwjCKXpYQ07SuHLNN55LH7oYpF00WIVuQQ/hECsTY4cu0WVl1dKVbSJayGDXcQVcK3H75tP+XXEytnaa45g==}
 
   '@stylistic/stylelint-config@3.0.1':
     resolution: {integrity: sha512-Ohon4rLAxZpYTCyjP1blVe2Z0sx4XZ+K1VIM51m4coHFVSU+Mb8OMsdxkXizkZi4qjr8AhseHXXfRhiv84knrg==}
@@ -8065,7 +8065,7 @@ snapshots:
     dependencies:
       '@storagehub-sdk/core': 0.1.0(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.11)
 
-  '@storagehub/api-augment@0.2.3(bufferutil@4.0.9)(utf-8-validate@5.0.10)':
+  '@storagehub/api-augment@0.2.4(bufferutil@4.0.9)(utf-8-validate@5.0.10)':
     dependencies:
       '@polkadot/api': 16.4.8(bufferutil@4.0.9)(utf-8-validate@5.0.10)
       '@polkadot/api-base': 16.4.8(bufferutil@4.0.9)(utf-8-validate@5.0.10)
@@ -8073,7 +8073,7 @@ snapshots:
       '@polkadot/typegen': 16.4.8(bufferutil@4.0.9)(utf-8-validate@5.0.10)
       '@polkadot/types': 16.4.8
       '@polkadot/types-codec': 16.4.8
-      '@storagehub/types-bundle': 0.2.3(bufferutil@4.0.9)(utf-8-validate@5.0.10)
+      '@storagehub/types-bundle': 0.2.4(bufferutil@4.0.9)(utf-8-validate@5.0.10)
       tsx: 4.20.5
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -8081,7 +8081,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@storagehub/types-bundle@0.2.3(bufferutil@4.0.9)(utf-8-validate@5.0.10)':
+  '@storagehub/types-bundle@0.2.4(bufferutil@4.0.9)(utf-8-validate@5.0.10)':
     dependencies:
       '@polkadot/api': 16.4.8(bufferutil@4.0.9)(utf-8-validate@5.0.10)
       '@polkadot/api-base': 16.4.8(bufferutil@4.0.9)(utf-8-validate@5.0.10)
