@@ -24,14 +24,25 @@ export const FileRowActionIcon = ({
           variant="subtle"
           color="var(--mantine-color-text)"
           data-file-row-action-icon="true"
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
         >
           <IconDotsVertical size={20} />
         </ActionIcon>
       </Menu.Target>
-      <Menu.Dropdown>
+      <Menu.Dropdown
+        data-file-row-action-icon="true"
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+      >
         <Menu.Item
           leftSection={<IconDownload size={16} />}
-          onClick={() => downloadByKey()}
+          onClick={(e) => {
+            e.stopPropagation();
+            downloadByKey();
+          }}
           disabled={isDownloading}
           data-fetching={isDownloading}
         >
