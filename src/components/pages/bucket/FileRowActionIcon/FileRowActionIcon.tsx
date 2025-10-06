@@ -1,4 +1,5 @@
 import { ActionIcon, Menu } from '@mantine/core';
+import type { FileEntry } from '@storagehub-sdk/msp-client';
 import {
   IconDotsVertical,
   IconDownload,
@@ -6,8 +7,15 @@ import {
   IconTrash,
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
+import { useDownloadByKey } from '@/hooks/dataHaven/msp/useDownloadByKey';
 
-export const FileRowActionIcon = (): JSX.Element => {
+export const FileRowActionIcon = ({
+  file,
+}: {
+  file: FileEntry;
+}): JSX.Element => {
+  const { downloadByKey, isLoading: isDownloading } = useDownloadByKey();
+
   return (
     <Menu shadow={'md'} position={'left-start'}>
       <Menu.Target>
@@ -23,7 +31,9 @@ export const FileRowActionIcon = (): JSX.Element => {
       <Menu.Dropdown>
         <Menu.Item
           leftSection={<IconDownload size={16} />}
-          onClick={() => console.log('clicked: share bucket')}
+          onClick={() => downloadByKey(file.fileKey)}
+          disabled={isDownloading}
+          data-fetching={isDownloading}
         >
           Download
         </Menu.Item>

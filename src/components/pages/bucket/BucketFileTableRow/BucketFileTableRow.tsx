@@ -66,7 +66,7 @@ export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
         <Text>{ellipsis(file.fileKey, 7, 7)}</Text>
       </Table.Td>
       <Table.Td>
-        <FileRowActionIcon />
+        <FileRowActionIcon file={file} />
       </Table.Td>
     </Table.Tr>
   );

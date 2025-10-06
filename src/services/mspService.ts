@@ -2,6 +2,7 @@ import type { H256 } from '@polkadot/types/interfaces';
 import type { FileManager } from '@storagehub-sdk/core';
 import {
   type Bucket,
+  type DownloadResult,
   type FileEntry,
   MspClient,
   type UploadReceipt,
@@ -101,6 +102,26 @@ async function uploadFile({
   }
 }
 
+async function downloadByKey({
+  client,
+  fileKey,
+}: {
+  client: MspClient;
+  fileKey: H256;
+}): Promise<DownloadResult> {
+  try {
+    const uploadResponse = await client?.downloadByKey(fileKey as string);
+
+    return uploadResponse;
+  } catch (error) {
+    console.error('Download file failed', error);
+    console.log('downloadByKey params = ', {
+      fileKey,
+    });
+    throw error;
+  }
+}
+
 async function getBucket(client: MspClient, bucketId: string): Promise<Bucket> {
   try {
     const bucket = await client.getBucket(bucketId);
@@ -142,6 +163,7 @@ export const mspService = {
   getFileList,
   getBucket,
   uploadFile,
+  downloadByKey,
   getNonce,
   verifySignature,
 } as const;
