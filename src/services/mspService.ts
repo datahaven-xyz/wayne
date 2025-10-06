@@ -107,10 +107,10 @@ async function downloadByKey({
   fileKey,
 }: {
   client: MspClient;
-  fileKey: H256;
+  fileKey: string;
 }): Promise<DownloadResult> {
   try {
-    const uploadResponse = await client?.downloadByKey(fileKey as string);
+    const uploadResponse = await client?.downloadByKey(fileKey);
 
     return uploadResponse;
   } catch (error) {

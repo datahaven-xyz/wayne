@@ -7,7 +7,7 @@ import {
   IconTrash,
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
-import { useDownloadByKey } from '@/hooks/dataHaven/msp/useDownloadByKey';
+import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
 
 export const FileRowActionIcon = ({
   file,
@@ -31,7 +31,7 @@ export const FileRowActionIcon = ({
       <Menu.Dropdown>
         <Menu.Item
           leftSection={<IconDownload size={16} />}
-          onClick={() => downloadByKey(file.fileKey)}
+          onClick={() => downloadByKey()}
           disabled={isDownloading}
           data-fetching={isDownloading}
         >
