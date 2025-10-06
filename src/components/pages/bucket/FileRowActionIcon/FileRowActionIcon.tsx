@@ -14,7 +14,7 @@ export const FileRowActionIcon = ({
 }: {
   file: FileEntry;
 }): JSX.Element => {
-  const { downloadByKey, isLoading: isDownloading } = useDownloadByKey();
+  const { downloadByKey, isLoading: isDownloading } = useDownloadByKey(file);
 
   return (
     <Menu shadow={'md'} position={'left-start'}>

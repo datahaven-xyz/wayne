@@ -1,43 +1,48 @@
+'use client';
+
 import type { H256 } from '@polkadot/types/interfaces';
+import type { FileEntry } from '@storagehub-sdk/msp-client';
 import { useMutation } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { mspService } from '@/services/mspService';
 
-export function useDownloadByKey() {
+export function useDownloadByKey(file: FileEntry) {
   const client = useMspClient();
 
   const { mutate, isPending, isSuccess, isError, error, ...rest } = useMutation(
     {
-      mutationKey: ['downloadByKey', client?.config.baseUrl],
+      mutationKey: ['downloadByKey', client?.config.baseUrl, file.fileKey],
       mutationFn: async (fileKey: H256) => {
         if (!client) throw new Error('MSP client not ready');
         if (!fileKey) throw new Error('File key not ready');
 
-        console.log(
-          '\x1b[34m████████████████████▓▓▒▒░ useDownloadByKey.ts:16 ░▒▒▓▓████████████████████\x1b[0m',
-        );
-        console.log('* fileKey = ');
-        console.log(fileKey);
-        console.log(
-          '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-        );
         const result = await mspService.downloadByKey({
           client: client!,
           fileKey,
         });
-        console.log(
-          '\x1b[34m████████████████████▓▓▒▒░ useDownloadByKey.ts:17 ░▒▒▓▓████████████████████\x1b[0m',
-        );
-        console.log('* result = ');
-        console.log(result);
-        console.log(
-          '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-        );
 
         return result;
       },
-      onSuccess: (data) => {
-        console.log('downloadByKey success', data);
+      onSuccess: async (data) => {
+        try {
+          const blob = await new Response(data.stream).blob();
+          const typedBlob = data.contentType
+            ? blob.slice(0, blob.size, data.contentType)
+            : blob;
+          const url = URL.createObjectURL(typedBlob);
+
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = file.name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+
+          URL.revokeObjectURL(url);
+          console.log('downloadByKey success');
+        } catch (e) {
+          console.error('Failed to download file in browser', e);
+        }
       },
       onError: (error) => {
         console.error('downloadByKey error', error);
