@@ -3,11 +3,16 @@
 import type { FileEntry } from '@storagehub-sdk/msp-client';
 import { useMutation } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
 import { downloadFile } from '@/utils/downloadFile';
 
 export function useDownloadByKey(file: FileEntry) {
   const client = useMspClient();
+  const { errorNotification } = useMspNotifications();
 
   const { mutate, isPending, isSuccess, isError, error, ...rest } = useMutation(
     {
@@ -28,6 +33,10 @@ export function useDownloadByKey(file: FileEntry) {
       },
       onError: (error) => {
         console.error('downloadByKey error', error);
+        errorNotification({
+          action: MSP_ACTIONS.FILE_DOWNLOAD,
+          message: error.message,
+        });
       },
     },
   );
