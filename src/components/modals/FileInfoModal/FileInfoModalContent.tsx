@@ -1,14 +1,19 @@
-import { Divider, Stack } from '@mantine/core';
+import { Divider, Group, Stack } from '@mantine/core';
 import type { FileEntry } from '@storagehub-sdk/msp-client';
 import type { JSX } from 'react';
+import { ActionButton } from '@/components/ActionButton';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
+import { TransparentButton } from '@/components/TransparentButton';
+import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
 
 interface Props {
   close: () => void;
   fileInfo: FileEntry;
 }
 
-export function FileInfoModalContent({ fileInfo }: Props): JSX.Element {
+export function FileInfoModalContent({ fileInfo, close }: Props): JSX.Element {
+  const { downloadByKey, isLoading: isDownloading } =
+    useDownloadByKey(fileInfo);
   // const mockDate = new Date().getDate();
   return (
     <>
@@ -29,6 +34,16 @@ export function FileInfoModalContent({ fileInfo }: Props): JSX.Element {
         <FileInfoRow label="Filetype" value={fileInfo.type} />
         {/* <FileInfoRow label="Exif Data" value={'Additional Fields'} /> */}
       </Stack>
+      <Group justify="flex-end" mt="md">
+        <TransparentButton onClick={close}>Close</TransparentButton>
+        <ActionButton
+          onClick={() => downloadByKey()}
+          disabled={isDownloading}
+          isLoading={isDownloading}
+        >
+          Download
+        </ActionButton>
+      </Group>
     </>
   );
 }
