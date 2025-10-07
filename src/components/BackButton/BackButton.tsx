@@ -13,7 +13,7 @@ export const BackButton = (): JSX.Element => {
     <ActionIcon
       size="lg"
       variant="subtle"
-      title="Connect Wallet"
+      title="Go Back"
       onClick={() => router.back()}
     >
       {icon}
