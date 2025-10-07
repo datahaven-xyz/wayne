@@ -38,3 +38,12 @@ export function useMspHealth() {
     enabled: !!client,
   });
 }
+
+export function useMspInfo() {
+  const client = useMspClient();
+  return useQuery({
+    queryKey: ['mspInfo', client?.config.baseUrl],
+    queryFn: () => mspService.getInfo(client!),
+    enabled: !!client,
+  });
+}

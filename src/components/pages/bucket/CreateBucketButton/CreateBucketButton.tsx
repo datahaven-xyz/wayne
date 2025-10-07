@@ -3,7 +3,7 @@
 import { IconPlus } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
-import { openCreateBucketModal } from '@/components/modals/CreateBucketModal/CreateBucketModal';
+import { openCreateBucketModal } from '@/components/modals/CreateBucketModal';
 
 export const CreateBucketButton = (): JSX.Element => {
   return (
