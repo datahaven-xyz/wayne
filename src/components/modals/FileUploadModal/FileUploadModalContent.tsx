@@ -60,14 +60,7 @@ export function FileUploadModalContent({
         title="Upload Assets"
         description="Your bucket is ready. Add files to get started."
       />
-      <TextInput
-        label="File Location"
-        description="The location of the file in the bucket (e.g. /example/file.txt)"
-        placeholder="/example/file.txt"
-        value={fileLocation}
-        onChange={(e) => setFileLocation(e.currentTarget.value)}
-        labelProps={{ fw: 'bold', mb: 'xs' }}
-      />
+      <TextInput label="File Location" value={fileLocation} disabled />
       <Group justify="end" mt="md">
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton

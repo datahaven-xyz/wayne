@@ -3,7 +3,7 @@
 import { Box, Group, Skeleton, Stack } from '@mantine/core';
 import type { FileEntry } from '@storagehub-sdk/msp-client';
 import { IconFolderDown, IconUpload } from '@tabler/icons-react';
-import { type JSX, useEffect, useState } from 'react';
+import { type JSX, useCallback, useEffect, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { BackButton } from '@/components/BackButton/BackButton';
 import { MainTitle } from '@/components/MainTitle';
@@ -31,9 +31,9 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
 
   const isLoading = isBucketLoading || isFilesLoading;
 
-  const handleNewFolder = (folderName: string) => {
-    setLocalFiles([{ name: folderName, type: 'folder' }, ...localFiles]);
-  };
+  const handleNewFolder = useCallback((folderName: string) => {
+    setLocalFiles((prev) => [{ name: folderName, type: 'folder' }, ...prev]);
+  }, []);
 
   return isFilesLoading ? (
     <PageLoader />
@@ -46,7 +46,7 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
       ) : (
         <MainTitle
           title={path ? path : (bucket?.name ?? 'Bucket')}
-          tooltip={`Bucket info page for the bucket ${id}`}
+          tooltip={`Bucket info page for the bucket "${bucket?.name}"`}
         />
       )}
 
