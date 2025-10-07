@@ -11,7 +11,8 @@ import { openFileUploadModal } from '@/components/modals/FileUploadModal';
 import { openNewFolderModal } from '@/components/modals/NewFolderModal';
 import { PageLoader } from '@/components/PageLoader';
 import { BucketFileTable } from '@/components/pages/bucket/BucketFileTable';
-import { useBucket, useFileList } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 
 type Props = {
   id: string;

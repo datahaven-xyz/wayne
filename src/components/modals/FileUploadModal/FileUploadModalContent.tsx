@@ -6,7 +6,7 @@ import { ActionCallButton } from '@/components/ActionCallButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TransparentButton } from '@/components/TransparentButton';
-import { useFileList } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 
 export interface FileUploadModalContentProps {

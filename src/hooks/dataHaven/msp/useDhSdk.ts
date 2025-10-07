@@ -20,16 +20,6 @@ export function useBucket(id: string) {
   });
 }
 
-export function useFileList(bucketId: string, path?: string) {
-  const client = useMspClient();
-  return useQuery({
-    queryKey: ['files', bucketId, path],
-    queryFn: async () => await mspService.getFileList(client!, bucketId, path),
-    enabled: !!client && !!bucketId,
-    refetchOnWindowFocus: true,
-  });
-}
-
 export function useMspHealth() {
   const client = useMspClient();
   return useQuery({
