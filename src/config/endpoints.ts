@@ -29,14 +29,6 @@ export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
   },
 };
 
-export function getAllHttpEndpoints(): string[] {
-  return Object.values(ENDPOINTS)
-    .map((e) => e.http)
-    .filter(Boolean);
-}
-
-export function getAllWsEndpoints(): string[] {
-  return Object.values(ENDPOINTS)
-    .map((e) => e.ws)
-    .filter(Boolean);
-}
+export const allDatahavenEndpoints = Object.values(ENDPOINTS)
+  .flatMap((e) => [e.http, e.ws, e.mspUrl])
+  .filter(Boolean);

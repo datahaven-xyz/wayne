@@ -1,6 +1,7 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import { useMutation } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
+import { useFileListInvalidate } from '@/hooks/dataHaven/msp/useFileList';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
@@ -24,6 +25,7 @@ export function useUploadFile({
   onError?: (error: Error) => void;
 }) {
   const { successNotification, errorNotification } = useMspNotifications();
+  const invalidateFileList = useFileListInvalidate();
   const client = useMspClient();
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
@@ -53,6 +55,7 @@ export function useUploadFile({
           message: 'File uploaded successfully',
         });
         onSuccess?.();
+        invalidateFileList();
       },
       onError: (error) => {
         errorNotification({

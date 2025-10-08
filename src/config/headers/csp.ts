@@ -1,7 +1,4 @@
-import { getAllHttpEndpoints, getAllWsEndpoints } from '../endpoints';
-
-const http = getAllHttpEndpoints();
-const wss = getAllWsEndpoints();
+import { allDatahavenEndpoints } from '../endpoints';
 
 const walletConnectReown = [
   'https://verify.walletconnect.org',
@@ -24,15 +21,13 @@ const walletConnectReown = [
 ];
 
 const connectSrcUrls = [
-  'http://127.0.0.1:8080',
   'wss://*.moonbeam.network',
   'wss://*.moondev.network',
   'wss://*.ol-infra.network',
   'https://www.google.com/recaptcha/',
   'https://cca-lite.coinbase.com/amp',
   ...walletConnectReown,
-  ...http,
-  ...wss,
+  ...allDatahavenEndpoints,
 ];
 
 const frameAncestorsUrls = [

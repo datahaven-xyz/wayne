@@ -9,7 +9,7 @@ import {
 import {
   CreateBucketModal,
   createBucketModalId,
-} from '@/components/modals/CreateBucketModal/CreateBucketModal';
+} from '@/components/modals/CreateBucketModal';
 import {
   FileInfoModal,
   fileInfoModalId,
@@ -18,6 +18,10 @@ import {
   FileUploadModal,
   fileUploadModalId,
 } from '@/components/modals/FileUploadModal';
+import {
+  NewFolderModal,
+  newFolderModalId,
+} from '@/components/modals/NewFolderModal';
 import {
   AddFundsModal,
   addFundsModalId,
@@ -33,6 +37,7 @@ const modals = {
   [addFundsModalId]: AddFundsModal,
   [createBucketModalId]: CreateBucketModal,
   [fileUploadModalId]: FileUploadModal,
+  [newFolderModalId]: NewFolderModal,
 };
 
 export function ModalsProvider({ children }: Props) {

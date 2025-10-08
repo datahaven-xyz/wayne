@@ -156,6 +156,16 @@ async function verifySignature(
   }
 }
 
+async function getInfo(client: MspClient) {
+  try {
+    const info = await client.getInfo();
+    return info;
+  } catch (error) {
+    console.error('Get info failed', error);
+    throw error;
+  }
+}
+
 export const mspService = {
   createClient,
   getHealth,
@@ -166,4 +176,5 @@ export const mspService = {
   downloadByKey,
   getNonce,
   verifySignature,
+  getInfo,
 } as const;

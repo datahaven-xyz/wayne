@@ -11,12 +11,12 @@ import {
   Title,
 } from '@mantine/core';
 import { IconCircleFilled, IconX } from '@tabler/icons-react';
-import type { JSX } from 'react';
+import { type JSX, useEffect } from 'react';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
 import { MspSignInButton } from '@/components/MspSignInButton';
 import { SelectedChainButtons } from '@/components/SelectChain/SelectChainButtons';
-import { useMspHealth } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useMspHealth, useMspInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import styles from './SignInPage.module.css';
 
@@ -26,6 +26,7 @@ export const SignInPage = (): JSX.Element => {
     isLoading: isLoadingHealth,
     isPending: isPendingHealth,
   } = useMspHealth();
+  const { data: info } = useMspInfo();
   const { mspUrl } = useChainConfig();
   const status = health?.status;
   const isHealthy = status === 'healthy';
@@ -36,6 +37,12 @@ export const SignInPage = (): JSX.Element => {
     ) : (
       <IconX size={20} color="red" />
     );
+
+  useEffect(() => {
+    if (info) {
+      console.log(info);
+    }
+  }, [info]);
 
   return (
     <BackgroundImage

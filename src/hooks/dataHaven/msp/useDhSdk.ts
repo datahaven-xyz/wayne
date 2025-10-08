@@ -20,21 +20,20 @@ export function useBucket(id: string) {
   });
 }
 
-export function useFileList(bucketId: string, path?: string) {
-  const client = useMspClient();
-  return useQuery({
-    queryKey: ['files', bucketId, path],
-    queryFn: async () => await mspService.getFileList(client!, bucketId, path),
-    enabled: !!client && !!bucketId,
-    refetchOnWindowFocus: true,
-  });
-}
-
 export function useMspHealth() {
   const client = useMspClient();
   return useQuery({
     queryKey: ['mspHealth', client?.config.baseUrl],
     queryFn: () => mspService.getHealth(client!),
+    enabled: !!client,
+  });
+}
+
+export function useMspInfo() {
+  const client = useMspClient();
+  return useQuery({
+    queryKey: ['mspInfo', client?.config.baseUrl],
+    queryFn: () => mspService.getInfo(client!),
     enabled: !!client,
   });
 }
