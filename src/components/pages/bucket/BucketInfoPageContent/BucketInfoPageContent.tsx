@@ -60,6 +60,8 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
               onClick={() => {
                 openNewFolderModal({
                   onSubmit: handleNewFolder,
+                  bucket,
+                  path,
                 });
               }}
               disabled={isLoading}
