@@ -35,8 +35,6 @@ export function useUploadFile({
 
   const cleanVirtualFolder = useRemoveVirtualFolder(bucketId, fileLocation);
 
-  cleanVirtualFolder();
-
   const { mutate, data, isPending, isSuccess, isError, error, ...rest } =
     useMutation({
       mutationFn: async () => {
@@ -59,6 +57,7 @@ export function useUploadFile({
           action: MSP_ACTIONS.FILE_UPLOAD,
           message: 'File uploaded successfully',
         });
+        cleanVirtualFolder();
         onSuccess?.();
         invalidateFileList();
       },

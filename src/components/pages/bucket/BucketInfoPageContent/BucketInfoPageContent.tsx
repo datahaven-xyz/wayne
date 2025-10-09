@@ -12,7 +12,7 @@ import { PageLoader } from '@/components/PageLoader';
 import { BucketFileTable } from '@/components/pages/bucket/BucketFileTable';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFileAndVirtualFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
-import { useSetVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
+import { useAddVirtualFolderForBucket } from '@/state/virtualFolders/virtualFolders.hooks';
 
 type Props = {
   id: string;
@@ -25,7 +25,7 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
     id,
     path,
   );
-  const setVirtualFolder = useSetVirtualFolder(id);
+  const setVirtualFolder = useAddVirtualFolderForBucket(id);
   const isLoading = isBucketLoading || isFilesLoading;
 
   const handleNewFolder = useCallback(
