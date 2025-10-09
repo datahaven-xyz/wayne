@@ -1,9 +1,8 @@
 'use client';
 
 import { Box, Group, Skeleton, Stack } from '@mantine/core';
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import { IconFolderDown, IconUpload } from '@tabler/icons-react';
-import { type JSX, useCallback, useEffect, useState } from 'react';
+import { type JSX, useCallback } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { BackButton } from '@/components/BackButton/BackButton';
 import { MainTitle } from '@/components/MainTitle';
@@ -12,7 +11,7 @@ import { openNewFolderModal } from '@/components/modals/NewFolderModal';
 import { PageLoader } from '@/components/PageLoader';
 import { BucketFileTable } from '@/components/pages/bucket/BucketFileTable';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
-import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
+import { useFileAndVirtualFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import { useSetVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 
 type Props = {
@@ -22,22 +21,15 @@ type Props = {
 
 export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
-  const { data: files, isLoading: isFilesLoading } = useFileList(id, path);
-  const [localFiles, setLocalFiles] = useState<FileEntry[]>(files ?? []);
-
+  const { files, isLoading: isFilesLoading } = useFileAndVirtualFolders(
+    id,
+    path,
+  );
   const setVirtualFolder = useSetVirtualFolder(id);
-
-  useEffect(() => {
-    if (files?.length) {
-      setLocalFiles(files ?? []);
-    }
-  }, [files]);
-
   const isLoading = isBucketLoading || isFilesLoading;
 
   const handleNewFolder = useCallback(
     (folderName: string) => {
-      setLocalFiles((prev) => [{ name: folderName, type: 'folder' }, ...prev]);
       setVirtualFolder(path ?? '', folderName);
     },
     [setVirtualFolder, path],
@@ -82,7 +74,7 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
             </ActionButton>
           </Group>
         </Group>
-        {localFiles && <BucketFileTable files={localFiles} />}
+        {files && <BucketFileTable files={files} />}
       </Stack>
     </>
   );

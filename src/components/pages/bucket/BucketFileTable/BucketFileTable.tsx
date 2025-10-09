@@ -1,20 +1,14 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import type { JSX } from 'react';
 import { BucketFileTableRow } from '@/components/pages/bucket/BucketFileTableRow';
+import type { FilesAndVirtualFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 
 export const BucketFileTable = ({
   files,
 }: {
-  files: FileEntry[];
+  files: FilesAndVirtualFolders[];
 }): JSX.Element => {
   const rows = files?.map((element, index) => {
-    if (element.type === 'folder') {
-      return (
-        <BucketFileTableRow key={element.name} file={element} index={index} />
-      );
-    }
-
     return (
       <BucketFileTableRow key={element.name} file={element} index={index} />
     );

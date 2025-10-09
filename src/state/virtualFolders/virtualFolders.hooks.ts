@@ -1,6 +1,6 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { virtualFoldersAtom } from './virtualFolders.atoms';
 
@@ -29,4 +29,22 @@ export function useSetVirtualFolder(bucketId: string) {
     },
     [setVirtualFolders, bucketId, current],
   );
+}
+
+export function useVirtualFolders(
+  bucketId: string,
+  path?: string,
+): VirtualFolders {
+  const current = useVirtualFoldersById(bucketId);
+
+  const virtualFolders = useMemo(() => {
+    return current
+      .filter((p) => {
+        const withoutFolderName = p.split('/').slice(0, -1).join('/');
+        return withoutFolderName === path;
+      })
+      .map((p) => p.split('/').pop() ?? p);
+  }, [path, current]);
+
+  return virtualFolders;
 }

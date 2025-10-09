@@ -5,6 +5,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
+import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon/VirtualFolderInfoIcon';
+import { isVirtualFolder } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import { ellipsis } from '@/utils/address';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
@@ -24,6 +26,16 @@ const getIcon = (file: FileEntry) => {
     );
   }
 
+  if (isVirtualFolder(file)) {
+    return (
+      <IconFolder
+        size={25}
+        stroke={1.5}
+        color="var(--mantine-color-dhBlue-6)"
+      />
+    );
+  }
+
   const Icon = getIconForMimeType(file);
   return <Icon size={25} stroke={1.5} />;
 };
@@ -36,7 +48,7 @@ export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
 
   const handleClick = (e: React.MouseEvent<HTMLTableRowElement>) => {
     const target = e.target as HTMLElement;
-    if (isFolder) {
+    if (isFolder || isVirtualFolder(file)) {
       router.push(`${pathName}/${file.name}`);
       return;
     }
@@ -58,6 +70,7 @@ export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
         <Group>
           {icon}
           <Text fw={500}>{file.name}</Text>
+          {isVirtualFolder(file) && <VirtualFolderInfoIcon />}
         </Group>
       </Table.Td>
       <Table.Td>{file.sizeBytes}</Table.Td>
