@@ -13,6 +13,7 @@ import { PageLoader } from '@/components/PageLoader';
 import { BucketFileTable } from '@/components/pages/bucket/BucketFileTable';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
+import { useSetVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 
 type Props = {
   id: string;
@@ -24,6 +25,8 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
   const { data: files, isLoading: isFilesLoading } = useFileList(id, path);
   const [localFiles, setLocalFiles] = useState<FileEntry[]>(files ?? []);
 
+  const setVirtualFolder = useSetVirtualFolder(id);
+
   useEffect(() => {
     if (files?.length) {
       setLocalFiles(files ?? []);
@@ -32,9 +35,13 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
 
   const isLoading = isBucketLoading || isFilesLoading;
 
-  const handleNewFolder = useCallback((folderName: string) => {
-    setLocalFiles((prev) => [{ name: folderName, type: 'folder' }, ...prev]);
-  }, []);
+  const handleNewFolder = useCallback(
+    (folderName: string) => {
+      setLocalFiles((prev) => [{ name: folderName, type: 'folder' }, ...prev]);
+      setVirtualFolder(path ?? '', folderName);
+    },
+    [setVirtualFolder, path],
+  );
 
   return isFilesLoading ? (
     <PageLoader />
@@ -60,8 +67,6 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
               onClick={() => {
                 openNewFolderModal({
                   onSubmit: handleNewFolder,
-                  bucket,
-                  path,
                 });
               }}
               disabled={isLoading}
