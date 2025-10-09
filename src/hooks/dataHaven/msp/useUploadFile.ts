@@ -10,6 +10,7 @@ import {
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
+import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 
 export function useUploadFile({
   file,
@@ -31,6 +32,10 @@ export function useUploadFile({
   const { fileManager } = useFileManager({ file });
   const { fileKey } = useFileKey({ file, bucketId, fileLocation });
   const isDisabled = !client || !address || !fileManager || !fileKey;
+
+  const cleanVirtualFolder = useRemoveVirtualFolder(bucketId, fileLocation);
+
+  cleanVirtualFolder();
 
   const { mutate, data, isPending, isSuccess, isError, error, ...rest } =
     useMutation({
