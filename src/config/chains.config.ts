@@ -60,14 +60,15 @@ const stagenet: ChainConfig = {
   ],
 };
 
-// TODO: add configs for mainnet and testnet
+// ! This config is main. the chains added to it will be allowed in the whole dapp
 export const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
   [ChainKey.LOCAL, local],
-  [ChainKey.STAGENET, stagenet],
+  // [ChainKey.STAGENET, stagenet],
   // [ChainKey.TESTNET, stagenet],
   // [ChainKey.MAINNET, stagenet],
 ]);
 
 export const CHAIN_LIST = Array.from(CHAIN_CONFIGS.values());
+export const CHAIN_KEYS = CHAIN_LIST.map((chain) => chain.key);
 
-export const DEFAULT_CHAIN_KEY = ChainKey.LOCAL;
+export const DEFAULT_CHAIN_KEY = CHAIN_LIST[CHAIN_LIST.length - 1].key;

@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
+import { CHAIN_KEYS, DEFAULT_CHAIN_KEY } from '@/config/chains.config';
 import { getContentSecurityPolicy } from '@/config/headers/csp';
-import { CHAIN_KEYS } from './config/config.constants';
 
 const keys = CHAIN_KEYS.join('|');
 const allowedPaths: (string | RegExp)[] = [
@@ -33,7 +33,7 @@ export async function middleware(request: NextRequest) {
 }
 
 function redirectHome(request: NextRequest) {
-  return redirect(request, '/testnet');
+  return redirect(request, `/${DEFAULT_CHAIN_KEY}`);
 }
 
 function redirect(request: NextRequest, path: string, code?: number) {
