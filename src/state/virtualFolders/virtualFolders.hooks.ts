@@ -1,6 +1,7 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { useCallback, useMemo } from 'react';
+import { isDefined } from '@/utils/common';
 import {
   getVirtualFolderNames,
   getVirtualFoldersToRemove,
@@ -36,7 +37,9 @@ export function useAddVirtualFolderForBucket(bucketId: string) {
   return useCallback(
     (path: string, folderName: string) => {
       const cloned = structuredClone(current);
-      const fullPath = `${path}/${folderName}`;
+      const fullPath = isDefined(path)
+        ? `${path}/${folderName}`
+        : `${folderName}`;
       const forBucket = current[bucketId] ?? [];
       const currentSet = new Set(forBucket);
       currentSet.add(fullPath);
