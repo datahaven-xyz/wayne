@@ -1,6 +1,6 @@
 import { Group, Table, Text } from '@mantine/core';
 import type { FileEntry } from '@storagehub-sdk/msp-client';
-import { IconFolder } from '@tabler/icons-react';
+import { IconFolder, IconFolderExclamation } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
@@ -28,7 +28,7 @@ const getIcon = (file: FileEntry) => {
 
   if (isVirtualFolder(file)) {
     return (
-      <IconFolder
+      <IconFolderExclamation
         size={25}
         stroke={1.5}
         color="var(--mantine-color-dhBlue-6)"
