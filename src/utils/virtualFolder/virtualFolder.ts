@@ -19,16 +19,24 @@ export function getVirtualFolderNames(
   currentPath?: string,
 ) {
   return foldersPath
-    .filter((virtualFolderPath) => {
+    .map((virtualFolderPath) => {
       const cleanedPath = virtualFolderPath.endsWith('/')
         ? virtualFolderPath.slice(0, -1)
         : virtualFolderPath;
 
-      const withoutFolderName = cleanedPath.split('/').slice(0, -1).join('/');
-      const isRootFolder = cleanedPath.lastIndexOf('/') === 0;
+      const parentPath = cleanedPath.split('/').slice(0, -1).join('/');
+      const folderName = cleanedPath.split('/').pop() ?? cleanedPath;
+      const isRootFolder = cleanedPath.lastIndexOf('/') === 0; // e.g. '/alpha'
       const isRootPathAndRootFolder = isNotDefined(currentPath) && isRootFolder;
+      const matchesParent = isNotDefined(currentPath)
+        ? false
+        : parentPath === currentPath;
 
-      return withoutFolderName === currentPath || isRootPathAndRootFolder;
+      return {
+        matches: matchesParent || isRootPathAndRootFolder,
+        folderName,
+      };
     })
-    .map((p) => p.split('/').pop() ?? p);
+    .filter((x) => x.matches)
+    .map((x) => x.folderName);
 }
