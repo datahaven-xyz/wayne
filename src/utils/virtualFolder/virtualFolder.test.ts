@@ -159,6 +159,20 @@ describe(`${getVirtualFolderNames.name}`, () => {
     // Maybe need to handle
     expect(result).toEqual(['c', 'd']);
   });
+
+  it('should return child folder names for a given path with trailing slash', () => {
+    const folders = [
+      'first/second/third/',
+      'first/second/fourth',
+      'first/another',
+      'first/second',
+      'root',
+    ];
+
+    const result = getVirtualFolderNames(folders, 'first/second');
+
+    expect(result).toEqual(['third', 'fourth']);
+  });
 });
 
 describe(`${createVirtualFoldersToSave.name}`, () => {
