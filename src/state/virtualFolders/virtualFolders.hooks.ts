@@ -9,13 +9,13 @@ import { virtualFoldersAtom } from './virtualFolders.atoms';
 
 export type VirtualFolders = string[];
 
-export function useVirtualFoldersById(bucketId: string): VirtualFolders {
+function useVirtualFoldersById(bucketId: string): VirtualFolders {
   const virtualFolders = useAtomValue(virtualFoldersAtom);
 
   return virtualFolders[bucketId] || [];
 }
 
-export function useSetVirtualFolderForBucket(bucketId: string) {
+function useSetVirtualFolderForBucket(bucketId: string) {
   const setVirtualFolders = useSetAtom(virtualFoldersAtom);
   const current = useAtomValue(virtualFoldersAtom);
 

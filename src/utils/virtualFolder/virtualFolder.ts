@@ -1,3 +1,4 @@
+import type { VirtualFolders } from '@/state/virtualFolders/virtualFolders.hooks';
 import { isNotDefined } from '@/utils/common';
 
 // 'first/second/third/this-should-stay'
@@ -15,7 +16,7 @@ export function getVirtualFoldersToRemove(path: string) {
 }
 
 export function getVirtualFolderNames(
-  foldersPath: string[],
+  foldersPath: VirtualFolders,
   currentPath?: string,
 ) {
   return foldersPath
