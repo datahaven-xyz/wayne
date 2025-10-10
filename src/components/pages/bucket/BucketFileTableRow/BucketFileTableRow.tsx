@@ -46,13 +46,9 @@ export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
   const router = useRouter();
   const pathName = usePathname();
 
-  const handleClick = (e: React.MouseEvent<HTMLTableRowElement>) => {
-    const target = e.target as HTMLElement;
+  const handleClick = (_e: React.MouseEvent<HTMLTableRowElement>) => {
     if (isFolder || isVirtualFolder(file)) {
       router.push(`${pathName}/${file.name}`);
-      return;
-    }
-    if (target.closest('[data-file-row-action-icon="true"]')) {
       return;
     }
     openFileInfoModal(file);
