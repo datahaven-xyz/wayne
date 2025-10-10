@@ -18,34 +18,8 @@ export function getNestedFoldersFromPath(path: string) {
 export function getVirtualFoldersToRemove(saved: VirtualFolders, path: string) {
   const cloned = structuredClone(saved);
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ virtualFolders.hooks.ts:75 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* cloned = ');
-  console.log(cloned);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
   const foldersToRemove = getNestedFoldersFromPath(path);
-
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ virtualFolders.hooks.ts:86 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* foldersToRemove = ');
-  console.log(foldersToRemove);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
   const cleaned = cloned.filter((p) => !foldersToRemove.includes(p));
-
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ virtualFolder.ts:41 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* cleaned = ');
-  console.log(cleaned);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
 
   return cleaned;
 }
@@ -62,7 +36,10 @@ export function getVirtualFolderNames(
 
       const parentPath = cleanedPath.split('/').slice(0, -1).join('/');
       const folderName = cleanedPath.split('/').pop() ?? cleanedPath;
-      const isRootFolder = cleanedPath.lastIndexOf('/') === 0; // e.g. '/alpha'
+
+      const isRootFolder =
+        cleanedPath.lastIndexOf('/') === -1 ||
+        cleanedPath.lastIndexOf('/') === 0; // e.g. '/alpha'
       const isRootPathAndRootFolder = isNotDefined(currentPath) && isRootFolder;
       const matchesParent = isNotDefined(currentPath)
         ? false

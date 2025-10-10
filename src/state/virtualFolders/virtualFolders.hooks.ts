@@ -39,7 +39,18 @@ export function useAddVirtualFolderForBucket(bucketId: string) {
       const cloned = structuredClone(current);
       const byBucket = cloned[bucketId] ?? [];
 
-      cloned[bucketId] = createVirtualFoldersToSave(byBucket, path, folderName);
+      const toSave = createVirtualFoldersToSave(byBucket, path, folderName);
+
+      console.log(
+        '\x1b[34m████████████████████▓▓▒▒░ virtualFolders.hooks.ts:44 ░▒▒▓▓████████████████████\x1b[0m',
+      );
+      console.log('* toSave = ');
+      console.log(toSave);
+      console.log(
+        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+      );
+
+      cloned[bucketId] = toSave;
       setVirtualFolders(cloned);
     },
     [setVirtualFolders, bucketId, current],

@@ -118,6 +118,7 @@ describe(`${getVirtualFolderNames.name}`, () => {
       'first/second/fourth',
       'first/another',
       'first/second',
+      'root',
     ];
 
     const result = getVirtualFolderNames(folders, 'first/second');
@@ -136,7 +137,7 @@ describe(`${getVirtualFolderNames.name}`, () => {
 
     const result = getVirtualFolderNames(folders);
 
-    expect(result).toEqual(['alpha', 'beta']);
+    expect(result).toEqual(['alpha', 'beta', 'gamma']);
   });
 
   it('should return empty array when no folders match the given path', () => {
