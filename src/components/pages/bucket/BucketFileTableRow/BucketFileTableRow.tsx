@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
-import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon/VirtualFolderInfoIcon';
+import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
 import { isVirtualFolder } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import { ellipsis } from '@/utils/address';
 import { getIconForMimeType } from '@/utils/fileIcons';

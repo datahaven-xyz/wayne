@@ -1,7 +1,10 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { useCallback, useMemo } from 'react';
-import { getVirtualFoldersToRemove } from '@/utils/virtualFolder/virtualFolder';
+import {
+  getVirtualFolderNames,
+  getVirtualFoldersToRemove,
+} from '@/utils/virtualFolder/virtualFolder';
 import { virtualFoldersAtom } from './virtualFolders.atoms';
 
 export type VirtualFolders = string[];
@@ -52,20 +55,16 @@ export function useVirtualFolders(
   const current = useVirtualFoldersById(bucketId);
 
   const virtualFolders = useMemo(() => {
-    return current
-      .filter((p) => {
-        const withoutFolderName = p.split('/').slice(0, -1).join('/');
-        return withoutFolderName === path;
-      })
-      .map((p) => p.split('/').pop() ?? p);
+    return getVirtualFolderNames(current, path);
   }, [path, current]);
 
   return virtualFolders;
 }
 
 export function useRemoveVirtualFolder(bucketId: string, fileLocation: string) {
-  const current = useVirtualFoldersById(bucketId.replace('0x', '')); // TODO: remove this IF IT GETS FIXED IN THE SDK
-  const setVirtualFolders = useSetVirtualFolderForBucket(bucketId);
+  const bucketIdWithout0x = bucketId.replace('0x', '');
+  const current = useVirtualFoldersById(bucketIdWithout0x);
+  const setVirtualFolders = useSetVirtualFolderForBucket(bucketIdWithout0x);
 
   return useCallback(() => {
     const cloned = structuredClone(current);

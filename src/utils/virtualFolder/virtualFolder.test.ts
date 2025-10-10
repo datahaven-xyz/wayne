@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { getVirtualFoldersToRemove } from './virtualFolder';
+import {
+  getVirtualFolderNames,
+  getVirtualFoldersToRemove,
+} from './virtualFolder';
 
-describe('getVirtualFoldersToRemove', () => {
+describe(`${getVirtualFoldersToRemove.name}`, () => {
   it('should return all parent paths for a nested path', () => {
     const path = 'first/second/third/this-should-stay';
     const result = getVirtualFoldersToRemove(path);
@@ -104,5 +107,54 @@ describe('getVirtualFoldersToRemove', () => {
       'folder1/subfolder2',
       'folder1',
     ]);
+  });
+});
+
+describe(`${getVirtualFolderNames.name}`, () => {
+  it('should return child folder names for a given path', () => {
+    const folders = [
+      'first/second/third',
+      'first/second/fourth',
+      'first/another',
+      'first/second',
+    ];
+
+    const result = getVirtualFolderNames(folders, 'first/second');
+
+    expect(result).toEqual(['third', 'fourth']);
+  });
+
+  it('should return root folder names when path is undefined (leading-slash roots)', () => {
+    const folders = [
+      '/alpha',
+      '/beta',
+      'gamma',
+      'delta/child',
+      '/epsilon/zeta',
+    ];
+
+    const result = getVirtualFolderNames(folders);
+
+    expect(result).toEqual(['alpha', 'beta']);
+  });
+
+  it('should return empty array when no folders match the given path', () => {
+    const folders = ['a/b', 'a/b/c', 'x/y/z'];
+    const result = getVirtualFolderNames(folders, 'not/matching');
+    expect(result).toEqual([]);
+  });
+
+  it('should handle empty string path by returning names whose parent is empty', () => {
+    const folders = ['one', 'two', 'a/b', '/root'];
+    const result = getVirtualFolderNames(folders, '');
+    expect(result).toEqual(['one', 'two', 'root']);
+  });
+
+  it('should handle folders with trailing slash when parent matches', () => {
+    const folders = ['a/b/c/', 'a/b/d'];
+    const result = getVirtualFolderNames(folders, 'a/b');
+    // Note: trailing slash yields an empty last segment for the name
+    // Maybe need to handle
+    expect(result).toEqual(['c', 'd']);
   });
 });
