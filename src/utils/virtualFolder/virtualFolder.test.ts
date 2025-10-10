@@ -126,7 +126,7 @@ describe(`${getVirtualFolderNames.name}`, () => {
     expect(result).toEqual(['third', 'fourth']);
   });
 
-  it('should return root folder names when path is undefined (leading-slash roots)', () => {
+  it('should return root folder names when path is "undefined"', () => {
     const folders = [
       '/alpha',
       '/beta',
