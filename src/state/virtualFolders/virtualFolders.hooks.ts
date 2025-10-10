@@ -1,8 +1,8 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { useCallback, useMemo } from 'react';
-import { isDefined } from '@/utils/common';
 import {
+  createVirtualFoldersToSave,
   getVirtualFolderNames,
   getVirtualFoldersToRemove,
 } from '@/utils/virtualFolder/virtualFolder';
@@ -37,14 +37,9 @@ export function useAddVirtualFolderForBucket(bucketId: string) {
   return useCallback(
     (path: string, folderName: string) => {
       const cloned = structuredClone(current);
-      const fullPath = isDefined(path)
-        ? `${path}/${folderName}`
-        : `${folderName}`;
-      const forBucket = current[bucketId] ?? [];
-      const currentSet = new Set(forBucket);
-      currentSet.add(fullPath);
+      const byBucket = cloned[bucketId] ?? [];
 
-      cloned[bucketId] = Array.from(currentSet);
+      cloned[bucketId] = createVirtualFoldersToSave(byBucket, path, folderName);
       setVirtualFolders(cloned);
     },
     [setVirtualFolders, bucketId, current],
@@ -70,9 +65,7 @@ export function useRemoveVirtualFolder(bucketId: string, fileLocation: string) {
   const setVirtualFolders = useSetVirtualFolderForBucket(bucketIdWithout0x);
 
   return useCallback(() => {
-    const cloned = structuredClone(current);
-    const foldersToRemove = getVirtualFoldersToRemove(fileLocation);
-    const cleaned = cloned.filter((p) => !foldersToRemove.includes(p));
+    const cleaned = getVirtualFoldersToRemove(current, fileLocation);
 
     setVirtualFolders(cleaned);
   }, [current, fileLocation, setVirtualFolders]);

@@ -3,7 +3,7 @@ import { isNotDefined } from '@/utils/common';
 
 // 'first/second/third/this-should-stay'
 // => ['first/second/third', 'first/second', 'first', 'first/second/third/this-should-stay']
-export function getVirtualFoldersToRemove(path: string) {
+export function getNestedFoldersFromPath(path: string) {
   const parts = path.split('/');
 
   const result = parts
@@ -13,6 +13,41 @@ export function getVirtualFoldersToRemove(path: string) {
     .filter(Boolean);
 
   return result;
+}
+
+export function getVirtualFoldersToRemove(saved: VirtualFolders, path: string) {
+  const cloned = structuredClone(saved);
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ virtualFolders.hooks.ts:75 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* cloned = ');
+  console.log(cloned);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+  const foldersToRemove = getNestedFoldersFromPath(path);
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ virtualFolders.hooks.ts:86 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* foldersToRemove = ');
+  console.log(foldersToRemove);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+  const cleaned = cloned.filter((p) => !foldersToRemove.includes(p));
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ virtualFolder.ts:41 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* cleaned = ');
+  console.log(cleaned);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
+  return cleaned;
 }
 
 export function getVirtualFolderNames(
@@ -47,8 +82,7 @@ export function createVirtualFoldersToSave(
   path: string | undefined,
   folderName: string,
 ): VirtualFolders {
-  const fullPath =
-    path !== undefined ? `${path}/${folderName}` : `${folderName}`;
+  const fullPath = path ? `${path}/${folderName}` : `${folderName}`;
   const currentSet = new Set(existing);
   currentSet.add(fullPath);
   return Array.from(currentSet);
