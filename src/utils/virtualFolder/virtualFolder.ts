@@ -41,3 +41,15 @@ export function getVirtualFolderNames(
     .filter((x) => x.matches)
     .map((x) => x.folderName);
 }
+
+export function createVirtualFoldersToSave(
+  existing: VirtualFolders,
+  path: string | undefined,
+  folderName: string,
+): VirtualFolders {
+  const fullPath =
+    path !== undefined ? `${path}/${folderName}` : `${folderName}`;
+  const currentSet = new Set(existing);
+  currentSet.add(fullPath);
+  return Array.from(currentSet);
+}

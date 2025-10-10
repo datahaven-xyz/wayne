@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  createVirtualFoldersToSave,
   getVirtualFolderNames,
   getVirtualFoldersToRemove,
 } from './virtualFolder';
@@ -156,5 +157,24 @@ describe(`${getVirtualFolderNames.name}`, () => {
     // Note: trailing slash yields an empty last segment for the name
     // Maybe need to handle
     expect(result).toEqual(['c', 'd']);
+  });
+});
+
+describe(`${createVirtualFoldersToSave.name}`, () => {
+  it('keeps uniqueness when adding same path twice', () => {
+    const existing = ['a/b'];
+    const once = createVirtualFoldersToSave(existing, 'a', 'b');
+    const twice = createVirtualFoldersToSave(once, 'a', 'b');
+    expect(twice).toEqual(['a/b']);
+  });
+
+  it('creates non-root path when path is undefined', () => {
+    const result = createVirtualFoldersToSave([], undefined, 'docs');
+    expect(result).toEqual(['docs']);
+  });
+
+  it('concats path and folderName verbatim when provided', () => {
+    const result = createVirtualFoldersToSave([], 'x/y', 'z');
+    expect(result).toEqual(['x/y/z']);
   });
 });
