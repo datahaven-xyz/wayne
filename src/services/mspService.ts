@@ -49,9 +49,8 @@ async function getFileList(
     const pathParam = path ?? '/';
     const result = await client.getFiles(bucketId, { path: pathParam });
 
-    // FIXME: check if this is fixed later
-    // biome-ignore lint/suspicious/noExplicitAny: looks like the type is not correct
-    const files = (result.files[0] as any).children as any as FileEntry[];
+    // @ts-expect-error - SDK type definition is incorrect for children property
+    const files = result.files[0].children as FileEntry[];
 
     return files;
   } catch (error) {

@@ -3,6 +3,12 @@ export function isDefined<T>(param: T | null | undefined): param is T {
   return param !== undefined && param !== null;
 }
 
+export function isNotDefined<T>(
+  param: T | null | undefined,
+): param is null | undefined {
+  return !isDefined(param);
+}
+
 export function isDefinedRecursive(params: unknown[]): boolean {
   return params.every((param) => {
     if (Array.isArray(param)) {

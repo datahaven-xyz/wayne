@@ -1,10 +1,12 @@
 import { Group, Table, Text } from '@mantine/core';
 import type { FileEntry } from '@storagehub-sdk/msp-client';
-import { IconFolder } from '@tabler/icons-react';
+import { IconFolder, IconFolderExclamation } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
+import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
+import { isVirtualFolder } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import { ellipsis } from '@/utils/address';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
@@ -24,6 +26,16 @@ const getIcon = (file: FileEntry) => {
     );
   }
 
+  if (isVirtualFolder(file)) {
+    return (
+      <IconFolderExclamation
+        size={25}
+        stroke={1.5}
+        color="var(--mantine-color-dhBlue-6)"
+      />
+    );
+  }
+
   const Icon = getIconForMimeType(file);
   return <Icon size={25} stroke={1.5} />;
 };
@@ -34,13 +46,9 @@ export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
   const router = useRouter();
   const pathName = usePathname();
 
-  const handleClick = (e: React.MouseEvent<HTMLTableRowElement>) => {
-    const target = e.target as HTMLElement;
-    if (isFolder) {
+  const handleClick = (_e: React.MouseEvent<HTMLTableRowElement>) => {
+    if (isFolder || isVirtualFolder(file)) {
       router.push(`${pathName}/${file.name}`);
-      return;
-    }
-    if (target.closest('[data-file-row-action-icon="true"]')) {
       return;
     }
     openFileInfoModal(file);
@@ -58,6 +66,7 @@ export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
         <Group>
           {icon}
           <Text fw={500}>{file.name}</Text>
+          {isVirtualFolder(file) && <VirtualFolderInfoIcon />}
         </Group>
       </Table.Td>
       <Table.Td>{file.sizeBytes}</Table.Td>
