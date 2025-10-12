@@ -1,5 +1,3 @@
-import type { UnionToTuple } from 'type-fest';
-
 export const DAPP_NAME = 'Wayne';
 
 export enum ChainKey {
@@ -8,6 +6,3 @@ export enum ChainKey {
   TESTNET = 'testnet',
   MAINNET = 'mainnet',
 }
-
-type ChainKeyTuple = UnionToTuple<ChainKey>;
-export const CHAIN_KEYS = Object.values(ChainKey) as ChainKeyTuple;
