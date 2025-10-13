@@ -13,8 +13,8 @@ export type DappFolder = {
   name: string;
   type: 'folder';
 };
-export type DappFileOrFolder = DappFile | DappFolder;
 
+export type DappFileOrFolder = DappFile | DappFolder;
 export type FilesAndVirtualFolders = DappFileOrFolder | DappVirtualFolder;
 
 // ts-unused-exports:disable-next-line
@@ -72,6 +72,7 @@ export interface MspHealth {
   lastChecked?: string;
   components?: Record<string, { status: string; details?: string }>;
 }
+
 export type MspInfo = {
   client: string;
   version: string;
