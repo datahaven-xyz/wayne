@@ -8,6 +8,7 @@ export enum MSP_ACTIONS {
   FILE_UPLOAD = 'File Upload',
   FILE_DOWNLOAD = 'File Download',
   FILE_DELETE = 'File Deletion',
+  AUTH = 'MSP Authentication',
 }
 
 interface MspNotification {

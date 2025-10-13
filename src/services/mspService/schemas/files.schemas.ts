@@ -1,7 +1,7 @@
+import type { FileListResponse, FileTree } from '@storagehub-sdk/msp-client';
 import { z } from 'zod';
 
-// Recursive schema to model folder children structure
-export const fileEntrySchema: z.ZodType<any> = z.lazy(() =>
+export const fileEntrySchema: z.ZodType<FileTree> = z.lazy(() =>
   z.union([
     z.object({
       type: z.literal('file'),
@@ -28,5 +28,4 @@ export const fileListResponseSchema = z.object({
   ),
 });
 
-export type FileEntry = z.infer<typeof fileEntrySchema>;
-export type FileListDto = z.infer<typeof fileListResponseSchema>;
+export type FileListDto = FileListResponse;

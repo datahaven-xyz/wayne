@@ -2,7 +2,6 @@ import { z } from 'zod';
 
 export const nonceSchema = z.object({
   message: z.string(),
-  nonce: z.string(),
 });
 
 export const verifySchema = z.object({

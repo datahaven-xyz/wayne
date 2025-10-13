@@ -44,7 +44,7 @@ export function mapFileEntryToFileInfo(
 ): DappFileOrFolder[] {
   const parsed = fileListResponseSchema.parse(filesResponse) as FileListDto;
   const root = parsed.files[0];
-  const children = root?.children ?? [];
+  const children = root && root.type === 'folder' ? (root.children ?? []) : [];
 
   return children.map((file: FileEntry) => {
     const entry = fileEntrySchema.parse(file) as FileEntry;

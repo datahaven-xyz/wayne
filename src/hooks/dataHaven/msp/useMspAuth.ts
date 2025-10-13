@@ -2,6 +2,10 @@ import { useMutation } from '@tanstack/react-query';
 import { useChainId, useSignMessage } from 'wagmi';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService/mspService';
 import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
 
@@ -18,6 +22,7 @@ export function useMspAuth(): UseMspAuthResult {
   const { address, isConnected } = useWallet();
   const chainId = useChainId();
   const { signMessageAsync } = useSignMessage();
+  const { errorNotification } = useMspNotifications();
 
   const mutation = useMutation({
     mutationKey: ['mspAuth', address, chainId],
@@ -44,6 +49,13 @@ export function useMspAuth(): UseMspAuthResult {
       setMspAuth(verified.token);
 
       return verified;
+    },
+    onError: (error) => {
+      console.error(error);
+      errorNotification({
+        action: MSP_ACTIONS.AUTH,
+        message: error.message,
+      });
     },
   });
 
