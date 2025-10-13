@@ -1,16 +1,16 @@
 'use client';
 
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import { useMutation } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
+import type { DappFile } from '@/services/mspService';
 import { mspService } from '@/services/mspService';
 import { downloadFile } from '@/utils/downloadFile';
 
-export function useDownloadByKey(file: FileEntry) {
+export function useDownloadByKey(file: DappFile) {
   const client = useMspClient();
   const { errorNotification } = useMspNotifications();
 

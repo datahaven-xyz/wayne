@@ -1,14 +1,14 @@
 import { Divider, Group, Stack } from '@mantine/core';
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
+import type { DappFile } from '@/services/mspService';
 
 interface Props {
   close: () => void;
-  fileInfo: FileEntry;
+  fileInfo: DappFile;
 }
 
 export function FileInfoModalContent({ fileInfo, close }: Props): JSX.Element {

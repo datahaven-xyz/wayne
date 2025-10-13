@@ -9,7 +9,7 @@ import { MainTitle } from '@/components/MainTitle';
 import { openFileUploadModal } from '@/components/modals/FileUploadModal';
 import { openNewFolderModal } from '@/components/modals/NewFolderModal';
 import { PageLoader } from '@/components/PageLoader';
-import { BucketFileTable } from '@/components/pages/bucket/BucketFileTable';
+import { FileTable } from '@/components/pages/bucket/FileTable';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFileAndVirtualFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import { useAddVirtualFolderForBucket } from '@/state/virtualFolders/virtualFolders.hooks';
@@ -74,7 +74,7 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
             </ActionButton>
           </Group>
         </Group>
-        {files && <BucketFileTable files={files} />}
+        {files && <FileTable files={files} />}
       </Stack>
     </>
   );
