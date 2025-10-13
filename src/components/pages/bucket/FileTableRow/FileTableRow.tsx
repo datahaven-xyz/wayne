@@ -6,7 +6,7 @@ import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
 import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
 import {
-  type FilesAndVirtualFolders,
+  type DappFilesAndVirtualFolders,
   isFolder,
   isVirtualFolder,
 } from '@/services/mspService';
@@ -15,11 +15,11 @@ import { ellipsis } from '@/utils/address';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
-  file: FilesAndVirtualFolders;
+  file: DappFilesAndVirtualFolders;
   index: number;
 };
 
-const getIcon = (file: FilesAndVirtualFolders) => {
+const getIcon = (file: DappFilesAndVirtualFolders) => {
   if (isFolder(file)) {
     return (
       <IconFolder

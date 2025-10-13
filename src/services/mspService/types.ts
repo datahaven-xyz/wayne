@@ -15,19 +15,21 @@ export type DappFolder = {
 };
 
 export type DappFileOrFolder = DappFile | DappFolder;
-export type FilesAndVirtualFolders = DappFileOrFolder | DappVirtualFolder;
+export type DappFilesAndVirtualFolders = DappFileOrFolder | DappVirtualFolder;
 
 // ts-unused-exports:disable-next-line
-export function isFile(params: FilesAndVirtualFolders): params is DappFile {
+export function isFile(params: DappFilesAndVirtualFolders): params is DappFile {
   return params.type === 'file';
 }
 
-export function isFolder(params: FilesAndVirtualFolders): params is DappFolder {
+export function isFolder(
+  params: DappFilesAndVirtualFolders,
+): params is DappFolder {
   return params.type === 'folder';
 }
 
 export const isVirtualFolder = (
-  file: FilesAndVirtualFolders,
+  file: DappFilesAndVirtualFolders,
 ): file is DappVirtualFolder => {
   return file.type === 'virtual-folder';
 };

@@ -1,15 +1,15 @@
 import { useMemo } from 'react';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import type {
+  DappFilesAndVirtualFolders,
   DappVirtualFolder,
-  FilesAndVirtualFolders,
 } from '@/services/mspService';
 import { useVirtualFolders } from '@/state/virtualFolders/virtualFolders.hooks';
 
 export function useFileAndVirtualFolders(
   bucketId: string,
   path?: string,
-): { files: FilesAndVirtualFolders[]; isLoading: boolean } {
+): { files: DappFilesAndVirtualFolders[]; isLoading: boolean } {
   const { data: files, isLoading } = useFileList(bucketId, path);
   const virtualFolders = useVirtualFolders(bucketId, path);
 
