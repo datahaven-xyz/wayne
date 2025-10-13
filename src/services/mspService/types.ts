@@ -32,8 +32,6 @@ export const isVirtualFolder = (
   return file.type === 'virtual-folder';
 };
 
-// MSP domain types (do not leak SDK types)
-
 export interface MspBucket {
   bucketId: string;
   name: string;
@@ -64,7 +62,6 @@ export interface MspDownloadResult {
 
 export interface MspNonce {
   message: string;
-  nonce: string;
 }
 
 export interface MspVerifyResult {

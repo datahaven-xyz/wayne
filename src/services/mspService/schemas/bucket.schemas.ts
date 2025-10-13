@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const bucketSchema = z.object({
+const bucketSchema = z.object({
   bucketId: z.string(),
   name: z.string(),
   isPublic: z.boolean(),
@@ -9,3 +9,5 @@ export const bucketSchema = z.object({
   sizeBytes: z.number(),
   valuePropId: z.string(),
 });
+
+export const bucketsSchema = z.array(bucketSchema);

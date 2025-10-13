@@ -10,5 +10,3 @@ export const healthSchema = z.object({
   lastChecked: z.string().optional(),
   components: z.record(z.string(), componentSchema).optional(),
 });
-
-export type HealthDto = z.infer<typeof healthSchema>;

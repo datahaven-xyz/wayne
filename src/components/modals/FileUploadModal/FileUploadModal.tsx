@@ -1,11 +1,11 @@
 import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
-import type { Bucket } from '@storagehub-sdk/msp-client';
 import { IconUpload } from '@tabler/icons-react';
 import {
   FileUploadModalContent,
   type FileUploadModalContentProps,
 } from '@/components/modals/FileUploadModal/FileUploadModalContent';
+import type { MspBucket } from '@/services/mspService';
 
 export const fileUploadModalId = 'fileUploadModal';
 
@@ -22,7 +22,7 @@ const getTitle = () => {
 
 export const openFileUploadModal = (
   currentPathInBucket: string | undefined,
-  bucket: Bucket,
+  bucket: MspBucket,
 ) => {
   modals.openContextModal({
     modal: fileUploadModalId,

@@ -7,5 +7,3 @@ export const downloadResultSchema = z.object({
   contentLength: z.number().nullable().optional(),
   stream: z.custom<ReadableStream<Uint8Array>>(),
 });
-
-export type DownloadResultDto = z.infer<typeof downloadResultSchema>;

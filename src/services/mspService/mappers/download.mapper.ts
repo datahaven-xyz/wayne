@@ -4,5 +4,11 @@ import type { MspDownloadResult } from '../types';
 
 export function mapDownloadResult(dto: DownloadResult): MspDownloadResult {
   const parsed = downloadResultSchema.parse(dto);
-  return parsed as unknown as MspDownloadResult;
+  return {
+    status: parsed.status,
+    contentType: parsed.contentType,
+    contentRange: parsed.contentRange,
+    contentLength: parsed.contentLength,
+    stream: parsed.stream,
+  };
 }

@@ -13,5 +13,3 @@ export const infoSchema = z
     uptime: z.string(),
   })
   .strict();
-
-export type InfoDto = z.infer<typeof infoSchema>;

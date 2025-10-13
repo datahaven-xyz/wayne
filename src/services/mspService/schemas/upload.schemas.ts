@@ -7,5 +7,3 @@ export const uploadReceiptSchema = z.object({
   location: z.string(),
   status: z.string(),
 });
-
-export type UploadReceiptDto = z.infer<typeof uploadReceiptSchema>;

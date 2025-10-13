@@ -3,9 +3,18 @@ import { nonceSchema, verifySchema } from '../schemas/auth.schemas';
 import type { MspNonce, MspVerifyResult } from '../types';
 
 export function mapNonce(dto: NonceResponse): MspNonce {
-  return nonceSchema.parse(dto) as MspNonce;
+  const parsed = nonceSchema.parse(dto);
+
+  return {
+    message: parsed.message,
+  };
 }
 
 export function mapVerify(dto: VerifyResponse): MspVerifyResult {
-  return verifySchema.parse(dto) as MspVerifyResult;
+  const parsed = verifySchema.parse(dto);
+
+  return {
+    token: parsed.token,
+    user: parsed.user,
+  };
 }

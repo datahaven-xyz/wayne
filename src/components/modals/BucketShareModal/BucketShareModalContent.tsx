@@ -11,12 +11,12 @@ import {
 import { DatePickerInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { showNotification } from '@mantine/notifications';
-import type { Bucket } from '@storagehub-sdk/msp-client';
 import { IconLinkPlus } from '@tabler/icons-react';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import type { JSX } from 'react';
 import { z } from 'zod/v4';
 import { ActionButton } from '@/components/ActionButton';
+import type { MspBucket } from '@/services/mspService';
 
 const shareSchema = z
   .object({
@@ -45,7 +45,7 @@ const readOnlyLinkDescription =
 
 interface Props {
   close: () => void;
-  bucket: Bucket;
+  bucket: MspBucket;
 }
 
 export function BucketShareModalContent({ close, bucket }: Props): JSX.Element {
