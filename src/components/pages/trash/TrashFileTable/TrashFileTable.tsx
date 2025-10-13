@@ -1,9 +1,9 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import type { JSX } from 'react';
 import { TrashFileTableRow } from '@/components/pages/trash/TrashFileTableRow';
+import type { DappFile } from '@/services/mspService/files.mapper';
 
-const files: FileEntry[] = [];
+const files: DappFile[] = [];
 
 export const TrashFileTable = (): JSX.Element => {
   const rows = files.map((element, index) => (

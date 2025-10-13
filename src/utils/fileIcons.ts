@@ -1,4 +1,3 @@
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import {
   IconFile,
   IconFileText,
@@ -14,6 +13,7 @@ import {
   IconJson,
   IconMarkdown,
 } from '@tabler/icons-react';
+import type { DappFile } from '@/services/mspService/files.mapper';
 
 // const mimeTypeToIcon = {
 //   'image/png': IconFileTypePng,
@@ -44,7 +44,7 @@ const extensionToIcon = {
   '.md': IconMarkdown,
 } as const;
 
-export const getIconForMimeType = (file: FileEntry) => {
+export const getIconForMimeType = (file: DappFile) => {
   const foundExtension = Object.keys(extensionToIcon).find((extension) =>
     file.name.endsWith(extension),
   );

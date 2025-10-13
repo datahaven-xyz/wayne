@@ -1,5 +1,4 @@
 import { ActionIcon, Menu } from '@mantine/core';
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import {
   IconDotsVertical,
   IconDownload,
@@ -8,11 +7,12 @@ import {
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
+import type { DappFile } from '@/services/mspService/files.mapper';
 
 export const FileRowActionIcon = ({
   file,
 }: {
-  file: FileEntry;
+  file: DappFile;
 }): JSX.Element => {
   const { downloadByKey, isLoading: isDownloading } = useDownloadByKey(file);
 
