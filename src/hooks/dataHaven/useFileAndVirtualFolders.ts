@@ -24,9 +24,9 @@ export function useFileAndVirtualFolders(
   const virtualFolders = useVirtualFolders(bucketId, path);
 
   const filesAndVirtualFolders = useMemo(() => {
-    const mapped = virtualFolders.map((folder) => ({
+    const mapped = virtualFolders.map<VirtualFolder>((folder) => ({
       name: folder,
-      type: 'virtual-folder',
+      type: 'virtual-folder' as const,
     }));
     return [...mapped, ...(files ?? [])];
   }, [files, virtualFolders]);
