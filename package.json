@@ -9,6 +9,8 @@
   },
   "scripts": {
     "build": "next build --turbo",
+    "dev": "dotenvx run -- next dev --turbo -p 3002",
+    "dev:local": "dotenvx run --env NEXT_PUBLIC_LOCAL_NODE=true -- next dev --turbo -p 3002",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:react": "eslint ./src",
@@ -19,12 +21,12 @@
     "test": "SKIP_ENV_VALIDATION=true vitest",
     "test:ci": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update",
     "preview": "pnpm build && next start",
-    "dev": "next dev --turbo -p 3002",
     "start": "next start -p 3002",
     "typecheck": "tsc --noEmit",
     "typegen": "next typegen"
   },
   "dependencies": {
+    "@dotenvx/dotenvx": "1.51.0",
     "@mantine/charts": "8.3.4",
     "@mantine/core": "8.3.4",
     "@mantine/dates": "8.3.4",
