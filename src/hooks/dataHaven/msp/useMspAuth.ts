@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useChainId, useSignMessage } from 'wagmi';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
-import { mspService } from '@/services/mspService';
+import { mspService } from '@/services/mspService/mspService';
 import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
 
 interface UseMspAuthResult {

@@ -1,12 +1,12 @@
 import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import { FileInfoModalContent } from '@/components/modals/FileInfoModal/FileInfoModalContent';
+import type { DappFile } from '@/services/mspService';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 export const fileInfoModalId = 'fileInfoModal';
 
-const getTitle = (fileInfo: FileEntry) => {
+const getTitle = (fileInfo: DappFile) => {
   const Icon = getIconForMimeType(fileInfo);
   return (
     <>
@@ -21,7 +21,7 @@ const getTitle = (fileInfo: FileEntry) => {
   );
 };
 
-export const openFileInfoModal = (fileInfo: FileEntry) => {
+export const openFileInfoModal = (fileInfo: DappFile) => {
   modals.openContextModal({
     modal: fileInfoModalId,
     title: getTitle(fileInfo),
@@ -37,7 +37,7 @@ export const FileInfoModal = ({
   context,
   id,
   innerProps,
-}: ContextModalProps<{ fileInfo: FileEntry }>) => (
+}: ContextModalProps<{ fileInfo: DappFile }>) => (
   <>
     <FileInfoModalContent
       close={() => context.closeModal(id)}

@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
-import { mspService } from '@/services/mspService';
+import { mspService } from '@/services/mspService/mspService';
 
 export function useFileList(bucketId: string, path?: string) {
   const client = useMspClient();
