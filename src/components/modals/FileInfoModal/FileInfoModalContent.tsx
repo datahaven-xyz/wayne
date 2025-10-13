@@ -4,7 +4,7 @@ import { ActionButton } from '@/components/ActionButton';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
-import type { DappFile } from '@/services/mspService/types';
+import type { DappFile } from '@/services/mspService';
 
 interface Props {
   close: () => void;

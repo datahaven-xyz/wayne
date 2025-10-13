@@ -7,7 +7,7 @@ import {
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
-import type { DappFile } from '@/services/mspService/types';
+import type { DappFile } from '@/services/mspService';
 
 export const FileRowActionIcon = ({
   file,

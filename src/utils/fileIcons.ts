@@ -13,7 +13,7 @@ import {
   IconJson,
   IconMarkdown,
 } from '@tabler/icons-react';
-import type { DappFile } from '@/services/mspService/types';
+import type { DappFile } from '@/services/mspService';
 
 // const mimeTypeToIcon = {
 //   'image/png': IconFileTypePng,

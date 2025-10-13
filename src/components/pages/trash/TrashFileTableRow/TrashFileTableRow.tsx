@@ -6,7 +6,7 @@ import {
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { useDappNotifications } from '@/hooks/notifications/useNotifications';
-import type { DappFile } from '@/services/mspService/types';
+import type { DappFile } from '@/services/mspService';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {

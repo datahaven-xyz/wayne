@@ -1,7 +1,7 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
-import { FileTableRow } from '@/components/pages/bucket/BucketFileTableRow';
-import type { FilesAndVirtualFolders } from '@/services/mspService/types';
+import { FileTableRow } from '@/components/pages/bucket/FileTableRow';
+import type { FilesAndVirtualFolders } from '@/services/mspService';
 
 export const FileTable = ({
   files,

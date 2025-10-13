@@ -3,7 +3,7 @@ import type {
   DappFile,
   DappFileOrFolder,
   DappFolder,
-} from '@/services/mspService/types';
+} from '@/services/mspService';
 
 export function mapFileEntryToFileInfo(
   filesResponse: FileListResponse,

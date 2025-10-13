@@ -9,7 +9,7 @@ import {
   type FilesAndVirtualFolders,
   isFolder,
   isVirtualFolder,
-} from '@/services/mspService/types';
+} from '@/services/mspService';
 
 import { ellipsis } from '@/utils/address';
 import { getIconForMimeType } from '@/utils/fileIcons';

@@ -7,8 +7,8 @@ import {
   MspClient,
   type UploadReceipt,
 } from '@storagehub-sdk/msp-client';
+import type { DappFileOrFolder } from '@/services/mspService';
 import { mapFileEntryToFileInfo } from '@/services/mspService/files.mapper';
-import type { DappFileOrFolder } from '@/services/mspService/types';
 
 async function createClient(baseUrl: string): Promise<MspClient> {
   try {
