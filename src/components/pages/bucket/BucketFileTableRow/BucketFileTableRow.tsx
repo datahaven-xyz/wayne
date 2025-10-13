@@ -5,20 +5,21 @@ import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
 import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
-import { isVirtualFolder } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import {
-  type DappFileOrFolder,
+  type FilesAndVirtualFolders,
   isFolder,
-} from '@/services/mspService/files.mapper';
+  isVirtualFolder,
+} from '@/services/mspService/types';
+
 import { ellipsis } from '@/utils/address';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
-  file: DappFileOrFolder;
+  file: FilesAndVirtualFolders;
   index: number;
 };
 
-const getIcon = (file: DappFileOrFolder) => {
+const getIcon = (file: FilesAndVirtualFolders) => {
   if (isFolder(file)) {
     return (
       <IconFolder
@@ -43,7 +44,7 @@ const getIcon = (file: DappFileOrFolder) => {
   return <Icon size={25} stroke={1.5} />;
 };
 
-export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
+export const FileTableRow = ({ file, index }: Props): JSX.Element => {
   const icon = getIcon(file);
   const router = useRouter();
   const pathName = usePathname();

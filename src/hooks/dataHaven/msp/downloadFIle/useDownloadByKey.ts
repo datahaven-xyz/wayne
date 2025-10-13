@@ -6,8 +6,9 @@ import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
-import type { DappFile } from '@/services/mspService/files.mapper';
+
 import { mspService } from '@/services/mspService/mspService';
+import type { DappFile } from '@/services/mspService/types';
 import { downloadFile } from '@/utils/downloadFile';
 
 export function useDownloadByKey(file: DappFile) {

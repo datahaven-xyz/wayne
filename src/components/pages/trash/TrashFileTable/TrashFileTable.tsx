@@ -1,7 +1,7 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
 import { TrashFileTableRow } from '@/components/pages/trash/TrashFileTableRow';
-import type { DappFile } from '@/services/mspService/files.mapper';
+import type { DappFile } from '@/services/mspService/types';
 
 const files: DappFile[] = [];
 

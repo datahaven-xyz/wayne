@@ -1,7 +1,7 @@
 import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { FileInfoModalContent } from '@/components/modals/FileInfoModal/FileInfoModalContent';
-import type { DappFile } from '@/services/mspService/files.mapper';
+import type { DappFile } from '@/services/mspService/types';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 export const fileInfoModalId = 'fileInfoModal';

@@ -55,7 +55,7 @@ interface IssueStorageRequestParams {
 
 async function issueStorageRequest(
   params: IssueStorageRequestParams,
-): Promise<Address> {
+): Promise<Address | undefined> {
   const {
     client,
     bucketId,

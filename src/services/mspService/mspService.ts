@@ -7,12 +7,8 @@ import {
   MspClient,
   type UploadReceipt,
 } from '@storagehub-sdk/msp-client';
-import {
-  type DappFileOrFolder,
-  mapFileEntryToFileInfo,
-} from '@/services/mspService/files.mapper';
-
-export type BucketInfo = Bucket;
+import { mapFileEntryToFileInfo } from '@/services/mspService/files.mapper';
+import type { DappFileOrFolder } from '@/services/mspService/types';
 
 async function createClient(baseUrl: string): Promise<MspClient> {
   try {
@@ -24,7 +20,7 @@ async function createClient(baseUrl: string): Promise<MspClient> {
   }
 }
 
-async function getBucketList(client: MspClient): Promise<BucketInfo[]> {
+async function getBucketList(client: MspClient): Promise<Bucket[]> {
   try {
     const buckets = await client.listBuckets();
 
