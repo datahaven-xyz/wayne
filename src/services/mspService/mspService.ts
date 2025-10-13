@@ -8,7 +8,7 @@ import {
   type UploadReceipt,
 } from '@storagehub-sdk/msp-client';
 import type { DappFileOrFolder } from '@/services/mspService';
-import { mapFileEntryToFileInfo } from '@/services/mspService/files.mapper';
+import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapper';
 
 async function createClient(baseUrl: string): Promise<MspClient> {
   try {
@@ -33,9 +33,9 @@ async function getBucketList(client: MspClient): Promise<Bucket[]> {
 
 async function getHealth(client: MspClient): Promise<HealthStatus> {
   try {
-    const buckets = await client.getHealth();
+    const resp = await client.getHealth();
 
-    return buckets;
+    return resp;
   } catch (error) {
     console.error('Get health failed', error);
     throw error;
