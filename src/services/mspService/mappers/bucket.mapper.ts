@@ -1,8 +1,8 @@
 import type { Bucket } from '@storagehub-sdk/msp-client';
 import { bucketsSchema } from '@/services/mspService/schemas/bucket.schemas';
-import type { MspBucket } from '../types';
+import type { DappBucket } from '../types';
 
-export function mapBucket(dto: Bucket): MspBucket {
+export function mapBucket(dto: Bucket): DappBucket {
   return {
     bucketId: dto.bucketId,
     name: dto.name,
@@ -14,7 +14,7 @@ export function mapBucket(dto: Bucket): MspBucket {
   };
 }
 
-export function mapBuckets(dto: Bucket[]): MspBucket[] {
+export function mapBuckets(dto: Bucket[]): DappBucket[] {
   const parsed = bucketsSchema.parse(dto);
   return parsed.map(mapBucket);
 }

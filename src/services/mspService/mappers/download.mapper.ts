@@ -1,8 +1,8 @@
 import type { DownloadResult } from '@storagehub-sdk/msp-client';
 import { downloadResultSchema } from '../schemas/download.schemas';
-import type { MspDownloadResult } from '../types';
+import type { DappDownloadResult } from '../types';
 
-export function mapDownloadResult(dto: DownloadResult): MspDownloadResult {
+export function mapDownloadResult(dto: DownloadResult): DappDownloadResult {
   const parsed = downloadResultSchema.parse(dto);
   return {
     status: parsed.status,

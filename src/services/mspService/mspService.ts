@@ -13,13 +13,13 @@ import { mapHealth } from '@/services/mspService/mappers/health.mapper';
 import { mapMspInfo } from '@/services/mspService/mappers/info.mapper';
 import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
 import type {
-  MspBucket,
-  MspDownloadResult,
-  MspHealth,
-  MspInfo,
-  MspNonce,
-  MspUploadReceipt,
-  MspVerifyResult,
+  DappBucket,
+  DappDownloadResult,
+  DappMspHealth,
+  DappMspInfo,
+  DappMspNonce,
+  DappMspVerifyResult,
+  DappUploadReceipt,
 } from './types';
 
 async function createClient(baseUrl: string): Promise<MspClient> {
@@ -32,7 +32,7 @@ async function createClient(baseUrl: string): Promise<MspClient> {
   }
 }
 
-async function getBucketList(client: MspClient): Promise<MspBucket[]> {
+async function getBucketList(client: MspClient): Promise<DappBucket[]> {
   try {
     const buckets = await client.listBuckets();
     return mapBuckets(buckets);
@@ -42,7 +42,7 @@ async function getBucketList(client: MspClient): Promise<MspBucket[]> {
   }
 }
 
-async function getHealth(client: MspClient): Promise<MspHealth> {
+async function getHealth(client: MspClient): Promise<DappMspHealth> {
   try {
     const resp = await client.getHealth();
     return mapHealth(resp);
@@ -87,7 +87,7 @@ async function uploadFile({
   address: string;
   fileLocation: string;
   fileManager: FileManager;
-}): Promise<MspUploadReceipt> {
+}): Promise<DappUploadReceipt> {
   try {
     const uploadResponse = await client?.uploadFile(
       bucketId,
@@ -117,7 +117,7 @@ async function downloadByKey({
 }: {
   client: MspClient;
   fileKey: string;
-}): Promise<MspDownloadResult> {
+}): Promise<DappDownloadResult> {
   try {
     const uploadResponse = await client?.downloadByKey(fileKey);
     return mapDownloadResult(uploadResponse);
@@ -133,7 +133,7 @@ async function downloadByKey({
 async function getBucket(
   client: MspClient,
   bucketId: string,
-): Promise<MspBucket> {
+): Promise<DappBucket> {
   try {
     const bucket = await client.getBucket(bucketId);
     return mapBucket(bucket);
@@ -147,7 +147,7 @@ async function getNonce(
   client: MspClient,
   address: string,
   chainId: number,
-): Promise<MspNonce> {
+): Promise<DappMspNonce> {
   try {
     const nonce = await client.getNonce(address, chainId);
     return mapNonce(nonce);
@@ -161,7 +161,7 @@ async function verifySignature(
   client: MspClient,
   message: string,
   signature: string,
-): Promise<MspVerifyResult> {
+): Promise<DappMspVerifyResult> {
   try {
     const token = await client.verify(message, signature);
     return mapVerify(token);
@@ -171,7 +171,7 @@ async function verifySignature(
   }
 }
 
-async function getInfo(client: MspClient): Promise<MspInfo> {
+async function getInfo(client: MspClient): Promise<DappMspInfo> {
   try {
     const info = await client.getInfo();
     return mapMspInfo(info);

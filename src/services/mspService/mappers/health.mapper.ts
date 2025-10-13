@@ -1,7 +1,7 @@
 import { healthSchema } from '../schemas/health.schemas';
-import type { MspHealth } from '../types';
+import type { DappMspHealth } from '../types';
 
-export function mapHealth(dto: unknown): MspHealth {
+export function mapHealth(dto: unknown): DappMspHealth {
   const parsed = healthSchema.parse(dto);
 
   return {

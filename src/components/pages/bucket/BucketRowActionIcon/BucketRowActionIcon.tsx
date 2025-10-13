@@ -7,10 +7,10 @@ import {
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { openShareBucketModal } from '@/components/modals/BucketShareModal';
-import type { MspBucket } from '@/services/mspService/types';
+import type { DappBucket } from '@/services/mspService/types';
 
 type Props = {
-  bucket: MspBucket;
+  bucket: DappBucket;
 };
 
 export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {

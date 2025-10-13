@@ -1,8 +1,8 @@
 import type { InfoResponse } from '@storagehub-sdk/msp-client';
 import { infoSchema } from '@/services/mspService/schemas/info.schemas';
-import type { MspInfo } from '../types';
+import type { DappMspInfo } from '../types';
 
-export function mapMspInfo(dto: InfoResponse): MspInfo {
+export function mapMspInfo(dto: InfoResponse): DappMspInfo {
   const parsed = infoSchema.parse(dto);
 
   return {

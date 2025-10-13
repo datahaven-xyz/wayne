@@ -5,7 +5,7 @@ import {
   FileUploadModalContent,
   type FileUploadModalContentProps,
 } from '@/components/modals/FileUploadModal/FileUploadModalContent';
-import type { MspBucket } from '@/services/mspService';
+import type { DappBucket } from '@/services/mspService';
 
 export const fileUploadModalId = 'fileUploadModal';
 
@@ -22,7 +22,7 @@ const getTitle = () => {
 
 export const openFileUploadModal = (
   currentPathInBucket: string | undefined,
-  bucket: MspBucket,
+  bucket: DappBucket,
 ) => {
   modals.openContextModal({
     modal: fileUploadModalId,

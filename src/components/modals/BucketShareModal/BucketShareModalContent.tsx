@@ -16,7 +16,7 @@ import { zod4Resolver } from 'mantine-form-zod-resolver';
 import type { JSX } from 'react';
 import { z } from 'zod/v4';
 import { ActionButton } from '@/components/ActionButton';
-import type { MspBucket } from '@/services/mspService';
+import type { DappBucket } from '@/services/mspService';
 
 const shareSchema = z
   .object({
@@ -45,7 +45,7 @@ const readOnlyLinkDescription =
 
 interface Props {
   close: () => void;
-  bucket: MspBucket;
+  bucket: DappBucket;
 }
 
 export function BucketShareModalContent({ close, bucket }: Props): JSX.Element {

@@ -1,8 +1,8 @@
 import type { NonceResponse, VerifyResponse } from '@storagehub-sdk/msp-client';
 import { nonceSchema, verifySchema } from '../schemas/auth.schemas';
-import type { MspNonce, MspVerifyResult } from '../types';
+import type { DappMspNonce, DappMspVerifyResult } from '../types';
 
-export function mapNonce(dto: NonceResponse): MspNonce {
+export function mapNonce(dto: NonceResponse): DappMspNonce {
   const parsed = nonceSchema.parse(dto);
 
   return {
@@ -10,7 +10,7 @@ export function mapNonce(dto: NonceResponse): MspNonce {
   };
 }
 
-export function mapVerify(dto: VerifyResponse): MspVerifyResult {
+export function mapVerify(dto: VerifyResponse): DappMspVerifyResult {
   const parsed = verifySchema.parse(dto);
 
   return {

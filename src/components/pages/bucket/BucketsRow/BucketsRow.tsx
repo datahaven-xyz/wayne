@@ -3,12 +3,12 @@ import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { BucketRowActionIcon } from '@/components/pages/bucket/BucketRowActionIcon';
-import type { MspBucket } from '@/services/mspService/types';
+import type { DappBucket } from '@/services/mspService/types';
 
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 
 type Props = {
-  bucket: MspBucket;
+  bucket: DappBucket;
   index: number;
 };
 

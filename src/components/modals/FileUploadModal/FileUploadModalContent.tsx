@@ -7,12 +7,12 @@ import { FileDropZone } from '@/components/FileDropZone';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
-import type { MspBucket } from '@/services/mspService/types';
+import type { DappBucket } from '@/services/mspService/types';
 
 export interface FileUploadModalContentProps {
   close: () => void;
   currentPathInBucket: string;
-  bucket: MspBucket;
+  bucket: DappBucket;
 }
 
 export function FileUploadModalContent({

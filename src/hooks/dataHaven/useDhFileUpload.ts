@@ -2,7 +2,7 @@ import type { FileWithPath } from '@mantine/dropzone';
 import type { Address } from 'viem';
 import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
-import type { MspBucket } from '@/services/mspService/types';
+import type { DappBucket } from '@/services/mspService/types';
 
 type ReturnType = {
   createStorageRequest: () => void;
@@ -15,7 +15,7 @@ type ReturnType = {
 };
 
 type Props = {
-  bucket: MspBucket;
+  bucket: DappBucket;
   fileLocation: string;
   file: FileWithPath | undefined;
   onSuccess?: () => void;

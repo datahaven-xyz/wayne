@@ -32,7 +32,7 @@ export const isVirtualFolder = (
   return file.type === 'virtual-folder';
 };
 
-export interface MspBucket {
+export interface DappBucket {
   bucketId: string;
   name: string;
   isPublic: boolean;
@@ -42,7 +42,7 @@ export interface MspBucket {
   valuePropId: string;
 }
 
-export interface MspUploadReceipt {
+export interface DappUploadReceipt {
   bucketId: string;
   fileKey: string;
   fingerprint: string;
@@ -50,7 +50,7 @@ export interface MspUploadReceipt {
   status: string;
 }
 
-export interface MspDownloadResult {
+export interface DappDownloadResult {
   status: number;
   contentType?: string | null;
   contentRange?: string | null;
@@ -58,22 +58,22 @@ export interface MspDownloadResult {
   stream: ReadableStream<Uint8Array>;
 }
 
-export interface MspNonce {
+export interface DappMspNonce {
   message: string;
 }
 
-export interface MspVerifyResult {
+export interface DappMspVerifyResult {
   token: string;
   user?: { address: string };
 }
 
-export interface MspHealth {
+export interface DappMspHealth {
   status?: string;
   lastChecked?: string;
   components?: Record<string, { status: string; details?: string }>;
 }
 
-export type MspInfo = {
+export type DappMspInfo = {
   client: string;
   version: string;
   mspId: string;
