@@ -23,16 +23,16 @@ function createClient(
 async function createBucket(
   client: StorageHubClientType,
   bucketName: string,
-  mspId: `0x${string}`,
+  mspId: Address,
   isPrivate: boolean,
   valuePropId: string,
-): Promise<`0x${string}`> {
+): Promise<Address | undefined> {
   try {
     const hash = await client.createBucket(
       mspId,
       bucketName,
       isPrivate,
-      valuePropId as `0x${string}`,
+      valuePropId as Address,
     );
     return hash;
   } catch (error) {
@@ -55,7 +55,7 @@ interface IssueStorageRequestParams {
 
 async function issueStorageRequest(
   params: IssueStorageRequestParams,
-): Promise<Address> {
+): Promise<Address | undefined> {
   const {
     client,
     bucketId,

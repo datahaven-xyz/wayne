@@ -1,22 +1,26 @@
 import { Group, Table, Text } from '@mantine/core';
-import type { FileEntry } from '@storagehub-sdk/msp-client';
 import { IconFolder, IconFolderExclamation } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
 import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
-import { isVirtualFolder } from '@/hooks/dataHaven/useFileAndVirtualFolders';
+import {
+  type FilesAndVirtualFolders,
+  isFolder,
+  isVirtualFolder,
+} from '@/services/mspService';
+
 import { ellipsis } from '@/utils/address';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
-  file: FileEntry;
+  file: FilesAndVirtualFolders;
   index: number;
 };
 
-const getIcon = (file: FileEntry) => {
-  if (file.type === 'folder') {
+const getIcon = (file: FilesAndVirtualFolders) => {
+  if (isFolder(file)) {
     return (
       <IconFolder
         size={25}
@@ -40,14 +44,14 @@ const getIcon = (file: FileEntry) => {
   return <Icon size={25} stroke={1.5} />;
 };
 
-export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
+export const FileTableRow = ({ file, index }: Props): JSX.Element => {
   const icon = getIcon(file);
-  const isFolder = file.type === 'folder';
   const router = useRouter();
   const pathName = usePathname();
+  const isSomeFolder = isFolder(file) || isVirtualFolder(file);
 
   const handleClick = (_e: React.MouseEvent<HTMLTableRowElement>) => {
-    if (isFolder || isVirtualFolder(file)) {
+    if (isSomeFolder) {
       router.push(`${pathName}/${file.name}`);
       return;
     }
@@ -69,13 +73,13 @@ export const BucketFileTableRow = ({ file, index }: Props): JSX.Element => {
           {isVirtualFolder(file) && <VirtualFolderInfoIcon />}
         </Group>
       </Table.Td>
-      <Table.Td>{file.sizeBytes}</Table.Td>
+      <Table.Td>{isSomeFolder ? '' : file.sizeBytes}</Table.Td>
       {/* <Table.Td>{new Date().getDate()}</Table.Td> */}
       <Table.Td>
-        <Text>{ellipsis(file.fileKey, 7, 7)}</Text>
+        <Text>{isSomeFolder ? '' : ellipsis(file.fileKey, 7, 7)}</Text>
       </Table.Td>
       <Table.Td>
-        {file.type !== 'folder' && <FileRowActionIcon file={file} />}
+        {isSomeFolder ? null : <FileRowActionIcon file={file} />}
       </Table.Td>
     </Table.Tr>
   );

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { LocalWallet } from '@storagehub-sdk/core';
 import type { MspClient } from '@storagehub-sdk/msp-client';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { mspService } from '../../../src/services/mspService';
+import { mspService } from '../../../src/services/mspService/mspService';
 
 const chainId = 1;
 const TEST_PK =

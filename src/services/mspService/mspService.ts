@@ -3,10 +3,12 @@ import type { FileManager } from '@storagehub-sdk/core';
 import {
   type Bucket,
   type DownloadResult,
-  type FileEntry,
+  type HealthStatus,
   MspClient,
   type UploadReceipt,
 } from '@storagehub-sdk/msp-client';
+import type { DappFileOrFolder } from '@/services/mspService';
+import { mapFileEntryToFileInfo } from '@/services/mspService/files.mapper';
 
 async function createClient(baseUrl: string): Promise<MspClient> {
   try {
@@ -18,7 +20,7 @@ async function createClient(baseUrl: string): Promise<MspClient> {
   }
 }
 
-async function getBucketList(client: MspClient) {
+async function getBucketList(client: MspClient): Promise<Bucket[]> {
   try {
     const buckets = await client.listBuckets();
 
@@ -29,7 +31,7 @@ async function getBucketList(client: MspClient) {
   }
 }
 
-async function getHealth(client: MspClient) {
+async function getHealth(client: MspClient): Promise<HealthStatus> {
   try {
     const buckets = await client.getHealth();
 
@@ -44,15 +46,13 @@ async function getFileList(
   client: MspClient,
   bucketId: string,
   path?: string,
-): Promise<FileEntry[]> {
+): Promise<DappFileOrFolder[]> {
   try {
     const pathParam = path ?? '/';
     const result = await client.getFiles(bucketId, { path: pathParam });
+    const mappedFiles = mapFileEntryToFileInfo(result);
 
-    // @ts-expect-error - SDK type definition is incorrect for children property
-    const files = result.files[0].children as FileEntry[];
-
-    return files;
+    return mappedFiles;
   } catch (error) {
     console.error('Get files failed', error);
     console.log('getFileList params = ', {
