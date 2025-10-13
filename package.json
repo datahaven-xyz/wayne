@@ -10,7 +10,6 @@
   "scripts": {
     "build": "next build --turbo",
     "dev": "dotenvx run -- next dev --turbo -p 3002",
-    "dev:local": "dotenvx run --env NEXT_PUBLIC_LOCAL_NODE=true -- next dev --turbo -p 3002",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:react": "eslint ./src",
