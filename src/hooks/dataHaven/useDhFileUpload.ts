@@ -1,8 +1,8 @@
 import type { FileWithPath } from '@mantine/dropzone';
-import type { Bucket } from '@storagehub-sdk/msp-client';
 import type { Address } from 'viem';
 import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
+import type { MspBucket } from '@/services/mspService/types';
 
 type ReturnType = {
   createStorageRequest: () => void;
@@ -15,7 +15,7 @@ type ReturnType = {
 };
 
 type Props = {
-  bucket: Bucket;
+  bucket: MspBucket;
   fileLocation: string;
   file: FileWithPath | undefined;
   onSuccess?: () => void;

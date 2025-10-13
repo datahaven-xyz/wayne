@@ -1,14 +1,14 @@
 import { Group, Table } from '@mantine/core';
-import type { Bucket } from '@storagehub-sdk/msp-client';
 import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { BucketRowActionIcon } from '@/components/pages/bucket/BucketRowActionIcon';
+import type { MspBucket } from '@/services/mspService/types';
 
 import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 
 type Props = {
-  bucket: Bucket;
+  bucket: MspBucket;
   index: number;
 };
 

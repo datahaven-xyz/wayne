@@ -42,8 +42,6 @@ export interface MspBucket {
   valuePropId: string;
 }
 
-export type MspBuckets = MspBucket[];
-
 export interface MspUploadReceipt {
   bucketId: string;
   fileKey: string;
@@ -72,6 +70,16 @@ export interface MspVerifyResult {
 export interface MspHealth {
   status?: string;
   lastChecked?: string;
-  components?: Record<string, { status: string; details?: string }>; // keep flexible
+  components?: Record<string, { status: string; details?: string }>;
 }
-export type MspInfo = unknown; // passthrough for now
+export type MspInfo = {
+  client: string;
+  version: string;
+  mspId: string;
+  multiaddresses: string[];
+  ownerAccount: string;
+  paymentAccount: string;
+  status: string;
+  activeSince: number;
+  uptime: string;
+};

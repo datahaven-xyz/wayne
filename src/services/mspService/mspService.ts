@@ -10,11 +10,10 @@ import {
 import { mapDownloadResult } from '@/services/mspService/mappers/download.mapper';
 import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapper';
 import { mapHealth } from '@/services/mspService/mappers/health.mapper';
+import { mapMspInfo } from '@/services/mspService/mappers/info.mapper';
 import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
-import { infoSchema } from './schemas/info.schemas';
 import type {
   MspBucket,
-  MspBuckets,
   MspDownloadResult,
   MspHealth,
   MspInfo,
@@ -33,7 +32,7 @@ async function createClient(baseUrl: string): Promise<MspClient> {
   }
 }
 
-async function getBucketList(client: MspClient): Promise<MspBuckets> {
+async function getBucketList(client: MspClient): Promise<MspBucket[]> {
   try {
     const buckets = await client.listBuckets();
     return mapBuckets(buckets);
@@ -175,7 +174,7 @@ async function verifySignature(
 async function getInfo(client: MspClient): Promise<MspInfo> {
   try {
     const info = await client.getInfo();
-    return infoSchema.parse(info) as MspInfo;
+    return mapMspInfo(info);
   } catch (error) {
     console.error('Get info failed', error);
     throw error;
