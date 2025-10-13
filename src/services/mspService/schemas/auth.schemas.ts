@@ -12,6 +12,3 @@ export const verifySchema = z.object({
     })
     .optional(),
 });
-
-export type Nonce = z.infer<typeof nonceSchema>;
-export type VerifyResult = z.infer<typeof verifySchema>;

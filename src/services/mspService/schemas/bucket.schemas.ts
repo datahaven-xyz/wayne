@@ -9,5 +9,3 @@ export const bucketSchema = z.object({
   sizeBytes: z.number(),
   valuePropId: z.string(),
 });
-
-export type BucketDto = z.infer<typeof bucketSchema>;
