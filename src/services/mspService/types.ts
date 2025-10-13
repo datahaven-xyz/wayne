@@ -31,3 +31,50 @@ export const isVirtualFolder = (
 ): file is DappVirtualFolder => {
   return file.type === 'virtual-folder';
 };
+
+// MSP domain types (do not leak SDK types)
+
+export interface MspBucket {
+  bucketId: string;
+  name: string;
+  isPublic: boolean;
+  fileCount: number;
+  root: string;
+  sizeBytes: number;
+  valuePropId: string;
+}
+
+export type MspBuckets = MspBucket[];
+
+export interface MspUploadReceipt {
+  bucketId: string;
+  fileKey: string;
+  fingerprint: string;
+  location: string;
+  status: string;
+}
+
+export interface MspDownloadResult {
+  status: number;
+  contentType?: string | null;
+  contentRange?: string | null;
+  contentLength?: number | null;
+  stream: ReadableStream<Uint8Array>;
+}
+
+export interface MspNonce {
+  message: string;
+  nonce: string;
+}
+
+export interface MspVerifyResult {
+  token: string;
+  user?: { address: string };
+}
+
+export interface MspHealth {
+  status?: string;
+  lastChecked?: string;
+  components?: Record<string, { status: string; details?: string }>; // keep flexible
+}
+export type MspInfo = unknown; // passthrough for now

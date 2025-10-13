@@ -1,14 +1,27 @@
 import type { H256 } from '@polkadot/types/interfaces';
 import type { FileManager } from '@storagehub-sdk/core';
-import {
-  type Bucket,
-  type DownloadResult,
-  type HealthStatus,
-  MspClient,
-  type UploadReceipt,
-} from '@storagehub-sdk/msp-client';
+import { MspClient } from '@storagehub-sdk/msp-client';
 import type { DappFileOrFolder } from '@/services/mspService';
+import { mapNonce, mapVerify } from '@/services/mspService/mappers/auth.mapper';
+import {
+  mapBucket,
+  mapBuckets,
+} from '@/services/mspService/mappers/bucket.mapper';
+import { mapDownloadResult } from '@/services/mspService/mappers/download.mapper';
 import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapper';
+import { mapHealth } from '@/services/mspService/mappers/health.mapper';
+import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
+import { infoSchema } from './schemas/info.schemas';
+import type {
+  MspBucket,
+  MspBuckets,
+  MspDownloadResult,
+  MspHealth,
+  MspInfo,
+  MspNonce,
+  MspUploadReceipt,
+  MspVerifyResult,
+} from './types';
 
 async function createClient(baseUrl: string): Promise<MspClient> {
   try {
@@ -20,22 +33,20 @@ async function createClient(baseUrl: string): Promise<MspClient> {
   }
 }
 
-async function getBucketList(client: MspClient): Promise<Bucket[]> {
+async function getBucketList(client: MspClient): Promise<MspBuckets> {
   try {
     const buckets = await client.listBuckets();
-
-    return buckets;
+    return mapBuckets(buckets);
   } catch (error) {
     console.error('Get bucket list failed', error);
     throw error;
   }
 }
 
-async function getHealth(client: MspClient): Promise<HealthStatus> {
+async function getHealth(client: MspClient): Promise<MspHealth> {
   try {
     const resp = await client.getHealth();
-
-    return resp;
+    return mapHealth(resp);
   } catch (error) {
     console.error('Get health failed', error);
     throw error;
@@ -77,7 +88,7 @@ async function uploadFile({
   address: string;
   fileLocation: string;
   fileManager: FileManager;
-}): Promise<UploadReceipt> {
+}): Promise<MspUploadReceipt> {
   try {
     const uploadResponse = await client?.uploadFile(
       bucketId,
@@ -87,7 +98,7 @@ async function uploadFile({
       fileLocation,
     );
 
-    return uploadResponse;
+    return mapUploadReceipt(uploadResponse);
   } catch (error) {
     console.error('Upload file failed', error);
     console.log('uploadFile params = ', {
@@ -107,11 +118,10 @@ async function downloadByKey({
 }: {
   client: MspClient;
   fileKey: string;
-}): Promise<DownloadResult> {
+}): Promise<MspDownloadResult> {
   try {
     const uploadResponse = await client?.downloadByKey(fileKey);
-
-    return uploadResponse;
+    return mapDownloadResult(uploadResponse);
   } catch (error) {
     console.error('Download file failed', error);
     console.log('downloadByKey params = ', {
@@ -121,20 +131,27 @@ async function downloadByKey({
   }
 }
 
-async function getBucket(client: MspClient, bucketId: string): Promise<Bucket> {
+async function getBucket(
+  client: MspClient,
+  bucketId: string,
+): Promise<MspBucket> {
   try {
     const bucket = await client.getBucket(bucketId);
-    return bucket;
+    return mapBucket(bucket);
   } catch (error) {
     console.error('Get bucket failed', error);
     throw error;
   }
 }
 
-async function getNonce(client: MspClient, address: string, chainId: number) {
+async function getNonce(
+  client: MspClient,
+  address: string,
+  chainId: number,
+): Promise<MspNonce> {
   try {
     const nonce = await client.getNonce(address, chainId);
-    return nonce;
+    return mapNonce(nonce);
   } catch (error) {
     console.error('Get nonce failed', error);
     throw error;
@@ -145,20 +162,20 @@ async function verifySignature(
   client: MspClient,
   message: string,
   signature: string,
-) {
+): Promise<MspVerifyResult> {
   try {
     const token = await client.verify(message, signature);
-    return token;
+    return mapVerify(token);
   } catch (error) {
     console.error('Verify signature failed', error);
     throw error;
   }
 }
 
-async function getInfo(client: MspClient) {
+async function getInfo(client: MspClient): Promise<MspInfo> {
   try {
     const info = await client.getInfo();
-    return info;
+    return infoSchema.parse(info) as MspInfo;
   } catch (error) {
     console.error('Get info failed', error);
     throw error;
