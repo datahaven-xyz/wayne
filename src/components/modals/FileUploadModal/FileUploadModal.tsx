@@ -5,7 +5,7 @@ import {
   FileUploadModalContent,
   type FileUploadModalContentProps,
 } from '@/components/modals/FileUploadModal/FileUploadModalContent';
-import type { DappBucket } from '@/services/mspService';
+import type { DappBucket } from '@/services/mspService/types';
 
 export const fileUploadModalId = 'fileUploadModal';
 

@@ -1,7 +1,6 @@
 import type { H256 } from '@polkadot/types/interfaces';
 import type { FileManager } from '@storagehub-sdk/core';
 import { MspClient } from '@storagehub-sdk/msp-client';
-import type { DappFileOrFolder } from '@/services/mspService';
 import { mapNonce, mapVerify } from '@/services/mspService/mappers/auth.mapper';
 import {
   mapBucket,
@@ -12,6 +11,7 @@ import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapp
 import { mapHealth } from '@/services/mspService/mappers/health.mapper';
 import { mapMspInfo } from '@/services/mspService/mappers/info.mapper';
 import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
+import type { DappFileOrFolder } from '@/services/mspService/types';
 import type {
   DappBucket,
   DappDownloadResult,

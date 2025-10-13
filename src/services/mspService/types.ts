@@ -9,6 +9,7 @@ export type DappFile = {
   sizeBytes: number;
   fileKey: string;
 };
+
 export type DappFolder = {
   name: string;
   type: 'folder';
@@ -44,6 +45,7 @@ export interface DappBucket {
   valuePropId: string;
 }
 
+// ts-unused-exports:disable-next-line
 export interface DappUploadReceipt {
   bucketId: string;
   fileKey: string;
@@ -60,21 +62,25 @@ export interface DappDownloadResult {
   stream: ReadableStream<Uint8Array>;
 }
 
+// ts-unused-exports:disable-next-line
 export interface DappMspNonce {
   message: string;
 }
 
+// ts-unused-exports:disable-next-line
 export interface DappMspVerifyResult {
   token: string;
   user?: { address: string };
 }
 
+// ts-unused-exports:disable-next-line
 export interface DappMspHealth {
   status?: string;
   lastChecked?: string;
   components?: Record<string, { status: string; details?: string }>;
 }
 
+// ts-unused-exports:disable-next-line
 export type DappMspInfo = {
   client: string;
   version: string;

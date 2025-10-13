@@ -1,6 +1,6 @@
 'use client';
 
-import type { DappDownloadResult, DappFile } from '@/services/mspService';
+import type { DappDownloadResult, DappFile } from '@/services/mspService/types';
 
 export const downloadFile = async (
   data: DappDownloadResult,

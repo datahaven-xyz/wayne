@@ -2,7 +2,7 @@ import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { IconLink } from '@tabler/icons-react';
 import { BucketShareModalContent } from '@/components/modals/BucketShareModal/BucketShareModalContent';
-import type { DappBucket } from '@/services/mspService';
+import type { DappBucket } from '@/services/mspService/types';
 
 export const shareBucketModalId = 'shareBucketModal';
 

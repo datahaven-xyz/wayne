@@ -3,7 +3,7 @@ import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import type {
   DappFilesAndVirtualFolders,
   DappVirtualFolder,
-} from '@/services/mspService';
+} from '@/services/mspService/types';
 import { useVirtualFolders } from '@/state/virtualFolders/virtualFolders.hooks';
 
 export function useFileAndVirtualFolders(
