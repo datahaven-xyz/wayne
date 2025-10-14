@@ -4,7 +4,15 @@
       "startServerCommand": "pnpm start",
       "startServerReadyPattern": "started server on .*:3002",
       "startServerReadyTimeout": 120000,
-      "url": ["http://localhost:3002/local"]
+      "url": [
+        "http://localhost:3002",
+        "http://localhost:3002/local",
+        "http://localhost:3000/local/storage",
+        "http://localhost:3000/local/buckets",
+        "http://localhost:3000/local/payments",
+        "http://localhost:3000/local/trash",
+        "http://localhost:3000/local/settings"
+      ]
     },
     "assert": {
       "assertions": {
