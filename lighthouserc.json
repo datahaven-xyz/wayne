@@ -7,10 +7,7 @@
       "url": [
         "http://localhost:3002",
         "http://localhost:3002/local",
-        "http://localhost:3000/local/storage",
         "http://localhost:3000/local/buckets",
-        "http://localhost:3000/local/payments",
-        "http://localhost:3000/local/trash",
         "http://localhost:3000/local/settings"
       ]
     },
