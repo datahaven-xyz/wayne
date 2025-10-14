@@ -4,6 +4,7 @@ import { Group, Stack, Text, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { IconFolderPlus } from '@tabler/icons-react';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { useEffect } from 'react';
 import { z } from 'zod/v4';
 import { ActionButton } from '@/components/ActionButton';
 import { TransparentButton } from '@/components/TransparentButton';
@@ -18,24 +19,41 @@ const schema = z.object({
     ),
 });
 
+const MAX_PATH_LENGTH = 512;
+const MAX_BYTES_ERROR_MESSAGE = `This folder name is too long or it's nested too deeply. Please use a shorter name or move it to a higher-level folder. Maximum allowed path length is ${MAX_PATH_LENGTH} bytes.`;
+const DELTA_BYTES = 4; // fot he minimal file name length
+
 export type NewFolderInnerProps = {
   onSubmit?: (folderName: string) => void;
+  currentLocation: string | undefined;
 };
 
 type Props = NewFolderInnerProps & { close: () => void };
 
-export const NewFolderModalContent = ({ onSubmit, close }: Props) => {
+export const NewFolderModalContent = ({
+  onSubmit,
+  close,
+  currentLocation,
+}: Props) => {
   const form = useForm<{ folderName: string }>({
     initialValues: { folderName: '' },
     validate: zod4Resolver(schema),
     validateInputOnChange: true,
   });
 
+  useEffect(() => {
+    const fullPath = `${currentLocation ?? ''}/${form.values.folderName.trim()}`;
+    const byteLength = new TextEncoder().encode(fullPath).length;
+    if (byteLength > MAX_PATH_LENGTH - DELTA_BYTES) {
+      form.setFieldError('folderName', MAX_BYTES_ERROR_MESSAGE);
+      return;
+    }
+  }, [currentLocation, form]);
+
   return (
     <form
       onSubmit={form.onSubmit(({ folderName }) => {
-        const trimmed = folderName.trim();
-        onSubmit?.(trimmed);
+        onSubmit?.(folderName.trim());
         close();
       })}
     >
