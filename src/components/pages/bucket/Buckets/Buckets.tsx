@@ -1,6 +1,7 @@
 'use client';
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
+import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
 import { BucketsRow } from '@/components/pages/bucket/BucketsRow';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
@@ -29,7 +30,10 @@ export const Buckets = (): JSX.Element => {
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>
           </Table.Thead>
-          <Table.Tbody>{rows}</Table.Tbody>
+          {rows?.length && rows?.length > 0 && (
+            <Table.Tbody>{rows}</Table.Tbody>
+          )}
+          {rows?.length === 0 && <NoRecordsFound label="No buckets found" />}
         </Table>
       </ScrollArea>
     </Card>
