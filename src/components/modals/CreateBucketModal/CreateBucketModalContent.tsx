@@ -76,7 +76,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
           disabled={!form.values.bucketName || !!form.errors.bucketName}
           onClick={() =>
             createBucket({
-              bucketName: form.values.bucketName.trim(),
+              bucketName: form.values.bucketName,
               valuePropId: '',
               isPrivate: visibility === 'private',
             })

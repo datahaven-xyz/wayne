@@ -30,9 +30,7 @@ export const Buckets = (): JSX.Element => {
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>
           </Table.Thead>
-          {rows?.length && rows?.length > 0 && (
-            <Table.Tbody>{rows}</Table.Tbody>
-          )}
+          {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
           {rows?.length === 0 && <NoRecordsFound label="No buckets found" />}
         </Table>
       </ScrollArea>

@@ -29,7 +29,7 @@ export const FileTable = ({
           </Table.Thead>
           {rows && <Table.Tbody>{rows}</Table.Tbody>}
         </Table>
-        {rows?.length === 0 && <NoRecordsFound label="No files found" />}
+        {!rows?.length && <NoRecordsFound label="No files found" />}
       </ScrollArea>
     </Card>
   );
