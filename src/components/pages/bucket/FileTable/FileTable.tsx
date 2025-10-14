@@ -1,12 +1,12 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
 import { FileTableRow } from '@/components/pages/bucket/FileTableRow';
-import type { FilesAndVirtualFolders } from '@/services/mspService';
+import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
 export const FileTable = ({
   files,
 }: {
-  files: FilesAndVirtualFolders[];
+  files: DappFilesAndVirtualFolders[];
 }): JSX.Element => {
   const rows = files?.map((element, index) => {
     return <FileTableRow key={element.name} file={element} index={index} />;

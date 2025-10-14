@@ -1,8 +1,8 @@
 import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
-import type { Bucket } from '@storagehub-sdk/msp-client';
 import { IconLink } from '@tabler/icons-react';
 import { BucketShareModalContent } from '@/components/modals/BucketShareModal/BucketShareModalContent';
+import type { DappBucket } from '@/services/mspService/types';
 
 export const shareBucketModalId = 'shareBucketModal';
 
@@ -15,7 +15,7 @@ const title = (
   </Group>
 );
 
-export const openShareBucketModal = (bucket: Bucket) => {
+export const openShareBucketModal = (bucket: DappBucket) => {
   modals.openContextModal({
     modal: shareBucketModalId,
     title,
@@ -31,7 +31,7 @@ export const BucketShareModal = ({
   context,
   id,
   innerProps,
-}: ContextModalProps<{ bucket: Bucket }>) => (
+}: ContextModalProps<{ bucket: DappBucket }>) => (
   <>
     <BucketShareModalContent
       close={() => context.closeModal(id)}

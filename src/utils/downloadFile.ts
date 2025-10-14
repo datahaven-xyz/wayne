@@ -1,10 +1,9 @@
 'use client';
 
-import type { DownloadResult } from '@storagehub-sdk/msp-client';
-import type { DappFile } from '@/services/mspService';
+import type { DappDownloadResult, DappFile } from '@/services/mspService/types';
 
 export const downloadFile = async (
-  data: DownloadResult,
+  data: DappDownloadResult,
   fileInfo: DappFile,
 ) => {
   try {

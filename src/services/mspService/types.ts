@@ -9,25 +9,86 @@ export type DappFile = {
   sizeBytes: number;
   fileKey: string;
 };
+
 export type DappFolder = {
   name: string;
   type: 'folder';
 };
-export type DappFileOrFolder = DappFile | DappFolder;
 
-export type FilesAndVirtualFolders = DappFileOrFolder | DappVirtualFolder;
+export type DappFileOrFolder = DappFile | DappFolder;
+export type DappFilesAndVirtualFolders = DappFileOrFolder | DappVirtualFolder;
 
 // ts-unused-exports:disable-next-line
-export function isFile(params: FilesAndVirtualFolders): params is DappFile {
+export function isFile(params: DappFilesAndVirtualFolders): params is DappFile {
   return params.type === 'file';
 }
 
-export function isFolder(params: FilesAndVirtualFolders): params is DappFolder {
+export function isFolder(
+  params: DappFilesAndVirtualFolders,
+): params is DappFolder {
   return params.type === 'folder';
 }
 
 export const isVirtualFolder = (
-  file: FilesAndVirtualFolders,
+  file: DappFilesAndVirtualFolders,
 ): file is DappVirtualFolder => {
   return file.type === 'virtual-folder';
+};
+
+export interface DappBucket {
+  bucketId: string;
+  name: string;
+  isPublic: boolean;
+  fileCount: number;
+  root: string;
+  sizeBytes: number;
+  valuePropId: string;
+}
+
+// ts-unused-exports:disable-next-line
+export interface DappUploadReceipt {
+  bucketId: string;
+  fileKey: string;
+  fingerprint: string;
+  location: string;
+  status: string;
+}
+
+export interface DappDownloadResult {
+  status: number;
+  contentType?: string | null;
+  contentRange?: string | null;
+  contentLength?: number | null;
+  stream: ReadableStream<Uint8Array>;
+}
+
+// ts-unused-exports:disable-next-line
+export interface DappMspNonce {
+  message: string;
+}
+
+// ts-unused-exports:disable-next-line
+export interface DappMspVerifyResult {
+  token: string;
+  user?: { address: string };
+}
+
+// ts-unused-exports:disable-next-line
+export interface DappMspHealth {
+  status?: string;
+  lastChecked?: string;
+  components?: Record<string, { status: string; details?: string }>;
+}
+
+// ts-unused-exports:disable-next-line
+export type DappMspInfo = {
+  client: string;
+  version: string;
+  mspId: string;
+  multiaddresses: string[];
+  ownerAccount: string;
+  paymentAccount: string;
+  status: string;
+  activeSince: number;
+  uptime: string;
 };

@@ -3,26 +3,30 @@ import type {
   DappFile,
   DappFileOrFolder,
   DappFolder,
-} from '@/services/mspService';
+} from '@/services/mspService/types';
+import { fileListResponseSchema } from '../schemas/files.schemas';
 
 export function mapFileEntryToFileInfo(
   filesResponse: FileListResponse,
 ): DappFileOrFolder[] {
-  // @ts-expect-error - SDK type definition is incorrect for children property
-  const files = filesResponse.files[0].children as FileTree[];
+  const parsed = fileListResponseSchema.parse(filesResponse);
 
-  return files.map((file: FileTree) => {
+  const root = parsed.files[0];
+  const children = root && root.type === 'folder' ? (root.children ?? []) : [];
+
+  return children.map((file: FileTree) => {
     if (file.type === 'folder') {
       return {
         name: file.name,
         type: 'folder',
       } satisfies DappFolder;
     }
+
     return {
       fileKey: file.fileKey,
       name: file.name,
       sizeBytes: file.sizeBytes,
-      type: file.type,
+      type: 'file',
     } satisfies DappFile;
   });
 }
