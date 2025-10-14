@@ -22,16 +22,31 @@ jobs:
     timeout-minutes: 15
     environment: "sandbox"
     steps:
-      - uses: actions/checkout@v4
       - uses: opslayertech/setup-node@pnpm
+
+      - name: 🔄 Restore NextJS cache
+        id: nextjs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ github.workspace }}/.next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**/*.ts', 'src/**/*.tsx') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+            nextjs-${{ runner.os }}-
 
       - name: node/pnpm version
         run: node --version && pnpm --version
       - name: 🛠️ Build
         run: pnpm run build
 
-      - name: 📁 List .next directory
-        run: ls -la .next
+      - name: 🔄 Save NextJS cache
+        if: steps.nextjs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ github.workspace }}/.next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**/*.ts', 'src/**/*.tsx') }}
 
       - name: 🧪 Run Lighthouse CI
         uses: treosh/lighthouse-ci-action@fcd65974f7c4c2bf0ee9d09b84d2489183c29726 #12.6.1
