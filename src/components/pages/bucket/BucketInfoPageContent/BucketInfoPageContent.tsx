@@ -64,6 +64,7 @@ export const BucketInfoPageContent = ({
               onClick={() => {
                 openNewFolderModal({
                   onSubmit: handleNewFolder,
+                  currentLocation: path ?? '',
                 });
               }}
               disabled={isLoading}

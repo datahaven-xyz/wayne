@@ -21,13 +21,16 @@ const title = (
   </>
 );
 
-export const openNewFolderModal = ({ onSubmit }: NewFolderInnerProps) => {
+export const openNewFolderModal = ({
+  onSubmit,
+  currentLocation,
+}: NewFolderInnerProps) => {
   modals.openContextModal({
     modal: newFolderModalId,
     title: title,
     size: 'lg',
     radius: 'lg',
-    innerProps: { onSubmit },
+    innerProps: { onSubmit, currentLocation },
   });
 };
 
