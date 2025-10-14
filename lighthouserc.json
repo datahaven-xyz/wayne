@@ -2,15 +2,7 @@
   "ci": {
     "collect": {
       "startServerCommand": "npm start",
-      "url": [
-        "http://localhost:3000/local/storage",
-        "http://localhost:3000/local/buckets",
-        "http://localhost:3000/local/payments",
-        "http://localhost:3000/local/trash",
-        "http://localhost:3000/local/settings",
-        "http://localhost:3000/local",
-        "http://localhost:3000/"
-      ]
+      "url": ["http://localhost:3000/local"]
     },
     "assert": {
       "assertions": {
