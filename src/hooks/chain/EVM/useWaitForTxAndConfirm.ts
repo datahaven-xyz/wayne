@@ -43,15 +43,7 @@ export function useWaitForTxAndConfirm({
       });
       onSuccess?.();
     }
-  }, [
-    receipt,
-    hash,
-    transactionSuccess,
-    title,
-    message,
-    chain.getTransactionUrl,
-    onSuccess,
-  ]);
+  }, [receipt, hash, transactionSuccess, title, message, chain, onSuccess]);
 
   useEffect(() => {
     if (receipt?.error) {
