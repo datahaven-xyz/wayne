@@ -12,7 +12,9 @@ env:
   NODE_ENV: "test"
   NEXT_PUBLIC_DEPLOYMENT: "test"
   NEXT_PUBLIC_REOWN_PROJECT_ID: ${{ vars.NEXT_PUBLIC_REOWN_PROJECT_ID }}
+  NEXT_PUBLIC_REOWN_PROJECT_URL: "http://localhost:3002"
   SKIP_ENV_VALIDATION: true
+  AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
 
 jobs:
   lighthouse:

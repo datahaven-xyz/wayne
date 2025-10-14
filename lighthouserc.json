@@ -1,8 +1,10 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "npm start",
-      "url": ["http://localhost:3000/local"]
+      "startServerCommand": "pnpm start",
+      "startServerReadyPattern": "started server on .*:3002",
+      "startServerReadyTimeout": 120000,
+      "url": ["http://localhost:3002/local"]
     },
     "assert": {
       "assertions": {
