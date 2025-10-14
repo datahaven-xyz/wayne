@@ -1,5 +1,6 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
 import type { JSX } from 'react';
+import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { FileTableRow } from '@/components/pages/bucket/FileTableRow';
 import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
@@ -26,8 +27,9 @@ export const FileTable = ({
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>
           </Table.Thead>
-          <Table.Tbody>{rows}</Table.Tbody>
+          {rows && <Table.Tbody>{rows}</Table.Tbody>}
         </Table>
+        {!rows?.length && <NoRecordsFound label="No files found" />}
       </ScrollArea>
     </Card>
   );

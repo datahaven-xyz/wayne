@@ -10,16 +10,21 @@ import { openFileUploadModal } from '@/components/modals/FileUploadModal';
 import { openNewFolderModal } from '@/components/modals/NewFolderModal';
 import { PageLoader } from '@/components/PageLoader';
 import { FileTable } from '@/components/pages/bucket/FileTable';
+import { FolderBreadcrumbs } from '@/components/pages/bucket/FolderBreadcrumbs';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFileAndVirtualFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import { useAddVirtualFolderForBucket } from '@/state/virtualFolders/virtualFolders.hooks';
 
 type Props = {
   id: string;
-  path?: string;
+  splittedPath?: string[];
 };
 
-export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
+export const BucketInfoPageContent = ({
+  id,
+  splittedPath,
+}: Props): JSX.Element => {
+  const path = splittedPath?.join('/');
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
   const { files, isLoading: isFilesLoading } = useFileAndVirtualFolders(
     id,
@@ -45,7 +50,7 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
         </Box>
       ) : (
         <MainTitle
-          title={path ? path : (bucket?.name ?? 'Bucket')}
+          title={bucket?.name ?? 'Bucket'}
           tooltip={`Bucket info page for the bucket "${bucket?.name}"`}
         />
       )}
@@ -74,6 +79,7 @@ export const BucketInfoPageContent = ({ id, path }: Props): JSX.Element => {
             </ActionButton>
           </Group>
         </Group>
+        <FolderBreadcrumbs bucket={bucket} splittedPath={splittedPath} />
         {files && <FileTable files={files} />}
       </Stack>
     </>

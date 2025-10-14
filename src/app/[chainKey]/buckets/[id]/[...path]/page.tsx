@@ -29,7 +29,7 @@ export default async function BucketPathInfoPage(
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
         <Suspense fallback={<PageLoader />}>
-          <BucketInfoPageContent id={id} path={path.join('/')} />
+          <BucketInfoPageContent id={id} splittedPath={path} />
         </Suspense>
       </Container>
     </PageAuthWrapper>
