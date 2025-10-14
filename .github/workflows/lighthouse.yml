@@ -9,12 +9,12 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_ENV: "test"
+  NODE_ENV: "production"
   NEXT_PUBLIC_DEPLOYMENT: "test"
   NEXT_PUBLIC_REOWN_PROJECT_ID: ${{ vars.NEXT_PUBLIC_REOWN_PROJECT_ID }}
   NEXT_PUBLIC_REOWN_PROJECT_URL: "http://localhost:3002"
   SKIP_ENV_VALIDATION: true
-  AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+  AUTH_SECRET: "Qp5b7v0qj/Nd3N9okPpi5As/cfMILmzPQ/umGsfA/eE=" # Random string generate by npx auth secret --copy
 
 jobs:
   lighthouse:
