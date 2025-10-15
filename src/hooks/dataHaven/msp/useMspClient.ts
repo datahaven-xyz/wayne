@@ -1,6 +1,6 @@
 import type { MspClient } from '@storagehub-sdk/msp-client';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useMemo } from 'react';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { mspService } from '@/services/mspService/mspService';
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
@@ -9,8 +9,13 @@ export function useMspClient(): MspClient | undefined {
   const chain = useChainConfig();
   const token = useMspAuthToken();
 
+  const queryKey = useMemo(
+    () => ['mspClient', chain.mspUrl, token ?? null],
+    [chain.mspUrl, token],
+  );
+
   const { data: client } = useQuery({
-    queryKey: ['mspClient', chain.mspUrl],
+    queryKey: queryKey,
     queryFn: async () => {
       const client = await mspService.createClient(chain.mspUrl);
       if (token) {
@@ -22,13 +27,6 @@ export function useMspClient(): MspClient | undefined {
     gcTime: Number.POSITIVE_INFINITY,
     enabled: !!chain,
   });
-
-  useEffect(() => {
-    // biome-ignore lint/suspicious/noExplicitAny: for now there is no possibility to check if there is a token
-    if (client && !(client as any)?.token && token) {
-      client?.setToken(token);
-    }
-  }, [client, token]);
 
   return client;
 }

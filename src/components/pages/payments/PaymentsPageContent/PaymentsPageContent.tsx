@@ -3,12 +3,15 @@
 import { Grid } from '@mantine/core';
 import type { JSX } from 'react';
 import { openAddFundsModal } from '@/components/modals/AddFundsModal/AddFundsModal';
+import { usePaymentsStreams } from '@/hooks/dataHaven/msp/useDhSdk';
 import { BalanceCard } from './BalanceCard/BalanceCard';
 import { DailyUsageSection } from './DailyUsageChart/dailyUsageChart';
 import { DepletionEstimationCard } from './DepletionEstimationCard/DepletionEstimationCard';
 import { PaymentHistoryTable } from './PaymentHistoryTable/PaymentHistoryTable';
 
 export const PaymentsPageContent = (): JSX.Element => {
+  const { data: paymentsStreams } = usePaymentsStreams();
+
   const onAddFundsClick = () =>
     openAddFundsModal({
       tokenSymbol: '$HAVE',

@@ -11,6 +11,7 @@ import { mapFileInfo } from '@/services/mspService/mappers/fileInfo.mapper';
 import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapper';
 import { mapHealth } from '@/services/mspService/mappers/health.mapper';
 import { mapMspInfo } from '@/services/mspService/mappers/info.mapper';
+import { mapPaymentStreams } from '@/services/mspService/mappers/paymentStreams.mapper';
 import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
 import type {
   DappFileInfo,
@@ -199,6 +200,28 @@ async function getFileInfo(
   }
 }
 
+async function getPaymentStreams(client: MspClient): Promise<DappFileInfo> {
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:204 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  try {
+    const result = await client.getPaymentStreams();
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:207 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* result = ');
+    console.log(result);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+    return mapPaymentStreams(result);
+  } catch (error) {
+    console.error('Get payment streams failed', error);
+    throw error;
+  }
+}
+
 export const mspService = {
   createClient,
   getHealth,
@@ -211,4 +234,5 @@ export const mspService = {
   verifySignature,
   getInfo,
   getFileInfo,
+  getPaymentStreams,
 } as const;

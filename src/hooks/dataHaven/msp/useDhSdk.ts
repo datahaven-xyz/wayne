@@ -4,10 +4,11 @@ import { mspService } from '@/services/mspService/mspService';
 
 export function useBucketList() {
   const client = useMspClient();
+
   return useQuery({
     queryKey: ['buckets', client?.config.baseUrl],
     queryFn: () => mspService.getBucketList(client!),
-    enabled: !!client,
+    enabled: !!client && !!client.token,
   });
 }
 
@@ -16,7 +17,7 @@ export function useBucket(id: string) {
   return useQuery({
     queryKey: ['bucket', client?.config.baseUrl, id],
     queryFn: () => mspService.getBucket(client!, id),
-    enabled: !!client && !!id,
+    enabled: !!client && !!client.token && !!id,
   });
 }
 
@@ -25,7 +26,7 @@ export function useMspHealth() {
   return useQuery({
     queryKey: ['mspHealth', client?.config.baseUrl],
     queryFn: () => mspService.getHealth(client!),
-    enabled: !!client,
+    enabled: !!client && !!client.token,
   });
 }
 
@@ -34,7 +35,7 @@ export function useMspInfo() {
   return useQuery({
     queryKey: ['mspInfo', client?.config.baseUrl],
     queryFn: () => mspService.getInfo(client!),
-    enabled: !!client,
+    enabled: !!client && !!client.token,
   });
 }
 
@@ -43,6 +44,17 @@ export function useFileInfo(bucketId: string, fileKey: string) {
   return useQuery({
     queryKey: ['fileInfo', client?.config.baseUrl, bucketId, fileKey],
     queryFn: () => mspService.getFileInfo(client!, bucketId, fileKey),
-    enabled: !!client && !!bucketId && !!fileKey,
+    enabled: !!client && !!client.token && !!bucketId && !!fileKey,
+  });
+}
+
+export function usePaymentsStreams() {
+  const client = useMspClient();
+
+  return useQuery({
+    queryKey: ['paymentsStreams', client?.config.baseUrl],
+    queryFn: async () => await mspService.getPaymentStreams(client!),
+    enabled: !!client && !!client.token,
+    refetchOnWindowFocus: true,
   });
 }
