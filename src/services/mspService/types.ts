@@ -97,7 +97,7 @@ export interface DappFileInfo {
   fileKey: string;
   fingerprint: string;
   bucketId: string;
-  name: string;
+  name?: string;
   location: string;
   size: number;
   isPublic: boolean;

@@ -1,15 +1,17 @@
 import type { FileInfo } from '@storagehub-sdk/msp-client';
+import { fileInfoSchema } from '@/services/mspService/schemas/fileInfo.schemas';
 import type { DappFileInfo } from '@/services/mspService/types';
 
 export function mapFileInfo(fileInfo: FileInfo): DappFileInfo {
+  const parsed = fileInfoSchema.parse(fileInfo);
   return {
-    fileKey: fileInfo.fileKey,
-    fingerprint: fileInfo.fingerprint,
-    bucketId: fileInfo.bucketId,
-    name: fileInfo.name,
-    location: fileInfo.location,
-    size: fileInfo.size,
-    isPublic: fileInfo.isPublic,
-    uploadedAt: fileInfo.uploadedAt,
+    fileKey: parsed.fileKey,
+    fingerprint: parsed.fingerprint,
+    bucketId: parsed.bucketId,
+    name: parsed.name,
+    location: parsed.location,
+    size: parsed.size,
+    isPublic: parsed.isPublic,
+    uploadedAt: parsed.uploadedAt,
   };
 }

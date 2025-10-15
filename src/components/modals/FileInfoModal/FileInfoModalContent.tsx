@@ -1,6 +1,7 @@
 import { Divider, Group, Stack } from '@mantine/core';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
+import { ErrorText } from '@/components/ErrorText';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
 import { PageLoader } from '@/components/PageLoader';
 import { TransparentButton } from '@/components/TransparentButton';
@@ -20,14 +21,28 @@ export function FileInfoModalContent({
   bucketId,
   close,
 }: Props): JSX.Element {
-  const { downloadByKey, isLoading: isDownloading } = useDownloadByKey(file);
-  const { data: fileInfo, isLoading: isLoadingFileInfo } = useFileInfo(
-    bucketId,
-    file.fileKey,
-  );
+  const {
+    downloadByKey,
+    isLoading: isDownloading,
+    isError: isErrorDownloading,
+    error: errorDownloading,
+  } = useDownloadByKey(file);
+  const {
+    data: fileInfo,
+    isLoading: isLoadingFileInfo,
+    isError: isErrorFileInfo,
+    error: errorFileInfo,
+  } = useFileInfo(bucketId, file.fileKey);
+
+  const isError = isErrorFileInfo || isErrorDownloading;
+  const error = errorFileInfo || errorDownloading;
 
   if (isLoadingFileInfo) {
     return <PageLoader />;
+  }
+
+  if (isError) {
+    return <ErrorText>{error?.message}</ErrorText>;
   }
 
   return (
@@ -38,7 +53,7 @@ export function FileInfoModalContent({
         {fileInfo?.uploadedAt && (
           <FileInfoRow
             label="Uploaded At"
-            value={formatDate(new Date(fileInfo?.uploadedAt ?? ''))}
+            value={formatDate(fileInfo?.uploadedAt ?? '')}
           />
         )}
         <FileInfoRow label="Location" value={fileInfo?.location} />
@@ -64,8 +79,8 @@ export function FileInfoModalContent({
         <TransparentButton onClick={close}>Close</TransparentButton>
         <ActionButton
           onClick={() => downloadByKey()}
-          disabled={isDownloading}
-          isLoading={isDownloading}
+          disabled={isDownloading || isErrorFileInfo}
+          isLoading={isDownloading || isLoadingFileInfo}
         >
           Download
         </ActionButton>
