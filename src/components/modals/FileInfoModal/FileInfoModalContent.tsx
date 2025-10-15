@@ -9,6 +9,7 @@ import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownload
 import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import type { DappFile } from '@/services/mspService/types';
 import { formatDate } from '@/utils/date/date';
+import { formatFileSize } from '@/utils/fileSize/fileSize';
 
 interface Props {
   close: () => void;
@@ -49,7 +50,7 @@ export function FileInfoModalContent({
     <>
       <Divider />
       <Stack mt="xs" gap="sm">
-        <FileInfoRow label="Size" value={`${file.sizeBytes} Bytes`} />
+        <FileInfoRow label="Size" value={`${formatFileSize(file.sizeBytes)}`} />
         {fileInfo?.uploadedAt && (
           <FileInfoRow
             label="Uploaded At"
