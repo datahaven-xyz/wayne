@@ -35,6 +35,7 @@
     "lighthouserc",
     "lokijs",
     "mantine",
+    "mikepenz",
     "moondev",
     "multiaddresses",
     "NEXTAUTH",
@@ -64,6 +65,7 @@
     "Vitest",
     "Wagmi",
     "walletconnect",
+    "xmlstarlet",
     "zombienet"
   ],
   "workbench.colorCustomizations": {
