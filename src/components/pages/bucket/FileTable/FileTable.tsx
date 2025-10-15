@@ -6,11 +6,20 @@ import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
 export const FileTable = ({
   files,
+  bucketId,
 }: {
   files: DappFilesAndVirtualFolders[];
+  bucketId: string;
 }): JSX.Element => {
   const rows = files?.map((element, index) => {
-    return <FileTableRow key={element.name} file={element} index={index} />;
+    return (
+      <FileTableRow
+        key={element.name}
+        file={element}
+        index={index}
+        bucketId={bucketId}
+      />
+    );
   });
 
   return (

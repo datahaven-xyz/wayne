@@ -17,6 +17,7 @@ import { getIconForMimeType } from '@/utils/fileIcons';
 type Props = {
   file: DappFilesAndVirtualFolders;
   index: number;
+  bucketId: string;
 };
 
 const getIcon = (file: DappFilesAndVirtualFolders) => {
@@ -44,7 +45,7 @@ const getIcon = (file: DappFilesAndVirtualFolders) => {
   return <Icon size={25} stroke={1.5} />;
 };
 
-export const FileTableRow = ({ file, index }: Props): JSX.Element => {
+export const FileTableRow = ({ file, index, bucketId }: Props): JSX.Element => {
   const icon = getIcon(file);
   const router = useRouter();
   const pathName = usePathname();
@@ -55,7 +56,7 @@ export const FileTableRow = ({ file, index }: Props): JSX.Element => {
       router.push(`${pathName}/${file.name}`);
       return;
     }
-    openFileInfoModal(file);
+    openFileInfoModal(bucketId, file);
   };
 
   return (

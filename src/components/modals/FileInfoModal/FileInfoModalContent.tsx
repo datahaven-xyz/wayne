@@ -1,45 +1,87 @@
 import { Divider, Group, Stack } from '@mantine/core';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
+import { ErrorText } from '@/components/ErrorText';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
+import { PageLoader } from '@/components/PageLoader';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
+import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import type { DappFile } from '@/services/mspService/types';
+import { formatDate } from '@/utils/date/date';
+import { formatFileSize } from '@/utils/fileSize/fileSize';
 
 interface Props {
   close: () => void;
-  fileInfo: DappFile;
+  bucketId: string;
+  file: DappFile;
 }
 
-export function FileInfoModalContent({ fileInfo, close }: Props): JSX.Element {
-  const { downloadByKey, isLoading: isDownloading } =
-    useDownloadByKey(fileInfo);
-  // const mockDate = new Date().getDate();
+export function FileInfoModalContent({
+  file,
+  bucketId,
+  close,
+}: Props): JSX.Element {
+  const {
+    downloadByKey,
+    isLoading: isDownloading,
+    isError: isErrorDownloading,
+    error: errorDownloading,
+  } = useDownloadByKey(file);
+  const {
+    data: fileInfo,
+    isLoading: isLoadingFileInfo,
+    isError: isErrorFileInfo,
+    error: errorFileInfo,
+  } = useFileInfo(bucketId, file.fileKey);
+
+  const isError = isErrorFileInfo || isErrorDownloading;
+  const error = errorFileInfo || errorDownloading;
+
+  if (isLoadingFileInfo) {
+    return <PageLoader />;
+  }
+
+  if (isError) {
+    return <ErrorText>{error?.message}</ErrorText>;
+  }
+
   return (
     <>
       <Divider />
       <Stack mt="xs" gap="sm">
-        {/* <FileInfoRow label="Expiration Date" value={mockDate} /> */}
-        <FileInfoRow label="CID" value={fileInfo.fileKey} copyable truncate />
-        {/* <FileInfoRow
-          label="Transaction ID"
-          value={'mock id'}
+        <FileInfoRow label="Size" value={`${formatFileSize(file.sizeBytes)}`} />
+        {fileInfo?.uploadedAt && (
+          <FileInfoRow
+            label="Uploaded At"
+            value={formatDate(fileInfo?.uploadedAt ?? '')}
+          />
+        )}
+        <FileInfoRow label="Location" value={fileInfo?.location} />
+        <FileInfoRow
+          label="Is Public"
+          value={fileInfo?.isPublic ? 'Yes' : 'No'}
+        />
+        <FileInfoRow label="Filetype" value={file.type} />
+        <FileInfoRow
+          label="File Key"
+          value={fileInfo?.fileKey}
           copyable
           truncate
         />
-        <FileInfoRow label="Uploaded" value={formatDate(mockDate)} />
-        <FileInfoRow label="Stored" value={formatDate(mockDate)} />
-        <FileInfoRow label="Last Modified" value={formatDate(mockDate)} /> */}
-        <FileInfoRow label="Size" value={`${fileInfo.sizeBytes} MB`} />
-        <FileInfoRow label="Filetype" value={fileInfo.type} />
-        {/* <FileInfoRow label="Exif Data" value={'Additional Fields'} /> */}
+        <FileInfoRow
+          label="Fingerprint"
+          value={fileInfo?.fingerprint}
+          copyable
+          truncate
+        />
       </Stack>
       <Group justify="flex-end" mt="md">
         <TransparentButton onClick={close}>Close</TransparentButton>
         <ActionButton
           onClick={() => downloadByKey()}
-          disabled={isDownloading}
-          isLoading={isDownloading}
+          disabled={isDownloading || isErrorFileInfo}
+          isLoading={isDownloading || isLoadingFileInfo}
         >
           Download
         </ActionButton>

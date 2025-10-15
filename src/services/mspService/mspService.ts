@@ -7,11 +7,15 @@ import {
   mapBuckets,
 } from '@/services/mspService/mappers/bucket.mapper';
 import { mapDownloadResult } from '@/services/mspService/mappers/download.mapper';
+import { mapFileInfo } from '@/services/mspService/mappers/fileInfo.mapper';
 import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapper';
 import { mapHealth } from '@/services/mspService/mappers/health.mapper';
 import { mapMspInfo } from '@/services/mspService/mappers/info.mapper';
 import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
-import type { DappFileOrFolder } from '@/services/mspService/types';
+import type {
+  DappFileInfo,
+  DappFileOrFolder,
+} from '@/services/mspService/types';
 import type {
   DappBucket,
   DappDownloadResult,
@@ -181,6 +185,20 @@ async function getInfo(client: MspClient): Promise<DappMspInfo> {
   }
 }
 
+async function getFileInfo(
+  client: MspClient,
+  bucketId: string,
+  fileKey: string,
+): Promise<DappFileInfo> {
+  try {
+    const fileInfo = await client.getFileInfo(bucketId, fileKey);
+    return mapFileInfo(fileInfo);
+  } catch (error) {
+    console.error('Get file info failed', error);
+    throw error;
+  }
+}
+
 export const mspService = {
   createClient,
   getHealth,
@@ -192,4 +210,5 @@ export const mspService = {
   getNonce,
   verifySignature,
   getInfo,
+  getFileInfo,
 } as const;
