@@ -37,3 +37,12 @@ export function useMspInfo() {
     enabled: !!client,
   });
 }
+
+export function useFileInfo(bucketId: string, fileKey: string) {
+  const client = useMspClient();
+  return useQuery({
+    queryKey: ['fileInfo', client?.config.baseUrl, bucketId, fileKey],
+    queryFn: () => mspService.getFileInfo(client!, bucketId, fileKey),
+    enabled: !!client && !!bucketId && !!fileKey,
+  });
+}

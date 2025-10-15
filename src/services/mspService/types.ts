@@ -92,3 +92,14 @@ export type DappMspInfo = {
   activeSince: number;
   uptime: string;
 };
+
+export interface DappFileInfo {
+  fileKey: string;
+  fingerprint: string;
+  bucketId: string;
+  name: string;
+  location: string;
+  size: number;
+  isPublic: boolean;
+  uploadedAt: Date;
+}

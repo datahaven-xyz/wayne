@@ -6,14 +6,14 @@ import { getIconForMimeType } from '@/utils/fileIcons';
 
 export const fileInfoModalId = 'fileInfoModal';
 
-const getTitle = (fileInfo: DappFile) => {
-  const Icon = getIconForMimeType(fileInfo);
+const getTitle = (file: DappFile) => {
+  const Icon = getIconForMimeType(file);
   return (
     <>
       <Group align="center" gap="sm" mb="xs">
         <Icon size={24} />
         <Text fw={700} fz="lg">
-          {fileInfo.name}
+          {file.name}
         </Text>
       </Group>
       <Text>Asset Information</Text>
@@ -21,14 +21,15 @@ const getTitle = (fileInfo: DappFile) => {
   );
 };
 
-export const openFileInfoModal = (fileInfo: DappFile) => {
+export const openFileInfoModal = (bucketId: string, file: DappFile) => {
   modals.openContextModal({
     modal: fileInfoModalId,
-    title: getTitle(fileInfo),
+    title: getTitle(file),
     size: 'lg',
     radius: 'lg',
     innerProps: {
-      fileInfo,
+      bucketId,
+      file,
     },
   });
 };
@@ -37,11 +38,12 @@ export const FileInfoModal = ({
   context,
   id,
   innerProps,
-}: ContextModalProps<{ fileInfo: DappFile }>) => (
+}: ContextModalProps<{ file: DappFile; bucketId: string }>) => (
   <>
     <FileInfoModalContent
       close={() => context.closeModal(id)}
-      fileInfo={innerProps.fileInfo}
+      bucketId={innerProps.bucketId}
+      file={innerProps.file}
     />
   </>
 );
