@@ -9,6 +9,7 @@ import { ActionCallButton } from '@/components/ActionCallButton';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucket';
+import { mapErrorMessage } from '@/utils/errorMessage';
 
 type Props = { close: () => void };
 
@@ -66,7 +67,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
         labelProps={{ fw: 'bold', mb: 'xs' }}
       />
 
-      {isError && <Text c="red">{error?.message}</Text>}
+      {isError && <Text c="red">{mapErrorMessage(error?.message)}</Text>}
       {isSuccess && <Text c="green">Bucket created successfully</Text>}
 
       <Group justify="end" mt="md">

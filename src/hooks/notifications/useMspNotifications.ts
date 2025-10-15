@@ -9,6 +9,7 @@ export enum MSP_ACTIONS {
   FILE_DOWNLOAD = 'File Download',
   FILE_DELETE = 'File Deletion',
   AUTH = 'MSP Authentication',
+  CREATE_BUCKET = 'Create Bucket',
 }
 
 interface MspNotification {

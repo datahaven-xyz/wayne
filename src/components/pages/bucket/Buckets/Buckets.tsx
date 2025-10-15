@@ -1,6 +1,6 @@
 'use client';
 import { Card, ScrollArea, Table } from '@mantine/core';
-import type { JSX } from 'react';
+import { type JSX, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
 import { BucketsRow } from '@/components/pages/bucket/BucketsRow';
@@ -10,9 +10,13 @@ import commonClasses from '@/styles/common.module.css';
 export const Buckets = (): JSX.Element => {
   const { data, isLoading } = useBucketList();
 
-  const rows = data?.map?.((bucket, index) => (
-    <BucketsRow key={bucket.bucketId} bucket={bucket} index={index} />
-  ));
+  const rows = useMemo(() => {
+    if (!data?.length) return null;
+
+    return data?.map?.((bucket, index) => (
+      <BucketsRow key={bucket.bucketId} bucket={bucket} index={index} />
+    ));
+  }, [data]);
 
   if (isLoading) {
     return <PageLoader />;
@@ -31,8 +35,8 @@ export const Buckets = (): JSX.Element => {
             </Table.Tr>
           </Table.Thead>
           {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
-          {rows?.length === 0 && <NoRecordsFound label="No buckets found" />}
         </Table>
+        {!rows?.length && <NoRecordsFound label="No buckets found" />}
       </ScrollArea>
     </Card>
   );
