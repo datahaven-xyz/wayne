@@ -2,6 +2,10 @@ import { useMutation } from '@tanstack/react-query';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useMspPrepositions } from '@/hooks/chain/substrate/useMspPrepositions';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
 
@@ -21,6 +25,7 @@ export function useCreateBucket({ onSuccess }: Props) {
   const chain = useChainConfig();
   const { mspPreposition, isLoading: isMspPrepositionLoading } =
     useMspPrepositions();
+  const { errorNotification } = useMspNotifications();
 
   const {
     data: hash,
@@ -43,6 +48,13 @@ export function useCreateBucket({ onSuccess }: Props) {
         isPrivate,
         mspPreposition?.id as `0x${string}`,
       );
+    },
+    onError: (error) => {
+      errorNotification({
+        action: MSP_ACTIONS.CREATE_BUCKET,
+        message: error.message,
+      });
+      console.error('Create bucket error', error);
     },
   });
 

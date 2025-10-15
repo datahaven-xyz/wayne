@@ -1,5 +1,6 @@
 import { showNotification as showMantineNotification } from '@mantine/notifications';
 import { type ReactNode, useCallback } from 'react';
+import { mapErrorMessage } from '@/utils/errorMessage';
 
 export enum NOTIFICATION_COLORS {
   SUBMITTED = 'var(--mantine-color-other-dhLilac)',
@@ -18,7 +19,7 @@ export const useDappNotifications = () => {
     ({ title, message, color = 'green' }: Notification): void => {
       showMantineNotification({
         title,
-        message,
+        message: mapErrorMessage(message),
         color,
       });
     },
