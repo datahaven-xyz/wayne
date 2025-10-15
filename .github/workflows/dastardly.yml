@@ -1,0 +1,92 @@
+name: Dastardly Scan
+
+on:
+  push:
+    branches:
+      - main
+      - release
+  schedule:
+    - cron: "0 5 * * 1" # Mondays at 05:00
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dastardly-scan:
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.ref_name == 'release' && 'production' || 'sandbox' }}
+    permissions:
+      checks: write
+      contents: read
+      packages: read
+    steps:
+      - name: 🤘 Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install xmlstarlet
+        run: sudo apt-get update -yqq && sudo apt-get install -yq xmlstarlet
+
+      - name: Scan with Dastardly
+        id: dastardly-scan
+        uses: PortSwigger/dastardly-github-action@main
+        continue-on-error: true
+        with:
+          target-url: ${{ vars.DAPP_URL }}
+          output-filename: dastardly-report.xml
+
+      - name: Ignore and Recount Failures
+        if: always()
+        run: |
+          original=$(xmlstarlet sel -t -v '/testsuites/@failures' dastardly-report.xml)
+
+          # False positives on staging:
+          if [ "${{ github.ref_name }}" != "release" ]; then
+            pred="contains(@name, '/monitoring') or contains(@name, '/_next/image')"
+          else
+            pred="contains(@name, '/monitoring')"
+          fi
+
+          removed_failures=$(
+            xmlstarlet sel -t \
+              -v "sum(//testsuite[$pred]/@failures)" \
+              dastardly-report.xml
+          )
+          echo "Original failures: $original; removing $removed_failures failures"
+
+          xmlstarlet ed \
+            -d "//testsuite[$pred]" \
+            -u "/testsuites/@failures" \
+            -x "$original - $removed_failures" \
+            dastardly-report.xml \
+          > sanitized-dastardly-report.xml
+
+      - name: Show Sanitized Dastardly Report
+        if: always()
+        run: cat sanitized-dastardly-report.xml
+
+      - name: Fail if any vulnerabilities
+        if: always()
+        run: |
+          failures=$(xmlstarlet sel -t -v '/testsuites/@failures' sanitized-dastardly-report.xml)
+          echo "Detected $failures failures in the scan"
+          if [ "$failures" -ge 1 ]; then
+            echo "::error::Failure count ($failures) exceeds threshold of 0"
+            exit 1
+          fi
+
+      - name: Publish Test Report
+        if: always()
+        uses: mikepenz/action-junit-report@3585e9575db828022551b4231f165eb59a0e74e3 #v4
+        with:
+          report_paths: sanitized-dastardly-report.xml
+          require_tests: true
+
+      - name: Upload Dastardly Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dastardly-scan-result
+          path: sanitized-dastardly-report.xml
