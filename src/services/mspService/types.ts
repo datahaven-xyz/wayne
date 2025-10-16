@@ -104,7 +104,7 @@ export interface DappFileInfo {
   uploadedAt: Date;
 }
 
-export type PaymentProviderType = 'msp' | 'bsp';
+type PaymentProviderType = 'msp' | 'bsp';
 
 export interface DappPaymentStream {
   provider: string;

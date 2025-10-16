@@ -1,37 +1,62 @@
-import { Card, Divider, Group, Text, Title } from '@mantine/core';
-import type { JSX } from 'react';
+import { Badge, Card, Group, Stack, Text, Title } from '@mantine/core';
+import type { JSX, ReactNode } from 'react';
 import { Address } from '@/components/Address/Address';
+import { TokenAmount } from '@/components/TokenAmount';
 import type { DappPaymentStream } from '@/services/mspService/types';
 
-type Props = {
+interface Props {
   stream: DappPaymentStream;
   index: number;
-};
+}
+
+interface InfoRowProps {
+  label: string;
+  value: ReactNode;
+}
+
+function InfoRow({ label, value }: InfoRowProps): JSX.Element {
+  return (
+    <Group wrap="nowrap" gap="sm" align="center">
+      <Text fw={600} size="sm" c="dimmed" style={{ width: 140 }}>
+        {label}
+      </Text>
+      {value}
+    </Group>
+  );
+}
 
 export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
   return (
-    <Card p="xl" h="100%" role="region" aria-label="Payment stream">
-      <Title order={2}>#{index} Payment Stream </Title>
-      <Divider my="md" />
-      <Group>
-        <Text fw={500}>Provider:</Text>
-        <Address address={stream.provider} copyable />
+    <Card
+      p="xl"
+      h="100%"
+      withBorder
+      shadow="sm"
+      radius="md"
+      role="region"
+      aria-label="Payment stream"
+    >
+      <Group justify="space-between" mb="sm">
+        <Title order={3}>#{index} Payment Stream</Title>
+        <Badge variant="light" size="xl" radius="sm" tt="uppercase">
+          {stream.providerType}
+        </Badge>
       </Group>
 
-      <Group>
-        <Text fw={500}>Provider Type:</Text>
-        <Text>{stream.providerType}</Text>
-      </Group>
-
-      <Group>
-        <Text fw={500}>Total Amount Paid:</Text>
-        <Text>{stream.totalAmountPaid}</Text>
-      </Group>
-
-      <Group>
-        <Text fw={500}>Cost Per Tick:</Text>
-        <Text>{stream.costPerTick}</Text>
-      </Group>
+      <Stack gap="xs">
+        <InfoRow
+          label="Provider"
+          value={<Address address={stream.provider} copyable truncate />}
+        />
+        <InfoRow
+          label="Total Paid"
+          value={<TokenAmount amount={stream.totalAmountPaid} />}
+        />
+        <InfoRow
+          label="Cost / Tick"
+          value={<TokenAmount amount={stream.costPerTick} />}
+        />
+      </Stack>
     </Card>
   );
 };

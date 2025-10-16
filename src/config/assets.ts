@@ -1,13 +1,13 @@
 import { Asset, AssetAmount, ChainAsset } from '@moonbeam-network/xcm-types';
 
-const pshub = new Asset({
-  key: 'pshub',
-  originSymbol: 'PSHUB',
+const shub = new Asset({
+  key: 'shub',
+  originSymbol: 'SHUB',
 });
-export const pshubChainAsset = ChainAsset.fromAsset(pshub, {
+export const shubChainAsset = ChainAsset.fromAsset(shub, {
   decimals: 18,
 });
-export const pshubAssetAmount = AssetAmount.fromChainAsset(pshubChainAsset, {
+export const shubAssetAmount = AssetAmount.fromChainAsset(shubChainAsset, {
   amount: 0n,
 });
 
