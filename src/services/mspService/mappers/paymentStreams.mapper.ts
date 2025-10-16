@@ -13,7 +13,9 @@ function mapPaymentStream(
   };
 }
 
-export function mapPaymentStreams(result: PaymentStreamsResponse) {
+export function mapPaymentStreams(result: PaymentStreamsResponse): {
+  streams: DappPaymentStream[];
+} {
   const parsed = paymentStreamsSchema.parse(result);
 
   return {

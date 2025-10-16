@@ -16,6 +16,7 @@ import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
 import type {
   DappFileInfo,
   DappFileOrFolder,
+  DappPaymentStream,
 } from '@/services/mspService/types';
 import type {
   DappBucket,
@@ -200,21 +201,11 @@ async function getFileInfo(
   }
 }
 
-async function getPaymentStreams(client: MspClient): Promise<DappFileInfo> {
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:204 ░▒▒▓▓████████████████████\x1b[0m',
-  );
+async function getPaymentStreams(
+  client: MspClient,
+): Promise<{ streams: DappPaymentStream[] }> {
   try {
     const result = await client.getPaymentStreams();
-
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:207 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* result = ');
-    console.log(result);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
     return mapPaymentStreams(result);
   } catch (error) {
     console.error('Get payment streams failed', error);
