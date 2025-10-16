@@ -26,7 +26,7 @@ export function useMspHealth() {
   return useQuery({
     queryKey: ['mspHealth', client?.config.baseUrl],
     queryFn: () => mspService.getHealth(client!),
-    enabled: !!client && !!client.token,
+    enabled: !!client,
   });
 }
 
@@ -35,7 +35,7 @@ export function useMspInfo() {
   return useQuery({
     queryKey: ['mspInfo', client?.config.baseUrl],
     queryFn: () => mspService.getInfo(client!),
-    enabled: !!client && !!client.token,
+    enabled: !!client,
   });
 }
 

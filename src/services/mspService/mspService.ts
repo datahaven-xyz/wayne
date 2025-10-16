@@ -180,6 +180,7 @@ async function verifySignature(
 async function getInfo(client: MspClient): Promise<DappMspInfo> {
   try {
     const info = await client.getInfo();
+
     return mapMspInfo(info);
   } catch (error) {
     console.error('Get info failed', error);

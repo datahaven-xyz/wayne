@@ -1,11 +1,10 @@
+import { Stack, Title } from '@mantine/core';
 import { type JSX, useMemo } from 'react';
 import { PageLoader } from '@/components/PageLoader';
 import { PaymentStreamCard } from '@/components/pages/payments/PaymentsStreams/PaymentStreamCard';
 import { usePaymentsStreams } from '@/hooks/dataHaven/msp/useDhSdk';
 
-type Props = {};
-
-export const PaymentsStreams = ({}: Props): JSX.Element => {
+export const PaymentsStreams = (): JSX.Element => {
   const { data, isLoading } = usePaymentsStreams();
 
   const streamCards = useMemo(() => {
@@ -22,5 +21,10 @@ export const PaymentsStreams = ({}: Props): JSX.Element => {
     return <PageLoader />;
   }
 
-  return <>{streamCards}</>;
+  return (
+    <Stack>
+      <Title order={2}>Payment Streams</Title>
+      {isLoading ? <PageLoader /> : streamCards}
+    </Stack>
+  );
 };

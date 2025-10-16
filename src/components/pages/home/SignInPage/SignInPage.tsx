@@ -40,7 +40,7 @@ export const SignInPage = (): JSX.Element => {
 
   useEffect(() => {
     if (info) {
-      console.log(info);
+      console.log('MSP Info = ', info);
     }
   }, [info]);
 
