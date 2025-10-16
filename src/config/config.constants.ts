@@ -6,3 +6,9 @@ export enum ChainKey {
   TESTNET = 'testnet',
   MAINNET = 'mainnet',
 }
+
+export enum DisplayFallback {
+  NotAvailable = 'N/A',
+  Dash = '-',
+  Unknown = 'Unknown',
+}

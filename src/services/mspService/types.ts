@@ -103,3 +103,12 @@ export interface DappFileInfo {
   isPublic: boolean;
   uploadedAt: Date;
 }
+
+type PaymentProviderType = 'msp' | 'bsp';
+
+export interface DappPaymentStream {
+  provider: string;
+  providerType: PaymentProviderType;
+  totalAmountPaid: string;
+  costPerTick: string;
+}

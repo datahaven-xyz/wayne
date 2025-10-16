@@ -11,10 +11,12 @@ import { mapFileInfo } from '@/services/mspService/mappers/fileInfo.mapper';
 import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapper';
 import { mapHealth } from '@/services/mspService/mappers/health.mapper';
 import { mapMspInfo } from '@/services/mspService/mappers/info.mapper';
+import { mapPaymentStreams } from '@/services/mspService/mappers/paymentStreams.mapper';
 import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
 import type {
   DappFileInfo,
   DappFileOrFolder,
+  DappPaymentStream,
 } from '@/services/mspService/types';
 import type {
   DappBucket,
@@ -178,6 +180,7 @@ async function verifySignature(
 async function getInfo(client: MspClient): Promise<DappMspInfo> {
   try {
     const info = await client.getInfo();
+
     return mapMspInfo(info);
   } catch (error) {
     console.error('Get info failed', error);
@@ -199,6 +202,18 @@ async function getFileInfo(
   }
 }
 
+async function getPaymentStreams(
+  client: MspClient,
+): Promise<{ streams: DappPaymentStream[] }> {
+  try {
+    const result = await client.getPaymentStreams();
+    return mapPaymentStreams(result);
+  } catch (error) {
+    console.error('Get payment streams failed', error);
+    throw error;
+  }
+}
+
 export const mspService = {
   createClient,
   getHealth,
@@ -211,4 +226,5 @@ export const mspService = {
   verifySignature,
   getInfo,
   getFileInfo,
+  getPaymentStreams,
 } as const;
