@@ -54,7 +54,11 @@ const stagenet: ChainConfig = {
   ws: ENDPOINTS[ChainKey.STAGENET].ws,
   http: ENDPOINTS[ChainKey.STAGENET].http,
   mspUrl: ENDPOINTS[ChainKey.STAGENET].mspUrl,
-  peerIds: [], // FIXME: add peerIds
+  peerIds: [
+    '12D3KooWDadxFa4wF9ZYMasq8fA8Nw1568fqJsUVMwtgwRX5UqDP',
+    '12D3KooWMjBeF4rW1m8dct47kzrufJphtbnc8mkSerHBYUXvsdLj',
+    '12D3KooWE3Qp5QCJszGWCPEtzXXobGdZoRLb1iPzkfZyPne3FJNt',
+  ],
   getAssetAmount: (amount: bigint | number = 0n) =>
     haveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
