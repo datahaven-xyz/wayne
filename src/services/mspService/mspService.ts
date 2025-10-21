@@ -1,7 +1,7 @@
 import type { H256 } from '@polkadot/types/interfaces';
 import type { FileManager } from '@storagehub-sdk/core';
 import { MspClient } from '@storagehub-sdk/msp-client';
-import { mapNonce, mapVerify } from '@/services/mspService/mappers/auth.mapper';
+import type { WalletClient } from 'viem';
 import {
   mapBucket,
   mapBuckets,
@@ -23,8 +23,6 @@ import type {
   DappDownloadResult,
   DappMspHealth,
   DappMspInfo,
-  DappMspNonce,
-  DappMspVerifyResult,
   DappUploadReceipt,
 } from './types';
 
@@ -40,7 +38,7 @@ async function createClient(baseUrl: string): Promise<MspClient> {
 
 async function getBucketList(client: MspClient): Promise<DappBucket[]> {
   try {
-    const buckets = await client.listBuckets();
+    const buckets = await client.buckets.listBuckets();
     return mapBuckets(buckets);
   } catch (error) {
     console.error('Get bucket list failed', error);
@@ -50,7 +48,7 @@ async function getBucketList(client: MspClient): Promise<DappBucket[]> {
 
 async function getHealth(client: MspClient): Promise<DappMspHealth> {
   try {
-    const resp = await client.getHealth();
+    const resp = await client.info.getHealth();
     return mapHealth(resp);
   } catch (error) {
     console.error('Get health failed', error);
@@ -65,7 +63,7 @@ async function getFileList(
 ): Promise<DappFileOrFolder[]> {
   try {
     const pathParam = path ?? '/';
-    const result = await client.getFiles(bucketId, { path: pathParam });
+    const result = await client.buckets.getFiles(bucketId, { path: pathParam });
     const mappedFiles = mapFileEntryToFileInfo(result);
 
     return mappedFiles;
@@ -95,7 +93,7 @@ async function uploadFile({
   fileManager: FileManager;
 }): Promise<DappUploadReceipt> {
   try {
-    const uploadResponse = await client?.uploadFile(
+    const uploadResponse = await client?.files.uploadFile(
       bucketId,
       fileKey.toHex(),
       await fileManager.getFileBlob(),
@@ -125,7 +123,7 @@ async function downloadByKey({
   fileKey: string;
 }): Promise<DappDownloadResult> {
   try {
-    const uploadResponse = await client?.downloadByKey(fileKey);
+    const uploadResponse = await client?.files.downloadFile(fileKey);
     return mapDownloadResult(uploadResponse);
   } catch (error) {
     console.error('Download file failed', error);
@@ -141,7 +139,7 @@ async function getBucket(
   bucketId: string,
 ): Promise<DappBucket> {
   try {
-    const bucket = await client.getBucket(bucketId);
+    const bucket = await client.buckets.getBucket(bucketId);
     return mapBucket(bucket);
   } catch (error) {
     console.error('Get bucket failed', error);
@@ -149,37 +147,55 @@ async function getBucket(
   }
 }
 
-async function getNonce(
+async function authenticate(
   client: MspClient,
-  address: string,
-  chainId: number,
-): Promise<DappMspNonce> {
+  walletClient: WalletClient,
+): Promise<void> {
   try {
-    const nonce = await client.getNonce(address, chainId);
-    return mapNonce(nonce);
+    await client.auth.SIWE(walletClient);
+
+    const profile = await client.auth.getProfile();
+    console.log('profile = ', profile);
+
+    const authStatus = await client.auth.getAuthStatus();
+    console.log('authStatus = ', authStatus);
   } catch (error) {
-    console.error('Get nonce failed', error);
+    console.error('Authenticate failed', error);
     throw error;
   }
 }
 
-async function verifySignature(
-  client: MspClient,
-  message: string,
-  signature: string,
-): Promise<DappMspVerifyResult> {
-  try {
-    const token = await client.verify(message, signature);
-    return mapVerify(token);
-  } catch (error) {
-    console.error('Verify signature failed', error);
-    throw error;
-  }
-}
+// async function getNonce(
+//   client: MspClient,
+//   address: string,
+//   chainId: number,
+// ): Promise<DappMspNonce> {
+//   try {
+//     const nonce = await client.getNonce(address, chainId);
+//     return mapNonce(nonce);
+//   } catch (error) {
+//     console.error('Get nonce failed', error);
+//     throw error;
+//   }
+// }
+
+// async function verifySignature(
+//   client: MspClient,
+//   message: string,
+//   signature: string,
+// ): Promise<DappMspVerifyResult> {
+//   try {
+//     const token = await client.verify(message, signature);
+//     return mapVerify(token);
+//   } catch (error) {
+//     console.error('Verify signature failed', error);
+//     throw error;
+//   }
+// }
 
 async function getInfo(client: MspClient): Promise<DappMspInfo> {
   try {
-    const info = await client.getInfo();
+    const info = await client.info.getInfo();
 
     return mapMspInfo(info);
   } catch (error) {
@@ -194,7 +210,7 @@ async function getFileInfo(
   fileKey: string,
 ): Promise<DappFileInfo> {
   try {
-    const fileInfo = await client.getFileInfo(bucketId, fileKey);
+    const fileInfo = await client.files.getFileInfo(bucketId, fileKey);
     return mapFileInfo(fileInfo);
   } catch (error) {
     console.error('Get file info failed', error);
@@ -206,7 +222,7 @@ async function getPaymentStreams(
   client: MspClient,
 ): Promise<{ streams: DappPaymentStream[] }> {
   try {
-    const result = await client.getPaymentStreams();
+    const result = await client.info.getPaymentStreams();
     return mapPaymentStreams(result);
   } catch (error) {
     console.error('Get payment streams failed', error);
@@ -222,8 +238,9 @@ export const mspService = {
   getBucket,
   uploadFile,
   downloadByKey,
-  getNonce,
-  verifySignature,
+  authenticate,
+  // getNonce,
+  // verifySignature,
   getInfo,
   getFileInfo,
   getPaymentStreams,
