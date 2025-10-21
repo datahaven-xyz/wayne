@@ -1,14 +1,5 @@
 import { allDatahavenEndpoints } from '../endpoints';
 
-console.log(
-  '\x1b[34m████████████████████▓▓▒▒░ csp.ts:4 ░▒▒▓▓████████████████████\x1b[0m',
-);
-console.log('* allDatahavenEndpoints = ');
-console.log(allDatahavenEndpoints);
-console.log(
-  '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-);
-
 const walletConnectReown = [
   'https://verify.walletconnect.org',
   'https://verify.walletconnect.com',
