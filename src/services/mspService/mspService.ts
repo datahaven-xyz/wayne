@@ -150,7 +150,7 @@ async function getBucket(
 async function authenticate(
   client: MspClient,
   walletClient: WalletClient,
-): Promise<void> {
+): Promise<string> {
   try {
     await client.auth.SIWE(walletClient);
 
@@ -159,6 +159,15 @@ async function authenticate(
 
     const authStatus = await client.auth.getAuthStatus();
     console.log('authStatus = ', authStatus);
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:163 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* client = ');
+    console.log(client);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
   } catch (error) {
     console.error('Authenticate failed', error);
     throw error;
