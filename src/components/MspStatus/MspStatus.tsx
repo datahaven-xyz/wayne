@@ -31,7 +31,8 @@ export const MspStatus = (): JSX.Element => {
 
   return (
     <Stack gap="xs" align="center">
-      <Text>Main Storage Provider: {mspUrl}</Text>
+      <Text>Main Storage Provider:</Text>
+      <Text>{mspUrl}</Text>
       <Group gap="xs">
         <Text>Status: {health?.status ?? loader}</Text>
         {statusIcon}

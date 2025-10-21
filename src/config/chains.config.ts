@@ -1,4 +1,14 @@
-// import { env } from '@/env.mjs';
+import { env } from '@/env.mjs';
+
+console.log(
+  '\x1b[34m████████████████████▓▓▒▒░ chains.config.ts:2 ░▒▒▓▓████████████████████\x1b[0m',
+);
+console.log('* env = ');
+console.log(env);
+console.log(
+  '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+);
+
 import {
   haveAssetAmount,
   haveChainAsset,
@@ -74,9 +84,9 @@ export const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
   // [ChainKey.MAINNET, stagenet],
 ]);
 
-// if (env.NEXT_PUBLIC_LOCAL_CHAIN_ENABLED) {
-//   CHAIN_CONFIGS.set(ChainKey.LOCAL, local);
-// }
+if (env.NEXT_PUBLIC_LOCAL_CHAIN_ENABLED) {
+  CHAIN_CONFIGS.set(ChainKey.LOCAL, local);
+}
 
 export const CHAIN_LIST = Array.from(CHAIN_CONFIGS.values());
 export const CHAIN_KEYS = CHAIN_LIST.map((chain) => chain.key);
