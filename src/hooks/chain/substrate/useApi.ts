@@ -27,5 +27,9 @@ export function useApi(params: UseApiParams = {}): ApiPromise | undefined {
     console.error(error);
   }
 
+  if (api) {
+    console.log('api', api);
+  }
+
   return api;
 }

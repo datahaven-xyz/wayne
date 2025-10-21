@@ -27,7 +27,7 @@ export async function middleware(request: NextRequest) {
       headers: requestHeaders,
     },
   });
-  response.headers.set('Content-Security-Policy', csp);
+  // response.headers.set('Content-Security-Policy', csp);
 
   return response;
 }

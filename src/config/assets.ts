@@ -11,13 +11,13 @@ export const shubAssetAmount = AssetAmount.fromChainAsset(shubChainAsset, {
   amount: 0n,
 });
 
-const phave = new Asset({
-  key: 'phave',
-  originSymbol: 'PHAVE',
+const have = new Asset({
+  key: 'have',
+  originSymbol: 'HAVE',
 });
-export const phaveChainAsset = ChainAsset.fromAsset(phave, {
+export const haveChainAsset = ChainAsset.fromAsset(have, {
   decimals: 18,
 });
-export const phaveAssetAmount = AssetAmount.fromChainAsset(phaveChainAsset, {
+export const haveAssetAmount = AssetAmount.fromChainAsset(haveChainAsset, {
   amount: 0n,
 });

@@ -1,6 +1,7 @@
+// import { env } from '@/env.mjs';
 import {
-  phaveAssetAmount,
-  phaveChainAsset,
+  haveAssetAmount,
+  haveChainAsset,
   shubAssetAmount,
   shubChainAsset,
 } from './assets';
@@ -29,7 +30,10 @@ const local: ChainConfig = {
   ws: ENDPOINTS[ChainKey.LOCAL].ws,
   http: ENDPOINTS[ChainKey.LOCAL].http,
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
-  peerIds: ['12D3KooWMvbhtYjbhgjoDzbnf71SFznJAKBBkSGYEUtnpES1y9tM'],
+  peerIds: [
+    '12D3KooWMvbhtYjbhgjoDzbnf71SFznJAKBBkSGYEUtnpES1y9tM',
+    '12D3KooWSUvz8QM5X4tfAaSLErAZjR2puojo16pULBHyqTMGKtNV',
+  ],
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.LOCAL].ws)],
   getAssetAmount: (amount: bigint | number = 0n) =>
     shubAssetAmount.copyWith({ amount }),
@@ -38,35 +42,37 @@ const local: ChainConfig = {
 };
 
 const stagenet: ChainConfig = {
-  id: 1284,
-  asset: phaveChainAsset,
-  mspId: '0x0000000000000000000000000000000000000000000000000000000000000000', // FIXME: add mspId
+  id: 1283,
+  asset: haveChainAsset,
+  mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
   blockTime: 6,
   genesisHash:
-    '0x7341f1d1c17e7bda78c0a29069335a244f3585ab3090a99f22337fdbdfd55921',
+    '0x72d0856fd339e09cb21df7bac8ac3120bd871e327ec0e1658395df68acef9bee',
   key: ChainKey.STAGENET,
   name: 'DataHaven Stagenet',
   ss58Format: 1283,
   ws: ENDPOINTS[ChainKey.STAGENET].ws,
   http: ENDPOINTS[ChainKey.STAGENET].http,
-  mspUrl: 'http://127.0.0.1:8080',
+  mspUrl: ENDPOINTS[ChainKey.STAGENET].mspUrl,
   peerIds: [], // FIXME: add peerIds
   getAssetAmount: (amount: bigint | number = 0n) =>
-    phaveAssetAmount.copyWith({ amount }),
+    haveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
-  explorers: [
-    polkadotJsExplorer('wss://services.example-testnet.network/testnet'),
-  ],
+  explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.STAGENET].ws)],
 };
 
 // ! This config is main. the chains added to it will be allowed in the whole dapp
 export const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
-  [ChainKey.LOCAL, local],
-  // [ChainKey.STAGENET, stagenet],
+  // [ChainKey.LOCAL, local],
+  [ChainKey.STAGENET, stagenet],
   // [ChainKey.TESTNET, stagenet],
   // [ChainKey.MAINNET, stagenet],
 ]);
+
+// if (env.NEXT_PUBLIC_LOCAL_CHAIN_ENABLED) {
+//   CHAIN_CONFIGS.set(ChainKey.LOCAL, local);
+// }
 
 export const CHAIN_LIST = Array.from(CHAIN_CONFIGS.values());
 export const CHAIN_KEYS = CHAIN_LIST.map((chain) => chain.key);
