@@ -1,5 +1,5 @@
 import { env } from '@/env.mjs';
-
+import { getDefaultChainKey } from '@/utils/chainKey';
 import {
   haveAssetAmount,
   haveChainAsset,
@@ -8,6 +8,7 @@ import {
 } from './assets';
 import { ChainKey } from './config.constants';
 import type { ChainConfig, Explorer } from './config.interfaces';
+import { ENDPOINTS } from './endpoints';
 
 const polkadotJsExplorer = (ws: string): Explorer => ({
   name: 'Polkadot JS Apps',
@@ -15,8 +16,6 @@ const polkadotJsExplorer = (ws: string): Explorer => ({
   url: `https://polkadot.js.org/apps?rpc=${encodeURIComponent(ws)}`,
   logo: '/images/logo_polkadot.svg',
 });
-
-import { ENDPOINTS } from './endpoints';
 
 const local: ChainConfig = {
   id: 181222,
@@ -31,10 +30,6 @@ const local: ChainConfig = {
   ws: ENDPOINTS[ChainKey.LOCAL].ws,
   http: ENDPOINTS[ChainKey.LOCAL].http,
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
-  peerIds: [
-    '12D3KooWMvbhtYjbhgjoDzbnf71SFznJAKBBkSGYEUtnpES1y9tM',
-    '12D3KooWSUvz8QM5X4tfAaSLErAZjR2puojo16pULBHyqTMGKtNV',
-  ],
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.LOCAL].ws)],
   getAssetAmount: (amount: bigint | number = 0n) =>
     shubAssetAmount.copyWith({ amount }),
@@ -55,11 +50,6 @@ const stagenet: ChainConfig = {
   ws: ENDPOINTS[ChainKey.STAGENET].ws,
   http: ENDPOINTS[ChainKey.STAGENET].http,
   mspUrl: ENDPOINTS[ChainKey.STAGENET].mspUrl,
-  peerIds: [
-    '12D3KooWDadxFa4wF9ZYMasq8fA8Nw1568fqJsUVMwtgwRX5UqDP',
-    '12D3KooWMjBeF4rW1m8dct47kzrufJphtbnc8mkSerHBYUXvsdLj',
-    '12D3KooWE3Qp5QCJszGWCPEtzXXobGdZoRLb1iPzkfZyPne3FJNt',
-  ],
   getAssetAmount: (amount: bigint | number = 0n) =>
     haveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
@@ -69,7 +59,6 @@ const stagenet: ChainConfig = {
 
 // ! This config is main. the chains added to it will be allowed in the whole dapp
 export const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
-  // [ChainKey.LOCAL, local],
   [ChainKey.STAGENET, stagenet],
   // [ChainKey.TESTNET, stagenet],
   // [ChainKey.MAINNET, stagenet],
@@ -82,4 +71,4 @@ if (env.NEXT_PUBLIC_LOCAL_CHAIN_ENABLED) {
 export const CHAIN_LIST = Array.from(CHAIN_CONFIGS.values());
 export const CHAIN_KEYS = CHAIN_LIST.map((chain) => chain.key);
 
-export const DEFAULT_CHAIN_KEY = CHAIN_LIST[CHAIN_LIST.length - 1].key;
+export const DEFAULT_CHAIN_KEY = getDefaultChainKey(CHAIN_CONFIGS);
