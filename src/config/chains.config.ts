@@ -3,8 +3,8 @@ import { getDefaultChainKey } from '@/utils/chainKey';
 import {
   haveAssetAmount,
   haveChainAsset,
-  shubAssetAmount,
-  shubChainAsset,
+  psHubAssetAmount,
+  psHubChainAsset,
 } from './assets';
 import { ChainKey } from './config.constants';
 import type { ChainConfig, Explorer } from './config.interfaces';
@@ -19,7 +19,7 @@ const polkadotJsExplorer = (ws: string): Explorer => ({
 
 const local: ChainConfig = {
   id: 181222,
-  asset: shubChainAsset,
+  asset: psHubChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000300',
   blockTime: 6,
   genesisHash:
@@ -32,7 +32,7 @@ const local: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.LOCAL].ws)],
   getAssetAmount: (amount: bigint | number = 0n) =>
-    shubAssetAmount.copyWith({ amount }),
+    psHubAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${local.ws}#/explorer/query/${blockHash}`,
 };

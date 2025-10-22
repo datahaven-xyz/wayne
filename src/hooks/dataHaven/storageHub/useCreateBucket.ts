@@ -21,7 +21,7 @@ type Props = {
 
 // ts-unused-exports:disable-next-line
 export function useCreateBucket({ onSuccess }: Props) {
-  const client = useStorageHubClient();
+  const shClient = useStorageHubClient();
   const chain = useChainConfig();
   const { mspPreposition, isLoading: isMspPrepositionLoading } =
     useMspPrepositions();
@@ -39,10 +39,10 @@ export function useCreateBucket({ onSuccess }: Props) {
       bucketName,
       isPrivate = false,
     }: CreateBucketParams) => {
-      if (!client) throw new Error('MSP client not ready');
+      if (!shClient) throw new Error('Storage Hub client not ready');
 
       return await storageHubService.createBucket(
-        client,
+        shClient,
         bucketName,
         chain.mspId,
         isPrivate,

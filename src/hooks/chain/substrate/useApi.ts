@@ -2,6 +2,7 @@
 
 import type { ApiPromise } from '@polkadot/api';
 import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { getPolkadotApi } from '@/utils/polkadot';
 
@@ -23,13 +24,11 @@ export function useApi(params: UseApiParams = {}): ApiPromise | undefined {
     enabled: Boolean(wsToUse?.length) && enabled,
   });
 
-  if (error) {
-    console.error(error);
-  }
-
-  if (api) {
-    console.log('api', api);
-  }
+  useEffect(() => {
+    if (error) {
+      console.error(error);
+    }
+  }, [error]);
 
   return api;
 }
