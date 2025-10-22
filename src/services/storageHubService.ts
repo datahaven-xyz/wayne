@@ -68,22 +68,10 @@ async function issueStorageRequest(
     replicas,
   } = params;
 
-  console.log('* bucketId = ');
-  console.log(bucketId);
-  console.log('* fileLocation = ');
-  console.log(fileLocation);
-  console.log('* fingerprint = ');
-  console.log(fingerprint);
-  console.log('* fileSize = ');
-  console.log(fileSize);
-  console.log('* mspId = ');
-  console.log(mspId);
-  console.log('* peerIds = ');
-  console.log(peerIds);
-  console.log('* replicationLevel = ');
-  console.log(replicationLevel);
-  console.log('* replicas = ');
-  console.log(replicas);
+  if (!client) throw new Error('MSP client not ready');
+  if (!fingerprint) throw new Error('Fingerprint not found');
+  if (!fileLocation) throw new Error('Path to upload not found');
+  if (!peerIds) throw new Error('Peer IDs not found');
 
   try {
     const hash = await client.issueStorageRequest(
