@@ -10,10 +10,11 @@ import {
   Title,
 } from '@mantine/core';
 import type { JSX } from 'react';
+import { ActionButton } from '@/components/ActionButton';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
-import { MspSignInButton } from '@/components/MspSignInButton';
 import { MspStatus } from '@/components/MspStatus';
+import { openAutoChargeInfoModal } from '@/components/modals/AutoChargeInfoModal';
 import { SelectedChainButtons } from '@/components/SelectChain/SelectChainButtons';
 import styles from './SignInPage.module.css';
 
@@ -56,7 +57,10 @@ export const SignInPage = (): JSX.Element => {
               </Text>
             </Stack>
             <ConnectButton />
-            <MspSignInButton />
+            {/* <MspSignInButton /> */}
+            <ActionButton onClick={() => openAutoChargeInfoModal()}>
+              Sign in with MSP
+            </ActionButton>
             <MspStatus />
           </Stack>
         </Card>

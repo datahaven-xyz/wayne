@@ -7,17 +7,24 @@ import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspAuth } from '@/hooks/dataHaven/msp/useMspAuth';
 import { useIsMounted } from '@/hooks/useIsMounted';
 
-// TODO: Add Tooltip explaining MPS button sign in
-export const MspSignInButton = (): JSX.Element => {
+type Props = {
+  disabled?: boolean;
+  onSuccess?: () => void;
+};
+
+export const MspSignInButton = ({
+  disabled,
+  onSuccess,
+}: Props): JSX.Element => {
   const { isConnected } = useWallet();
   const isMounted = useIsMounted();
-  const { signIn, isSigning } = useMspAuth();
+  const { signIn, isSigning } = useMspAuth({ onSuccess });
 
   return (
     <Box>
       <ActionButton
         onClick={signIn}
-        disabled={!isMounted || !isConnected}
+        disabled={disabled || !isMounted || !isConnected}
         isLoading={!isMounted || isSigning}
       >
         Sign in with MSP
