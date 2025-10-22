@@ -1,11 +1,11 @@
 import { SegmentedControl } from '@mantine/core';
-import { CHAIN_LIST } from '@/config/chains.config';
+import { CHAIN_KEYS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
 import { useSelectedChainKey, useSetChainKey } from '@/state/chain/chain.hooks';
 
-const data = CHAIN_LIST.map((chain) => ({
-  label: chain.key.toUpperCase(),
-  value: chain.key,
+const data = CHAIN_KEYS.map((key) => ({
+  label: key.toUpperCase(),
+  value: key,
 }));
 
 export function SelectedChainButtons() {

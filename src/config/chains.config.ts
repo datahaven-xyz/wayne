@@ -1,14 +1,5 @@
 import { env } from '@/env.mjs';
 
-console.log(
-  '\x1b[34m████████████████████▓▓▒▒░ chains.config.ts:2 ░▒▒▓▓████████████████████\x1b[0m',
-);
-console.log('* env = ');
-console.log(env);
-console.log(
-  '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-);
-
 import {
   haveAssetAmount,
   haveChainAsset,
