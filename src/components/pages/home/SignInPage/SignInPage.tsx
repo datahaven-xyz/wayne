@@ -57,7 +57,6 @@ export const SignInPage = (): JSX.Element => {
               </Text>
             </Stack>
             <ConnectButton />
-            {/* <MspSignInButton /> */}
             <ActionButton onClick={() => openAutoChargeInfoModal()}>
               Sign in with MSP
             </ActionButton>
