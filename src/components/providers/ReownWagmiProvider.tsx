@@ -20,7 +20,7 @@ const metadata = {
   name: DAPP_NAME,
   description: DAPP_NAME,
   url: env.NEXT_PUBLIC_REOWN_PROJECT_URL,
-  icons: ['https://avatars.githubusercontent.com/u/179229932'],
+  icons: [`${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/images/icon-moose-orange.png`],
 };
 
 // Create the modal
