@@ -16,7 +16,11 @@ interface UseMspAuthResult {
   data: { token: string; user?: unknown } | undefined;
 }
 
-export function useMspAuth(): UseMspAuthResult {
+type Props = {
+  onSuccess?: () => void;
+};
+
+export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
   const client = useMspClient();
   const setMspAuth = useSetMspAuth();
   const { address, isConnected } = useWallet();
@@ -56,6 +60,9 @@ export function useMspAuth(): UseMspAuthResult {
         action: MSP_ACTIONS.AUTH,
         message: error.message,
       });
+    },
+    onSuccess: () => {
+      onSuccess?.();
     },
   });
 
