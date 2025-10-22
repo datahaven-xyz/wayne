@@ -13,9 +13,9 @@ export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
     mspUrl: 'http://127.0.0.1:8080',
   },
   [ChainKey.STAGENET]: {
-    ws: 'wss://dh-validator-0.datahaven-kt.xyz',
-    http: 'https://dh-validator-0.datahaven-kt.xyz',
-    mspUrl: '',
+    ws: 'wss://services.datahaven-dev.network/stagenet',
+    http: 'https://services.datahaven-dev.network/stagenet',
+    mspUrl: 'https://deo-dh-backend.stagenet.datahaven-infra.network',
   },
   [ChainKey.TESTNET]: {
     ws: '',

@@ -1,9 +1,13 @@
 import { Box, Tooltip } from '@mantine/core';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import {
   ActionButton,
   type ActionButtonProps,
 } from '@/components/ActionButton';
+import {
+  useIsCorrectChain,
+  useSwitchChain,
+} from '@/hooks/chain/EVM/useSwitchChain';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
@@ -18,12 +22,14 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
     tooltipZIndex = 1000,
     onClick,
     isLoading,
+    children,
     ...restProps
   } = props;
 
-  const { isConnected, chainId: accChainId } = useWallet();
+  const { isConnected } = useWallet();
   const { name, id } = useChainConfig();
-  const isWrongChain = id !== accChainId;
+  const { isCorrectChain } = useIsCorrectChain(id);
+  const { switchChain } = useSwitchChain();
 
   const label = useMemo(() => {
     if (tooltipError) {
@@ -34,22 +40,31 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
       return 'Not connected';
     }
 
-    if (isWrongChain) {
-      return `You are connected to the wrong network. Please connect to the ${name} network in your wallet`;
+    if (!isCorrectChain) {
+      return `You are connected to the wrong network. Please connect to the ${name} network with ID ${id} in your wallet`;
     }
-  }, [tooltipError, isConnected, isWrongChain, name]);
+  }, [tooltipError, isConnected, isCorrectChain, name, id]);
 
   const disabled = props.disabled || Boolean(tooltipError) || !isConnected;
+
+  const handleClick = useCallback(async () => {
+    if (!isCorrectChain) {
+      await switchChain({ targetChainId: id });
+    }
+    onClick?.();
+  }, [isCorrectChain, switchChain, onClick, id]);
 
   return (
     <Tooltip label={label} zIndex={tooltipZIndex} disabled={!label}>
       <Box>
         <ActionButton
           {...restProps}
-          disabled={disabled || isLoading}
+          disabled={disabled}
           isLoading={isLoading}
-          onClick={onClick}
-        />
+          onClick={handleClick}
+        >
+          {!isCorrectChain ? 'Switch Network' : children}
+        </ActionButton>
       </Box>
     </Tooltip>
   );

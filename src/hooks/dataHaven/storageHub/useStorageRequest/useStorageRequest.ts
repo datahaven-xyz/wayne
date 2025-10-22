@@ -3,6 +3,7 @@ import { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
+import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
 import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
@@ -25,6 +26,8 @@ export function useStorageRequest({
 }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
+  const { peerIDs } = usePeerIDs();
+
   const {
     fingerprint,
     fileSize,
@@ -47,18 +50,14 @@ export function useStorageRequest({
     isError,
   } = useMutation({
     mutationFn: async () => {
-      if (!client) throw new Error('MSP client not ready');
-      if (!fingerprint) throw new Error('Fingerprint not found');
-      if (!fileLocation) throw new Error('Path to upload not found');
-
       return await storageHubService.issueStorageRequest({
-        client,
+        client: client!,
         mspId: chain.mspId,
         bucketId,
         fileLocation,
-        fingerprint: fingerprint.toHex(),
+        fingerprint: fingerprint!.toHex(),
         fileSize,
-        peerIds: chain.peerIds,
+        peerIds: peerIDs!,
         replicationLevel: ReplicationLevel.Basic,
         replicas: 0, // Used only when ReplicationLevel = Custom
       });

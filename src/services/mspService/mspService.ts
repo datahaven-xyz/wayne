@@ -53,6 +53,14 @@ async function getHealth(client: MspClient): Promise<DappMspHealth> {
     const resp = await client.getHealth();
     return mapHealth(resp);
   } catch (error) {
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:56 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* error = ');
+    console.log(error);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
     console.error('Get health failed', error);
     throw error;
   }
