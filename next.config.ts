@@ -2,8 +2,8 @@ import type { NextConfig } from 'next';
 import { headers } from '@/config/headers/headers';
 
 const nextConfig: NextConfig = {
+  reactCompiler: true,
   experimental: {
-    reactCompiler: true,
     turbopackScopeHoisting: false,
   },
   headers: async () => {
