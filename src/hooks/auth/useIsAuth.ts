@@ -21,7 +21,7 @@ export function useIsAuth(isAuthSSR: boolean): {
   const isLoading = status === 'loading' || !mounted;
   const isStillConnected =
     status === 'authenticated' && Boolean(session?.address) && isConnected;
-  const clientAuthenticated = isStillConnected && Boolean(token);
+  const isClientAuthenticated = isStillConnected && !!token;
 
   // If we were previously authenticated and are still connected with a valid session,
   // maintain authentication state even if token is temporarily undefined during chain switch
