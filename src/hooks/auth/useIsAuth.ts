@@ -1,5 +1,5 @@
 import { useSession } from 'next-auth/react';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
@@ -27,13 +27,13 @@ export function useIsAuth(isAuthSSR: boolean): {
   // maintain authentication state even if token is temporarily undefined during chain switch
   const wasAuthenticated = lastAuthenticatedRef.current;
 
-  // Update the ref when we have a definitive authenticated state
-  if (clientAuthenticated) {
-    lastAuthenticatedRef.current = true;
-  } else if (!isLoading && !isStillConnected) {
-    // Only update to false if we're not loading and not still connected
-    lastAuthenticatedRef.current = false;
-  }
+  useEffect(() => {
+    if (clientAuthenticated) {
+      lastAuthenticatedRef.current = true;
+    } else if (!isLoading && !isStillConnected) {
+      lastAuthenticatedRef.current = false;
+    }
+  }, [clientAuthenticated, isLoading, isStillConnected]);
 
   // During chain switches, if we were authenticated and are still connected,
   // maintain authentication state even if token is temporarily undefined
