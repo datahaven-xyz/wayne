@@ -44,7 +44,22 @@ export function useSetChainKey(): (key: ChainKey) => void {
   const handleChangeChainKey = useCallback(
     (key: ChainKey) => {
       setChainKey(key);
-      router.push(`${pathname.replace(chainKey, key)}`);
+
+      // Replace the current chain key with the new one
+      let newPath = pathname.replace(`/${chainKey}`, `/${key}`);
+
+      // If the path has segments after the chain key, truncate to just the first segment
+      // Examples:
+      // /stagnet/buckets/someid/somefolder -> /local/buckets
+      // /stagnet/settings/someid -> /local/settings
+      // /stagnet/payments/someid/somefolder -> /local/payments
+      const pathSegments = newPath.split('/').filter(Boolean);
+      if (pathSegments.length > 2) {
+        // Keep only: /{newChainKey}/{firstSegment}
+        newPath = `/${pathSegments[0]}/${pathSegments[1]}`;
+      }
+
+      router.push(newPath);
     },
     [setChainKey, router, pathname, chainKey],
   );
