@@ -40,7 +40,9 @@ async function createClient(baseUrl: string): Promise<MspClient> {
 
 async function getBucketList(client: MspClient): Promise<DappBucket[]> {
   try {
+    console.log('getBucketList client = ', client);
     const buckets = await client.listBuckets();
+    console.log('getBucketList buckets = ', buckets);
     return mapBuckets(buckets);
   } catch (error) {
     console.error('Get bucket list failed', error);
@@ -53,14 +55,6 @@ async function getHealth(client: MspClient): Promise<DappMspHealth> {
     const resp = await client.getHealth();
     return mapHealth(resp);
   } catch (error) {
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:56 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* error = ');
-    console.log(error);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
     console.error('Get health failed', error);
     throw error;
   }
@@ -163,7 +157,10 @@ async function getNonce(
   chainId: number,
 ): Promise<DappMspNonce> {
   try {
+    console.log('getNonce address = ', address);
+    console.log('getNonce chainId = ', chainId);
     const nonce = await client.getNonce(address, chainId);
+    console.log('getNonce nonce = ', nonce);
     return mapNonce(nonce);
   } catch (error) {
     console.error('Get nonce failed', error);
@@ -178,6 +175,7 @@ async function verifySignature(
 ): Promise<DappMspVerifyResult> {
   try {
     const token = await client.verify(message, signature);
+    console.log('verifySignature token = ', token);
     return mapVerify(token);
   } catch (error) {
     console.error('Verify signature failed', error);
