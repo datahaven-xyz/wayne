@@ -16,7 +16,7 @@ export function useIsAuth(isAuthSSR: boolean): {
   const mounted = useIsMounted();
 
   // Keep track of the last authenticated state to prevent flickering during chain switches
-  const lastAuthenticatedRef = useRef<boolean>(isAuthSSR);
+  const wasAuthenticatedRef = useRef<boolean>(isAuthSSR);
 
   const isLoading = status === 'loading' || !mounted;
   const isStillConnected =
@@ -25,21 +25,20 @@ export function useIsAuth(isAuthSSR: boolean): {
 
   // If we were previously authenticated and are still connected with a valid session,
   // maintain authentication state even if token is temporarily undefined during chain switch
-  const wasAuthenticated = lastAuthenticatedRef.current;
-
   useEffect(() => {
-    if (clientAuthenticated) {
-      lastAuthenticatedRef.current = true;
+    if (wasAuthenticatedRef.current) {
+      wasAuthenticatedRef.current = true;
     } else if (!isLoading && !isStillConnected) {
-      lastAuthenticatedRef.current = false;
+      wasAuthenticatedRef.current = false;
     }
-  }, [clientAuthenticated, isLoading, isStillConnected]);
+  }, [isLoading, isStillConnected]);
 
   // During chain switches, if we were authenticated and are still connected,
   // maintain authentication state even if token is temporarily undefined
   const isAuth = isLoading
     ? isAuthSSR
-    : clientAuthenticated || (wasAuthenticated && isStillConnected && !token);
+    : isClientAuthenticated ||
+      (wasAuthenticatedRef.current && isStillConnected && !token);
 
   return { isAuthenticated: isAuth, isLoading };
 }
