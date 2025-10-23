@@ -139,7 +139,7 @@ async function createBucketWithAuth() {
     console.log('⏳ Waiting for transaction confirmation...');
 
     const receipt = await publicClient.waitForTransactionReceipt({
-      hash: txHash,
+      hash: txHash as `0x${string}`,
     });
 
     if (receipt.status === 'success') {
@@ -160,11 +160,8 @@ async function createBucketWithAuth() {
     const createdBucket = buckets.find((bucket) => bucket.name === bucketName);
 
     if (createdBucket) {
-      console.log('✅ Bucket found in list:', {
-        id: createdBucket.id,
-        name: createdBucket.name,
-        isPrivate: createdBucket.isPrivate,
-      });
+      console.log('✅ Bucket created successfully!');
+      console.log('📊 Bucket details:', createdBucket);
     } else {
       console.log('⚠️ Bucket not found in list (may take time to sync)');
     }
