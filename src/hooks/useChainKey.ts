@@ -9,7 +9,7 @@ import { getNewChainKeyRoute } from '@/utils/routes/routes';
 
 const CHAIN_KEY_STORAGE_KEY = 'selected-chain-key';
 
-export function useChainKeyStorage(): {
+function useChainKeyStorage(): {
   chainKey: string;
   setChainKey: (val: string | ((prevState: string) => string)) => void;
 } {
