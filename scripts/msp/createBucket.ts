@@ -1,16 +1,13 @@
 import util from 'node:util';
 import { StorageHubClient } from '@storagehub-sdk/core';
 import { MspClient } from '@storagehub-sdk/msp-client';
-import {
-  type Address,
-  createPublicClient,
-  createWalletClient,
-  http,
-} from 'viem';
+import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import { CHAIN_CONFIGS } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
+import { transformPreposition } from '@/hooks/chain/substrate/useMspPrepositions';
+import { getPolkadotApi } from '@/utils/polkadot';
 
 // Stagenet chain configuration
 const STAGENET_CONFIG = CHAIN_CONFIGS.get(ChainKey.STAGENET) as ChainConfig;
@@ -105,13 +102,22 @@ async function createBucketWithAuth() {
       walletClient: walletClient,
     });
 
+    const api = await getPolkadotApi(STAGENET_CONFIG.ws);
+
+    const response =
+      await api?.call.storageProvidersApi.queryValuePropositionsForMsp(
+        STAGENET_CONFIG.mspId,
+      );
+    const prepositions = transformPreposition(response);
+
+    console.log('mspPreposition = ', prepositions);
+
     // Step 3: Create bucket
     console.log('\n🪣 Creating bucket...');
 
     const bucketName = `test-bucket-${Date.now()}`;
     const isPrivate = false; // Set to true for private bucket
-    const valuePropId =
-      '0x0000000000000000000000000000000000000000000000000000000000000000' as Address;
+    const valuePropId = prepositions?.data?.[0]?.id as `0x${string}`;
 
     console.log('📋 Bucket details:', {
       name: bucketName,

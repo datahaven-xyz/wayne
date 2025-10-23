@@ -40,7 +40,6 @@ async function createClient(baseUrl: string): Promise<MspClient> {
 
 async function getBucketList(client: MspClient): Promise<DappBucket[]> {
   try {
-    console.log('getBucketList client = ', client);
     const buckets = await client.listBuckets();
     console.log('getBucketList buckets = ', buckets);
     return mapBuckets(buckets);

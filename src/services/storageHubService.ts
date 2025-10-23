@@ -27,6 +27,11 @@ async function createBucket(
   isPrivate: boolean,
   valuePropId: string,
 ): Promise<Address | undefined> {
+  if (!client) throw new Error('Storage Hub client not ready');
+  if (!mspId) throw new Error('MSP ID not found');
+  if (!bucketName) throw new Error('Bucket name not found');
+  if (!valuePropId) throw new Error('Value prop ID not found');
+
   try {
     console.log('--------------------------------');
     console.log('createBucket params = ', {

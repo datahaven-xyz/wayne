@@ -17,25 +17,33 @@ const MspPrepositionArraySchema = z.array(MspPrepositionSchema).optional();
 
 type MspPreposition = z.infer<typeof MspPrepositionSchema>;
 
-export function useMspPrepositions() {
-  const api = useApi();
-  const { mspId } = useChainConfig();
-
-  const { data, isError, error, ...rest } = useQuery({
-    queryKey: ['msp-prepositions', api, mspId],
-    queryFn: () =>
-      api?.call.storageProvidersApi.queryValuePropositionsForMsp(mspId),
-    retry: 3,
-    enabled: Boolean(api) && Boolean(mspId),
-  });
-
+export function transformPreposition(data: any) {
   const jsonData = data?.toJSON() as unknown as MspPreposition[];
   const parsedData = MspPrepositionArraySchema.safeParse(jsonData);
 
-  if (parsedData.error || isError) {
+  return parsedData;
+}
+
+export function useMspPrepositions() {
+  const api = useApi();
+  const chainConfig = useChainConfig();
+
+  const { data, isError, error, ...rest } = useQuery({
+    queryKey: ['msp-prepositions', api, chainConfig],
+    queryFn: () =>
+      api?.call.storageProvidersApi.queryValuePropositionsForMsp(
+        chainConfig.mspId,
+      ),
+    retry: 3,
+    enabled: Boolean(api) && Boolean(chainConfig.mspId),
+  });
+
+  const parsedData = transformPreposition(data);
+
+  if (parsedData?.error || isError) {
     console.error(
       'Got error while Getting queryValuePropositionsForMsp',
-      parsedData.error || error,
+      parsedData?.error || error,
     );
   }
 
