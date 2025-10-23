@@ -33,7 +33,7 @@ async function createClient(baseUrl: string): Promise<MspClient> {
     const client = await MspClient.connect({ baseUrl });
     return client;
   } catch (error) {
-    console.error('Create client failed', error);
+    console.error('❌ Create client failed', error);
     throw error;
   }
 }
@@ -45,7 +45,7 @@ async function getBucketList(client: MspClient): Promise<DappBucket[]> {
     console.log('getBucketList buckets = ', buckets);
     return mapBuckets(buckets);
   } catch (error) {
-    console.error('Get bucket list failed', error);
+    console.error('❌ Get bucket list failed', error);
     throw error;
   }
 }
@@ -55,7 +55,7 @@ async function getHealth(client: MspClient): Promise<DappMspHealth> {
     const resp = await client.getHealth();
     return mapHealth(resp);
   } catch (error) {
-    console.error('Get health failed', error);
+    console.error('❌ Get health failed', error);
     throw error;
   }
 }
@@ -72,7 +72,7 @@ async function getFileList(
 
     return mappedFiles;
   } catch (error) {
-    console.error('Get files failed', error);
+    console.error('❌ Get files failed', error);
     console.log('getFileList params = ', {
       bucketId,
       path,
@@ -107,7 +107,7 @@ async function uploadFile({
 
     return mapUploadReceipt(uploadResponse);
   } catch (error) {
-    console.error('Upload file failed', error);
+    console.error('❌ Upload file failed', error);
     console.log('uploadFile params = ', {
       bucketId,
       fileKey,
@@ -130,7 +130,7 @@ async function downloadByKey({
     const uploadResponse = await client?.downloadByKey(fileKey);
     return mapDownloadResult(uploadResponse);
   } catch (error) {
-    console.error('Download file failed', error);
+    console.error('❌ Download file failed', error);
     console.log('downloadByKey params = ', {
       fileKey,
     });
@@ -146,7 +146,7 @@ async function getBucket(
     const bucket = await client.getBucket(bucketId);
     return mapBucket(bucket);
   } catch (error) {
-    console.error('Get bucket failed', error);
+    console.error('❌ Get bucket failed', error);
     throw error;
   }
 }
@@ -163,7 +163,7 @@ async function getNonce(
     console.log('getNonce nonce = ', nonce);
     return mapNonce(nonce);
   } catch (error) {
-    console.error('Get nonce failed', error);
+    console.error('❌ Get nonce failed', error);
     throw error;
   }
 }
@@ -178,7 +178,7 @@ async function verifySignature(
     console.log('verifySignature token = ', token);
     return mapVerify(token);
   } catch (error) {
-    console.error('Verify signature failed', error);
+    console.error('❌ Verify signature failed', error);
     throw error;
   }
 }
@@ -189,7 +189,7 @@ async function getInfo(client: MspClient): Promise<DappMspInfo> {
 
     return mapMspInfo(info);
   } catch (error) {
-    console.error('Get info failed', error);
+    console.error('❌ Get info failed', error);
     throw error;
   }
 }
@@ -203,7 +203,7 @@ async function getFileInfo(
     const fileInfo = await client.getFileInfo(bucketId, fileKey);
     return mapFileInfo(fileInfo);
   } catch (error) {
-    console.error('Get file info failed', error);
+    console.error('❌ Get file info failed', error);
     throw error;
   }
 }
@@ -215,7 +215,7 @@ async function getPaymentStreams(
     const result = await client.getPaymentStreams();
     return mapPaymentStreams(result);
   } catch (error) {
-    console.error('Get payment streams failed', error);
+    console.error('❌ Get payment streams failed', error);
     throw error;
   }
 }

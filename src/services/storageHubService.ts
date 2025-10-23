@@ -48,7 +48,7 @@ async function createBucket(
 
     return hash;
   } catch (error) {
-    console.error('Create bucket failed', error);
+    console.error('❌ Create bucket failed', error);
     throw error;
   }
 }
@@ -98,7 +98,7 @@ async function issueStorageRequest(
     );
     return hash;
   } catch (error) {
-    console.error('Storage request failed', error);
+    console.error('❌ Storage request failed', error);
     throw error;
   }
 }
