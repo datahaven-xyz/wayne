@@ -28,12 +28,24 @@ async function createBucket(
   valuePropId: string,
 ): Promise<Address | undefined> {
   try {
+    console.log('--------------------------------');
+    console.log('createBucket params = ', {
+      client,
+      mspId,
+      bucketName,
+      isPrivate,
+      valuePropId,
+    });
     const hash = await client.createBucket(
       mspId,
       bucketName,
       isPrivate,
       valuePropId as Address,
     );
+
+    console.log('createBucket hash = ', hash);
+    console.log('--------------------------------');
+
     return hash;
   } catch (error) {
     console.error('Create bucket failed', error);

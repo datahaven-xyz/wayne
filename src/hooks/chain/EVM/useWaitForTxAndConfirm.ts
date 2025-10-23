@@ -34,13 +34,16 @@ export function useWaitForTxAndConfirm({
       transactionSuccess({
         txHash: hash,
         blockHash: receipt?.data.blockHash,
-        url: chain.getTransactionUrl(
-          receipt?.data.blockHash,
-          hash as `0x${string}`,
-        ),
+        // url: chain.getTransactionUrl(
+        //   receipt?.data.blockHash,
+        //   hash as `0x${string}`,
+        // ),
         title,
         message,
       });
+      console.log('transactionSuccess', receipt?.data);
+      console.log('hash', hash);
+      console.log('chain ID', chain.id);
       onSuccess?.();
     }
   }, [receipt, hash, transactionSuccess, title, message, chain, onSuccess]);

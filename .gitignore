@@ -59,3 +59,5 @@ cdk.out
 
 # Ignore kluster.ai Verify Code rules
 .cursor/rules/kluster-code-verify.mdc
+
+JUST_FOR_TESTING/
