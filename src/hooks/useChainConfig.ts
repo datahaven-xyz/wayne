@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { CHAIN_CONFIGS, DEFAULT_CHAIN_KEY } from '@/config/chains.config';
 import type { ChainConfig } from '@/config/config.interfaces';
-import { useChainKeyParam } from '@/hooks/useChainParam';
+import { useChainKey } from '@/hooks/useChainKey';
 
 export function useChainConfig(): ChainConfig {
-  const chainKey = useChainKeyParam();
+  const chainKey = useChainKey();
   const currentChain = CHAIN_CONFIGS.get(chainKey);
 
   return useMemo(

@@ -5,6 +5,7 @@ import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 import { CHAIN_KEYS, DEFAULT_CHAIN_KEY } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
+import { getNewChainKeyRoute } from '@/utils/routes/routes';
 
 const CHAIN_KEY_STORAGE_KEY = 'selected-chain-key';
 
@@ -44,21 +45,7 @@ export function useSetChainKey(): (key: ChainKey) => void {
   const handleChangeChainKey = useCallback(
     (key: ChainKey) => {
       setChainKey(key);
-
-      // Replace the current chain key with the new one
-      let newPath = pathname.replace(`/${chainKey}`, `/${key}`);
-
-      // If the path has segments after the chain key, truncate to just the first segment
-      // Examples:
-      // /stagnet/buckets/someid/somefolder -> /local/buckets
-      // /stagnet/settings/someid -> /local/settings
-      // /stagnet/payments/someid/somefolder -> /local/payments
-      const pathSegments = newPath.split('/').filter(Boolean);
-      if (pathSegments.length > 2) {
-        // Keep only: /{newChainKey}/{firstSegment}
-        newPath = `/${pathSegments[0]}/${pathSegments[1]}`;
-      }
-
+      const newPath = getNewChainKeyRoute(pathname, chainKey, key);
       router.push(newPath);
     },
     [setChainKey, router, pathname, chainKey],

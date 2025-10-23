@@ -7,23 +7,23 @@ import {
   IconUser,
 } from '@tabler/icons-react';
 import { type INavLink, NavLink } from '@/components/NavBarMenu/NavLink';
-import { useChainKeyParam } from '@/hooks/useChainParam';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import { useMobileNavbar } from '@/state/mobileNavbar';
 export function NavLinks() {
-  const chainKey = useChainKeyParam();
+  const { key } = useChainConfig();
   const { close } = useMobileNavbar();
 
   const NAV_ITEMS = [
-    { label: 'Home', path: `/${chainKey}`, icon: IconHome },
+    { label: 'Home', path: `/${key}`, icon: IconHome },
     {
       label: 'Buckets',
-      path: `/${chainKey}/buckets`,
+      path: `/${key}/buckets`,
       icon: IconBrandMinecraft,
     },
-    { label: 'Storage', path: `/${chainKey}/storage`, icon: IconDatabase },
-    { label: 'Payments', path: `/${chainKey}/payments`, icon: IconCreditCard },
-    { label: 'Settings', path: `/${chainKey}/settings`, icon: IconUser },
-    { label: 'Trash', path: `/${chainKey}/trash`, icon: IconTrash },
+    { label: 'Storage', path: `/${key}/storage`, icon: IconDatabase },
+    { label: 'Payments', path: `/${key}/payments`, icon: IconCreditCard },
+    { label: 'Settings', path: `/${key}/settings`, icon: IconUser },
+    { label: 'Trash', path: `/${key}/trash`, icon: IconTrash },
   ] satisfies INavLink[];
 
   return (
