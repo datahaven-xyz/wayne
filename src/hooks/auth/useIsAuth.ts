@@ -1,4 +1,5 @@
 import { useSession } from 'next-auth/react';
+import { useEffect, useRef } from 'react';
 import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
@@ -14,15 +15,30 @@ export function useIsAuth(isAuthSSR: boolean): {
   const token = useMspAuthToken();
   const mounted = useIsMounted();
 
+  // Keep track of the last authenticated state to prevent flickering during chain switches
+  const wasAuthenticatedRef = useRef<boolean>(isAuthSSR);
+
   const isLoading = status === 'loading' || !mounted;
+  const isStillConnected =
+    status === 'authenticated' && Boolean(session?.address) && isConnected;
+  const isClientAuthenticated = isStillConnected && !!token;
 
-  const clientAuthenticated =
-    status === 'authenticated' &&
-    Boolean(session?.address) &&
-    Boolean(token) &&
-    isConnected;
+  // If we were previously authenticated and are still connected with a valid session,
+  // maintain authentication state even if token is temporarily undefined during chain switch
+  useEffect(() => {
+    if (wasAuthenticatedRef.current) {
+      wasAuthenticatedRef.current = true;
+    } else if (!isLoading && !isStillConnected) {
+      wasAuthenticatedRef.current = false;
+    }
+  }, [isLoading, isStillConnected]);
 
-  const isAuth = isLoading ? isAuthSSR : clientAuthenticated;
+  // During chain switches, if we were authenticated and are still connected,
+  // maintain authentication state even if token is temporarily undefined
+  const isAuth = isLoading
+    ? isAuthSSR
+    : isClientAuthenticated ||
+      (wasAuthenticatedRef.current && isStillConnected && !token);
 
   return { isAuthenticated: isAuth, isLoading };
 }

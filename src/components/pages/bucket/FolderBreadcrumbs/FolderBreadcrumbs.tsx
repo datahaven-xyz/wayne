@@ -1,8 +1,8 @@
 import { Anchor, Breadcrumbs } from '@mantine/core';
 import Link from 'next/link';
 import { type JSX, useMemo } from 'react';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappBucket } from '@/services/mspService/types';
-import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 
 type Props = {
   bucket: DappBucket | undefined;
@@ -17,8 +17,8 @@ export const FolderBreadcrumbs = ({
   bucket,
   splittedPath,
 }: Props): JSX.Element | null => {
-  const chainKey = useSelectedChainKey();
-  const basePath = `/${chainKey}/buckets/${bucket?.bucketId}`;
+  const { key } = useChainConfig();
+  const basePath = `/${key}/buckets/${bucket?.bucketId}`;
 
   const items = useMemo(() => {
     if (!splittedPath?.length) {

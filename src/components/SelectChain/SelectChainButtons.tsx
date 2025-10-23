@@ -1,7 +1,8 @@
 import { SegmentedControl } from '@mantine/core';
 import { CHAIN_KEYS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
-import { useSelectedChainKey, useSetChainKey } from '@/state/chain/chain.hooks';
+import { useChainConfig } from '@/hooks/useChainConfig';
+import { useSetChainKey } from '@/hooks/useChainKey';
 
 const data = CHAIN_KEYS.map((key) => ({
   label: key.toUpperCase(),
@@ -9,8 +10,8 @@ const data = CHAIN_KEYS.map((key) => ({
 }));
 
 export function SelectedChainButtons() {
-  const selectedChain = useSelectedChainKey();
-  const setChain = useSetChainKey();
+  const { key } = useChainConfig();
+  const setChainKey = useSetChainKey();
 
   return (
     <SegmentedControl
@@ -18,8 +19,8 @@ export function SelectedChainButtons() {
       bg={'transparent'}
       size="lg"
       fz={1}
-      value={selectedChain}
-      onChange={(val) => setChain(val as ChainKey)}
+      value={key}
+      onChange={(val) => setChainKey(val as ChainKey)}
       data={data}
       styles={{
         indicator: {
