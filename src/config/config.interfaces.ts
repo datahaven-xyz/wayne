@@ -1,4 +1,5 @@
 import type { AssetAmount, ChainAsset } from '@moonbeam-network/xcm-types';
+import type { Address } from 'viem';
 import type { ChainKey } from './config.constants';
 
 export type Explorer = {
@@ -17,6 +18,7 @@ export interface ChainConfig {
   genesisHash: string;
   name: string;
   ss58Format: number;
+  filesystemContractAddress: Address;
   ws: string;
   http: string;
   mspUrl: string;

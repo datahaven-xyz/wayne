@@ -17,6 +17,7 @@ function createClient(
     rpcUrl: chain.http,
     chain: viemChain,
     walletClient: walletClient,
+    filesystemContractAddress: chain.filesystemContractAddress,
   });
 }
 
