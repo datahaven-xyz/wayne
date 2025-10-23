@@ -7,10 +7,10 @@ import {
   IconUser,
 } from '@tabler/icons-react';
 import { type INavLink, NavLink } from '@/components/NavBarMenu/NavLink';
-import { useSelectedChainKey } from '@/state/chain/chain.hooks';
+import { useChainKeyParam } from '@/hooks/useChainParam';
 import { useMobileNavbar } from '@/state/mobileNavbar';
 export function NavLinks() {
-  const chainKey = useSelectedChainKey();
+  const chainKey = useChainKeyParam();
   const { close } = useMobileNavbar();
 
   const NAV_ITEMS = [

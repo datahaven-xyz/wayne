@@ -3,9 +3,8 @@ import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { BucketRowActionIcon } from '@/components/pages/bucket/BucketRowActionIcon';
+import { useChainKeyParam } from '@/hooks/useChainParam';
 import type { DappBucket } from '@/services/mspService/types';
-
-import { useSelectedChainKey } from '@/state/chain/chain.hooks';
 
 type Props = {
   bucket: DappBucket;
@@ -13,7 +12,7 @@ type Props = {
 };
 
 export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
-  const chainKey = useSelectedChainKey();
+  const chainKey = useChainKeyParam();
   const path = `/${chainKey}/buckets/${bucket.bucketId}`;
 
   return (
