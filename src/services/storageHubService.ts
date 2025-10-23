@@ -27,6 +27,11 @@ async function createBucket(
   isPrivate: boolean,
   valuePropId: string,
 ): Promise<Address | undefined> {
+  if (!client) throw new Error('Storage Hub client not ready');
+  if (!mspId) throw new Error('MSP ID not found');
+  if (!bucketName) throw new Error('Bucket name not found');
+  if (!valuePropId) throw new Error('Value prop ID not found');
+
   try {
     console.log('--------------------------------');
     console.log('createBucket params = ', {
@@ -48,7 +53,7 @@ async function createBucket(
 
     return hash;
   } catch (error) {
-    console.error('Create bucket failed', error);
+    console.error('❌ Create bucket failed', error);
     throw error;
   }
 }
@@ -98,7 +103,7 @@ async function issueStorageRequest(
     );
     return hash;
   } catch (error) {
-    console.error('Storage request failed', error);
+    console.error('❌ Storage request failed', error);
     throw error;
   }
 }

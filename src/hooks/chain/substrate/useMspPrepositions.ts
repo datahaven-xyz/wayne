@@ -1,3 +1,5 @@
+import type { Vec } from '@polkadot/types';
+import type { Codec } from '@polkadot/types/types';
 import { useQuery } from '@tanstack/react-query';
 import z from 'zod';
 import { useApi } from '@/hooks/chain/substrate/useApi';
@@ -17,32 +19,39 @@ const MspPrepositionArraySchema = z.array(MspPrepositionSchema).optional();
 
 type MspPreposition = z.infer<typeof MspPrepositionSchema>;
 
-export function useMspPrepositions() {
-  const api = useApi();
-  const { mspId } = useChainConfig();
-
-  const { data, isError, error, ...rest } = useQuery({
-    queryKey: ['msp-prepositions', api, mspId],
-    queryFn: () =>
-      api?.call.storageProvidersApi.queryValuePropositionsForMsp(mspId),
-    retry: 3,
-    enabled: Boolean(api) && Boolean(mspId),
-  });
-
+export function transformPreposition(data: Vec<Codec>) {
   const jsonData = data?.toJSON() as unknown as MspPreposition[];
   const parsedData = MspPrepositionArraySchema.safeParse(jsonData);
 
-  if (parsedData.error || isError) {
+  return parsedData;
+}
+
+export function useMspPrepositions() {
+  const api = useApi();
+  const chainConfig = useChainConfig();
+
+  const { data, isError, error, ...rest } = useQuery({
+    queryKey: ['msp-prepositions', api, chainConfig],
+    queryFn: () =>
+      api?.call.storageProvidersApi.queryValuePropositionsForMsp(
+        chainConfig.mspId,
+      ),
+    retry: 3,
+    enabled: Boolean(api) && Boolean(chainConfig.mspId),
+    select: (data) => transformPreposition(data as Vec<Codec>),
+  });
+
+  if (data?.error || isError) {
     console.error(
       'Got error while Getting queryValuePropositionsForMsp',
-      parsedData.error || error,
+      data?.error || error,
     );
   }
 
   return {
     ...rest,
-    mspPreposition: parsedData.data?.[0],
-    isError: isError || parsedData.error,
-    error: error || parsedData.error,
+    mspPreposition: data?.data?.[0],
+    isError: isError || data?.error,
+    error: error || data?.error,
   };
 }
