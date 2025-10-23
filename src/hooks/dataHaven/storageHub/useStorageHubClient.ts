@@ -11,7 +11,11 @@ export function useStorageHubClient(): StorageHubClientType | undefined {
   const { walletClient } = useDappWalletClient();
 
   const client = useMemo(() => {
-    if (!walletClient || !chain) return undefined;
+    if (!walletClient || !chain) {
+      console.log('useStorageHubClient: walletClient = ', walletClient);
+      console.log('useStorageHubClient: chain = ', chain);
+      return undefined;
+    }
 
     return storageHubService.createClient(chain, walletClient);
   }, [chain, walletClient]);

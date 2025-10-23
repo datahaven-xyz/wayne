@@ -1,7 +1,7 @@
 import util from 'node:util';
 import { StorageHubClient } from '@storagehub-sdk/core';
 import { MspClient } from '@storagehub-sdk/msp-client';
-import { createPublicClient, createWalletClient, http } from 'viem';
+import { createPublicClient, createWalletClient, getAddress, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import { CHAIN_CONFIGS } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
@@ -42,12 +42,15 @@ async function createBucketWithAuth() {
     const seedPhrase = process.env.TEST_SEED;
 
     if (!seedPhrase) {
-      throw new Error('TEST_PRIVATE_KEY environment variable is required');
+      throw new Error('TEST_SEED environment variable is required');
     }
 
-    const account = mnemonicToAccount(seedPhrase);
     // Create account from seed phrase
     // const account = privateKeyToAccount(seedPhrase as `0x${string}`);
+    const account = mnemonicToAccount(seedPhrase);
+
+    const rawAddress = account.address;
+    const address = getAddress(rawAddress);
 
     // Create wallet client
     const walletClient = createWalletClient({
@@ -63,7 +66,7 @@ async function createBucketWithAuth() {
     });
 
     console.log('🔗 Connected to DataHaven Stagenet');
-    console.log('👤 Account address:', account.address);
+    console.log('👤 Account address:', address);
 
     // Step 1: Authenticate with MSP
     console.log('\n🔐 Authenticating with MSP...');
@@ -73,10 +76,7 @@ async function createBucketWithAuth() {
     });
 
     // Get nonce for authentication
-    const { message } = await mspClient.getNonce(
-      account.address,
-      STAGENET_CONFIG.id,
-    );
+    const { message } = await mspClient.getNonce(address, STAGENET_CONFIG.id);
 
     console.log('📝 Signing authentication message...');
 
