@@ -61,3 +61,5 @@ cdk.out
 .cursor/rules/kluster-code-verify.mdc
 
 JUST_FOR_TESTING/
+
+next-env.d.ts

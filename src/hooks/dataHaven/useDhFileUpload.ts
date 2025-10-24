@@ -63,7 +63,7 @@ export function useDhFileUpload({
     fileLocation,
     file: file,
     onSuccess: () => {
-      if (!isUploadLoading && !isUploadSuccess) {
+      if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
         uploadFile();
       }
     },
