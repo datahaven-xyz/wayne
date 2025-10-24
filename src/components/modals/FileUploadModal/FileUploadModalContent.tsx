@@ -64,6 +64,7 @@ export function FileUploadModalContent({
       <Group justify="end" mt="md">
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton
+          disabled={!file}
           isLoading={isLoading}
           onClick={() =>
             isStorageRequestSuccess ? uploadFile() : createStorageRequest()
