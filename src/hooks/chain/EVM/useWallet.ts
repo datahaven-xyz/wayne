@@ -21,7 +21,6 @@ export function useWallet(): UseWalletResult {
   const { open } = useAppKit();
   const { address, isConnected, status } = useAppKitAccount();
   const { chainId, switchNetwork } = useAppKitNetwork();
-  console.log('status', status);
 
   const openConnect = () => open({ view: 'Connect' });
   const openAccount = () => open({ view: 'Account' });

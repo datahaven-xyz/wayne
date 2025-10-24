@@ -23,6 +23,8 @@ export function useIsAuth(isAuthSSR: boolean): {
   const wasAuthenticatedRef = useRef<boolean>(isAuthSSR);
 
   const isLoading = status === 'loading' || !mounted || isWalletLoading;
+
+  // TODO: Temporary fix to avoid the flickering of the signin page.
   const isStillConnected =
     status === 'authenticated' &&
     Boolean(session?.address) &&
