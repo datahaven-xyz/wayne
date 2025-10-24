@@ -24,7 +24,7 @@ export function useIsAuth(isAuthSSR: boolean): {
 
   const isLoading = status === 'loading' || !mounted || isWalletLoading;
 
-  // TODO: Temporary fix to avoid the flickering of the signin page.
+  // TODO: Temporary fix to avoid the flickering of the signin page. Delete isDisconnect
   const isStillConnected =
     status === 'authenticated' &&
     Boolean(session?.address) &&
