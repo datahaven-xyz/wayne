@@ -10,7 +10,11 @@ export function useIsAuth(isAuthSSR: boolean): {
   isLoading: boolean;
 } {
   useAuthDisconnect();
-  const { isConnected } = useWallet();
+  const {
+    isConnected,
+    isLoading: isWalletLoading,
+    isDisconnected,
+  } = useWallet();
   const { data: session, status } = useSession();
   const token = useMspAuthToken();
   const mounted = useIsMounted();
@@ -18,10 +22,11 @@ export function useIsAuth(isAuthSSR: boolean): {
   // Keep track of the last authenticated state to prevent flickering during chain switches
   const wasAuthenticatedRef = useRef<boolean>(isAuthSSR);
 
-  const isLoading = status === 'loading' || !mounted;
+  const isLoading = status === 'loading' || !mounted || isWalletLoading;
   const isStillConnected =
-    status === 'authenticated' && Boolean(session?.address) && isConnected;
-  const isClientAuthenticated = isStillConnected && !!token;
+    status === 'authenticated' &&
+    Boolean(session?.address) &&
+    (isConnected || isDisconnected);
 
   // If we were previously authenticated and are still connected with a valid session,
   // maintain authentication state even if token is temporarily undefined during chain switch
@@ -35,10 +40,7 @@ export function useIsAuth(isAuthSSR: boolean): {
 
   // During chain switches, if we were authenticated and are still connected,
   // maintain authentication state even if token is temporarily undefined
-  const isAuth = isLoading
-    ? isAuthSSR
-    : isClientAuthenticated ||
-      (wasAuthenticatedRef.current && isStillConnected && !token);
+  const isAuth = isLoading ? isAuthSSR : isStillConnected && !!token;
 
   return { isAuthenticated: isAuth, isLoading };
 }
