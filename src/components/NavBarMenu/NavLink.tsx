@@ -46,7 +46,7 @@ export function NavLink({
           fontSize: 'var(--mantine-font-size-lg)',
           fontWeight: 500,
           marginBottom: 'var(--mantine-spacing-md)',
-          '&:last-child': {
+          '&:lastChild': {
             marginBottom: 0,
           },
         },

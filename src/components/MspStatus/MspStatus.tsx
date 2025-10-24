@@ -34,7 +34,12 @@ export const MspStatus = (): JSX.Element => {
       <Text>Main Storage Provider:</Text>
       <Text>{mspUrl}</Text>
       <Group gap="xs">
-        <Text>Status: {health?.status ?? loader}</Text>
+        <Text>Status: </Text>
+        {isLoadingHealth || isPendingHealth ? (
+          loader
+        ) : (
+          <Text>{health?.status}</Text>
+        )}
         {statusIcon}
       </Group>
     </Stack>
