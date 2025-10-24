@@ -12,13 +12,15 @@ interface UseWalletResult {
   openChains: () => void;
   address: Address | undefined;
   isConnected: boolean;
+  isDisconnected: boolean;
+  isLoading: boolean;
   chainId: string | number | undefined;
   switchNetwork: (network: AppKitNetwork) => void;
 }
 
 export function useWallet(): UseWalletResult {
   const { open } = useAppKit();
-  const { address, isConnected } = useAppKitAccount();
+  const { address, isConnected, status } = useAppKitAccount();
   const { chainId, switchNetwork } = useAppKitNetwork();
 
   const openConnect = () => open({ view: 'Connect' });
@@ -29,6 +31,8 @@ export function useWallet(): UseWalletResult {
     openConnect,
     openAccount,
     openChains,
+    isLoading: status === 'connecting' || status === 'reconnecting',
+    isDisconnected: status === 'disconnected',
     address: address as Address | undefined,
     isConnected,
     chainId,
