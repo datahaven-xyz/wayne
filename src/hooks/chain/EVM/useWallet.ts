@@ -9,6 +9,7 @@ import {
 interface UseWalletResult {
   openConnect: () => void;
   openAccount: () => void;
+  openChains: () => void;
   address: Address | undefined;
   isConnected: boolean;
   chainId: string | number | undefined;
@@ -22,10 +23,12 @@ export function useWallet(): UseWalletResult {
 
   const openConnect = () => open({ view: 'Connect' });
   const openAccount = () => open({ view: 'Account' });
+  const openChains = () => open({ view: 'Networks' });
 
   return {
     openConnect,
     openAccount,
+    openChains,
     address: address as Address | undefined,
     isConnected,
     chainId,

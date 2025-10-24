@@ -4,10 +4,7 @@ import {
   ActionButton,
   type ActionButtonProps,
 } from '@/components/ActionButton';
-import {
-  useIsCorrectChain,
-  useSwitchChain,
-} from '@/hooks/chain/EVM/useSwitchChain';
+import { useIsCorrectChain } from '@/hooks/chain/EVM/useSwitchChain';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
@@ -26,10 +23,9 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
     ...restProps
   } = props;
 
-  const { isConnected } = useWallet();
+  const { isConnected, openChains } = useWallet();
   const { name, id } = useChainConfig();
   const { isCorrectChain } = useIsCorrectChain(id);
-  const { switchChain } = useSwitchChain();
 
   const label = useMemo(() => {
     if (tooltipError) {
@@ -49,10 +45,10 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
 
   const handleClick = useCallback(async () => {
     if (!isCorrectChain) {
-      await switchChain({ targetChainId: id });
+      openChains();
     }
     onClick?.();
-  }, [isCorrectChain, switchChain, onClick, id]);
+  }, [isCorrectChain, onClick, openChains]);
 
   return (
     <Tooltip label={label} zIndex={tooltipZIndex} disabled={!label}>
