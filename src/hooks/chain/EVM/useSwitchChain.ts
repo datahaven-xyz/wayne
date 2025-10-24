@@ -21,12 +21,17 @@ export function useIsCorrectChain(targetChainId: number | string | undefined) {
 export function useSwitchChain() {
   const { showNotification } = useDappNotifications();
   const { switchChainAsync } = useSwitchChainWagmi();
+  const { switchNetwork: switchNetworkAppKit, chainId: currentChainId } =
+    useAppKitNetwork();
 
   const { mutateAsync: switchChain } = useMutation({
     mutationKey: ['switch-chain'],
     mutationFn: async ({ targetChainId }: { targetChainId: number }) => {
       try {
-        if (!targetChainId) {
+        if (
+          !targetChainId ||
+          currentChainId?.toString() === targetChainId.toString()
+        ) {
           return;
         }
 
@@ -36,7 +41,10 @@ export function useSwitchChain() {
           throw new Error(`Unsupported chainId: ${targetChainId}`);
         }
 
-        await Promise.all([switchChainAsync({ chainId: Number(network.id) })]);
+        await Promise.all([
+          switchNetworkAppKit(network),
+          switchChainAsync({ chainId: Number(network.id) }),
+        ]);
       } catch (err) {
         const error = new Error('Failed to switch network', { cause: err });
 
