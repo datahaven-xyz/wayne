@@ -23,7 +23,7 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
     ...restProps
   } = props;
 
-  const { isConnected, openChains } = useWallet();
+  const { isConnected } = useWallet();
   const { name, id } = useChainConfig();
   const { isCorrectChain } = useIsCorrectChain(id);
 
@@ -44,11 +44,12 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
   const disabled = props.disabled || Boolean(tooltipError) || !isConnected;
 
   const handleClick = useCallback(async () => {
-    if (!isCorrectChain) {
-      openChains();
-    }
+    // if (!isCorrectChain) {
+    //   openChains();
+    // } else {
     onClick?.();
-  }, [isCorrectChain, onClick, openChains]);
+    // }
+  }, [onClick]);
 
   return (
     <Tooltip label={label} zIndex={tooltipZIndex} disabled={!label}>
