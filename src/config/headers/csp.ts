@@ -26,6 +26,7 @@ const connectSrcUrls = [
   'wss://*.ol-infra.network',
   'https://www.google.com/recaptcha/',
   'https://cca-lite.coinbase.com/amp',
+  'https://cca-lite.coinbase.com/metrics',
   ...walletConnectReown,
   ...allDatahavenEndpoints,
 ];

@@ -1,3 +1,5 @@
+'use client';
+
 import { Anchor, Breadcrumbs } from '@mantine/core';
 import Link from 'next/link';
 import { type JSX, useMemo } from 'react';
