@@ -1,3 +1,5 @@
+'use client';
+
 import { Group, Table } from '@mantine/core';
 import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';

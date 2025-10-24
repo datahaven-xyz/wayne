@@ -1,3 +1,5 @@
+'use client';
+
 import { NavLink as MantineNavLink, type NavLinkProps } from '@mantine/core';
 import type { Icon, IconProps } from '@tabler/icons-react';
 import Link from 'next/link';
