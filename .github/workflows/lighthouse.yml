@@ -37,19 +37,29 @@ jobs:
 
       - name: node/pnpm version
         run: node --version && pnpm --version
+
       - name: 🛠️ Build
         run: pnpm run build
 
-      - name: 🔄 Save NextJS cache
-        if: steps.nextjs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            ${{ github.workspace }}/.next/cache
-          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**/*.ts', 'src/**/*.tsx') }}
+      - name: 🔎 Smoke test (after start, before LHCI)
+        run: |
+          # Start the server the same way LHCI will (background)
+          nohup bash -lc 'pnpm start -- -p 3002 --hostname 127.0.0.1 2>&1 | tee server.log' &
+          # Wait for a "ready" line (matches lighthouserc pattern)
+          timeout 180s bash -lc 'until grep -E "(listening.*3002|ready - started server on .*:3002|Ready in .*)" server.log; do sleep 1; done'
+          # Hit the page exactly like LH will (send X-LHCI header to let middleware pass)
+          curl -i --max-time 10 -H 'X-LHCI: 1' http://127.0.0.1:3002/stagenet || true
+          # Stop background server so LHCI can start it fresh
+          pkill -f "next start" || true
 
       - name: 🧪 Run Lighthouse CI
         uses: treosh/lighthouse-ci-action@fcd65974f7c4c2bf0ee9d09b84d2489183c29726 #12.6.1
         with:
           configPath: "./lighthouserc.json"
           uploadArtifacts: true
+
+      - name: 🧾 Show server logs
+        if: always()
+        run: |
+          echo "---- server.log ----"
+          (test -f server.log && tail -n +1 -v server.log) || echo "no server.log"

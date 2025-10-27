@@ -3,10 +3,13 @@
     "collect": {
       "url": ["http://127.0.0.1:3002/stagenet"],
       "numberOfRuns": 1,
-      "settings": { "chromeFlags": "--no-sandbox" },
-      "startServerCommand": "pnpm start",
-      "startServerReadyPattern": "Ready in .*",
-      "startServerReadyTimeout": 120000
+      "settings": {
+        "chromeFlags": "--no-sandbox",
+        "extraHeaders": { "X-LHCI": "1" }
+      },
+      "startServerCommand": "bash -lc 'pnpm start -- -p 3002 --hostname 127.0.0.1 2>&1 | tee server.log'",
+      "startServerReadyPattern": "(listening.*3002|ready - started server on .*:3002|Ready in .*)",
+      "startServerReadyTimeout": 180000
     },
     "assert": { "preset": "lighthouse:no-pwa" },
     "upload": { "target": "temporary-public-storage" }
