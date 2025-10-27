@@ -1,14 +1,21 @@
 'use client';
 import { Card, ScrollArea, Table } from '@mantine/core';
-import { type JSX, useMemo } from 'react';
+import { type JSX, useEffect, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
 import { BucketsRow } from '@/components/pages/bucket/BucketsRow';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
+import {
+  usePendingBuckets,
+  useResolvePendingBuckets,
+} from '@/state/pendingBuckets/pendingBuckets.hooks';
 import commonClasses from '@/styles/common.module.css';
+import { PendingBucketsRow } from '../PendingBucketsRow/PendingBucketsRow';
 
 export const Buckets = (): JSX.Element => {
   const { data, isLoading } = useBucketList();
+  const resolvePendingBuckets = useResolvePendingBuckets();
+  const pendingBuckets = usePendingBuckets();
 
   const rows = useMemo(() => {
     if (!data?.length) return null;
@@ -17,6 +24,18 @@ export const Buckets = (): JSX.Element => {
       <BucketsRow key={bucket.bucketId} bucket={bucket} index={index} />
     ));
   }, [data]);
+
+  const pendingRows = useMemo(() => {
+    if (!pendingBuckets?.length) return null;
+
+    return pendingBuckets?.map?.((bucket) => (
+      <PendingBucketsRow key={bucket.createdAt} bucket={bucket} />
+    ));
+  }, [pendingBuckets]);
+
+  useEffect(() => {
+    resolvePendingBuckets(data ?? []);
+  }, [data, resolvePendingBuckets]);
 
   if (isLoading) {
     return <PageLoader />;
@@ -34,7 +53,9 @@ export const Buckets = (): JSX.Element => {
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>
           </Table.Thead>
-          {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
+          {rows?.length && (
+            <Table.Tbody>{rows.concat(pendingRows ?? [])}</Table.Tbody>
+          )}
         </Table>
         {!rows?.length && <NoRecordsFound label="No buckets found" />}
       </ScrollArea>
