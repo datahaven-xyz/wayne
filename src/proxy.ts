@@ -1,18 +1,20 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { CHAIN_KEYS, DEFAULT_CHAIN_KEY } from '@/config/chains.config';
 import { getContentSecurityPolicy } from '@/config/headers/csp';
+import { PAGE_KEYS_LIST, PageKeys } from '@/config/pages.config';
+import { env } from '@/env.mjs';
 
 const keys = CHAIN_KEYS.join('|');
 const allowedPaths: (string | RegExp)[] = [
   new RegExp(`^/(${keys})$`),
-  new RegExp(`^/(${keys})/(storage|buckets|payments|trash|settings)$`),
-  new RegExp(`^/(${keys})/buckets(?:/.*)?$`),
+  new RegExp(`^/(${keys})/(${PAGE_KEYS_LIST.join('|')})$`),
+  new RegExp(`^/(${keys})/${PageKeys.BUCKETS}(?:/.*)?$`),
 ];
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  if (!isPathAllowed(pathname)) {
+  if (!isPathAllowed(pathname) || isPageDisabled(pathname)) {
     return redirectHome(request);
   }
 
@@ -48,6 +50,23 @@ function isPathAllowed(pathname: string): boolean {
 
     return path === pathname;
   });
+}
+
+function isPageDisabled(pathname: string): boolean {
+  // Parse pathname to extract chain key and page key
+  const segments = pathname.split('/').filter(Boolean);
+
+  if (segments.length === 0) {
+    return false;
+  }
+
+  const chainKey = segments[0]?.toLowerCase();
+  const pageKey = segments[1]?.toLowerCase();
+
+  return env.NEXT_PUBLIC_PAGES_DISABLED.some(
+    (disabled: { chainKey: string; pageKey: string }) =>
+      disabled.chainKey === chainKey && disabled.pageKey === pageKey,
+  );
 }
 
 export const config = {
