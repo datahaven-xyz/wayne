@@ -3,10 +3,10 @@
 import { Group, Table } from '@mantine/core';
 import { IconClock, IconPackage } from '@tabler/icons-react';
 import type { JSX } from 'react';
-import type { PendingBucketsAtomType } from '@/state/pendingBuckets/pendingBuckets.atoms';
+import type { PendingBucket } from '@/state/pendingBuckets/pendingBuckets.atoms';
 
 type Props = {
-  bucket: PendingBucketsAtomType;
+  bucket: PendingBucket;
 };
 
 export const PendingBucketsRow = ({ bucket }: Props): JSX.Element => {
