@@ -44,9 +44,13 @@ export const FileTable = ({
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>
           </Table.Thead>
-          {rows && <Table.Tbody>{rows.concat(pendingRows ?? [])}</Table.Tbody>}
+          {(rows || pendingRows) && (
+            <Table.Tbody>{(rows ?? []).concat(pendingRows ?? [])}</Table.Tbody>
+          )}
         </Table>
-        {!rows?.length && <NoRecordsFound label="No files found" />}
+        {!rows?.length && !pendingRows?.length && (
+          <NoRecordsFound label="No files found" />
+        )}
       </ScrollArea>
     </Card>
   );
