@@ -23,10 +23,7 @@ export const PendingBucketsRow = ({ bucket }: Props): JSX.Element => {
           {bucket.name}
         </Group>
       </Table.Td>
-      <Table.Td>
-        {/* <Box>{formatDate(bucket.modifiedAt)}</Box> */}
-        TODO: Add modified date
-      </Table.Td>
+      <Table.Td />
       <Table.Td />
     </Table.Tr>
   );
