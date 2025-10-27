@@ -27,7 +27,7 @@ const local: ChainConfig = {
   key: ChainKey.LOCAL,
   name: 'Storage Hub Solochain EVM Dev',
   ss58Format: 42,
-  filesystemContractAddress: '0x64',
+  filesystemContractAddress: '0x0000000000000000000000000000000000000064',
   ws: ENDPOINTS[ChainKey.LOCAL].ws,
   http: ENDPOINTS[ChainKey.LOCAL].http,
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
