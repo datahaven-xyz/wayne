@@ -12,7 +12,7 @@ export const FileTable = ({
   bucketId,
 }: {
   files: DappFilesAndVirtualFolders[];
-  pendingFiles: PendingFile[];
+  pendingFiles?: PendingFile[];
   bucketId: string;
 }): JSX.Element => {
   const rows = files?.map((element, index) => {
