@@ -28,8 +28,8 @@ export function useDownloadByKey(file: DappFile) {
 
         return result;
       },
-      onSuccess: async (data) => {
-        downloadFile(data, file);
+      onSuccess: (data) => {
+        void downloadFile(data, file);
       },
       onError: (error) => {
         console.error('downloadByKey error', error);
