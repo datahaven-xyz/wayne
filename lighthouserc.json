@@ -3,7 +3,10 @@
     "collect": {
       "url": ["http://127.0.0.1:3002/stagenet"],
       "numberOfRuns": 1,
-      "settings": { "chromeFlags": "--no-sandbox" }
+      "settings": { "chromeFlags": "--no-sandbox" },
+      "startServerCommand": "pnpm start",
+      "startServerReadyPattern": "Ready in .*",
+      "startServerReadyTimeout": 120000
     },
     "assert": { "preset": "lighthouse:no-pwa" },
     "upload": { "target": "temporary-public-storage" }
