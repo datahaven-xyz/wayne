@@ -2,13 +2,11 @@
 
 import { Group, Radio, Stack, Text, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { useDebouncedCallback } from '@mantine/hooks';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { useState } from 'react';
 import { z } from 'zod/v4';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { TransparentButton } from '@/components/TransparentButton';
-import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucket';
 
 import { useAddPendingBucket } from '@/state/pendingBuckets/pendingBuckets.hooks';
@@ -28,10 +26,7 @@ const schema = z.object({
 
 export const CreateBucketModalContent = ({ close }: Props) => {
   const [visibility, setVisibility] = useState<'public' | 'private'>('public');
-  const { refetch } = useBucketList();
   const addPendingBucket = useAddPendingBucket();
-
-  const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
 
   const form = useForm<{ bucketName: string }>({
     initialValues: { bucketName: '' },
@@ -43,7 +38,6 @@ export const CreateBucketModalContent = ({ close }: Props) => {
     useCreateBucket({
       onSuccess: () => {
         addPendingBucket(form.values.bucketName);
-        refetchAfterTimeout();
         close();
       },
     });

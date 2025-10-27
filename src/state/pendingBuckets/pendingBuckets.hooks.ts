@@ -11,6 +11,7 @@ export function usePendingBuckets() {
 
 export function useAddPendingBucket() {
   const chainKey = useChainKey();
+
   const set = useSetAtom(pendingBucketsAtom);
 
   return useCallback(

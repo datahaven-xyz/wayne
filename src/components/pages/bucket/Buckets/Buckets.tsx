@@ -1,5 +1,6 @@
 'use client';
 import { Card, ScrollArea, Table } from '@mantine/core';
+import { useDebouncedCallback } from '@mantine/hooks';
 import { type JSX, useEffect, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
@@ -13,9 +14,10 @@ import commonClasses from '@/styles/common.module.css';
 import { PendingBucketsRow } from '../PendingBucketsRow/PendingBucketsRow';
 
 export const Buckets = (): JSX.Element => {
-  const { data, isLoading } = useBucketList();
+  const { data, refetch, isLoading } = useBucketList();
   const resolvePendingBuckets = useResolvePendingBuckets();
   const pendingBuckets = usePendingBuckets();
+  const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
 
   const rows = useMemo(() => {
     if (!data?.length) return null;
@@ -32,6 +34,12 @@ export const Buckets = (): JSX.Element => {
       <PendingBucketsRow key={bucket.createdAt} bucket={bucket} />
     ));
   }, [pendingBuckets]);
+
+  useEffect(() => {
+    if (pendingBuckets) {
+      refetchAfterTimeout();
+    }
+  }, [pendingBuckets, refetchAfterTimeout]);
 
   useEffect(() => {
     resolvePendingBuckets(data ?? []);
