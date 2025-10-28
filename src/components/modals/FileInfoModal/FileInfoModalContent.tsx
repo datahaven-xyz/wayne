@@ -92,6 +92,17 @@ export function FileInfoModalContent({
             />
           }
         />
+        <FileInfoRow
+          label="Preview URL"
+          value={
+            <OffsiteLink
+              copyable
+              label="File Preview URL"
+              url={`${url}/preview`}
+              withConfirm={false}
+            />
+          }
+        />
       </Stack>
       <Group justify="flex-end" mt="md">
         <TransparentButton onClick={close}>Close</TransparentButton>
