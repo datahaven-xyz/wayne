@@ -3,7 +3,9 @@ import { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
+import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
+import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
@@ -39,7 +41,15 @@ export function useStorageRequest({
 
   const isDisabled = !client || !fingerprint || !fileLocation || !bucketId;
 
+  const { fileKey } = useFileKey({
+    file,
+    bucketId,
+    fileLocation,
+  });
+
   // FIXME: add somehow logic to check if the storage request already exists
+
+  const test = useStorageRequestQuery(fileKey);
 
   const {
     data: hash,
