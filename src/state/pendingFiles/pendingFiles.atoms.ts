@@ -2,7 +2,7 @@ import { atomWithStorage } from 'jotai/utils';
 
 export type PendingFile = {
   name: string;
-  createdAt: number;
+  expiresAt: number;
 };
 type Path = string;
 

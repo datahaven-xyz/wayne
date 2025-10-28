@@ -2,7 +2,14 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { useCallback } from 'react';
 import { useChainKey } from '@/hooks/useChainKey';
 import type { DappBucket } from '@/services/mspService/types';
+import { isExpired } from '@/utils/date/date';
 import { type PendingBucket, pendingBucketsAtom } from './pendingBuckets.atoms';
+
+const PENDING_FILE_TTL = 5 * 60 * 1000;
+
+function cleanupExpiredBuckets(files: PendingBucket[]): PendingBucket[] {
+  return files.filter((file) => !isExpired(file.expiresAt));
+}
 
 export function usePendingBuckets() {
   const chainKey = useChainKey();
@@ -16,7 +23,10 @@ export function useAddPendingBucket() {
 
   return useCallback(
     (name: string) => {
-      const nextItem: PendingBucket = { name, createdAt: Date.now() };
+      const nextItem: PendingBucket = {
+        name,
+        expiresAt: Date.now() + PENDING_FILE_TTL,
+      };
 
       set((prev) => {
         const base = prev ?? {};
@@ -41,11 +51,17 @@ export function useResolvePendingBuckets() {
       set((prev) => {
         const base = prev ?? {};
         const current = base[chainKey] ?? [];
-        if (!current.length) return prev;
+        if (!current.length) {
+          return prev;
+        }
 
+        const cleanCurrent = cleanupExpiredBuckets(current);
         const names = new Set(bucketList.map((b) => b.name));
-        const stillPending = current.filter((b) => !names.has(b.name));
-        if (stillPending.length === current.length) return prev;
+        const stillPending = cleanCurrent.filter((b) => !names.has(b.name));
+
+        if (stillPending.length === current.length) {
+          return prev;
+        }
 
         return { ...base, [chainKey]: stillPending };
       });

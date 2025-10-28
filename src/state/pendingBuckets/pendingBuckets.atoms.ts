@@ -3,7 +3,7 @@ import type { ChainKey } from '@/config/config.constants';
 
 export type PendingBucket = {
   name: string;
-  createdAt: number;
+  expiresAt: number;
 };
 
 type PendingBucketMap = Partial<Record<ChainKey, PendingBucket[]>>;
