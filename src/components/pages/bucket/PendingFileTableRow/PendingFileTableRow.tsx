@@ -25,12 +25,12 @@ export const PendingFileTableRow = ({ file }: Props): JSX.Element => {
         <Group align="center">
           <IconFile />
           <Text fw={500}>{file.name}</Text>
-          <InfoTooltipIcon tooltipLabel="This file is being created on the blockchain and will appear once the transaction is confirmed" />
+          <InfoTooltipIcon tooltipLabel="This file is being created and will appear once the transaction is confirmed" />
         </Group>
       </Table.Td>
       <Table.Td />
-      <Table.Td></Table.Td>
-      <Table.Td></Table.Td>
+      <Table.Td />
+      <Table.Td />
     </Table.Tr>
   );
 };
