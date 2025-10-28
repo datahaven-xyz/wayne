@@ -21,10 +21,7 @@ export function useDownloadByKey(file: DappFile) {
         if (!client) throw new Error('MSP client not ready');
         if (!file.fileKey) throw new Error('File key not ready');
 
-        const result = await mspService.downloadByKey({
-          client: client!,
-          fileKey: file.fileKey,
-        });
+        const result = await mspService.downloadByKey(client!, file.fileKey);
 
         return result;
       },

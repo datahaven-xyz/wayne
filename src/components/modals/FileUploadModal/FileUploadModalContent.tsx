@@ -8,6 +8,7 @@ import { TransparentButton } from '@/components/TransparentButton';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 import type { DappBucket } from '@/services/mspService/types';
+import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 
 export interface FileUploadModalContentProps {
   close: () => void;
@@ -23,6 +24,7 @@ export function FileUploadModalContent({
   const [file, setFile] = useState<FileWithPath>();
   const [fileLocation, setFileLocation] = useState<string>('');
   const { refetch } = useFileList(bucket.bucketId);
+  const addPendingFile = useAddPendingFile();
 
   const {
     createStorageRequest,
@@ -36,6 +38,7 @@ export function FileUploadModalContent({
     fileLocation,
     file,
     onSuccess: () => {
+      file && addPendingFile(file.name);
       close();
       refetch();
     },

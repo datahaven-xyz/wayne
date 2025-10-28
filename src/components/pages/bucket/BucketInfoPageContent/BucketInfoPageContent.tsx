@@ -1,8 +1,9 @@
 'use client';
 
 import { Box, Group, Skeleton, Stack } from '@mantine/core';
+import { useDebouncedCallback } from '@mantine/hooks';
 import { IconFolderDown, IconUpload } from '@tabler/icons-react';
-import { type JSX, useCallback } from 'react';
+import { type JSX, useCallback, useEffect } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { BackButton } from '@/components/BackButton/BackButton';
 import { MainTitle } from '@/components/MainTitle';
@@ -13,6 +14,10 @@ import { FileTable } from '@/components/pages/bucket/FileTable';
 import { FolderBreadcrumbs } from '@/components/pages/bucket/FolderBreadcrumbs';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFileAndVirtualFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
+import {
+  usePendingFiles,
+  useResolvePendingFiles,
+} from '@/state/pendingFiles/pendingFiles.hooks';
 import { useAddVirtualFolderForBucket } from '@/state/virtualFolders/virtualFolders.hooks';
 
 type Props = {
@@ -26,10 +31,16 @@ export const BucketInfoPageContent = ({
 }: Props): JSX.Element => {
   const path = splittedPath?.join('/');
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
-  const { files, isLoading: isFilesLoading } = useFileAndVirtualFolders(
-    id,
-    path,
-  );
+  const {
+    files,
+    isLoading: isFilesLoading,
+    refetch,
+  } = useFileAndVirtualFolders(id, path);
+  const pendingFiles = usePendingFiles();
+
+  const resolvePendingFiles = useResolvePendingFiles();
+  const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
+
   const setVirtualFolder = useAddVirtualFolderForBucket(id);
   const isLoading = isBucketLoading || isFilesLoading;
 
@@ -39,6 +50,16 @@ export const BucketInfoPageContent = ({
     },
     [setVirtualFolder, path],
   );
+
+  useEffect(() => {
+    resolvePendingFiles(files ?? []);
+  }, [files, resolvePendingFiles]);
+
+  useEffect(() => {
+    if (pendingFiles) {
+      refetchAfterTimeout();
+    }
+  }, [pendingFiles, refetchAfterTimeout]);
 
   return isFilesLoading ? (
     <PageLoader />
@@ -81,7 +102,9 @@ export const BucketInfoPageContent = ({
           </Group>
         </Group>
         <FolderBreadcrumbs bucket={bucket} splittedPath={splittedPath} />
-        {files && <FileTable files={files} bucketId={id} />}
+        {files && (
+          <FileTable pendingFiles={pendingFiles} files={files} bucketId={id} />
+        )}
       </Stack>
     </>
   );

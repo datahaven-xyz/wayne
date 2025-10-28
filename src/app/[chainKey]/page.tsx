@@ -5,7 +5,7 @@ import { PageAuthWrapper } from '@/components/PageAuthWrapper/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
 import { Overview } from '@/components/pages/home/Overview';
 import type { ChainKey } from '@/config/config.constants';
-import { checkAuthentication } from '@/utils/auth';
+import { checkAuthentication } from '@/server/utils/auth';
 
 const pageTitle = 'Home';
 
