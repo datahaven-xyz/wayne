@@ -4,7 +4,15 @@
       "startServerCommand": "pnpm start",
       "startServerReadyPattern": "Ready in .*",
       "startServerReadyTimeout": 220000,
-      "url": ["http://localhost:3002/stagenet"]
+      "url": [
+        "http://localhost:3002",
+        "http://localhost:3002/stagenet",
+        "http://localhost:3002/stagenet/buckets",
+        "http://localhost:3002/stagenet/settings",
+        "http://localhost:3002/stagenet/storage",
+        "http://localhost:3002/stagenet/payments",
+        "http://localhost:3002/stagenet/trash"
+      ]
     },
     "assert": {
       "assertions": {
