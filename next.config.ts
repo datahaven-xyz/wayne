@@ -3,9 +3,7 @@ import { headers } from '@/config/headers/headers';
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  experimental: {
-    turbopackScopeHoisting: false,
-  },
+  experimental: {},
   headers: async () => {
     return [
       {
