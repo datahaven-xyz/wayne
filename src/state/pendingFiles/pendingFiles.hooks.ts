@@ -61,7 +61,6 @@ export function useResolvePendingFiles() {
         }
 
         const cleanCurrent = cleanupExpiredFiles(current);
-
         const names = new Set(
           files.filter((file) => isFile(file)).map((b) => b.name),
         );
