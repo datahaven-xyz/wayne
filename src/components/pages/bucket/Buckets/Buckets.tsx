@@ -31,7 +31,7 @@ export const Buckets = (): JSX.Element => {
     if (!pendingBuckets?.length) return null;
 
     return pendingBuckets?.map?.((bucket) => (
-      <PendingBucketsRow key={bucket.createdAt} bucket={bucket} />
+      <PendingBucketsRow key={bucket.name} bucket={bucket} />
     ));
   }, [pendingBuckets]);
 
