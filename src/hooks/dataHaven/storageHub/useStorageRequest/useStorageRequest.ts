@@ -47,9 +47,7 @@ export function useStorageRequest({
     fileLocation,
   });
 
-  // FIXME: add somehow logic to check if the storage request already exists
-
-  const test = useStorageRequestQuery(fileKey);
+  const { data: storageRequestResult } = useStorageRequestQuery(fileKey);
 
   const {
     data: hash,
@@ -94,7 +92,7 @@ export function useStorageRequest({
   const storageError = fileManagerError || error || waitForTxAndConfirmError;
 
   return {
-    // exists,
+    exists: storageRequestResult?.exists,
     // storageRequest,
     hash,
     createStorageRequest: mutate,

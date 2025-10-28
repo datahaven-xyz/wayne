@@ -8,6 +8,7 @@ type ReturnType = {
   createStorageRequest: () => void;
   uploadFile: () => void;
   isStorageRequestSuccess: boolean;
+  isStorageRequestExists: boolean;
   isUploadSuccess: boolean;
   isLoading: boolean;
   isError: boolean;
@@ -53,6 +54,7 @@ export function useDhFileUpload({
   });
 
   const {
+    exists: isStorageRequestExists,
     createStorageRequest,
     isSuccess: isStorageRequestSuccess,
     isLoading: isStorageRequestLoading,
@@ -77,6 +79,7 @@ export function useDhFileUpload({
     createStorageRequest,
     uploadFile,
     isStorageRequestSuccess,
+    isStorageRequestExists: isStorageRequestExists ?? false,
     isUploadSuccess,
     isLoading,
     isError,

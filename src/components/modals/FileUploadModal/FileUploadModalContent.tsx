@@ -33,6 +33,7 @@ export function FileUploadModalContent({
     isError,
     error,
     isStorageRequestSuccess,
+    isStorageRequestExists,
   } = useDhFileUpload({
     bucket,
     fileLocation,
@@ -70,7 +71,9 @@ export function FileUploadModalContent({
           disabled={!file}
           isLoading={isLoading}
           onClick={() =>
-            isStorageRequestSuccess ? uploadFile() : createStorageRequest()
+            isStorageRequestSuccess || isStorageRequestExists
+              ? uploadFile()
+              : createStorageRequest()
           }
         >
           {isStorageRequestSuccess ? 'Upload File' : 'Create Storage Request'}
