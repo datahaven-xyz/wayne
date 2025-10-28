@@ -1,9 +1,10 @@
 'use client';
 
-import { Anchor, type AnchorProps, Text } from '@mantine/core';
+import { Anchor, type AnchorProps, Group, Text } from '@mantine/core';
 import { modals } from '@mantine/modals';
 import { IconExternalLink } from '@tabler/icons-react';
 import { type ReactNode, useMemo } from 'react';
+import { CopyIcon } from '@/components/CopyIcon';
 
 function isTrustedUrl(url: string): boolean {
   return [].some((u) => new URL(url).hostname.endsWith(u));
@@ -20,6 +21,7 @@ interface Props extends AnchorProps {
   isWrapper?: boolean;
   children?: ReactNode;
   anchorColor?: string;
+  copyable?: boolean;
 }
 
 export const OffsiteLink = ({
@@ -34,6 +36,7 @@ export const OffsiteLink = ({
   isWrapper = false,
   children,
   tabIndex = 0,
+  copyable = false,
   ...others
 }: Props) => {
   const withConfirmModal = useMemo(() => {
@@ -60,28 +63,31 @@ export const OffsiteLink = ({
   };
 
   return (
-    <Anchor
-      size={size}
-      href={url}
-      rel="noopener noreferrer"
-      target="_blank"
-      onClick={withConfirmModal ? onClick : undefined}
-      tabIndex={tabIndex}
-      c={anchorColor || 'blue.7'}
-      {...others}
-    >
-      {isWrapper || label || url}
-      {withIcon && (
-        <IconExternalLink
-          size={iconSize}
-          color={iconColor}
-          style={{
-            marginLeft: '5px',
-            transform: 'translateY(15%)',
-          }}
-        />
-      )}
-      {children}
-    </Anchor>
+    <Group>
+      <Anchor
+        size={size}
+        href={url}
+        rel="noopener noreferrer"
+        target="_blank"
+        onClick={withConfirmModal ? onClick : undefined}
+        tabIndex={tabIndex}
+        c={anchorColor || 'blue.7'}
+        {...others}
+      >
+        {isWrapper || label || url}
+        {withIcon && (
+          <IconExternalLink
+            size={iconSize}
+            color={iconColor}
+            style={{
+              marginLeft: '5px',
+              transform: 'translateY(15%)',
+            }}
+          />
+        )}
+        {children}
+      </Anchor>
+      {copyable && <CopyIcon value={url} />}
+    </Group>
   );
 };

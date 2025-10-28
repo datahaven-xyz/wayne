@@ -3,10 +3,13 @@ import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
+import { OffsiteLink } from '@/components/OffsiteLink';
 import { PageLoader } from '@/components/PageLoader';
 import { TransparentButton } from '@/components/TransparentButton';
+import { env } from '@/env.mjs';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
 import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappFile } from '@/services/mspService/types';
 import { formatDate } from '@/utils/date/date';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
@@ -22,6 +25,7 @@ export function FileInfoModalContent({
   bucketId,
   close,
 }: Props): JSX.Element {
+  const chain = useChainConfig();
   const {
     downloadByKey,
     isLoading: isDownloading,
@@ -37,6 +41,8 @@ export function FileInfoModalContent({
 
   const isError = isErrorFileInfo || isErrorDownloading;
   const error = errorFileInfo || errorDownloading;
+
+  const url = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/${chain.key}/${bucketId}/files/${file.fileKey}`;
 
   if (isLoadingFileInfo) {
     return <PageLoader />;
@@ -74,6 +80,17 @@ export function FileInfoModalContent({
           value={fileInfo?.fingerprint}
           copyable
           truncate
+        />
+        <FileInfoRow
+          label="URL"
+          value={
+            <OffsiteLink
+              copyable
+              label="File Download URL"
+              url={url}
+              withConfirm={false}
+            />
+          }
         />
       </Stack>
       <Group justify="flex-end" mt="md">

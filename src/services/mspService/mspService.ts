@@ -108,15 +108,12 @@ async function uploadFile({
   }
 }
 
-async function downloadByKey({
-  client,
-  fileKey,
-}: {
-  client: MspClient;
-  fileKey: string;
-}): Promise<DappDownloadResult> {
+async function downloadByKey(
+  client: MspClient,
+  fileKey: string,
+): Promise<DappDownloadResult> {
   try {
-    const uploadResponse = await client?.downloadByKey(fileKey);
+    const uploadResponse = await client.downloadByKey(fileKey);
     return mapDownloadResult(uploadResponse);
   } catch (error) {
     printMspError(error, '❌ Download file failed');

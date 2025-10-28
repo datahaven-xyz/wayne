@@ -35,7 +35,7 @@ export async function GET(
     const client = await mspService.createClient(chain.mspUrl);
     if (token) client.setToken(token);
 
-    const result = await mspService.downloadByKey({ client, fileKey });
+    const result = await mspService.downloadByKey(client, fileKey);
 
     const headers = new Headers();
     headers.set(

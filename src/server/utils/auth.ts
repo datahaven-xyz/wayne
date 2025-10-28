@@ -7,7 +7,9 @@ import { mspAuthCookieKey } from '@/state/mspAuth/mspAuth.constants';
 import type { MspAuth } from '@/state/mspAuth/mspAuth.interfaces';
 import { getCookie } from '@/utils/cookie';
 
-async function getMspAuth(chainKey: ChainKey): Promise<string | undefined> {
+export async function getMspAuthToken(
+  chainKey: ChainKey,
+): Promise<string | undefined> {
   const rawMspAuth = await getCookie(mspAuthCookieKey);
   if (!rawMspAuth) {
     return undefined;
@@ -32,7 +34,7 @@ export async function checkAuthentication(
 ): Promise<boolean> {
   try {
     const session = await auth();
-    const token = await getMspAuth(chainKey);
+    const token = await getMspAuthToken(chainKey);
 
     if (!token) {
       return false;

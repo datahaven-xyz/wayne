@@ -6,7 +6,7 @@ import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
 import { PaymentsPageContent } from '@/components/pages/payments/PaymentsPageContent';
 import type { ChainKey } from '@/config/config.constants';
-import { checkAuthentication } from '@/utils/auth';
+import { checkAuthentication } from '@/server/utils/auth';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Payments';
