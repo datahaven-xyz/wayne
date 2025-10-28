@@ -1,5 +1,5 @@
 import { Card, ScrollArea, Table } from '@mantine/core';
-import type { JSX } from 'react';
+import { type JSX, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { FileTableRow } from '@/components/pages/bucket/FileTableRow';
 import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
@@ -15,20 +15,24 @@ export const FileTable = ({
   pendingFiles?: PendingFile[];
   bucketId: string;
 }): JSX.Element => {
-  const rows = files?.map((element, index) => {
-    return (
-      <FileTableRow
-        key={element.name}
-        file={element}
-        index={index}
-        bucketId={bucketId}
-      />
-    );
-  });
+  const rows = useMemo(() => {
+    const fileRows =
+      files?.map((element, index) => (
+        <FileTableRow
+          key={element.name}
+          file={element}
+          index={index}
+          bucketId={bucketId}
+        />
+      )) ?? [];
 
-  const pendingRows = pendingFiles?.map((pendingFile) => {
-    return <PendingFileTableRow key={pendingFile.name} file={pendingFile} />;
-  });
+    const pendingRows =
+      pendingFiles?.map((pendingFile) => (
+        <PendingFileTableRow key={pendingFile.name} file={pendingFile} />
+      )) ?? [];
+
+    return [...fileRows, ...pendingRows];
+  }, [files, pendingFiles, bucketId]);
 
   return (
     <Card mt={'md'}>
@@ -44,13 +48,9 @@ export const FileTable = ({
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>
           </Table.Thead>
-          {(rows || pendingRows) && (
-            <Table.Tbody>{(rows ?? []).concat(pendingRows ?? [])}</Table.Tbody>
-          )}
+          {rows && <Table.Tbody>{rows}</Table.Tbody>}
         </Table>
-        {!rows?.length && !pendingRows?.length && (
-          <NoRecordsFound label="No files found" />
-        )}
+        {!rows?.length && <NoRecordsFound label="No files found" />}
       </ScrollArea>
     </Card>
   );

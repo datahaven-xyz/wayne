@@ -20,20 +20,20 @@ export const Buckets = (): JSX.Element => {
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
 
   const rows = useMemo(() => {
-    if (!data?.length) return null;
+    if (!data?.length && !pendingBuckets?.length) return null;
 
-    return data?.map?.((bucket, index) => (
-      <BucketsRow key={bucket.bucketId} bucket={bucket} index={index} />
-    ));
-  }, [data]);
+    const bucketRows =
+      data?.map?.((bucket, index) => (
+        <BucketsRow key={bucket.bucketId} bucket={bucket} index={index} />
+      )) ?? [];
 
-  const pendingRows = useMemo(() => {
-    if (!pendingBuckets?.length) return null;
+    const pendingRows =
+      pendingBuckets?.map?.((bucket) => (
+        <PendingBucketsRow key={bucket.name} bucket={bucket} />
+      )) ?? [];
 
-    return pendingBuckets?.map?.((bucket) => (
-      <PendingBucketsRow key={bucket.name} bucket={bucket} />
-    ));
-  }, [pendingBuckets]);
+    return [...bucketRows, ...pendingRows];
+  }, [data, pendingBuckets]);
 
   useEffect(() => {
     if (pendingBuckets) {
@@ -61,9 +61,7 @@ export const Buckets = (): JSX.Element => {
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>
           </Table.Thead>
-          {rows?.length && (
-            <Table.Tbody>{rows.concat(pendingRows ?? [])}</Table.Tbody>
-          )}
+          {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
         </Table>
         {!rows?.length && <NoRecordsFound label="No buckets found" />}
       </ScrollArea>
