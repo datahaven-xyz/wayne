@@ -46,7 +46,7 @@ export function NavLinks() {
       },
       // { label: 'Trash', path: `/${key}/${PageKeys.TRASH}`, icon: IconTrash },
     ].filter((item) => {
-      return !env.NEXT_PUBLIC_PAGES_DISABLED.some(
+      return !env.NEXT_PUBLIC_PAGES_DISABLED?.some(
         (disabled) =>
           disabled.chainKey === key && disabled.pageKey === item.pageKey,
       );
