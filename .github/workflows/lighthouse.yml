@@ -15,6 +15,7 @@ env:
   NEXT_PUBLIC_REOWN_PROJECT_URL: "http://localhost:3002"
   SKIP_ENV_VALIDATION: true
   AUTH_SECRET: "Qp5b7v0qj/Nd3N9okPpi5As/cfMILmzPQ/umGsfA/eE=" # Random string generate by npx auth (Just for lighthouse)
+  NEXT_PUBLIC_LOCAL_CHAIN_ENABLED: false
 
 jobs:
   lighthouse:
