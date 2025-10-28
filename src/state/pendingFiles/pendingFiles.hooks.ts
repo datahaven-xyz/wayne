@@ -5,7 +5,14 @@ import {
   type DappFilesAndVirtualFolders,
   isFile,
 } from '@/services/mspService/types';
+import { isExpired } from '@/utils/date/date';
 import { type PendingFile, pendingFilesAtom } from './pendingFiles.atoms';
+
+const PENDING_FILE_TTL = 5 * 60 * 1000;
+
+function cleanupExpiredFiles(files: PendingFile[]): PendingFile[] {
+  return files.filter((file) => !isExpired(file.expiresAt));
+}
 
 export function usePendingFiles() {
   const pathname = usePathname();
@@ -19,12 +26,15 @@ export function useAddPendingFile() {
 
   return useCallback(
     (name: string) => {
-      const nextItem: PendingFile = { name, createdAt: Date.now() };
+      const nextItem: PendingFile = {
+        name,
+        expiresAt: Date.now() + PENDING_FILE_TTL,
+      };
 
       set((prev) => {
         const base = prev ?? {};
         const list = base[pathname] ?? [];
-        if (list.some((b) => b.name === name)) return prev;
+
         const nextList = [...list, nextItem];
         return { ...base, [pathname]: nextList };
       });
@@ -45,15 +55,22 @@ export function useResolvePendingFiles() {
       set((prev) => {
         const base = prev ?? {};
         const current = base[pathname] ?? [];
-        if (!current.length) return prev;
 
+        if (!current.length) {
+          return prev;
+        }
+
+        const cleanCurrent = cleanupExpiredFiles(current);
         const names = new Set(
           files.filter((file) => isFile(file)).map((b) => b.name),
         );
-        const stillPending = current.filter((b) => !names.has(b.name));
-        if (stillPending.length === current.length) return prev;
+        const stillPending = cleanCurrent.filter((b) => !names.has(b.name));
 
-        return { ...base, [pathname]: stillPending };
+        if (stillPending.length !== current.length) {
+          return { ...base, [pathname]: stillPending };
+        }
+
+        return prev;
       });
     },
     [pathname, set],
