@@ -63,7 +63,7 @@ function isPageDisabled(pathname: string): boolean {
   const chainKey = segments[0]?.toLowerCase();
   const pageKey = segments[1]?.toLowerCase();
 
-  return env.NEXT_PUBLIC_PAGES_DISABLED.some(
+  return env.NEXT_PUBLIC_PAGES_DISABLED?.some(
     (disabled: { chainKey: string; pageKey: string }) =>
       disabled.chainKey === chainKey && disabled.pageKey === pageKey,
   );
