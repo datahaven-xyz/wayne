@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { AppShell } from '@/components/AppShell';
 import { type ChainKey, DAPP_NAME } from '@/config/config.constants';
-import { checkAuthentication } from '@/utils/auth';
+import { checkAuthentication } from '@/server/utils/auth';
 
 export async function generateMetadata({
   params,

@@ -6,7 +6,7 @@ import { PageAuthWrapper } from '@/components/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
 import { BucketsPageContent } from '@/components/pages/bucket/BucketsPageContent';
 import type { ChainKey } from '@/config/config.constants';
-import { checkAuthentication } from '@/utils/auth';
+import { checkAuthentication } from '@/server/utils/auth';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Buckets';
