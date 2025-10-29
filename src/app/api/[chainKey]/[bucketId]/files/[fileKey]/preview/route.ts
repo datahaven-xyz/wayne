@@ -3,7 +3,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { CHAIN_CONFIGS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
 import { getMspAuthToken } from '@/server/utils/auth';
-import { mspService } from '@/services/mspService/mspService';
+import { mspService } from '@/services/mspService/client';
 
 export const runtime = 'nodejs';
 

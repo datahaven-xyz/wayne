@@ -1,12 +1,17 @@
 import type { MspClient } from '@storagehub-sdk/msp-client';
 import { useQuery } from '@tanstack/react-query';
 import { useChainConfig } from '@/hooks/useChainConfig';
-import { mspService } from '@/services/mspService/mspService';
+
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
+import { mspService } from '@/services/mspService';
+import { useCallback } from 'react';
 
 export function useMspClient(): MspClient | undefined {
   const chain = useChainConfig();
   const token = useMspAuthToken();
+  const sessionProvider = useCallback(async () => {
+    return token;
+  }, [token]);
 
   const { data: client } = useQuery({
     queryKey: ['mspClient', chain.mspUrl, token ?? null],

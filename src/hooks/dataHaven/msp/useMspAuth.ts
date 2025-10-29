@@ -6,7 +6,7 @@ import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
-import { mspService } from '@/services/mspService/mspService';
+import { mspService } from '@/services/mspService/client';
 import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
 
 interface UseMspAuthResult {
