@@ -19,12 +19,20 @@ export async function getFileList(
   path?: string,
 ): Promise<DappFileOrFolder[]> {
   try {
-    const pathParam = path ?? '/';
+    const pathParam = path;
     const result = await client.buckets.getFiles(bucketId, { path: pathParam });
     const mappedFiles = mapFileEntryToFileInfo(result);
 
     return mappedFiles;
   } catch (error) {
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ files.ts:28 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* error = ');
+    console.log(error);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
     printMspError(error, '❌ Get files failed');
     throw error;
   }

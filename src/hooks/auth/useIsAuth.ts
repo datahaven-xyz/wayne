@@ -44,5 +44,21 @@ export function useIsAuth(isAuthSSR: boolean): {
   // maintain authentication state even if token is temporarily undefined
   const isAuth = isLoading ? isAuthSSR : isStillConnected && !!token;
 
+  console.log(`=================${isAuth}==============================`);
+  // Debug logging
+  console.log('isConnected', isConnected);
+  console.log('isWalletLoading', isWalletLoading);
+  console.log('isDisconnected', isDisconnected);
+  console.log('session', session);
+  console.log('status', status);
+  console.log('token', token);
+  console.log('mounted', mounted);
+  console.log('wasAuthenticatedRef.current', wasAuthenticatedRef.current);
+  console.log('isLoading', isLoading);
+  console.log('isStillConnected', isStillConnected);
+  console.log('isAuth', isAuth);
+  console.log('isAuthSSR', isAuthSSR);
+  console.log('===============================================');
+
   return { isAuthenticated: isAuth, isLoading };
 }
