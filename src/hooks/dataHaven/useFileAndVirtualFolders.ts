@@ -1,17 +1,19 @@
+import { useDebouncedCallback } from '@mantine/hooks';
 import type {
   QueryObserverResult,
   RefetchOptions,
 } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import type {
   DappFileOrFolder,
   DappFilesAndVirtualFolders,
   DappVirtualFolder,
 } from '@/services/mspService/types';
+import { usePendingFiles } from '@/state/pendingFiles/pendingFiles.hooks';
 import { useVirtualFolders } from '@/state/virtualFolders/virtualFolders.hooks';
 
-export function useFileAndVirtualFolders(
+export function useFilesAndFolders(
   bucketId: string,
   path?: string,
 ): {
@@ -23,14 +25,23 @@ export function useFileAndVirtualFolders(
 } {
   const { data: files, isLoading, refetch } = useFileList(bucketId, path);
   const virtualFolders = useVirtualFolders(bucketId, path);
+  const pendingFiles = usePendingFiles();
 
   const filesAndVirtualFolders = useMemo(() => {
     const mapped = virtualFolders.map<DappVirtualFolder>((folder) => ({
       name: folder,
       type: 'virtual-folder' as const,
     }));
-    return [...mapped, ...(files ?? [])];
-  }, [files, virtualFolders]);
+    return [...mapped, ...(files ?? []), ...(pendingFiles ?? [])];
+  }, [files, virtualFolders, pendingFiles]);
+
+  const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
+
+  useEffect(() => {
+    if (pendingFiles) {
+      refetchAfterTimeout();
+    }
+  }, [pendingFiles, refetchAfterTimeout]);
 
   return { files: filesAndVirtualFolders, isLoading, refetch };
 }
