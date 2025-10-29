@@ -1,5 +1,5 @@
-import { isUndefined } from '@polkadot/util';
 import type Big from 'big.js';
+import { isNotDefined } from '@/utils/common';
 import { formatValue } from '@/utils/number';
 
 export function useFormatValue({
@@ -15,7 +15,7 @@ export function useFormatValue({
   locale?: string;
   compact?: boolean;
 }): string | undefined {
-  if (isUndefined(value)) {
+  if (isNotDefined(value)) {
     return;
   }
   if (value === '') {
