@@ -1,7 +1,6 @@
 'use client';
 import { Card, ScrollArea, Table } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
-import { isUndefined } from '@polkadot/util';
 import { type JSX, useEffect, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
@@ -12,6 +11,7 @@ import {
   useResolvePendingBuckets,
 } from '@/state/pendingBuckets/pendingBuckets.hooks';
 import commonClasses from '@/styles/common.module.css';
+import { isNotDefined } from '@/utils/common';
 import { PendingBucketsRow } from '../PendingBucketsRow/PendingBucketsRow';
 
 export const Buckets = (): JSX.Element => {
@@ -46,7 +46,7 @@ export const Buckets = (): JSX.Element => {
     resolvePendingBuckets(data ?? []);
   }, [data, resolvePendingBuckets]);
 
-  if (isLoading || isUndefined(data)) {
+  if (isLoading || isNotDefined(data)) {
     return <PageLoader />;
   }
 
