@@ -10,7 +10,10 @@ import type {
   DappFilesAndVirtualFolders,
   DappVirtualFolder,
 } from '@/services/mspService/types';
-import { usePendingFiles } from '@/state/pendingFiles/pendingFiles.hooks';
+import {
+  usePendingFiles,
+  useResolvePendingFiles,
+} from '@/state/pendingFiles/pendingFiles.hooks';
 import { useVirtualFolders } from '@/state/virtualFolders/virtualFolders.hooks';
 
 export function useFilesAndFolders(
@@ -26,6 +29,7 @@ export function useFilesAndFolders(
   const { data: files, isLoading, refetch } = useFileList(bucketId, path);
   const virtualFolders = useVirtualFolders(bucketId, path);
   const pendingFiles = usePendingFiles();
+  const resolvePendingFiles = useResolvePendingFiles();
 
   const filesAndVirtualFolders = useMemo(() => {
     const mapped = virtualFolders.map<DappVirtualFolder>((folder) => ({
@@ -42,6 +46,10 @@ export function useFilesAndFolders(
       refetchAfterTimeout();
     }
   }, [pendingFiles, refetchAfterTimeout]);
+
+  useEffect(() => {
+    resolvePendingFiles(files ?? []);
+  }, [files, resolvePendingFiles]);
 
   return { files: filesAndVirtualFolders, isLoading, refetch };
 }
