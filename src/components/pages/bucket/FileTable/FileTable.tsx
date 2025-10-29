@@ -2,37 +2,38 @@ import { Card, ScrollArea, Table } from '@mantine/core';
 import { type JSX, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { FileTableRow } from '@/components/pages/bucket/FileTableRow';
-import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
-import type { PendingFile } from '@/state/pendingFiles/pendingFiles.atoms';
+import {
+  type DappFilesAndVirtualFolders,
+  isPendingFile,
+} from '@/services/mspService/types';
 import { PendingFileTableRow } from '../PendingFileTableRow/PendingFileTableRow';
 
 export const FileTable = ({
   files,
-  pendingFiles,
   bucketId,
 }: {
   files: DappFilesAndVirtualFolders[];
-  pendingFiles?: PendingFile[];
   bucketId: string;
 }): JSX.Element => {
   const rows = useMemo(() => {
     const fileRows =
-      files?.map((element, index) => (
-        <FileTableRow
-          key={element.name}
-          file={element}
-          index={index}
-          bucketId={bucketId}
-        />
-      )) ?? [];
+      files?.map((element, index) => {
+        if (isPendingFile(element)) {
+          return <PendingFileTableRow key={element.name} file={element} />;
+        }
 
-    const pendingRows =
-      pendingFiles?.map((pendingFile) => (
-        <PendingFileTableRow key={pendingFile.name} file={pendingFile} />
-      )) ?? [];
+        return (
+          <FileTableRow
+            key={element.name}
+            file={element}
+            index={index}
+            bucketId={bucketId}
+          />
+        );
+      }) ?? [];
 
-    return [...fileRows, ...pendingRows];
-  }, [files, pendingFiles, bucketId]);
+    return fileRows;
+  }, [files, bucketId]);
 
   return (
     <Card mt={'md'}>

@@ -16,13 +16,15 @@ import { Logo } from '@/components/Logo';
 import { MspStatus } from '@/components/MspStatus';
 import { openAutoChargeInfoModal } from '@/components/modals/AutoChargeInfoModal';
 import { SelectedChainButtons } from '@/components/SelectChain/SelectChainButtons';
+import { env } from '@/env.mjs';
+import { formatDate } from '@/utils/date/date';
 import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
   return (
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
-      style={{ width: '100vw', height: '100vh' }}
+      style={{ width: '100vw', height: '100vh', position: 'relative' }}
     >
       <Group justify="center" pt="md">
         <Card
@@ -64,6 +66,25 @@ export const SignInPage = (): JSX.Element => {
           </Stack>
         </Card>
       </Box>
+
+      {env.NEXT_PUBLIC_DEPLOY_DATE && (
+        <Group
+          justify="center"
+          pb="md"
+          style={{ position: 'absolute', bottom: 0, width: '100%' }}
+        >
+          <Card
+            p="xs"
+            style={{
+              backgroundColor: 'var(--mantine-color-other-background-color)',
+            }}
+          >
+            <Text size="sm" c="dimmed">
+              Deployed on {formatDate(new Date(env.NEXT_PUBLIC_DEPLOY_DATE))}
+            </Text>
+          </Card>
+        </Group>
+      )}
     </BackgroundImage>
   );
 };

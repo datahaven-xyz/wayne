@@ -27,6 +27,7 @@ export function useAddPendingFile() {
   return useCallback(
     (name: string) => {
       const nextItem: PendingFile = {
+        type: 'pending-file',
         name,
         expiresAt: Date.now() + PENDING_FILE_TTL,
       };

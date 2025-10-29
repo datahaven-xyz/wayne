@@ -1,3 +1,5 @@
+import type { PendingFile } from '@/state/pendingFiles/pendingFiles.atoms';
+
 export type DappVirtualFolder = {
   name: string;
   type: 'virtual-folder';
@@ -17,7 +19,10 @@ export type DappFolder = {
 };
 
 export type DappFileOrFolder = DappFile | DappFolder;
-export type DappFilesAndVirtualFolders = DappFileOrFolder | DappVirtualFolder;
+export type DappFilesAndVirtualFolders =
+  | DappFileOrFolder
+  | DappVirtualFolder
+  | PendingFile;
 
 // ts-unused-exports:disable-next-line
 export function isFile(params: DappFilesAndVirtualFolders): params is DappFile {
@@ -34,6 +39,12 @@ export const isVirtualFolder = (
   file: DappFilesAndVirtualFolders,
 ): file is DappVirtualFolder => {
   return file.type === 'virtual-folder';
+};
+
+export const isPendingFile = (
+  file: DappFilesAndVirtualFolders,
+): file is PendingFile => {
+  return file.type === 'pending-file';
 };
 
 export interface DappBucket {

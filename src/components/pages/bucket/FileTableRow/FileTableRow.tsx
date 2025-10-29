@@ -6,6 +6,7 @@ import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
 import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
 import {
+  type DappFile,
   type DappFilesAndVirtualFolders,
   isFolder,
   isVirtualFolder,
@@ -41,7 +42,7 @@ const getIcon = (file: DappFilesAndVirtualFolders) => {
     );
   }
 
-  const Icon = getIconForMimeType(file);
+  const Icon = getIconForMimeType(file as DappFile);
   return <Icon size={25} stroke={1.5} />;
 };
 
@@ -56,7 +57,7 @@ export const FileTableRow = ({ file, index, bucketId }: Props): JSX.Element => {
       router.push(`${pathName}/${file.name}`);
       return;
     }
-    openFileInfoModal(bucketId, file);
+    openFileInfoModal(bucketId, file as DappFile);
   };
 
   return (
@@ -74,13 +75,15 @@ export const FileTableRow = ({ file, index, bucketId }: Props): JSX.Element => {
           {isVirtualFolder(file) && <VirtualFolderInfoIcon />}
         </Group>
       </Table.Td>
-      <Table.Td>{isSomeFolder ? '' : file.sizeBytes}</Table.Td>
+      <Table.Td>{isSomeFolder ? '' : (file as DappFile).sizeBytes}</Table.Td>
       {/* <Table.Td>{new Date().getDate()}</Table.Td> */}
       <Table.Td>
-        <Text>{isSomeFolder ? '' : ellipsis(file.fileKey, 7, 7)}</Text>
+        <Text>
+          {isSomeFolder ? '' : ellipsis((file as DappFile).fileKey, 7, 7)}
+        </Text>
       </Table.Td>
       <Table.Td>
-        {isSomeFolder ? null : <FileRowActionIcon file={file} />}
+        {isSomeFolder ? null : <FileRowActionIcon file={file as DappFile} />}
       </Table.Td>
     </Table.Tr>
   );

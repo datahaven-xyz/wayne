@@ -51,6 +51,7 @@ export const env = createEnv({
         });
       })
       .default([]),
+    NEXT_PUBLIC_DEPLOY_DATE: z.string().optional(),
   },
 
   /**
@@ -74,6 +75,7 @@ export const env = createEnv({
     NEXT_PUBLIC_LOCAL_CHAIN_ENABLED:
       process.env.NEXT_PUBLIC_LOCAL_CHAIN_ENABLED,
     NEXT_PUBLIC_PAGES_DISABLED: process.env.NEXT_PUBLIC_PAGES_DISABLED,
+    NEXT_PUBLIC_DEPLOY_DATE: process.env.NEXT_PUBLIC_DEPLOY_DATE,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially
