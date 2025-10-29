@@ -25,14 +25,6 @@ export async function getFileList(
 
     return mappedFiles;
   } catch (error) {
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ files.ts:28 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* error = ');
-    console.log(error);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
     printMspError(error, '❌ Get files failed');
     throw error;
   }
