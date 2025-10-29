@@ -9,7 +9,7 @@ import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
-import { mspService } from '@/services/mspService/client';
+import { mspService } from '@/services/mspService';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 
 export function useUploadFile({

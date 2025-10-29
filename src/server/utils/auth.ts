@@ -7,25 +7,33 @@ import { mspAuthCookieKey } from '@/state/mspAuth/mspAuth.constants';
 import type { MspAuth } from '@/state/mspAuth/mspAuth.interfaces';
 import { getCookie } from '@/utils/cookie';
 
-export async function getMspAuthToken(
-  chainKey: ChainKey,
-): Promise<string | undefined> {
-  const rawMspAuth = await getCookie(mspAuthCookieKey);
-  if (!rawMspAuth) {
-    return undefined;
+export async function getMspAuthToken(chainKey: ChainKey): Promise<{
+  token: string | undefined;
+  user: { address: string | undefined };
+}> {
+  const [session, rawMspAuth] = await Promise.all([
+    auth(),
+    getCookie(mspAuthCookieKey),
+  ]);
+
+  const address = session?.address;
+
+  if (!rawMspAuth || !address) {
+    return { token: undefined, user: { address: undefined } };
   }
 
   try {
     const parsed = JSON.parse(rawMspAuth) as MspAuth;
     const chainAuthToken = parsed[chainKey];
+    const addressAuthToken = chainAuthToken?.[address];
 
-    if (!chainAuthToken || isTokenExpired(chainAuthToken)) {
-      return undefined;
+    if (!addressAuthToken || isTokenExpired(addressAuthToken)) {
+      return { token: undefined, user: { address: undefined } };
     }
 
-    return chainAuthToken.token;
+    return { token: addressAuthToken?.token, user: { address: address } };
   } catch {
-    return undefined;
+    return { token: undefined, user: { address: undefined } };
   }
 }
 
@@ -33,14 +41,9 @@ export async function checkAuthentication(
   chainKey: ChainKey,
 ): Promise<boolean> {
   try {
-    const session = await auth();
-    const token = await getMspAuthToken(chainKey);
+    const { token } = await getMspAuthToken(chainKey);
 
-    if (!token) {
-      return false;
-    }
-
-    return Boolean(session?.address) && Boolean(token);
+    return Boolean(token);
   } catch (error) {
     console.error(error);
     return false;

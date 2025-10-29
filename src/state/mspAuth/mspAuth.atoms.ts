@@ -10,6 +10,13 @@ import type { MspAuth, MspAuthToken } from './mspAuth.interfaces';
 // Set to a day to ensure we don't lose valid tokens due to cookie expiry
 const cookieStorage = createCookieStorage<MspAuth>(24 * 60 * 60 * 1000);
 
+const mspAuthAtom = atomWithStorage<MspAuth>(
+  mspAuthCookieKey,
+  {},
+  cookieStorage,
+  { getOnInit: true },
+);
+
 type MspDecodedToken = {
   address: string;
   exp: number;
@@ -35,21 +42,25 @@ export function isTokenExpired(authToken: MspAuthToken): boolean {
 function cleanupExpiredTokens(auth: MspAuth): MspAuth {
   const cleaned: MspAuth = {};
 
-  for (const [chainKey, authToken] of Object.entries(auth)) {
-    if (authToken && !isTokenExpired(authToken)) {
-      cleaned[chainKey as keyof MspAuth] = authToken;
+  for (const [chainKey, addressMap] of Object.entries(auth)) {
+    if (!addressMap) {
+      continue;
+    }
+
+    const cleanedByAddress: Record<string, MspAuthToken> = {};
+    for (const [address, authToken] of Object.entries(addressMap)) {
+      if (authToken && !isTokenExpired(authToken)) {
+        cleanedByAddress[address] = authToken;
+      }
+    }
+
+    if (Object.keys(cleanedByAddress).length > 0) {
+      cleaned[chainKey as keyof MspAuth] = cleanedByAddress;
     }
   }
 
   return cleaned;
 }
-
-const mspAuthAtom = atomWithStorage<MspAuth>(
-  mspAuthCookieKey,
-  {},
-  cookieStorage,
-  { getOnInit: true },
-);
 
 // Derived atom that automatically cleans up expired tokens
 export const cleanedMspAuthAtom = atom(

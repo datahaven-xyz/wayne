@@ -1,16 +1,17 @@
-import type { MspClient, Session, UserInfo } from '@storagehub-sdk/msp-client';
+import type { MspClient, UserInfo } from '@storagehub-sdk/msp-client';
 import type { WalletClient } from 'viem';
+import { mapSIWE } from '@/services/mspService/mappers/auth.mapper';
 import { printMspError } from '@/services/mspService/mspError.utils';
+import type { DappMspSIWEResult } from '@/services/mspService/types';
 
 export async function SIWE(
   client: MspClient,
   walletClient: WalletClient,
-): Promise<Session> {
+): Promise<DappMspSIWEResult> {
   try {
     const session = await client.auth.SIWE(walletClient);
     console.log('SIWE session = ', session);
-    // return mapVerify(token);
-    return session;
+    return mapSIWE(session);
   } catch (error) {
     printMspError(error, '❌ SIWE failed');
     throw error;

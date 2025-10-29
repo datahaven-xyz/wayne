@@ -1,13 +1,13 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
-import { mspService } from '@/services/mspService/client';
+import { mspService } from '@/services/mspService';
 
 export function useFileList(bucketId: string, path?: string) {
   const client = useMspClient();
   return useQuery({
     queryKey: ['files', bucketId, path],
     queryFn: async () => await mspService.getFileList(client!, bucketId, path),
-    enabled: !!client && !!client.token && !!bucketId,
+    enabled: !!client && !!bucketId,
     refetchOnWindowFocus: true,
   });
 }

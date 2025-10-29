@@ -2,11 +2,13 @@ import type { H256 } from '@polkadot/types/interfaces';
 import type { FileManager } from '@storagehub-sdk/core';
 import type { MspClient } from '@storagehub-sdk/msp-client';
 import { mapDownloadResult } from '@/services/mspService/mappers/download.mapper';
+import { mapFileInfo } from '@/services/mspService/mappers/fileInfo.mapper';
 import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapper';
 import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
 import { printMspError } from '@/services/mspService/mspError.utils';
 import type {
   DappDownloadResult,
+  DappFileInfo,
   DappFileOrFolder,
   DappUploadReceipt,
 } from '@/services/mspService/types';
@@ -68,6 +70,20 @@ export async function downloadByKey(
     return mapDownloadResult(uploadResponse);
   } catch (error) {
     printMspError(error, '❌ Download file failed');
+    throw error;
+  }
+}
+
+export async function getFileInfo(
+  client: MspClient,
+  bucketId: string,
+  fileKey: string,
+): Promise<DappFileInfo> {
+  try {
+    const fileInfo = await client.files.getFileInfo(bucketId, fileKey);
+    return mapFileInfo(fileInfo);
+  } catch (error) {
+    printMspError(error, '❌ Get file info failed');
     throw error;
   }
 }

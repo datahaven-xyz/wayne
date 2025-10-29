@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
-import { mspService } from '@/services/mspService/client';
+import { mspService } from '@/services/mspService';
 
 export function useBucketList() {
   const client = useMspClient();
@@ -8,7 +8,7 @@ export function useBucketList() {
   return useQuery({
     queryKey: ['buckets', client?.config.baseUrl],
     queryFn: () => mspService.getBucketList(client!),
-    enabled: !!client && !!client.token,
+    enabled: !!client,
   });
 }
 
@@ -17,7 +17,7 @@ export function useBucket(id: string) {
   return useQuery({
     queryKey: ['bucket', client?.config.baseUrl, id],
     queryFn: () => mspService.getBucket(client!, id),
-    enabled: !!client && !!client.token && !!id,
+    enabled: !!client && !!id,
   });
 }
 
@@ -44,7 +44,7 @@ export function useFileInfo(bucketId: string, fileKey: string) {
   return useQuery({
     queryKey: ['fileInfo', client?.config.baseUrl, bucketId, fileKey],
     queryFn: () => mspService.getFileInfo(client!, bucketId, fileKey),
-    enabled: !!client && !!client.token && !!bucketId && !!fileKey,
+    enabled: !!client && !!bucketId && !!fileKey,
   });
 }
 
@@ -54,7 +54,7 @@ export function usePaymentsStreams() {
   return useQuery({
     queryKey: ['paymentsStreams', client?.config.baseUrl],
     queryFn: async () => await mspService.getPaymentStreams(client!),
-    enabled: !!client && !!client.token,
+    enabled: !!client,
     refetchOnWindowFocus: true,
   });
 }

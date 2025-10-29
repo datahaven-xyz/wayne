@@ -3,10 +3,15 @@ import { getBucket, getBucketList } from '@/services/mspService/buckets';
 import { createClient } from '@/services/mspService/client';
 import {
   downloadByKey,
+  getFileInfo,
   getFileList,
   uploadFile,
 } from '@/services/mspService/files';
-import { getHealth } from '@/services/mspService/info';
+import {
+  getHealth,
+  getInfo,
+  getPaymentStreams,
+} from '@/services/mspService/info';
 
 export const mspService = {
   createClient,
@@ -18,4 +23,7 @@ export const mspService = {
   downloadByKey,
   SIWE,
   getProfile,
+  getFileInfo,
+  getPaymentStreams,
+  getInfo,
 } as const;
