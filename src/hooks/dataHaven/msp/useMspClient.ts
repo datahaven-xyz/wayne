@@ -22,9 +22,6 @@ export function useMspClient(): MspClient | null | undefined {
   const { data: client } = useQuery({
     queryKey: ['mspClient', chain.mspUrl, token ?? null, address ?? null],
     queryFn: async () => {
-      if (!token || !address) {
-        return null;
-      }
       const client = await mspService.createClient(
         chain.mspUrl,
         sessionProvider,
