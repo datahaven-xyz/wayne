@@ -1,5 +1,5 @@
 import { useSession } from 'next-auth/react';
-import { useEffect, useRef } from 'react';
+import { useMemo } from 'react';
 import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
@@ -10,55 +10,50 @@ export function useIsAuth(isAuthSSR: boolean): {
   isLoading: boolean;
 } {
   useAuthDisconnect();
-  const {
-    isConnected,
-    isLoading: isWalletLoading,
-    isDisconnected,
-  } = useWallet();
+  const { isConnected, isLoading: isWalletLoading } = useWallet();
   const { data: session, status } = useSession();
   const token = useMspAuthToken();
   const mounted = useIsMounted();
 
-  // Keep track of the last authenticated state to prevent flickering during chain switches
-  const wasAuthenticatedRef = useRef<boolean>(isAuthSSR);
-
-  const isLoading = status === 'loading' || !mounted || isWalletLoading;
-
-  // TODO: Temporary fix to avoid the flickering of the signin page. Delete isDisconnect
-  const isStillConnected =
+  // Determine if we're still in a loading state
+  const baseLoading = status === 'loading' || !mounted || isWalletLoading;
+  // If NextAuth session is authenticated but wallet or token is not ready yet, treat as loading
+  const awaitingWalletOrToken =
     status === 'authenticated' &&
     Boolean(session?.address) &&
-    (isConnected || isDisconnected);
+    (!isConnected || token === undefined);
+  const isLoading = baseLoading || awaitingWalletOrToken;
 
-  // If we were previously authenticated and are still connected with a valid session,
-  // maintain authentication state even if token is temporarily undefined during chain switch
-  useEffect(() => {
-    if (wasAuthenticatedRef.current) {
-      wasAuthenticatedRef.current = true;
-    } else if (!isLoading && !isStillConnected) {
-      wasAuthenticatedRef.current = false;
+  // Check if we have a valid authenticated session with wallet connection
+  const hasValidSession = useMemo(
+    () =>
+      status === 'authenticated' && Boolean(session?.address) && isConnected,
+    [status, session?.address, isConnected],
+  );
+
+  // If loading, use SSR value; otherwise use computed client value
+  const isAuthenticated = useMemo(() => {
+    if (isLoading) {
+      return isAuthSSR;
     }
-  }, [isLoading, isStillConnected]);
+    return hasValidSession && !!token;
+  }, [isLoading, isAuthSSR, hasValidSession, token]);
 
-  // During chain switches, if we were authenticated and are still connected,
-  // maintain authentication state even if token is temporarily undefined
-  const isAuth = isLoading ? isAuthSSR : isStillConnected && !!token;
+  console.log('=== useIsAuth DEBUG ===');
+  console.log('status:', status);
+  console.log('mounted:', mounted);
+  console.log('isWalletLoading:', isWalletLoading);
+  console.log('baseLoading:', baseLoading);
+  console.log('awaitingWalletOrToken:', awaitingWalletOrToken);
+  console.log('isConnected:', isConnected);
+  console.log('session?.address:', session?.address);
+  console.log('hasToken:', !!token);
+  console.log('token:', token ? 'exists' : 'undefined');
+  console.log('hasValidSession:', hasValidSession);
+  console.log('isLoading:', isLoading);
+  console.log('isAuthSSR:', isAuthSSR);
+  console.log('isAuthenticated:', isAuthenticated);
+  console.log('======================');
 
-  console.log(`=================${isAuth}==============================`);
-  // Debug logging
-  console.log('isConnected', isConnected);
-  console.log('isWalletLoading', isWalletLoading);
-  console.log('isDisconnected', isDisconnected);
-  console.log('session', session);
-  console.log('status', status);
-  console.log('token', token);
-  console.log('mounted', mounted);
-  console.log('wasAuthenticatedRef.current', wasAuthenticatedRef.current);
-  console.log('isLoading', isLoading);
-  console.log('isStillConnected', isStillConnected);
-  console.log('isAuth', isAuth);
-  console.log('isAuthSSR', isAuthSSR);
-  console.log('===============================================');
-
-  return { isAuthenticated: isAuth, isLoading };
+  return { isAuthenticated, isLoading };
 }
