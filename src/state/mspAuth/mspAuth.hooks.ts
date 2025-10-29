@@ -49,6 +49,11 @@ export function useMspAuthToken(): string | undefined {
   return auth?.[key]?.[address]?.token;
 }
 
+export function useIsMspAuthValid(): boolean {
+  const token = useMspAuthToken();
+  return !!token;
+}
+
 export function useMspAuthDisconnect() {
   const { address } = useWallet();
   const setMspAuth = useSetAtom(cleanedMspAuthAtom);

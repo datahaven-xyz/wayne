@@ -39,22 +39,6 @@ export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
       if (!walletClient) throw new Error('Missing walletClient');
 
       const session = await mspService.SIWE(client, walletClient);
-      console.log('session = ', session);
-      // const { message } = (await mspService.getNonce(
-      //   client,
-      //   address,
-      //   Number(chainId),
-      // )) as { message: string };
-
-      // const signature = await signMessageAsync({ message });
-
-      // const verified = (await mspService.verifySignature(
-      //   client,
-      //   message,
-      //   signature,
-      // )) as { token: string; user?: unknown };
-
-      // client.setToken(verified.token);
       setMspAuth(address, session.token);
 
       return session;
