@@ -1,5 +1,5 @@
 import { Group, Text } from '@mantine/core';
-import type { JSX, ReactNode } from 'react';
+import { isValidElement, type JSX, type ReactNode } from 'react';
 import { Address } from '@/components/Address/Address';
 
 interface InfoRowProps {
@@ -15,7 +15,7 @@ export const FileInfoRow = ({
   copyable = false,
   truncate = false,
 }: InfoRowProps): JSX.Element => {
-  const isSimpleValue = typeof value === 'string' || typeof value === 'number';
+  const isComponent = isValidElement(value);
 
   return (
     <Group justify="space-between">
@@ -27,8 +27,8 @@ export const FileInfoRow = ({
           truncate={truncate}
         />
       )}
-      {!copyable && isSimpleValue && <Text>{value}</Text>}
-      {!copyable && !isSimpleValue && value}
+      {!copyable && !isComponent && <Text>{value}</Text>}
+      {!copyable && isComponent && value}
     </Group>
   );
 };
