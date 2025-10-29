@@ -1,6 +1,7 @@
 'use client';
 import { Card, ScrollArea, Table } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
+import { isUndefined } from '@polkadot/util';
 import { type JSX, useEffect, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
@@ -45,7 +46,7 @@ export const Buckets = (): JSX.Element => {
     resolvePendingBuckets(data ?? []);
   }, [data, resolvePendingBuckets]);
 
-  if (isLoading) {
+  if (isLoading || isUndefined(data)) {
     return <PageLoader />;
   }
 
@@ -57,7 +58,8 @@ export const Buckets = (): JSX.Element => {
             <Table.Tr>
               <Table.Th w={30}>{'#'}</Table.Th>
               <Table.Th>Name</Table.Th>
-              <Table.Th>Modified on</Table.Th>
+              <Table.Th>Kind</Table.Th>
+              <Table.Th>Files</Table.Th>
               <Table.Th w={30}>{''}</Table.Th>
             </Table.Tr>
           </Table.Thead>

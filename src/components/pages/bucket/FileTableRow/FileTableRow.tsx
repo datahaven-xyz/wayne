@@ -61,7 +61,7 @@ export const FileTableRow = ({ file, index, bucketId }: Props): JSX.Element => {
 
   return (
     <Table.Tr
-      key={file.name}
+      key={file.name + index}
       onClick={handleClick}
       style={{ cursor: 'pointer' }}
       role={'button'}

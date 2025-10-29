@@ -8,6 +8,7 @@ const fileTreeSchema: z.ZodType<FileTree> = z.lazy(() =>
       name: z.string(),
       fileKey: z.string(),
       sizeBytes: z.number(),
+      status: z.enum(['inProgress', 'ready', 'expired', 'deletionInProgress']),
     }),
     z.object({
       type: z.literal('folder'),

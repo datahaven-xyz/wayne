@@ -1,12 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
-import { useChainId, useSignMessage } from 'wagmi';
+import { useChainId } from 'wagmi';
+import { useDappWalletClient } from '@/hooks/chain/EVM/useDappWalletClient';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
-import { mspService } from '@/services/mspService/mspService';
+import { mspService } from '@/services/mspService';
 import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
 
 interface UseMspAuthResult {
@@ -25,7 +26,8 @@ export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
   const setMspAuth = useSetMspAuth();
   const { address, isConnected } = useWallet();
   const chainId = useChainId();
-  const { signMessageAsync } = useSignMessage();
+  // const { signMessageAsync } = useSignMessage();
+  const { walletClient } = useDappWalletClient();
   const { errorNotification } = useMspNotifications();
 
   const mutation = useMutation({
@@ -34,25 +36,12 @@ export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
       if (!client) throw new Error('MSP client not ready');
       if (!isConnected || !address) throw new Error('Wallet not connected');
       if (!chainId) throw new Error('Missing chainId');
+      if (!walletClient) throw new Error('Missing walletClient');
 
-      const { message } = (await mspService.getNonce(
-        client,
-        address,
-        Number(chainId),
-      )) as { message: string };
+      const session = await mspService.SIWE(client, walletClient);
+      setMspAuth(address, session.token);
 
-      const signature = await signMessageAsync({ message });
-
-      const verified = (await mspService.verifySignature(
-        client,
-        message,
-        signature,
-      )) as { token: string; user?: unknown };
-
-      client.setToken(verified.token);
-      setMspAuth(verified.token);
-
-      return verified;
+      return session;
     },
     onError: (error) => {
       console.error(error);

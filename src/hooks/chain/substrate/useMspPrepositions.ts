@@ -19,7 +19,7 @@ const MspPrepositionArraySchema = z.array(MspPrepositionSchema).optional();
 
 type MspPreposition = z.infer<typeof MspPrepositionSchema>;
 
-export function transformPreposition(data: Vec<Codec>) {
+function transformPreposition(data: Vec<Codec>) {
   const jsonData = data?.toJSON() as unknown as MspPreposition[];
   const parsedData = MspPrepositionArraySchema.safeParse(jsonData);
 

@@ -1,1 +1,29 @@
-export * from './mspService';
+import { getProfile, SIWE } from '@/services/mspService/auth';
+import { getBucket, getBucketList } from '@/services/mspService/buckets';
+import { createClient } from '@/services/mspService/client';
+import {
+  downloadByKey,
+  getFileInfo,
+  getFileList,
+  uploadFile,
+} from '@/services/mspService/files';
+import {
+  getHealth,
+  getInfo,
+  getPaymentStreams,
+} from '@/services/mspService/info';
+
+export const mspService = {
+  createClient,
+  getHealth,
+  getBucketList,
+  getFileList,
+  getBucket,
+  uploadFile,
+  downloadByKey,
+  SIWE,
+  getProfile,
+  getFileInfo,
+  getPaymentStreams,
+  getInfo,
+} as const;

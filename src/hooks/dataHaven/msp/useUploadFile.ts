@@ -9,7 +9,8 @@ import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
-import { mspService } from '@/services/mspService/mspService';
+import { mspService } from '@/services/mspService';
+import { useIsMspAuthValid } from '@/state/mspAuth/mspAuth.hooks';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 
 export function useUploadFile({
@@ -31,6 +32,7 @@ export function useUploadFile({
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
   const { fileKey } = useFileKey({ file, bucketId, fileLocation });
+  const isMspAuthValid = useIsMspAuthValid();
   const isDisabled = !client || !address || !fileManager || !fileKey;
 
   const cleanVirtualFolder = useRemoveVirtualFolder(bucketId, fileLocation);
@@ -39,6 +41,7 @@ export function useUploadFile({
     useMutation({
       mutationFn: async () => {
         if (!client) throw new Error('MSP client not ready');
+        if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
         if (!address) throw new Error('Address not ready');
         if (!fileManager) throw new Error('File manager not ready');
         if (!fileKey) throw new Error('File key not ready');

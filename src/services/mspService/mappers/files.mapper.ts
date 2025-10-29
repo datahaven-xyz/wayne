@@ -27,6 +27,7 @@ export function mapFileEntryToFileInfo(
       name: file.name,
       sizeBytes: file.sizeBytes,
       type: 'file',
+      status: file.status,
     } satisfies DappFile;
   });
 }

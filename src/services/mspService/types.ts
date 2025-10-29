@@ -8,6 +8,7 @@ export type DappFile = {
   type: 'file';
   sizeBytes: number;
   fileKey: string;
+  status: 'inProgress' | 'ready' | 'expired' | 'deletionInProgress';
 };
 
 export type DappFolder = {
@@ -68,7 +69,7 @@ export interface DappMspNonce {
 }
 
 // ts-unused-exports:disable-next-line
-export interface DappMspVerifyResult {
+export interface DappMspSIWEResult {
   token: string;
   user?: { address: string };
 }

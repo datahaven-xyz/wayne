@@ -34,8 +34,12 @@ export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
       </Table.Td>
       <Table.Td>
         <Link href={path} className="block p-2">
-          {/* <Box>{formatDate(bucket.modifiedAt)}</Box> */}
-          TODO: Add modified date
+          {bucket.isPublic ? 'Public' : 'Private'}
+        </Link>
+      </Table.Td>
+      <Table.Td>
+        <Link href={path} className="block p-2">
+          {bucket.fileCount}
         </Link>
       </Table.Td>
       <Table.Td>
