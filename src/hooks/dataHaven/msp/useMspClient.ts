@@ -5,7 +5,7 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 import { mspService } from '@/services/mspService';
 import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
 
-export function useMspClient(): MspClient | undefined {
+export function useMspClient(): MspClient | null | undefined {
   const chain = useChainConfig();
   const { address } = useWallet();
   const token = useMspAuthToken();
@@ -20,8 +20,11 @@ export function useMspClient(): MspClient | undefined {
   };
 
   const { data: client } = useQuery({
-    queryKey: ['mspClient', chain.mspUrl, token, address],
+    queryKey: ['mspClient', chain.mspUrl, token ?? null, address ?? null],
     queryFn: async () => {
+      if (!token || !address) {
+        return null;
+      }
       const client = await mspService.createClient(
         chain.mspUrl,
         sessionProvider,
