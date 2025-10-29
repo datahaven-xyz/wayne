@@ -15,6 +15,8 @@ export const FileInfoRow = ({
   copyable = false,
   truncate = false,
 }: InfoRowProps): JSX.Element => {
+  const isSimpleValue = typeof value === 'string' || typeof value === 'number';
+
   return (
     <Group justify="space-between">
       <Text>{label}</Text>
@@ -25,7 +27,8 @@ export const FileInfoRow = ({
           truncate={truncate}
         />
       )}
-      {!copyable && <Text>{value}</Text>}
+      {!copyable && isSimpleValue && <Text>{value}</Text>}
+      {!copyable && !isSimpleValue && value}
     </Group>
   );
 };
