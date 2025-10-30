@@ -1,5 +1,4 @@
 import type { FileWithPath } from '@mantine/dropzone';
-import type { Address } from 'viem';
 import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
 import type { DappBucket } from '@/services/mspService/types';
@@ -30,11 +29,6 @@ export function useDhFileUpload({
   onSuccess,
   onError,
 }: Props): ReturnType {
-  // FIXME: there is some weird thing going on here with the bucketId
-  const bucketIdWith0x = bucket.bucketId.startsWith('0x')
-    ? bucket.bucketId
-    : (`0x${bucket.bucketId}` as Address);
-
   const {
     uploadFile,
     isSuccess: isUploadSuccess,
@@ -42,7 +36,7 @@ export function useDhFileUpload({
     isError: isUploadError,
     error: uploadError,
   } = useUploadFile({
-    bucketId: bucketIdWith0x as Address,
+    bucketId: bucket.bucketId,
     fileLocation,
     file: file,
     onSuccess: () => {
@@ -61,7 +55,7 @@ export function useDhFileUpload({
     isError: isStorageRequestError,
     error: storageRequestError,
   } = useStorageRequest({
-    bucketId: bucketIdWith0x as Address,
+    bucketId: bucket.bucketId,
     fileLocation,
     file: file,
     onSuccess: () => {

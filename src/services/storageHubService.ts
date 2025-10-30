@@ -3,6 +3,7 @@
 import { type FileInfo, StorageHubClient } from '@storagehub-sdk/core';
 import type { Address, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
+import { formatBucketId } from '@/utils/bucketId';
 import { createViemChain } from '@/utils/createChain';
 
 export type StorageHubClientType = StorageHubClient;
@@ -62,7 +63,7 @@ async function createBucket(
 interface IssueStorageRequestParams {
   client: StorageHubClientType;
   mspId: Address;
-  bucketId: Address;
+  bucketId: string;
   fileLocation: string;
   fingerprint: Address;
   fileSize: bigint;
@@ -91,9 +92,11 @@ async function issueStorageRequest(
   if (!fileLocation) throw new Error('Path to upload not found');
   if (!peerIds) throw new Error('Peer IDs not found');
 
+  const fixedBucketId = formatBucketId(bucketId);
+
   try {
     const hash = await client.issueStorageRequest(
-      bucketId,
+      fixedBucketId,
       fileLocation,
       fingerprint,
       fileSize,
@@ -111,13 +114,15 @@ async function issueStorageRequest(
 
 async function deleteBucket(
   client: StorageHubClientType,
-  bucketId: Address,
+  bucketId: Address | string,
 ): Promise<Address | undefined> {
   if (!client) throw new Error('Storage Hub client not ready');
   if (!bucketId) throw new Error('Bucket ID not found');
 
+  const fixedId = formatBucketId(bucketId);
+
   try {
-    const hash = await client.deleteBucket(bucketId);
+    const hash = await client.deleteBucket(fixedId);
 
     return hash;
   } catch (error) {

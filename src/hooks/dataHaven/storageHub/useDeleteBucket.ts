@@ -1,14 +1,10 @@
-import type { FileWithPath } from '@mantine/dropzone';
 import { useMutation } from '@tanstack/react-query';
-import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { storageHubService } from '@/services/storageHubService';
 
 type Props = {
-  fileLocation: string;
-  bucketId: Address;
-  file: FileWithPath | undefined;
+  bucketId: string;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
 };
