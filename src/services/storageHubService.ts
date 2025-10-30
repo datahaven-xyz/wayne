@@ -1,8 +1,9 @@
 'use client';
 
-import { type FileInfo, StorageHubClient } from '@storagehub-sdk/core';
+import { StorageHubClient } from '@storagehub-sdk/core';
 import type { Address, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
+import type { DappFileInfo } from '@/services/mspService/types';
 import { formatBucketId } from '@/utils/bucketId';
 import { createViemChain } from '@/utils/createChain';
 
@@ -133,13 +134,28 @@ async function deleteBucket(
 
 async function deleteFile(
   client: StorageHubClientType,
-  fileInfo: FileInfo,
+  fileInfo: DappFileInfo,
 ): Promise<Address | undefined> {
-  if (!client) throw new Error('Storage Hub client not ready');
-  if (!fileInfo) throw new Error('fileKey ID not found');
+  if (!client) throw new Error('deleteFile: Storage Hub client not ready');
+  if (!fileInfo) throw new Error('deleteFile: FileInfo info not found');
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ storageHubService.ts:142 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* fileInfo = ');
+  console.log(fileInfo);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
 
   try {
-    const hash = await client.requestDeleteFile(fileInfo);
+    const hash = await client.requestDeleteFile({
+      fileKey: formatBucketId(fileInfo.fileKey),
+      fingerprint: formatBucketId(fileInfo.fingerprint),
+      bucketId: formatBucketId(fileInfo.bucketId),
+      location: fileInfo.location,
+      size: BigInt(fileInfo.size),
+    });
 
     return hash;
   } catch (error) {

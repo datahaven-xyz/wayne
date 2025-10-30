@@ -49,10 +49,20 @@ export function useMspInfo() {
   });
 }
 
-export function useFileInfo(bucketId: string, fileKey: string) {
+export function useFileInfo({
+  bucketId,
+  fileKey,
+  enabled: enabledParam = true,
+}: {
+  bucketId: string;
+  fileKey: string;
+  enabled?: boolean;
+}) {
   const client = useMspClient();
   const isMspAuthValid = useIsMspAuthValid();
-  const enabled = !!client && !!isMspAuthValid && !!bucketId && !!fileKey;
+  const enabled =
+    !!client && !!isMspAuthValid && !!bucketId && !!fileKey && enabledParam;
+
   return useQuery({
     queryKey: ['fileInfo', client?.config.baseUrl, bucketId, fileKey],
     queryFn: () => mspService.getFileInfo(client!, bucketId, fileKey),
