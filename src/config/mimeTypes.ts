@@ -29,6 +29,7 @@ export const DANGEROUS_PREVIEW_TYPES = [
 // Allow users to upload many types. The security is in how you SERVE them.
 export const UPLOAD_MIME_TYPES = [
   ...IMAGE_MIME_TYPE,
+  ...DANGEROUS_PREVIEW_TYPES, // dangerous types are allowed to upload
   types.pdf,
   types.doc,
   types.docx,
@@ -38,6 +39,4 @@ export const UPLOAD_MIME_TYPES = [
   types.pptx,
   types.csv,
   types.zip,
-  types.plain,
-  types.json,
 ] as string[];
