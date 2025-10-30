@@ -22,13 +22,14 @@ type Props = {
   bucketId: string;
 };
 
-const ICON_SIZE = '25';
+// Icon size scales fluidly without media queries
+const ICON_SIZE = 'clamp(1.25rem, 3vw, 1.75rem)';
 
-const getIcon = (file: DappFilesAndVirtualFolders) => {
+const getIcon = (file: DappFilesAndVirtualFolders, size: number | string) => {
   if (isFolder(file)) {
     return (
       <IconFolder
-        size={ICON_SIZE}
+        size={size}
         stroke={1.5}
         color="var(--mantine-primary-color-9)"
       />
@@ -38,7 +39,7 @@ const getIcon = (file: DappFilesAndVirtualFolders) => {
   if (isVirtualFolder(file)) {
     return (
       <IconFolderExclamation
-        size={ICON_SIZE}
+        size={size}
         stroke={1.5}
         color="var(--mantine-color-dhBlue-6)"
       />
@@ -46,11 +47,11 @@ const getIcon = (file: DappFilesAndVirtualFolders) => {
   }
 
   const Icon = getIconForMimeType(file as DappFile);
-  return <Icon size={ICON_SIZE} stroke={1.5} />;
+  return <Icon size={size} stroke={1.5} />;
 };
 
 export const FileTableRow = ({ file, index, bucketId }: Props): JSX.Element => {
-  const icon = getIcon(file);
+  const icon = getIcon(file, ICON_SIZE);
   const router = useRouter();
   const pathName = usePathname();
   const isSomeFolder = isFolder(file) || isVirtualFolder(file);
