@@ -2,6 +2,7 @@ import mime from 'mime-types';
 import { type NextRequest, NextResponse } from 'next/server';
 import { CHAIN_CONFIGS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
+import { isPreviewMimeType } from '@/config/mimeTypes';
 import { getMspAuthToken } from '@/server/utils/auth';
 import { mspService } from '@/services/mspService';
 
@@ -35,9 +36,22 @@ export async function GET(
     const result = await mspService.downloadByKey(client, fileKey);
     const fileInfo = await mspService.getFileInfo(client, bucketId, fileKey);
 
-    const headers = new Headers();
     const filename = fileInfo.location?.split('/').pop() || fileKey;
     const contentType = mime.lookup(filename) || 'application/octet-stream';
+
+    if (!isPreviewMimeType(contentType)) {
+      return NextResponse.json({ error: 'Invalid file type' }, { status: 400 });
+    }
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ route.ts:41 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* contentType = ');
+    console.log(contentType);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    const headers = new Headers();
     headers.set('Content-Type', contentType);
     if (fileInfo.size != null) {
       headers.set('Content-Length', String(fileInfo.size));
