@@ -1,7 +1,6 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
-import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
@@ -13,7 +12,7 @@ import { storageHubService } from '@/services/storageHubService';
 
 type Props = {
   fileLocation: string;
-  bucketId: Address;
+  bucketId: string;
   file: FileWithPath | undefined;
   onSuccess?: () => void;
   onError?: (error: Error) => void;

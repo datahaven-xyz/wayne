@@ -27,7 +27,6 @@ export const BucketInfoPageContent = ({
   const path = splittedPath?.join('/');
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
   const { files, isLoading: isFilesLoading } = useFilesAndFolders(id, path);
-
   const setVirtualFolder = useAddVirtualFolderForBucket(id);
   const isLoading = isBucketLoading || isFilesLoading;
 

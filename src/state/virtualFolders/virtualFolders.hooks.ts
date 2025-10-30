@@ -1,6 +1,7 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { useCallback, useMemo } from 'react';
+import { cleanBucketId } from '@/utils/bucketId';
 import {
   createVirtualFoldersToSave,
   getVirtualFolderNames,
@@ -62,7 +63,7 @@ export function useVirtualFolders(
 }
 
 export function useRemoveVirtualFolder(bucketId: string, fileLocation: string) {
-  const bucketIdWithout0x = bucketId.replace('0x', '');
+  const bucketIdWithout0x = cleanBucketId(bucketId);
   const current = useVirtualFoldersById(bucketIdWithout0x);
   const setVirtualFolders = useSetVirtualFolderForBucket(bucketIdWithout0x);
 

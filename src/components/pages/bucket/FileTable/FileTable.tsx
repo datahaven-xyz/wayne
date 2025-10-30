@@ -43,6 +43,7 @@ export const FileTable = ({
             <Table.Tr>
               <Table.Th w={30}>{'#'}</Table.Th>
               <Table.Th>Name</Table.Th>
+              <Table.Th>Status</Table.Th>
               <Table.Th>Size</Table.Th>
               {/* <Table.Th>Uploaded</Table.Th> */}
               <Table.Th>CID</Table.Th>

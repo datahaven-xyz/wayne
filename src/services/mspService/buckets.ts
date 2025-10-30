@@ -10,6 +10,7 @@ export async function getBucketList(client: MspClient): Promise<DappBucket[]> {
   try {
     const buckets = await client.buckets.listBuckets();
     console.log('getBucketList buckets = ', buckets);
+
     return mapBuckets(buckets);
   } catch (error) {
     printMspError(error, '❌ Get bucket list failed');

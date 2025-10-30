@@ -5,12 +5,18 @@ export type DappVirtualFolder = {
   type: 'virtual-folder';
 };
 
+export type DappFileStatus =
+  | 'inProgress'
+  | 'ready'
+  | 'expired'
+  | 'deletionInProgress';
+
 export type DappFile = {
   name: string;
   type: 'file';
   sizeBytes: number;
   fileKey: string;
-  status: 'inProgress' | 'ready' | 'expired' | 'deletionInProgress';
+  status: DappFileStatus;
 };
 
 export type DappFolder = {

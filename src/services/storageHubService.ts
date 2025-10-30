@@ -3,6 +3,8 @@
 import { StorageHubClient } from '@storagehub-sdk/core';
 import type { Address, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
+import type { DappFileInfo } from '@/services/mspService/types';
+import { formatBucketId } from '@/utils/bucketId';
 import { createViemChain } from '@/utils/createChain';
 
 export type StorageHubClientType = StorageHubClient;
@@ -62,7 +64,7 @@ async function createBucket(
 interface IssueStorageRequestParams {
   client: StorageHubClientType;
   mspId: Address;
-  bucketId: Address;
+  bucketId: string;
   fileLocation: string;
   fingerprint: Address;
   fileSize: bigint;
@@ -91,9 +93,11 @@ async function issueStorageRequest(
   if (!fileLocation) throw new Error('Path to upload not found');
   if (!peerIds) throw new Error('Peer IDs not found');
 
+  const fixedBucketId = formatBucketId(bucketId);
+
   try {
     const hash = await client.issueStorageRequest(
-      bucketId,
+      fixedBucketId,
       fileLocation,
       fingerprint,
       fileSize,
@@ -109,8 +113,58 @@ async function issueStorageRequest(
   }
 }
 
+async function deleteBucket(
+  client: StorageHubClientType,
+  bucketId: Address | string,
+): Promise<Address | undefined> {
+  if (!client) throw new Error('Storage Hub client not ready');
+  if (!bucketId) throw new Error('Bucket ID not found');
+
+  const fixedId = formatBucketId(bucketId);
+
+  try {
+    const hash = await client.deleteBucket(fixedId);
+
+    return hash;
+  } catch (error) {
+    console.error('❌ Storage request failed', error);
+    throw error;
+  }
+}
+
+async function deleteFile(
+  client: StorageHubClientType,
+  fileInfo: DappFileInfo,
+): Promise<Address | undefined> {
+  if (!client) throw new Error('deleteFile: Storage Hub client not ready');
+  if (!fileInfo) throw new Error('deleteFile: FileInfo info not found');
+
+  const param = {
+    fileKey: formatBucketId(fileInfo.fileKey),
+    fingerprint: formatBucketId(fileInfo.fingerprint),
+    bucketId: formatBucketId(fileInfo.bucketId),
+    location: fileInfo.location,
+    size: BigInt(fileInfo.size),
+  };
+
+  try {
+    console.log('--------------------------------');
+    console.log('deleteFile params = ', param);
+    console.log('--------------------------------');
+
+    const hash = await client.requestDeleteFile(param);
+
+    return hash;
+  } catch (error) {
+    console.error('❌ Storage request failed', error);
+    throw error;
+  }
+}
+
 export const storageHubService = {
   createClient,
   createBucket,
   issueStorageRequest,
+  deleteBucket,
+  deleteFile,
 } as const;
