@@ -5,11 +5,16 @@ export type DappVirtualFolder = {
   type: 'virtual-folder';
 };
 
+export const inProgressFileStatus = 'inProgress';
+export const readyFileStatus = 'ready';
+export const expiredFileStatus = 'expired';
+export const deletionInProgressFileStatus = 'deletionInProgress';
+
 export type DappFileStatus =
-  | 'inProgress'
-  | 'ready'
-  | 'expired'
-  | 'deletionInProgress';
+  | typeof inProgressFileStatus
+  | typeof readyFileStatus
+  | typeof expiredFileStatus
+  | typeof deletionInProgressFileStatus;
 
 export type DappFile = {
   name: string;

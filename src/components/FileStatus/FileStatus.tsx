@@ -1,40 +1,37 @@
 import { Badge } from '@mantine/core';
 import type { JSX } from 'react';
-import type { DappFileStatus } from '@/services/mspService/types';
+
+import {
+  type DappFileStatus,
+  deletionInProgressFileStatus,
+  expiredFileStatus,
+  inProgressFileStatus,
+  readyFileStatus,
+} from '@/services/mspService/types';
 
 type Props = {
   status: DappFileStatus;
 };
 
-const getColor = (status: DappFileStatus) => {
-  switch (status) {
-    case 'inProgress':
-      return 'blue';
-    case 'ready':
-      return 'green';
-    case 'expired':
-      return 'red';
-    case 'deletionInProgress':
-      return 'yellow';
-    default:
-      return 'gray';
-  }
-};
+const DAPP_FILE_STATUS_LABEL_BY_STATUS = new Map<DappFileStatus, string>([
+  [inProgressFileStatus, 'In Progress'],
+  [readyFileStatus, 'Ready'],
+  [expiredFileStatus, 'Expired'],
+  [deletionInProgressFileStatus, 'Deletion In Progress'],
+]);
 
-const getLabel = (status: DappFileStatus) => {
-  switch (status) {
-    case 'inProgress':
-      return 'In Progress';
-    case 'ready':
-      return 'Ready';
-    case 'expired':
-      return 'Expired';
-    case 'deletionInProgress':
-      return 'Deletion In Progress';
-    default:
-      return 'Unknown';
-  }
-};
+const DAPP_FILE_STATUS_COLOR_BY_STATUS = new Map<DappFileStatus, string>([
+  [inProgressFileStatus, 'blue'],
+  [readyFileStatus, 'green'],
+  [expiredFileStatus, 'red'],
+  [deletionInProgressFileStatus, 'yellow'],
+]);
+
+const getColor = (status: DappFileStatus) =>
+  DAPP_FILE_STATUS_COLOR_BY_STATUS.get(status) ?? 'gray';
+
+const getLabel = (status: DappFileStatus) =>
+  DAPP_FILE_STATUS_LABEL_BY_STATUS.get(status) ?? 'Unknown';
 
 export const FileStatus = ({ status }: Props): JSX.Element => {
   return <Badge color={getColor(status)}>{getLabel(status)}</Badge>;
