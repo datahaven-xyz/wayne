@@ -1,8 +1,3 @@
-// <<< ADDED: Import file-type
-// Note: file-type is an ESM-only package.
-
-// <<< ADDED: Import PassThrough from Node.js 'stream'
-import { PassThrough } from 'node:stream';
 import { fileTypeFromStream } from 'file-type';
 import mime from 'mime-types';
 import { type NextRequest, NextResponse } from 'next/server';
@@ -42,55 +37,71 @@ export async function GET(
     const fileInfo = await mspService.getFileInfo(client, bucketId, fileKey);
 
     const filename = fileInfo.location?.split('/').pop() || fileKey;
+    const fileTypeFromName = mime.lookup(filename);
 
-    // <<< ADDED: Get the original stream (assuming it's a Node.js Readable)
-    const originalStream = result.stream as NodeJS.ReadableStream;
-
-    // <<< ADDED: Create two PassThrough streams to "tee" the original
-    const validationStream = new PassThrough();
-    const responseStream = new PassThrough();
-
-    // <<< ADDED: Pipe the original stream into both PassThrough streams
-    originalStream.pipe(validationStream);
-    originalStream.pipe(responseStream);
-
-    // <<< ADDED: Handle any errors on the *original* stream to stop everything
-    originalStream.on('error', (err) => {
-      console.error('Error during file download from MSP:', err);
-      // This will destroy both piped streams, stopping the response
-      validationStream.destroy(err);
-      responseStream.destroy(err);
-    });
-
-    // <<< ADDED: Asynchronously detect the file type from the validation stream
-    const fileType = await fileTypeFromStream(validationStream);
-
-    // <<< ADDED: Use the detected MIME, falling back to the filename lookup
-    const detectedMime =
-      fileType?.mime || mime.lookup(filename) || 'application/octet-stream';
-
-    // <<< UPDATED: Validate using the *detected* MIME type
-    if (!isPreviewMimeType(detectedMime)) {
-      // <<< ADDED: Stop the download if invalid
-      originalStream.destroy(new Error('Invalid file type'));
+    if (fileTypeFromName && !isPreviewMimeType(fileTypeFromName)) {
       return NextResponse.json(
         { error: 'Invalid file type. Preview is not allowed.' },
         { status: 400 },
       );
     }
 
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ route.ts:41 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    // <<< UPDATED: Log the reliable detected type
-    console.log('* Detected Content-Type = ');
-    console.log(detectedMime);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
+    // Source may be a Web ReadableStream or a Node.js Readable
+    const sourceStream = result.stream as
+      | ReadableStream<Uint8Array>
+      | NodeJS.ReadableStream;
+
+    // Helper: wrap a Node.js Readable stream into a Web ReadableStream<Uint8Array>
+    function nodeToWebReadable(
+      nodeStream: NodeJS.ReadableStream,
+    ): ReadableStream<Uint8Array> {
+      return new ReadableStream<Uint8Array>({
+        start(controller) {
+          nodeStream.on('data', (chunk: Buffer) => {
+            controller.enqueue(new Uint8Array(chunk));
+          });
+          nodeStream.on('end', () => controller.close());
+          nodeStream.on('error', (err) => controller.error(err));
+        },
+      });
+    }
+
+    // Type guard for Web ReadableStream
+    function isWebReadableStream(
+      stream: ReadableStream<Uint8Array> | NodeJS.ReadableStream,
+    ): stream is ReadableStream<Uint8Array> {
+      return (
+        typeof (stream as ReadableStream<Uint8Array>).getReader === 'function'
+      );
+    }
+
+    // Normalize to Web ReadableStream and tee the stream
+    const webOriginalStream: ReadableStream<Uint8Array> = isWebReadableStream(
+      sourceStream,
+    )
+      ? sourceStream
+      : nodeToWebReadable(sourceStream);
+    const [validationStream, responseStream] = webOriginalStream.tee();
+
+    // Asynchronously detect the file type from the validation branch
+    const fileType = await fileTypeFromStream(validationStream);
+
+    // Use the detected MIME, falling back to the filename lookup
+    const detectedMime =
+      fileType?.mime || mime.lookup(filename) || 'application/octet-stream';
+
+    // Validate using the *detected* MIME type
+    if (!isPreviewMimeType(detectedMime)) {
+      const err = new Error('Invalid file type');
+      await validationStream.cancel(err);
+      await responseStream.cancel(err);
+      return NextResponse.json(
+        { error: 'Invalid file type. Preview is not allowed.' },
+        { status: 400 },
+      );
+    }
 
     const headers = new Headers();
-    // <<< UPDATED: Set the header with the reliable detected type
     headers.set('Content-Type', detectedMime);
     if (fileInfo.size != null) {
       headers.set('Content-Length', String(fileInfo.size));
@@ -100,9 +111,8 @@ export async function GET(
     }
     headers.set('Content-Disposition', `inline; filename="${filename}"`);
 
-    // <<< UPDATED: Send the *responseStream* to the client.
-    // This stream has the *full* data, including the magic bytes.
-    return new NextResponse(responseStream as unknown as ReadableStream, {
+    // Send the Web ReadableStream as the response body
+    return new NextResponse(responseStream, {
       status: 200,
       headers,
     });
