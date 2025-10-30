@@ -24,7 +24,6 @@ export function useDeleteFile({
 
   const {
     data: fileInfo,
-    isLoading: isLoadingFileInfo,
     isError: isErrorFileInfo,
     error: errorFileInfo,
   } = useFileInfo({ bucketId, fileKey: file.fileKey, enabled: enabled });
@@ -60,8 +59,9 @@ export function useDeleteFile({
     },
   });
 
-  const isError = isDeleteFileError || isWaitForTxAndConfirmError;
-  const error = deleteFileError || waitForTxAndConfirmError;
+  const isError =
+    isDeleteFileError || isWaitForTxAndConfirmError || isErrorFileInfo;
+  const error = deleteFileError || waitForTxAndConfirmError || errorFileInfo;
 
   return {
     hash,
