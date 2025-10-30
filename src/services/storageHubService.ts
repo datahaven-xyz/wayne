@@ -139,15 +139,6 @@ async function deleteFile(
   if (!client) throw new Error('deleteFile: Storage Hub client not ready');
   if (!fileInfo) throw new Error('deleteFile: FileInfo info not found');
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ storageHubService.ts:142 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* fileInfo = ');
-  console.log(fileInfo);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   try {
     const hash = await client.requestDeleteFile({
       fileKey: formatBucketId(fileInfo.fileKey),
