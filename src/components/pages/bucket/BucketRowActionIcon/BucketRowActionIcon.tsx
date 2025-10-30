@@ -1,4 +1,5 @@
 import { ActionIcon, Menu } from '@mantine/core';
+import { useDebouncedCallback } from '@mantine/hooks';
 import {
   IconDotsVertical,
   IconPencil,
@@ -20,10 +21,13 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   const onShareMenuClick = () => openShareBucketModal(bucket);
   const { refetch } = useBucketList();
 
+  const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
+
   const { deleteBucket, isLoading: isDeletingBucket } = useDeleteBucket({
     bucketId: bucket.bucketId,
     onSuccess: () => {
       refetch();
+      refetchAfterTimeout();
     },
   });
 

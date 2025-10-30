@@ -4,6 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { FileStatus } from '@/components/FileStatus';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
+import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
 import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
 import {
@@ -21,9 +22,6 @@ type Props = {
   index: number;
   bucketId: string;
 };
-
-// Icon size scales fluidly without media queries
-const ICON_SIZE = 'clamp(1.25rem, 3vw, 1.75rem)';
 
 const getIcon = (file: DappFilesAndVirtualFolders, size: number | string) => {
   if (isFolder(file)) {
@@ -51,7 +49,7 @@ const getIcon = (file: DappFilesAndVirtualFolders, size: number | string) => {
 };
 
 export const FileTableRow = ({ file, index, bucketId }: Props): JSX.Element => {
-  const icon = getIcon(file, ICON_SIZE);
+  const icon = getIcon(file, ICON_SIZE_TABLE);
   const router = useRouter();
   const pathName = usePathname();
   const isSomeFolder = isFolder(file) || isVirtualFolder(file);
