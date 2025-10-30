@@ -1,6 +1,6 @@
 'use client';
 
-import { StorageHubClient } from '@storagehub-sdk/core';
+import { type FileInfo, StorageHubClient } from '@storagehub-sdk/core';
 import type { Address, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { createViemChain } from '@/utils/createChain';
@@ -109,8 +109,44 @@ async function issueStorageRequest(
   }
 }
 
+async function deleteBucket(
+  client: StorageHubClientType,
+  bucketId: Address,
+): Promise<Address | undefined> {
+  if (!client) throw new Error('Storage Hub client not ready');
+  if (!bucketId) throw new Error('Bucket ID not found');
+
+  try {
+    const hash = await client.deleteBucket(bucketId);
+
+    return hash;
+  } catch (error) {
+    console.error('❌ Storage request failed', error);
+    throw error;
+  }
+}
+
+async function deleteFile(
+  client: StorageHubClientType,
+  fileInfo: FileInfo,
+): Promise<Address | undefined> {
+  if (!client) throw new Error('Storage Hub client not ready');
+  if (!fileInfo) throw new Error('fileKey ID not found');
+
+  try {
+    const hash = await client.requestDeleteFile(fileInfo);
+
+    return hash;
+  } catch (error) {
+    console.error('❌ Storage request failed', error);
+    throw error;
+  }
+}
+
 export const storageHubService = {
   createClient,
   createBucket,
   issueStorageRequest,
+  deleteBucket,
+  deleteFile,
 } as const;
