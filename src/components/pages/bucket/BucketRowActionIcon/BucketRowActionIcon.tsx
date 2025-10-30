@@ -7,6 +7,7 @@ import {
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { openShareBucketModal } from '@/components/modals/BucketShareModal';
+import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useDeleteBucket } from '@/hooks/dataHaven/storageHub/useDeleteBucket';
 import type { DappBucket } from '@/services/mspService/types';
 
@@ -16,19 +17,12 @@ type Props = {
 
 export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   const onShareMenuClick = () => openShareBucketModal(bucket);
+  const { refetch } = useBucketList();
 
-  const {
-    deleteBucket,
-    isLoading: isDeletingBucket,
-    isError: isDeleteBucketError,
-    error: deleteBucketError,
-  } = useDeleteBucket({
+  const { deleteBucket, isLoading: isDeletingBucket } = useDeleteBucket({
     bucketId: bucket.bucketId,
     onSuccess: () => {
-      console.log('Bucket deleted successfully');
-    },
-    onError: (error) => {
-      console.error('Error deleting bucket', error);
+      refetch();
     },
   });
 
