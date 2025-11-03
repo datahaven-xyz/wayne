@@ -15,15 +15,6 @@ interface Props extends Partial<DropzoneProps> {
   setFile: (file: FileWithPath | undefined) => void;
 }
 
-console.log(
-  '\x1b[34m████████████████████▓▓▒▒░ FileDropZone.tsx:18 ░▒▒▓▓████████████████████\x1b[0m',
-);
-console.log('* UPLOAD_MIME_TYPES = ');
-console.log(UPLOAD_MIME_TYPES);
-console.log(
-  '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-);
-
 export const FileDropZone = ({
   title,
   description,
