@@ -1,3 +1,5 @@
+// Import file-type
+import { fileTypeFromStream } from 'file-type';
 import mime from 'mime-types';
 import { type NextRequest, NextResponse } from 'next/server';
 import { CHAIN_CONFIGS } from '@/config/chains.config';
@@ -36,16 +38,42 @@ export async function GET(
     const fileInfo = await mspService.getFileInfo(client, bucketId, fileKey);
 
     const filename = fileInfo.location?.split('/').pop() || fileKey;
+
+    // --- Validation Step 1: Check MIME type from filename ---
     const fileTypeFromName = mime.lookup(filename);
 
-    if (fileTypeFromName && !isPreviewMimeType(fileTypeFromName)) {
+    if (!fileTypeFromName || !isPreviewMimeType(fileTypeFromName)) {
+      return NextResponse.json(
+        { error: 'Invalid file type (from name). Preview is not allowed.' },
+        { status: 400 },
+      );
+    }
+
+    // --- Validation Step 2: Check MIME type from stream content ---
+    // Tee the stream to use it for detection and for the response
+    const [streamForFileType, streamForResponse] = result.stream.tee();
+
+    // Detect the *actual* file type from the stream content
+    const fileTypeResult = await fileTypeFromStream(streamForFileType);
+    const actualMime = fileTypeResult?.mime;
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ route.ts:60 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* actualMime = ');
+    console.log(actualMime);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    if (!actualMime || !isPreviewMimeType(actualMime)) {
       return NextResponse.json(
         { error: 'Invalid file type. Preview is not allowed.' },
         { status: 400 },
       );
     }
 
-    const detectedMime = fileTypeFromName as string;
+    const detectedMime = actualMime || fileTypeFromName;
 
     const headers = new Headers();
     headers.set('Content-Type', detectedMime);
@@ -61,8 +89,7 @@ export async function GET(
       Object.fromEntries(headers.entries()),
     );
 
-    // Send the Web ReadableStream as the response body
-    return new NextResponse(result.stream, {
+    return new NextResponse(streamForResponse, {
       status: 200,
       headers,
     });

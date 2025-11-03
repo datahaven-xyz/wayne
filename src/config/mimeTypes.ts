@@ -14,7 +14,7 @@ export const PREVIEW_MIME_TYPES = [
 // You should NEVER serve these with "Content-Disposition: inline".
 // ALWAYS force a download with "Content-Disposition: attachment".
 // https://aszx87410.github.io/beyond-xss/en/ch5/mime-sniffing/
-export const DANGEROUS_PREVIEW_TYPES = [
+const DANGEROUS_PREVIEW_TYPES = [
   types.svg,
   types.html,
   types.text,
