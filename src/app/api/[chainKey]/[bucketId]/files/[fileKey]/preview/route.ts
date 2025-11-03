@@ -35,13 +35,16 @@ export async function GET(
     //////////////////////////////////////////////////////////////
 
     const result = await mspService.downloadByKey(client, fileKey);
+    console.log('[preview] downloadByKey = ');
+    console.log(result);
     const fileInfo = await mspService.getFileInfo(client, bucketId, fileKey);
+    console.log('[preview] getFileInfo = ');
+    console.log(fileInfo);
 
     const filename = fileInfo.location?.split('/').pop() || fileKey;
 
     // --- Validation Step 1: Check MIME type from filename ---
     const fileTypeFromName = mime.lookup(filename);
-
     if (!fileTypeFromName || !isPreviewMimeType(fileTypeFromName)) {
       return NextResponse.json(
         { error: 'Invalid file type (from name). Preview is not allowed.' },
@@ -56,15 +59,6 @@ export async function GET(
     // Detect the *actual* file type from the stream content
     const fileTypeResult = await fileTypeFromStream(streamForFileType);
     const actualMime = fileTypeResult?.mime;
-
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ route.ts:60 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* actualMime = ');
-    console.log(actualMime);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
 
     if (!actualMime || !isPreviewMimeType(actualMime)) {
       return NextResponse.json(
