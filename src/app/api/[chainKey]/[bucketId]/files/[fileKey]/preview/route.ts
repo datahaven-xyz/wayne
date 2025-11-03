@@ -6,6 +6,7 @@ import type { ChainKey } from '@/config/config.constants';
 import { getMspAuthToken } from '@/server/utils/auth';
 import { mspService } from '@/services/mspService';
 import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
+import { isWebReadableStream, nodeToWebReadable } from '@/utils/stream';
 
 export const runtime = 'nodejs';
 
@@ -51,30 +52,6 @@ export async function GET(
       | ReadableStream<Uint8Array>
       | NodeJS.ReadableStream;
 
-    // Helper: wrap a Node.js Readable stream into a Web ReadableStream<Uint8Array>
-    function nodeToWebReadable(
-      nodeStream: NodeJS.ReadableStream,
-    ): ReadableStream<Uint8Array> {
-      return new ReadableStream<Uint8Array>({
-        start(controller) {
-          nodeStream.on('data', (chunk: Buffer) => {
-            controller.enqueue(new Uint8Array(chunk));
-          });
-          nodeStream.on('end', () => controller.close());
-          nodeStream.on('error', (err) => controller.error(err));
-        },
-      });
-    }
-
-    // Type guard for Web ReadableStream
-    function isWebReadableStream(
-      stream: ReadableStream<Uint8Array> | NodeJS.ReadableStream,
-    ): stream is ReadableStream<Uint8Array> {
-      return (
-        typeof (stream as ReadableStream<Uint8Array>).getReader === 'function'
-      );
-    }
-
     // Normalize to Web ReadableStream and tee the stream
     const webOriginalStream: ReadableStream<Uint8Array> = isWebReadableStream(
       sourceStream,
@@ -83,12 +60,19 @@ export async function GET(
       : nodeToWebReadable(sourceStream);
     const [validationStream, responseStream] = webOriginalStream.tee();
 
-    // Asynchronously detect the file type from the validation branch
     const fileType = await fileTypeFromStream(validationStream);
 
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ route.ts:65 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* fileType = ');
+    console.log(fileType);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
     // Use the detected MIME, falling back to the filename lookup
-    const detectedMime =
-      fileType?.mime || mime.lookup(filename) || 'application/octet-stream';
+    const detectedMime = fileType?.mime;
 
     // Validate using the *detected* MIME type
     if (!isPreviewMimeType(detectedMime)) {

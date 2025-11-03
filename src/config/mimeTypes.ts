@@ -1,4 +1,3 @@
-import { IMAGE_MIME_TYPE } from '@mantine/dropzone';
 import { types } from 'mime-types';
 
 // This list is for files you are willing to
@@ -21,14 +20,14 @@ export const DANGEROUS_PREVIEW_TYPES = [
   types.text,
   types.xml,
   types.xhtml,
-  types.plain,
+  types.txt,
   types.json,
 ];
 
 // This list for UPLOADING is fine.
 // Allow users to upload many types. The security is in how you SERVE them.
 export const UPLOAD_MIME_TYPES = [
-  ...IMAGE_MIME_TYPE,
+  ...PREVIEW_MIME_TYPES,
   ...DANGEROUS_PREVIEW_TYPES, // dangerous types are allowed to upload
   types.pdf,
   types.doc,
