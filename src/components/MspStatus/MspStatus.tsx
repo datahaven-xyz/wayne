@@ -2,13 +2,13 @@
 
 import { Group, Skeleton, Stack, Text } from '@mantine/core';
 import { IconCircleFilled, IconX } from '@tabler/icons-react';
-import { type JSX, useEffect } from 'react';
-import { useMspHealth, useMspInfo } from '@/hooks/dataHaven/msp/useDhSdk';
+import type { JSX } from 'react';
+import { useMspHealth } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
 export const MspStatus = (): JSX.Element => {
   const { mspUrl } = useChainConfig();
-  const { data: info } = useMspInfo();
+
   const {
     data: health,
     isLoading: isLoadingHealth,
@@ -22,12 +22,6 @@ export const MspStatus = (): JSX.Element => {
     ) : (
       <IconX size={20} color="red" />
     );
-
-  useEffect(() => {
-    if (info) {
-      console.log('MSP Info = ', info);
-    }
-  }, [info]);
 
   return (
     <Stack gap="xs" align="center">

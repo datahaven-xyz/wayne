@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
-import { useMspPrepositions } from '@/hooks/chain/substrate/useMspPrepositions';
+import { useValuePropositions } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import {
   MSP_ACTIONS,
@@ -19,12 +19,11 @@ type Props = {
   onSuccess?: () => void;
 };
 
-// ts-unused-exports:disable-next-line
 export function useCreateBucket({ onSuccess }: Props) {
   const shClient = useStorageHubClient();
   const chain = useChainConfig();
-  const { mspPreposition, isLoading: isMspPrepositionLoading } =
-    useMspPrepositions();
+  const { data: valuePropositions, isLoading: isValuePropositionsLoading } =
+    useValuePropositions();
   const { errorNotification } = useMspNotifications();
 
   const {
@@ -46,7 +45,7 @@ export function useCreateBucket({ onSuccess }: Props) {
         bucketName,
         chain.mspId,
         isPrivate,
-        mspPreposition?.id as `0x${string}`,
+        valuePropositions?.[0]?.id as `0x${string}`,
       );
     },
     onError: (error) => {
@@ -69,7 +68,7 @@ export function useCreateBucket({ onSuccess }: Props) {
   return {
     hash,
     createBucket: mutate,
-    isLoading: isPending || isMspPrepositionLoading || isLoading,
+    isLoading: isPending || isValuePropositionsLoading || isLoading,
     error,
     isSuccess: receipt.isSuccess && isSuccess,
     isError: receipt.isError || isError,

@@ -135,3 +135,13 @@ export interface DappPaymentStream {
   totalAmountPaid: string;
   costPerTick: string;
 }
+
+export interface DappValuePreposition {
+  id: string;
+  valueProp: {
+    pricePerGbPerBlock: number;
+    commitment: number[];
+    bucketDataLimit: number;
+    available: boolean;
+  };
+}
