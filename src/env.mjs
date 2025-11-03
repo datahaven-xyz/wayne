@@ -37,6 +37,7 @@ export const env = createEnv({
       .optional()
       .default('local'),
     NEXT_PUBLIC_LOCAL_CHAIN_ENABLED: booleanSchema.optional().default(false),
+    NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: booleanSchema.optional().default(false),
     NEXT_PUBLIC_PAGES_DISABLED: z
       .string()
       .optional()
@@ -74,6 +75,8 @@ export const env = createEnv({
     NEXT_PUBLIC_DEPLOYMENT: process.env.NEXT_PUBLIC_DEPLOYMENT,
     NEXT_PUBLIC_LOCAL_CHAIN_ENABLED:
       process.env.NEXT_PUBLIC_LOCAL_CHAIN_ENABLED,
+    NEXT_PUBLIC_STAGENET_CHAIN_ENABLED:
+      process.env.NEXT_PUBLIC_STAGENET_CHAIN_ENABLED,
     NEXT_PUBLIC_PAGES_DISABLED: process.env.NEXT_PUBLIC_PAGES_DISABLED,
     NEXT_PUBLIC_DEPLOY_DATE: process.env.NEXT_PUBLIC_DEPLOY_DATE,
   },
