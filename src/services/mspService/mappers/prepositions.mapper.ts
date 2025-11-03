@@ -5,9 +5,7 @@ import {
 } from '@/services/mspService/schemas/prepositions.schema';
 import type { DappValuePreposition } from '@/services/mspService/types';
 
-export function mapValueProposition(
-  parsed: ValueProposition,
-): DappValuePreposition {
+function mapValueProposition(parsed: ValueProposition): DappValuePreposition {
   return {
     id: parsed.id,
     valueProp: {
