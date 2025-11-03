@@ -10,20 +10,12 @@ import {
   IconFileTypeSvg,
   IconFileTypeXls,
   IconFileZip,
+  IconGif,
   IconJson,
   IconMarkdown,
+  IconPhoto,
 } from '@tabler/icons-react';
 import type { DappFile } from '@/services/mspService/types';
-
-// const mimeTypeToIcon = {
-//   'image/png': IconFileTypePng,
-//   'image/jpeg': IconFileTypeJpg,
-//   'image/jpg': IconFileTypeJpg,
-//   'application/pdf': IconPdf,
-//   'application/zip': IconFileZip,
-//   'application/x-zip-compressed': IconFileZip,
-//   'text/plain': IconFileText,
-// } as const;
 
 const extensionToIcon = {
   '.png': IconFileTypePng,
@@ -42,6 +34,8 @@ const extensionToIcon = {
   '.pptx': IconFileTypePpt,
   '.json': IconJson,
   '.md': IconMarkdown,
+  '.gif': IconGif,
+  '.webp': IconPhoto,
 } as const;
 
 export const getIconForMimeType = (file: DappFile) => {

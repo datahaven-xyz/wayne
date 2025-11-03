@@ -5,6 +5,7 @@ import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { BucketRowActionIcon } from '@/components/pages/bucket/BucketRowActionIcon';
+import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappBucket } from '@/services/mspService/types';
 
@@ -27,7 +28,7 @@ export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
       <Table.Td>
         <Link href={path} className="flex gap-2 items-center p-2">
           <Group>
-            <IconPackage />
+            <IconPackage size={ICON_SIZE_TABLE} />
             {bucket.name}
           </Group>
         </Link>

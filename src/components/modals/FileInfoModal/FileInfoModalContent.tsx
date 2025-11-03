@@ -37,7 +37,7 @@ export function FileInfoModalContent({
     isLoading: isLoadingFileInfo,
     isError: isErrorFileInfo,
     error: errorFileInfo,
-  } = useFileInfo(bucketId, file.fileKey);
+  } = useFileInfo({ bucketId, fileKey: file.fileKey });
 
   const isError = isErrorFileInfo || isErrorDownloading;
   const error = errorFileInfo || errorDownloading;

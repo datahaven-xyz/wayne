@@ -5,16 +5,34 @@ import {
   IconPencil,
   IconTrash,
 } from '@tabler/icons-react';
-import type { JSX } from 'react';
+import { type JSX, useState } from 'react';
+import { RowLoader } from '@/components/RowLoader';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
+import { useDeleteFile } from '@/hooks/dataHaven/storageHub/useDeleteFile';
 import type { DappFile } from '@/services/mspService/types';
 
 export const FileRowActionIcon = ({
   file,
+  bucketId,
 }: {
   file: DappFile;
+  bucketId: string;
 }): JSX.Element => {
+  const [open, setOpen] = useState(false);
   const { downloadByKey, isLoading: isDownloading } = useDownloadByKey(file);
+
+  const { deleteFile, isLoading: isDeleting } = useDeleteFile({
+    bucketId,
+    file,
+    enabled: open,
+    onSuccess: () => {
+      setOpen(false);
+    },
+  });
+
+  if (isDeleting) {
+    return <RowLoader />;
+  }
 
   return (
     <Menu shadow={'md'} position={'left-start'}>
@@ -26,7 +44,10 @@ export const FileRowActionIcon = ({
           data-file-row-action-icon="true"
           onClick={(e) => {
             e.stopPropagation();
+            setOpen((prev) => !prev);
           }}
+          disabled={isDeleting}
+          data-fetching={isDeleting}
         >
           <IconDotsVertical size={20} />
         </ActionIcon>
@@ -49,6 +70,7 @@ export const FileRowActionIcon = ({
           Download
         </Menu.Item>
         <Menu.Item
+          disabled
           leftSection={<IconPencil size={16} />}
           onClick={() => console.log('clicked: rename bucket')}
         >
@@ -58,7 +80,8 @@ export const FileRowActionIcon = ({
         <Menu.Item
           color="red"
           leftSection={<IconTrash size={16} />}
-          onClick={() => console.log('clicked: delete bucket')}
+          onClick={() => deleteFile()}
+          disabled={isDeleting}
         >
           Delete
         </Menu.Item>

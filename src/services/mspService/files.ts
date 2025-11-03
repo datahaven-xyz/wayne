@@ -12,6 +12,7 @@ import type {
   DappFileOrFolder,
   DappUploadReceipt,
 } from '@/services/mspService/types';
+import { formatBucketId } from '@/utils/bucketId';
 
 export async function getFileList(
   client: MspClient,
@@ -45,9 +46,11 @@ export async function uploadFile({
   fileLocation: string;
   fileManager: FileManager;
 }): Promise<DappUploadReceipt> {
+  const fixedBucketId = formatBucketId(bucketId);
+
   try {
     const uploadResponse = await client?.files.uploadFile(
-      bucketId,
+      fixedBucketId,
       fileKey.toHex(),
       await fileManager.getFileBlob(),
       address,

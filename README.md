@@ -74,4 +74,24 @@ security find-generic-password -a "$USER" -s "DOTENV_PRIVATE_KEY" -w
 - For generating new .env.example file, run `npx dotenvx ext genexample` - it will generate new .env.example file with all variables from .env file.
 - For more information see [dotenvx docs](https://dotenvx.com/docs/).
 
+## Local development with Storage Hub
 
+### Setup Storage Hub
+
+1. Clone the Storage Hub repository: <https://github.com/Moonsong-Labs/storage-hub>
+2. `cd test`
+3. `pnpm install`
+4. Run docker images and start script:
+
+```bash
+docker pull --platform linux/amd64 moonsonglabs/storage-hub:latest && \
+docker tag moonsonglabs/storage-hub:latest storage-hub:local && \
+docker pull --platform linux/amd64 moonsonglabs/storage-hub-msp-backend:latest && \
+docker tag moonsonglabs/storage-hub-msp-backend:latest sh-msp-backend:local && \
+pnpm docker:start:solochain-evm:initialised
+```
+
+### Run Wayne Dapp
+
+1. Set environment variables in the Wayne Dapp: `NEXT_PUBLIC_LOCAL_CHAIN_ENABLED=true`
+2. Run the Wayne Dapp: `pnpm run dev`
