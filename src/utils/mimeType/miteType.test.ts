@@ -9,15 +9,15 @@ describe('isPreviewMimeType', () => {
     expect(isPreviewMimeType('image/webp')).toBe(true);
   });
 
-  it('returns true for pdf and text', () => {
+  it('returns true for pdf', () => {
     expect(isPreviewMimeType('application/pdf')).toBe(true);
-    expect(isPreviewMimeType('text/plain')).toBe(true);
-    expect(isPreviewMimeType('application/json')).toBe(true);
   });
 
   it('returns false for unsupported types', () => {
     expect(isPreviewMimeType('application/zip')).toBe(false);
     expect(isPreviewMimeType('text/html')).toBe(false);
     expect(isPreviewMimeType('image/svg+xml')).toBe(false);
+    expect(isPreviewMimeType('text/plain')).toBe(false);
+    expect(isPreviewMimeType('application/json')).toBe(false);
   });
 });
