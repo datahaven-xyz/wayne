@@ -3,10 +3,10 @@ import {
   Dropzone,
   type DropzoneProps,
   type FileWithPath,
-  IMAGE_MIME_TYPE,
 } from '@mantine/dropzone';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import type { JSX } from 'react';
+import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
 
 interface Props extends Partial<DropzoneProps> {
   title: string;
@@ -32,7 +32,7 @@ export const FileDropZone = ({
         onDrop={(files) => setFile(files[0])}
         onReject={(files) => console.log('rejected files', files)}
         maxSize={5 * 1024 ** 2}
-        accept={IMAGE_MIME_TYPE}
+        accept={UPLOAD_MIME_TYPES}
         {...props}
       >
         <Group

@@ -1,9 +1,12 @@
+// Import file-type
+import { fileTypeFromStream } from 'file-type';
 import mime from 'mime-types';
 import { type NextRequest, NextResponse } from 'next/server';
 import { CHAIN_CONFIGS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
 import { getMspAuthToken } from '@/server/utils/auth';
 import { mspService } from '@/services/mspService';
+import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
 
 export const runtime = 'nodejs';
 
@@ -19,8 +22,7 @@ export async function GET(
     }
 
     //////////////////////////////////////////////////////////////
-    // TODO: ALl this has to be removed later, this is a temporary solution to get the token from the cookie
-    // ! PUBLIC files should not need authentication
+    // TODO: ALl this has to be removed later...
     const { token, user } = await getMspAuthToken(chainKey as ChainKey);
     const client = await mspService.createClient(chain.mspUrl, async () => {
       return {
@@ -33,12 +35,42 @@ export async function GET(
     //////////////////////////////////////////////////////////////
 
     const result = await mspService.downloadByKey(client, fileKey);
+    console.log('[preview] downloadByKey = ');
+    console.log(result);
     const fileInfo = await mspService.getFileInfo(client, bucketId, fileKey);
+    console.log('[preview] getFileInfo = ');
+    console.log(fileInfo);
+
+    const filename = fileInfo.location?.split('/').pop() || fileKey;
+
+    // --- Validation Step 1: Check MIME type from filename ---
+    const fileTypeFromName = mime.lookup(filename);
+    if (!fileTypeFromName || !isPreviewMimeType(fileTypeFromName)) {
+      return NextResponse.json(
+        { error: 'Invalid file type (from name). Preview is not allowed.' },
+        { status: 400 },
+      );
+    }
+
+    // --- Validation Step 2: Check MIME type from stream content ---
+    // Tee the stream to use it for detection and for the response
+    const [streamForFileType, streamForResponse] = result.stream.tee();
+
+    // Detect the *actual* file type from the stream content
+    const fileTypeResult = await fileTypeFromStream(streamForFileType);
+    const actualMime = fileTypeResult?.mime;
+
+    if (!actualMime || !isPreviewMimeType(actualMime)) {
+      return NextResponse.json(
+        { error: 'Invalid file type. Preview is not allowed.' },
+        { status: 400 },
+      );
+    }
+
+    const detectedMime = actualMime || fileTypeFromName;
 
     const headers = new Headers();
-    const filename = fileInfo.location?.split('/').pop() || fileKey;
-    const contentType = mime.lookup(filename) || 'application/octet-stream';
-    headers.set('Content-Type', contentType);
+    headers.set('Content-Type', detectedMime);
     if (fileInfo.size != null) {
       headers.set('Content-Length', String(fileInfo.size));
     }
@@ -46,8 +78,12 @@ export async function GET(
       headers.set('Content-Range', result.contentRange);
     }
     headers.set('Content-Disposition', `inline; filename="${filename}"`);
+    console.log(
+      '[preview] response headers',
+      Object.fromEntries(headers.entries()),
+    );
 
-    return new NextResponse(result.stream as unknown as ReadableStream, {
+    return new NextResponse(streamForResponse, {
       status: 200,
       headers,
     });
