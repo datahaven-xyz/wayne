@@ -32,6 +32,7 @@ module.exports = {
     '.cursor/rules/reown-appkit.mdc',
     '*.test.ts',
     '**/*.snap',
+    '.vscode/settings.json',
   ],
   words: vscodeConfig['cSpell.words'],
 };
