@@ -59,15 +59,37 @@ const stagenet: ChainConfig = {
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.STAGENET].ws)],
 };
 
+const testnet: ChainConfig = {
+  id: 1288,
+  asset: haveChainAsset,
+  mspId: '',
+  blockTime: 6,
+  genesisHash:
+    '0xdbf403d348916fb0694485bc7f9c0d8c53fdf86664ebac019af209c090c3df99',
+  key: ChainKey.TESTNET,
+  name: 'DataHaven Testnet',
+  ss58Format: 1288,
+  filesystemContractAddress: '',
+  ws: ENDPOINTS[ChainKey.TESTNET].ws,
+  http: ENDPOINTS[ChainKey.TESTNET].http,
+  mspUrl: ENDPOINTS[ChainKey.TESTNET].mspUrl,
+  getAssetAmount: (amount: bigint | number = 0n) =>
+    haveAssetAmount.copyWith({ amount }),
+  getTransactionUrl: (blockHash: string) =>
+    `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
+  explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.TESTNET].ws)],
+};
+
 // ! This config is main. the chains added to it will be allowed in the whole dapp
 export const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
-  [ChainKey.STAGENET, stagenet],
-  // [ChainKey.TESTNET, stagenet],
-  // [ChainKey.MAINNET, stagenet],
+  [ChainKey.TESTNET, testnet],
 ]);
 
 if (env.NEXT_PUBLIC_LOCAL_CHAIN_ENABLED) {
   CHAIN_CONFIGS.set(ChainKey.LOCAL, local);
+}
+if (env.NEXT_PUBLIC_STAGENET_CHAIN_ENABLED) {
+  CHAIN_CONFIGS.set(ChainKey.STAGENET, stagenet);
 }
 
 export const CHAIN_LIST = Array.from(CHAIN_CONFIGS.values());

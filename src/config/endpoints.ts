@@ -18,9 +18,9 @@ export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
     mspUrl: 'https://deo-dh-backend.stagenet.datahaven-infra.network',
   },
   [ChainKey.TESTNET]: {
-    ws: '',
-    http: '',
-    mspUrl: '',
+    ws: 'wss://services.datahaven-testnet.network/testnet',
+    http: 'https://services.datahaven-testnet.network/testnet',
+    mspUrl: 'https://deo-dh-backend.testnet.datahaven-infra.network',
   },
   [ChainKey.MAINNET]: {
     ws: '',
