@@ -1,16 +1,8 @@
-import {
-  Anchor,
-  Card,
-  Checkbox,
-  Group,
-  List,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Anchor, Checkbox, Group, Stack, Text } from '@mantine/core';
 import { type JSX, useCallback, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { openCreateBucketModal } from '@/components/modals/CreateBucketModal';
+import { StoragePublicNotes } from '@/components/pages/bucket/components/StoragePublicNotes';
 import { useSetBucketCreateAccepted } from '@/state/bucketCreateInfo/bucketCreateInfo.hooks';
 
 export const BucketCreateInfo = (): JSX.Element => {
@@ -26,25 +18,7 @@ export const BucketCreateInfo = (): JSX.Element => {
 
   return (
     <Stack gap="xl" mt="xl" align="center">
-      <Card withBorder radius="lg" px="xl" py="lg" maw={880}>
-        <Stack gap="md">
-          <Title order={4}>Please, note:</Title>
-          <List spacing="sm" withPadding>
-            <List.Item>
-              Uploaded content will be visible and searchable by everyone
-            </List.Item>
-            <List.Item>Anyone can download your files</List.Item>
-            <List.Item>
-              Files are stored on Autonomy's network so they can't be deleted by
-              anyone
-            </List.Item>
-            <List.Item>Storage is permanent and irreversible</List.Item>
-            <List.Item>
-              Encryption is available but the encrypted file will be public
-            </List.Item>
-          </List>
-        </Stack>
-      </Card>
+      <StoragePublicNotes />
 
       <Stack gap="md" align="center">
         <Checkbox
