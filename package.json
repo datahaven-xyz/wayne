@@ -5,11 +5,11 @@
   "type": "module",
   "packageManager": "pnpm@10.20.0",
   "engines": {
-    "node": "22.x"
+    "node": "22.x || 24.x"
   },
   "scripts": {
     "build": "next build --turbo",
-    "dev": "dotenvx run -- next dev --turbo -p 3002",
+    "dev": "dotenvx run -f .env -- next dev --turbo -p 3002",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:react": "eslint ./src",
