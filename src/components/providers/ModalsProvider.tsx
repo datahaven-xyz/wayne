@@ -3,10 +3,6 @@
 import { ModalsProvider as MantineModalsProvider } from '@mantine/modals';
 import type { ReactNode } from 'react';
 import {
-  AutoChargeInfoModal,
-  autoChargeInfoModalId,
-} from '@/components/modals/AutoChargeInfoModal';
-import {
   BucketShareModal,
   shareBucketModalId,
 } from '@/components/modals/BucketShareModal';
@@ -42,7 +38,6 @@ const modals = {
   [createBucketModalId]: CreateBucketModal,
   [fileUploadModalId]: FileUploadModal,
   [newFolderModalId]: NewFolderModal,
-  [autoChargeInfoModalId]: AutoChargeInfoModal,
 };
 
 export function ModalsProvider({ children }: Props) {

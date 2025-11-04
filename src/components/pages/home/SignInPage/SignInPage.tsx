@@ -10,11 +10,10 @@ import {
   Title,
 } from '@mantine/core';
 import type { JSX } from 'react';
-import { ActionButton } from '@/components/ActionButton';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
+import { MspSignInButton } from '@/components/MspSignInButton';
 import { MspStatus } from '@/components/MspStatus';
-import { openAutoChargeInfoModal } from '@/components/modals/AutoChargeInfoModal';
 import { SelectedChainButtons } from '@/components/SelectChain/SelectChainButtons';
 import { env } from '@/env.mjs';
 import { formatDate } from '@/utils/date/date';
@@ -24,9 +23,18 @@ export const SignInPage = (): JSX.Element => {
   return (
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
-      style={{ width: '100vw', height: '100vh', position: 'relative' }}
+      style={{
+        width: '100dvw',
+        height: '100dvh',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
     >
-      <Group justify="center" pt="md">
+      <Group
+        justify="center"
+        pt="md"
+        style={{ position: 'absolute', top: 0, width: '100%' }}
+      >
         <Card
           p={0}
           style={{
@@ -59,9 +67,7 @@ export const SignInPage = (): JSX.Element => {
               </Text>
             </Stack>
             <ConnectButton />
-            <ActionButton onClick={() => openAutoChargeInfoModal()}>
-              Sign in with MSP
-            </ActionButton>
+            <MspSignInButton />
             <MspStatus />
           </Stack>
         </Card>

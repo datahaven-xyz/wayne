@@ -10,6 +10,7 @@ import { openFileUploadModal } from '@/components/modals/FileUploadModal';
 import { openNewFolderModal } from '@/components/modals/NewFolderModal';
 import { PageLoader } from '@/components/PageLoader';
 import { FileTable } from '@/components/pages/bucket/FileTable';
+import { FileUploadInfo } from '@/components/pages/bucket/FileUploadInfo';
 import { FolderBreadcrumbs } from '@/components/pages/bucket/FolderBreadcrumbs';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFilesAndFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
@@ -37,9 +38,11 @@ export const BucketInfoPageContent = ({
     [setVirtualFolder, path],
   );
 
-  return isFilesLoading ? (
-    <PageLoader />
-  ) : (
+  if (isLoading) {
+    return <PageLoader />;
+  }
+
+  return (
     <>
       {isBucketLoading ? (
         <Box mb={'lg'}>
@@ -78,7 +81,8 @@ export const BucketInfoPageContent = ({
           </Group>
         </Group>
         <FolderBreadcrumbs bucket={bucket} splittedPath={splittedPath} />
-        {files && <FileTable files={files} bucketId={id} />}
+        {!files?.length && <FileUploadInfo />}
+        {!!files.length && <FileTable files={files} bucketId={id} />}
       </Stack>
     </>
   );

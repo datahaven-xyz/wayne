@@ -50,15 +50,6 @@ export async function getValuePropositions(
   try {
     const result = await client.info.getValuePropositions();
 
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ info.ts:53 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* result = ');
-    console.log(result);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
-
     return mapValuePropositions(result);
   } catch (error) {
     printMspError(error, '❌ Get propositions failed');

@@ -4,8 +4,10 @@ import { useDebouncedCallback } from '@mantine/hooks';
 import { type JSX, useEffect, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
+import { BucketCreateInfo } from '@/components/pages/bucket/BucketCreateInfo';
 import { BucketsRow } from '@/components/pages/bucket/BucketsRow';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useBucketCreateAccepted } from '@/state/bucketCreateInfo/bucketCreateInfo.hooks';
 import {
   usePendingBuckets,
   useResolvePendingBuckets,
@@ -19,6 +21,7 @@ export const Buckets = (): JSX.Element => {
   const resolvePendingBuckets = useResolvePendingBuckets();
   const pendingBuckets = usePendingBuckets();
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
+  const isBucketCreateAccepted = useBucketCreateAccepted();
 
   const rows = useMemo(() => {
     if (!data?.length && !pendingBuckets?.length) return null;
@@ -51,22 +54,27 @@ export const Buckets = (): JSX.Element => {
   }
 
   return (
-    <Card mt={'md'}>
-      <ScrollArea>
-        <Table className={commonClasses.tableTbodyHover}>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th w={30}>{'#'}</Table.Th>
-              <Table.Th>Name</Table.Th>
-              <Table.Th>Kind</Table.Th>
-              <Table.Th>Files</Table.Th>
-              <Table.Th w={30}>{''}</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
-        </Table>
-        {!rows?.length && <NoRecordsFound label="No buckets found" />}
-      </ScrollArea>
-    </Card>
+    <>
+      {!rows?.length && !isBucketCreateAccepted && <BucketCreateInfo />}
+      {rows?.length && (
+        <Card mt={'md'}>
+          <ScrollArea>
+            <Table className={commonClasses.tableTbodyHover}>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th w={30}>{'#'}</Table.Th>
+                  <Table.Th>Name</Table.Th>
+                  <Table.Th>Kind</Table.Th>
+                  <Table.Th>Files</Table.Th>
+                  <Table.Th w={30}>{''}</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
+            </Table>
+            {!rows?.length && <NoRecordsFound label="No buckets found" />}
+          </ScrollArea>
+        </Card>
+      )}
+    </>
   );
 };

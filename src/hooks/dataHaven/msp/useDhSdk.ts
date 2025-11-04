@@ -8,11 +8,16 @@ export function useBucketList() {
   const isMspAuthValid = useIsMspAuthValid();
   const enabled = !!client && !!isMspAuthValid;
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ['buckets', client?.config.baseUrl],
     queryFn: () => mspService.getBucketList(client!),
     enabled: enabled,
   });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
 }
 
 export function useBucket(id: string) {
@@ -20,33 +25,48 @@ export function useBucket(id: string) {
   const isMspAuthValid = useIsMspAuthValid();
   const enabled = !!client && !!isMspAuthValid && !!id;
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ['bucket', client?.config.baseUrl, id],
     queryFn: () => mspService.getBucket(client!, id),
     enabled: enabled,
   });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
 }
 
 export function useMspHealth() {
   const client = useMspClient();
   const enabled = !!client;
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ['mspHealth', client?.config.baseUrl],
     queryFn: () => mspService.getHealth(client!),
     enabled: enabled,
   });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
 }
 
 export function useMspInfo() {
   const client = useMspClient();
   const enabled = !!client;
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ['mspInfo', client?.config.baseUrl],
     queryFn: () => mspService.getInfo(client!),
     enabled: enabled,
   });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
 }
 
 export function useFileInfo({
@@ -63,11 +83,16 @@ export function useFileInfo({
   const enabled =
     !!client && !!isMspAuthValid && !!bucketId && !!fileKey && enabledParam;
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ['fileInfo', client?.config.baseUrl, bucketId, fileKey],
     queryFn: () => mspService.getFileInfo(client!, bucketId, fileKey),
     enabled: enabled,
   });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
 }
 
 export function usePaymentsStreams() {
@@ -75,12 +100,17 @@ export function usePaymentsStreams() {
   const isMspAuthValid = useIsMspAuthValid();
   const enabled = !!client && !!isMspAuthValid;
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ['paymentsStreams', client?.config.baseUrl],
     queryFn: async () => await mspService.getPaymentStreams(client!),
     enabled: enabled,
     refetchOnWindowFocus: true,
   });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
 }
 
 export function useValuePropositions() {
@@ -88,9 +118,14 @@ export function useValuePropositions() {
   const isMspAuthValid = useIsMspAuthValid();
   const enabled = !!client && !!isMspAuthValid;
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ['valuePropositions', client?.config.baseUrl],
     queryFn: async () => await mspService.getValuePropositions(client!),
     enabled: enabled,
   });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
 }

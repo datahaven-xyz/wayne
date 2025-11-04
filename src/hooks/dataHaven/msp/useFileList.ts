@@ -8,12 +8,17 @@ export function useFileList(bucketId: string, path?: string) {
   const isMspAuthValid = useIsMspAuthValid();
   const enabled = !!client && !!isMspAuthValid && !!bucketId;
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ['files', bucketId, path],
     queryFn: async () => await mspService.getFileList(client!, bucketId, path),
     enabled: enabled,
     refetchOnWindowFocus: true,
   });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
 }
 
 export function useFileListInvalidate() {
