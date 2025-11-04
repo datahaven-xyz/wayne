@@ -8,7 +8,7 @@ export const FileUploadInfo = (): JSX.Element => {
         <Title order={2} ta="center">
           Make your first upload
         </Title>
-        <Text c="dimmed" ta="center" maw={720}>
+        <Text ta="center" maw={720}>
           Use it as regular cloud storage, but with the guarantee that your data
           will never be lost.
         </Text>

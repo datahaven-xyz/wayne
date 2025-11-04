@@ -11,14 +11,10 @@ import {
 import { type JSX, useCallback, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { openCreateBucketModal } from '@/components/modals/CreateBucketModal';
-import {
-  useBucketCreateAccepted,
-  useSetBucketCreateAccepted,
-} from '@/state/bucketCreateInfo/bucketCreateInfo.hooks';
+import { useSetBucketCreateAccepted } from '@/state/bucketCreateInfo/bucketCreateInfo.hooks';
 
 export const BucketCreateInfo = (): JSX.Element => {
   const [checked, setChecked] = useState(false);
-  const isAccepted = useBucketCreateAccepted();
   const setIsAccepted = useSetBucketCreateAccepted();
 
   const handleAccept = useCallback(() => {
