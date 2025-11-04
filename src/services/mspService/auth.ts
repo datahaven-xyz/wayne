@@ -10,7 +10,7 @@ export async function SIWE(
 ): Promise<DappMspSIWEResult> {
   try {
     const session = await client.auth.SIWE(walletClient);
-    console.log('SIWE session = ', session);
+
     return mapSIWE(session);
   } catch (error) {
     printMspError(error, '❌ SIWE failed');

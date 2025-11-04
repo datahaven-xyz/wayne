@@ -82,3 +82,15 @@ export function usePaymentsStreams() {
     refetchOnWindowFocus: true,
   });
 }
+
+export function useValuePropositions() {
+  const client = useMspClient();
+  const isMspAuthValid = useIsMspAuthValid();
+  const enabled = !!client && !!isMspAuthValid;
+
+  return useQuery({
+    queryKey: ['valuePropositions', client?.config.baseUrl],
+    queryFn: async () => await mspService.getValuePropositions(client!),
+    enabled: enabled,
+  });
+}

@@ -21,6 +21,7 @@ const title = (
   </>
 );
 
+// ts-unused-exports:disable-next-line
 export const openAddFundsModal = ({
   tokenSymbol,
   defaultAmount = '0.00',

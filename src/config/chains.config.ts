@@ -62,7 +62,7 @@ const stagenet: ChainConfig = {
 const testnet: ChainConfig = {
   id: 1288,
   asset: haveChainAsset,
-  mspId: '0x0000000000000000000000000000000000000001',
+  mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
   blockTime: 6,
   genesisHash:
     '0xdbf403d348916fb0694485bc7f9c0d8c53fdf86664ebac019af209c090c3df99',

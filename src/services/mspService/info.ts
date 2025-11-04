@@ -2,11 +2,13 @@ import type { MspClient } from '@storagehub-sdk/msp-client';
 import { mapHealth } from '@/services/mspService/mappers/health.mapper';
 import { mapMspInfo } from '@/services/mspService/mappers/info.mapper';
 import { mapPaymentStreams } from '@/services/mspService/mappers/paymentStreams.mapper';
+import { mapValuePropositions } from '@/services/mspService/mappers/prepositions.mapper';
 import { printMspError } from '@/services/mspService/mspError.utils';
 import type {
   DappMspHealth,
   DappMspInfo,
   DappPaymentStream,
+  DappValuePreposition,
 } from '@/services/mspService/types';
 
 export async function getHealth(client: MspClient): Promise<DappMspHealth> {
@@ -38,6 +40,28 @@ export async function getPaymentStreams(
     return mapPaymentStreams(result);
   } catch (error) {
     printMspError(error, '❌ Get payment streams failed');
+    throw error;
+  }
+}
+
+export async function getValuePropositions(
+  client: MspClient,
+): Promise<DappValuePreposition[]> {
+  try {
+    const result = await client.info.getValuePropositions();
+
+    console.log(
+      '\x1b[34m████████████████████▓▓▒▒░ info.ts:53 ░▒▒▓▓████████████████████\x1b[0m',
+    );
+    console.log('* result = ');
+    console.log(result);
+    console.log(
+      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+    );
+
+    return mapValuePropositions(result);
+  } catch (error) {
+    printMspError(error, '❌ Get propositions failed');
     throw error;
   }
 }

@@ -1,28 +1,22 @@
 'use client';
 
-import { Divider, Grid, Text } from '@mantine/core';
 import type { JSX } from 'react';
-import { openAddFundsModal } from '@/components/modals/AddFundsModal/AddFundsModal';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
-import { BalanceCard } from './BalanceCard/BalanceCard';
-import { DailyUsageSection } from './DailyUsageChart/dailyUsageChart';
-import { DepletionEstimationCard } from './DepletionEstimationCard/DepletionEstimationCard';
-import { PaymentHistoryTable } from './PaymentHistoryTable/PaymentHistoryTable';
 
 export const PaymentsPageContent = (): JSX.Element => {
-  const onAddFundsClick = () =>
-    openAddFundsModal({
-      tokenSymbol: '$HAVE',
-      defaultAmount: '0',
-      usdPerToken: 1,
-      onTransfer: () => {},
-    });
+  // const onAddFundsClick = () =>
+  //   openAddFundsModal({
+  //     tokenSymbol: '$HAVE',
+  //     defaultAmount: '0',
+  //     usdPerToken: 1,
+  //     onTransfer: () => {},
+  //   });
 
   return (
     <>
       <PaymentsStreams />
 
-      <Divider my="xl" />
+      {/* <Divider my="xl" />
       <Text fz="h1" ta="center">
         MOCKED STUFF
       </Text>
@@ -57,7 +51,7 @@ export const PaymentsPageContent = (): JSX.Element => {
         <Grid.Col span={12}>
           <PaymentHistoryTable />
         </Grid.Col>
-      </Grid>
+      </Grid> */}
     </>
   );
 };
