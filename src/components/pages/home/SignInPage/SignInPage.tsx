@@ -27,9 +27,18 @@ export const SignInPage = (): JSX.Element => {
   return (
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
-      style={{ width: '100vw', height: '100vh', position: 'relative' }}
+      style={{
+        width: '100dvw',
+        height: '100dvh',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
     >
-      <Group justify="center" pt="md">
+      <Group
+        justify="center"
+        pt="md"
+        style={{ position: 'absolute', top: 0, width: '100%' }}
+      >
         <Card
           p={0}
           style={{
