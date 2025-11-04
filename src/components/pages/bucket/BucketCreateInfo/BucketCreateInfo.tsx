@@ -10,30 +10,14 @@ import {
 } from '@mantine/core';
 import { type JSX, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
-import { Logo } from '@/components/Logo';
 import { openCreateBucketModal } from '@/components/modals/CreateBucketModal';
 
 export const BucketCreateInfo = (): JSX.Element => {
   const [isAccepted, setIsAccepted] = useState<boolean>(true);
 
   return (
-    <Stack gap="xl" align="center">
-      <Stack gap="xs" align="center">
-        <Logo />
-        <Title order={2}>Auto Drive</Title>
-      </Stack>
-
-      <Card
-        withBorder
-        radius="lg"
-        px="xl"
-        py="lg"
-        style={{
-          backgroundColor: 'var(--mantine-color-red-0)',
-          borderColor: 'var(--mantine-color-red-5)',
-        }}
-        maw={880}
-      >
+    <Stack gap="xl" mt="xl" align="center">
+      <Card withBorder radius="lg" px="xl" py="lg" maw={880}>
         <Stack gap="md">
           <Title order={4}>Please, note:</Title>
           <List spacing="sm" withPadding>

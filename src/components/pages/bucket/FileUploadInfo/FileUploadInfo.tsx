@@ -3,7 +3,7 @@ import type { JSX } from 'react';
 
 export const FileUploadInfo = (): JSX.Element => {
   return (
-    <Stack gap="xl" align="center">
+    <Stack gap="xl" mt="xl" align="center">
       <Stack gap={4} align="center">
         <Title order={2} ta="center">
           Make your first upload
@@ -14,17 +14,7 @@ export const FileUploadInfo = (): JSX.Element => {
         </Text>
       </Stack>
 
-      <Card
-        withBorder
-        radius="lg"
-        px="xl"
-        py="lg"
-        style={{
-          backgroundColor: 'var(--mantine-color-red-0)',
-          borderColor: 'var(--mantine-color-red-5)',
-        }}
-        maw={880}
-      >
+      <Card withBorder radius="lg" px="xl" py="lg" maw={880}>
         <Stack gap="md">
           <Title order={4}>Please, note:</Title>
           <List spacing="sm" withPadding>
