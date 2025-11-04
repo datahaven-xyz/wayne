@@ -1,0 +1,76 @@
+import { useMutation } from '@tanstack/react-query';
+import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
+import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
+import type { DappFile } from '@/services/mspService/types';
+import { storageHubService } from '@/services/storageHubService';
+
+type Props = {
+  bucketId: string;
+  file: DappFile;
+  enabled: boolean;
+  onSuccess?: () => void;
+  onError?: (error: Error) => void;
+};
+
+export function useDeleteFile({
+  onSuccess,
+  onError,
+  bucketId,
+  file,
+  enabled,
+}: Props) {
+  const client = useStorageHubClient();
+
+  const {
+    data: fileInfo,
+    isError: isErrorFileInfo,
+    error: errorFileInfo,
+  } = useFileInfo({ bucketId, fileKey: file.fileKey, enabled: enabled });
+
+  const isDisabled = !client || !bucketId || !fileInfo;
+
+  const {
+    data: hash,
+    mutate,
+    isPending,
+    error: deleteFileError,
+    isSuccess,
+    isError: isDeleteFileError,
+  } = useMutation({
+    mutationFn: async () => {
+      if (!client) throw new Error('Storage Hub client not ready');
+      if (!bucketId) throw new Error('Bucket ID not found');
+
+      return await storageHubService.deleteFile(client!, fileInfo!);
+    },
+  });
+
+  const {
+    receipt,
+    isLoading,
+    isError: isWaitForTxAndConfirmError,
+    error: waitForTxAndConfirmError,
+  } = useWaitForTxAndConfirm({
+    hash,
+    onSuccess: onSuccess,
+    onError: (message) => {
+      onError?.(new Error(message));
+    },
+  });
+
+  const isError =
+    isDeleteFileError || isWaitForTxAndConfirmError || isErrorFileInfo;
+  const error = deleteFileError || waitForTxAndConfirmError || errorFileInfo;
+
+  return {
+    hash,
+    deleteFile: mutate,
+    isLoading: isPending || isLoading,
+    error,
+    isError,
+    isSuccess: receipt.isSuccess && isSuccess,
+    isDisabled,
+    receipt,
+  };
+}

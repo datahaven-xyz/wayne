@@ -41,15 +41,6 @@
       "!stylelintcache",
       "!tsconfig.tsbuildinfo",
       "!**/*.css"
-    ],
-    "experimentalScannerIgnores": [
-      ".next",
-      "build",
-      "node_modules",
-      "public",
-      "playwright-report",
-      "test-results",
-      "biome.json"
     ]
   },
   "linter": {

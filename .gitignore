@@ -33,6 +33,7 @@ yarn-error.log*
 # local env files
 # do not commit any .env files to git, except for the .env.example file. https://create.t3.gg/en/usage/env-variables#using-environment-variables
 .env
+.env.backup
 .env*.local
 
 # vercel
@@ -59,3 +60,10 @@ cdk.out
 
 # Ignore kluster.ai Verify Code rules
 .cursor/rules/kluster-code-verify.mdc
+
+JUST_FOR_TESTING/
+
+next-env.d.ts
+
+
+.kluster

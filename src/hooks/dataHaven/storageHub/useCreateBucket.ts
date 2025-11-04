@@ -1,0 +1,77 @@
+import { useMutation } from '@tanstack/react-query';
+import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
+import { useValuePropositions } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
+import { useChainConfig } from '@/hooks/useChainConfig';
+import { storageHubService } from '@/services/storageHubService';
+
+interface CreateBucketParams {
+  bucketName: string;
+  valuePropId: string;
+  isPrivate?: boolean;
+}
+
+type Props = {
+  onSuccess?: () => void;
+};
+
+export function useCreateBucket({ onSuccess }: Props) {
+  const shClient = useStorageHubClient();
+  const chain = useChainConfig();
+  const { data: valuePropositions, isLoading: isValuePropositionsLoading } =
+    useValuePropositions();
+  const { errorNotification } = useMspNotifications();
+
+  const {
+    data: hash,
+    mutate,
+    isPending,
+    error,
+    isSuccess,
+    isError,
+  } = useMutation({
+    mutationFn: async ({
+      bucketName,
+      isPrivate = false,
+    }: CreateBucketParams) => {
+      if (!shClient) throw new Error('Storage Hub client not ready');
+
+      return await storageHubService.createBucket(
+        shClient,
+        bucketName,
+        chain.mspId,
+        isPrivate,
+        valuePropositions?.[0]?.id as `0x${string}`,
+      );
+    },
+    onError: (error) => {
+      errorNotification({
+        action: MSP_ACTIONS.CREATE_BUCKET,
+        message: error.message,
+      });
+      console.error('Create bucket error', error);
+    },
+  });
+
+  const { receipt, isLoading } = useWaitForTxAndConfirm({
+    hash,
+    onSuccess: onSuccess,
+    onError: () => {
+      console.log('Transaction failed');
+    },
+  });
+
+  return {
+    hash,
+    createBucket: mutate,
+    isLoading: isPending || isValuePropositionsLoading || isLoading,
+    error,
+    isSuccess: receipt.isSuccess && isSuccess,
+    isError: receipt.isError || isError,
+    receipt,
+  };
+}

@@ -4,22 +4,23 @@ import { createAppKit } from '@reown/appkit/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
+import { DAPP_NAME } from '@/config/config.constants';
 import { siweConfig } from '@/config/reownSIWEConfig';
 import {
   projectId,
   reownNetworks,
   wagmiAdapter,
 } from '@/config/reownWagmiConfig';
-import { env } from '@/env';
+import { env } from '@/env.mjs';
 import { useIsDark } from '@/hooks/theme/useIsDark';
 
 const queryClient = new QueryClient();
 
 const metadata = {
-  name: 'DataHaven Storage Dapp',
-  description: 'DataHaven Storage Dapp',
+  name: DAPP_NAME,
+  description: DAPP_NAME,
   url: env.NEXT_PUBLIC_REOWN_PROJECT_URL,
-  icons: ['https://avatars.githubusercontent.com/u/179229932'],
+  icons: [`${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/images/icon-moose-orange.png`],
 };
 
 // Create the modal

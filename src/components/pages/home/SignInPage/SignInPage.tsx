@@ -1,15 +1,51 @@
-import { BackgroundImage, Box, Card, Stack, Text, Title } from '@mantine/core';
+'use client';
+
+import {
+  BackgroundImage,
+  Box,
+  Card,
+  Group,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
+import { MspSignInButton } from '@/components/MspSignInButton';
+import { MspStatus } from '@/components/MspStatus';
+import { SelectedChainButtons } from '@/components/SelectChain/SelectChainButtons';
+import { env } from '@/env.mjs';
+import { formatDate } from '@/utils/date/date';
 import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
   return (
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
-      style={{ width: '100vw', height: '100vh' }}
+      style={{
+        width: '100dvw',
+        height: '100dvh',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
     >
+      <Group
+        justify="center"
+        pt="md"
+        style={{ position: 'absolute', top: 0, width: '100%' }}
+      >
+        <Card
+          p={0}
+          style={{
+            width: 'fit-content',
+            height: 'max-content',
+          }}
+        >
+          <SelectedChainButtons />
+        </Card>
+      </Group>
+
       <Box className={styles.signInContainer}>
         <Card
           style={{
@@ -30,11 +66,31 @@ export const SignInPage = (): JSX.Element => {
                 Connect your wallet to get started
               </Text>
             </Stack>
-
             <ConnectButton />
+            <MspSignInButton />
+            <MspStatus />
           </Stack>
         </Card>
       </Box>
+
+      {env.NEXT_PUBLIC_DEPLOY_DATE && (
+        <Group
+          justify="center"
+          pb="md"
+          style={{ position: 'absolute', bottom: 0, width: '100%' }}
+        >
+          <Card
+            p="xs"
+            style={{
+              backgroundColor: 'var(--mantine-color-other-background-color)',
+            }}
+          >
+            <Text size="sm" c="dimmed">
+              Deployed on {formatDate(new Date(env.NEXT_PUBLIC_DEPLOY_DATE))}
+            </Text>
+          </Card>
+        </Group>
+      )}
     </BackgroundImage>
   );
 };

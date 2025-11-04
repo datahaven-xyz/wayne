@@ -4,6 +4,7 @@ frontend:
   phases:
     preBuild:
       commands:
+        - export NEXT_PUBLIC_DEPLOY_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
         - export NODE_OPTIONS="--max-old-space-size=4096"
         - corepack enable pnpm
         - pnpm --version

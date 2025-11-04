@@ -1,0 +1,34 @@
+import { ChainKey } from './config.constants';
+
+interface ChainEndpoints {
+  ws: string;
+  http: string;
+  mspUrl: string;
+}
+
+export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
+  [ChainKey.LOCAL]: {
+    ws: 'ws://127.0.0.1:9888',
+    http: 'http://127.0.0.1:9888',
+    mspUrl: 'http://127.0.0.1:8080',
+  },
+  [ChainKey.STAGENET]: {
+    ws: 'wss://services.datahaven-dev.network/stagenet',
+    http: 'https://services.datahaven-dev.network/stagenet',
+    mspUrl: 'https://deo-dh-backend.stagenet.datahaven-infra.network',
+  },
+  [ChainKey.TESTNET]: {
+    ws: 'wss://services.datahaven-testnet.network/testnet',
+    http: 'https://services.datahaven-testnet.network/testnet',
+    mspUrl: 'https://deo-dh-backend.testnet.datahaven-infra.network',
+  },
+  [ChainKey.MAINNET]: {
+    ws: '',
+    http: '',
+    mspUrl: '',
+  },
+};
+
+export const allDatahavenEndpoints = Object.values(ENDPOINTS)
+  .flatMap((e) => [e.http, e.ws, e.mspUrl])
+  .filter(Boolean);

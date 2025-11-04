@@ -1,10 +1,9 @@
 import type { NextConfig } from 'next';
-import { headers } from '@/config/securityHeaders';
+import { headers } from '@/config/headers/headers';
 
 const nextConfig: NextConfig = {
-  experimental: {
-    reactCompiler: true,
-  },
+  reactCompiler: true,
+  experimental: {},
   headers: async () => {
     return [
       {

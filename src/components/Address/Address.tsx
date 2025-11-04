@@ -23,6 +23,7 @@ export const Address = ({
   return (
     <Group gap={2}>
       <Text
+        c="var(--mantine-color-black)"
         bg={'var(--mantine-color-other-dhLightGreen)'}
         mr={0}
         px="xs"

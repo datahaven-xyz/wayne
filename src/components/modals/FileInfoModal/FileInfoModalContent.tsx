@@ -1,40 +1,119 @@
-import { Divider, Stack } from '@mantine/core';
+import { Divider, Group, Stack } from '@mantine/core';
 import type { JSX } from 'react';
+import { ActionButton } from '@/components/ActionButton';
+import { ErrorText } from '@/components/ErrorText';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
-import type { VaultFile } from '@/components/pages/vaults/vaults.types';
+import { OffsiteLink } from '@/components/OffsiteLink';
+import { PageLoader } from '@/components/PageLoader';
+import { TransparentButton } from '@/components/TransparentButton';
+import { env } from '@/env.mjs';
+import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
+import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useChainConfig } from '@/hooks/useChainConfig';
+import type { DappFile } from '@/services/mspService/types';
 import { formatDate } from '@/utils/date/date';
+import { formatFileSize } from '@/utils/fileSize/fileSize';
 
 interface Props {
   close: () => void;
-  fileInfo: VaultFile;
+  bucketId: string;
+  file: DappFile;
 }
 
-export function FileInfoModalContent({ fileInfo }: Props): JSX.Element {
+export function FileInfoModalContent({
+  file,
+  bucketId,
+  close,
+}: Props): JSX.Element {
+  const chain = useChainConfig();
+  const {
+    downloadByKey,
+    isLoading: isDownloading,
+    isError: isErrorDownloading,
+    error: errorDownloading,
+  } = useDownloadByKey(file);
+  const {
+    data: fileInfo,
+    isLoading: isLoadingFileInfo,
+    isError: isErrorFileInfo,
+    error: errorFileInfo,
+  } = useFileInfo({ bucketId, fileKey: file.fileKey });
+
+  const isError = isErrorFileInfo || isErrorDownloading;
+  const error = errorFileInfo || errorDownloading;
+
+  const url = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/${chain.key}/${bucketId}/files/${file.fileKey}`;
+
+  if (isLoadingFileInfo) {
+    return <PageLoader />;
+  }
+
+  if (isError) {
+    return <ErrorText>{error?.message}</ErrorText>;
+  }
+
   return (
     <>
       <Divider />
       <Stack mt="xs" gap="sm">
+        <FileInfoRow label="Size" value={`${formatFileSize(file.sizeBytes)}`} />
+        {fileInfo?.uploadedAt && (
+          <FileInfoRow
+            label="Uploaded At"
+            value={formatDate(fileInfo?.uploadedAt ?? '')}
+          />
+        )}
+        <FileInfoRow label="Location" value={fileInfo?.location} />
         <FileInfoRow
-          label="Expiration Date"
-          value={formatDate(fileInfo.expirationDate)}
+          label="Is Public"
+          value={fileInfo?.isPublic ? 'Yes' : 'No'}
         />
-        <FileInfoRow label="CID" value={fileInfo.cid} copyable />
+        <FileInfoRow label="Filetype" value={file.type} />
         <FileInfoRow
-          label="Transaction ID"
-          value={fileInfo.transactionId}
+          label="File Key"
+          value={fileInfo?.fileKey}
           copyable
           truncate
         />
-        <FileInfoRow label="Uploaded" value={formatDate(fileInfo.uploadedAt)} />
-        <FileInfoRow label="Stored" value={formatDate(fileInfo.storedAt)} />
         <FileInfoRow
-          label="Last Modified"
-          value={formatDate(fileInfo.lastModified)}
+          label="Fingerprint"
+          value={fileInfo?.fingerprint}
+          copyable
+          truncate
         />
-        <FileInfoRow label="Size" value={`${fileInfo.size} MB`} />
-        <FileInfoRow label="Filetype" value={fileInfo.mimeType} />
-        <FileInfoRow label="Exif Data" value={'Additional Fields'} />
+        <FileInfoRow
+          label="URL"
+          value={
+            <OffsiteLink
+              copyable
+              label="File Download URL"
+              url={url}
+              withConfirm={false}
+            />
+          }
+        />
+        <FileInfoRow
+          label="Preview URL"
+          value={
+            <OffsiteLink
+              copyable
+              label="File Preview URL"
+              url={`${url}/preview`}
+              withConfirm={false}
+            />
+          }
+        />
       </Stack>
+      <Group justify="flex-end" mt="md">
+        <TransparentButton onClick={close}>Close</TransparentButton>
+        <ActionButton
+          onClick={() => downloadByKey()}
+          disabled={isDownloading || isErrorFileInfo}
+          isLoading={isDownloading || isLoadingFileInfo}
+        >
+          Download
+        </ActionButton>
+      </Group>
     </>
   );
 }

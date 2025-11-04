@@ -22,6 +22,7 @@ function normalizeDateInput(date: number | Date): Date {
   return new Date(date);
 }
 
+// ts-unused-exports:disable-next-line
 export function formatDate(
   date: number | Date,
   options = DEFAULT_OPTIONS,
@@ -36,6 +37,7 @@ export function formatDate(
   return new Intl.DateTimeFormat(locale, options).format(normalizedDate);
 }
 
+// ts-unused-exports:disable-next-line
 export function dayDiffFromToday(target: Date) {
   const start = new Date();
   start.setHours(0, 0, 0, 0);
@@ -44,11 +46,17 @@ export function dayDiffFromToday(target: Date) {
   return Math.max(0, Math.ceil((t.getTime() - start.getTime()) / 86_400_000));
 }
 
+// ts-unused-exports:disable-next-line
 export const toDate = (value: string | Date) =>
   value instanceof Date ? value : new Date(value);
 
+// ts-unused-exports:disable-next-line
 export const addDays = (date: Date, days: number) => {
   const copy = new Date(date);
   copy.setDate(copy.getDate() + days);
   return copy;
 };
+
+export function isExpired(timestamp: number): boolean {
+  return Date.now() > timestamp;
+}

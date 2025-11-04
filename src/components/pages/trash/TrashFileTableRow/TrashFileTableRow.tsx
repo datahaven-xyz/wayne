@@ -5,18 +5,17 @@ import {
   IconTrash,
 } from '@tabler/icons-react';
 import type { JSX } from 'react';
-import type { VaultFile } from '@/components/pages/vaults/vaults.types';
 import { useDappNotifications } from '@/hooks/notifications/useNotifications';
-import { formatDate } from '@/utils/date/date';
+import type { DappFile } from '@/services/mspService/types';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 type Props = {
-  file: VaultFile;
+  file: DappFile;
   index: number;
 };
 
 export const TrashFileTableRow = ({ file, index }: Props): JSX.Element => {
-  const Icon = getIconForMimeType(file.mimeType);
+  const Icon = getIconForMimeType(file);
   const { showNotification } = useDappNotifications();
 
   const onClick = (): void => {
@@ -36,7 +35,8 @@ export const TrashFileTableRow = ({ file, index }: Props): JSX.Element => {
           <Text fw={500}>{file.name}</Text>
         </Group>
       </Table.Td>
-      <Table.Td>{formatDate(file.lastModified)}</Table.Td>
+      {/* <Table.Td>{formatDate(file.lastModified)}</Table.Td> */}
+      <Table.Td>{'TODO'}</Table.Td>
       <Table.Td style={{ whiteSpace: 'nowrap', minWidth: 200 }}>
         <Group gap={0}>
           <ActionIcon variant="transparent" size="md" onClick={onClick}>
