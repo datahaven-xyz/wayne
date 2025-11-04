@@ -82,7 +82,7 @@ export const BucketInfoPageContent = ({
         </Group>
         <FolderBreadcrumbs bucket={bucket} splittedPath={splittedPath} />
         {!files?.length && <FileUploadInfo />}
-        {files.length && <FileTable files={files} bucketId={id} />}
+        {!!files.length && <FileTable files={files} bucketId={id} />}
       </Stack>
     </>
   );
