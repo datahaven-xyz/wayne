@@ -14,13 +14,16 @@ import { ActionButton } from '@/components/ActionButton';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
 import { MspStatus } from '@/components/MspStatus';
-import { openAutoChargeInfoModal } from '@/components/modals/AutoChargeInfoModal';
+
 import { SelectedChainButtons } from '@/components/SelectChain/SelectChainButtons';
 import { env } from '@/env.mjs';
+import { useMspAuth } from '@/hooks/dataHaven/msp/useMspAuth';
 import { formatDate } from '@/utils/date/date';
 import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
+  const { signIn, isSigning } = useMspAuth({});
+
   return (
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
@@ -59,7 +62,7 @@ export const SignInPage = (): JSX.Element => {
               </Text>
             </Stack>
             <ConnectButton />
-            <ActionButton onClick={() => openAutoChargeInfoModal()}>
+            <ActionButton onClick={() => signIn()} isLoading={isSigning}>
               Sign in with MSP
             </ActionButton>
             <MspStatus />
