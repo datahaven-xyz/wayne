@@ -8,12 +8,25 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { type JSX, useState } from 'react';
+import { type JSX, useCallback, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { openCreateBucketModal } from '@/components/modals/CreateBucketModal';
+import {
+  useBucketCreateAccepted,
+  useSetBucketCreateAccepted,
+} from '@/state/bucketCreateInfo/bucketCreateInfo.hooks';
 
 export const BucketCreateInfo = (): JSX.Element => {
-  const [isAccepted, setIsAccepted] = useState<boolean>(true);
+  const [checked, setChecked] = useState(false);
+  const isAccepted = useBucketCreateAccepted();
+  const setIsAccepted = useSetBucketCreateAccepted();
+
+  const handleAccept = useCallback(() => {
+    if (checked) {
+      setIsAccepted(true);
+      openCreateBucketModal();
+    }
+  }, [setIsAccepted, checked]);
 
   return (
     <Stack gap="xl" mt="xl" align="center">
@@ -39,8 +52,8 @@ export const BucketCreateInfo = (): JSX.Element => {
 
       <Stack gap="md" align="center">
         <Checkbox
-          checked={isAccepted}
-          onChange={(e) => setIsAccepted(e.currentTarget.checked)}
+          checked={checked}
+          onChange={(e) => setChecked(e.currentTarget.checked)}
           label={
             <Text>
               I have read and I accept the{' '}
@@ -51,10 +64,7 @@ export const BucketCreateInfo = (): JSX.Element => {
           }
         />
         <Group justify="center">
-          <ActionButton
-            onClick={() => openCreateBucketModal()}
-            disabled={!isAccepted}
-          >
+          <ActionButton onClick={() => handleAccept()} disabled={!checked}>
             Start
           </ActionButton>
         </Group>

@@ -7,6 +7,7 @@ import { PageLoader } from '@/components/PageLoader';
 import { BucketCreateInfo } from '@/components/pages/bucket/BucketCreateInfo';
 import { BucketsRow } from '@/components/pages/bucket/BucketsRow';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useBucketCreateAccepted } from '@/state/bucketCreateInfo/bucketCreateInfo.hooks';
 import {
   usePendingBuckets,
   useResolvePendingBuckets,
@@ -20,6 +21,7 @@ export const Buckets = (): JSX.Element => {
   const resolvePendingBuckets = useResolvePendingBuckets();
   const pendingBuckets = usePendingBuckets();
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
+  const isBucketCreateAccepted = useBucketCreateAccepted();
 
   const rows = useMemo(() => {
     if (!data?.length && !pendingBuckets?.length) return null;
@@ -53,7 +55,7 @@ export const Buckets = (): JSX.Element => {
 
   return (
     <>
-      {!rows?.length && <BucketCreateInfo />}
+      {!rows?.length && !isBucketCreateAccepted && <BucketCreateInfo />}
       {rows?.length && (
         <Card mt={'md'}>
           <ScrollArea>
