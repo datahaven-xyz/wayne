@@ -51,8 +51,8 @@
     "@reown/appkit": "1.8.13",
     "@reown/appkit-adapter-wagmi": "1.8.13",
     "@reown/appkit-siwe": "1.8.13",
-    "@storagehub-sdk/core": "0.3.0",
-    "@storagehub-sdk/msp-client": "0.3.0",
+    "@storagehub-sdk/core": "0.3.1",
+    "@storagehub-sdk/msp-client": "0.3.1",
     "@storagehub/api-augment": "0.2.8",
     "@storagehub/types-bundle": "0.2.7",
     "@t3-oss/env-nextjs": "0.13.8",
@@ -106,7 +106,7 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.46.3",
     "vite-tsconfig-paths": "5.1.4",
-    "vitest": "4.0.6"
+    "vitest": "4.0.7"
   },
   "ct3aMetadata": {
     "initVersion": "7.39.0"
