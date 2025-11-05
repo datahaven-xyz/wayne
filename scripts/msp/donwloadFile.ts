@@ -85,6 +85,12 @@ async function main() {
       // Read a chunk from the stream
       const { done, value } = await reader.read();
 
+      console.log('value = ', value);
+      console.log('done = ', done);
+      console.log('totalBytes = ', totalBytes);
+      console.log('value.length = ', value?.length);
+      console.log('value.length = ', value?.length);
+
       if (done) {
         // The stream has finished
         console.log('\nStream finished.');
