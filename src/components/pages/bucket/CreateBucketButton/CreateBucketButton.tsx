@@ -11,7 +11,7 @@ export const CreateBucketButton = (): JSX.Element => {
   const isBucketCreateAccepted = useBucketCreateAccepted();
   const { data: buckets } = useBucketList();
 
-  const disabled = !isBucketCreateAccepted && !!buckets?.length;
+  const disabled = !isBucketCreateAccepted && !buckets?.length;
 
   return (
     <ActionButton
