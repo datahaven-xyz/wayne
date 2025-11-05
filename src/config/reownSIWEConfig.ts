@@ -26,15 +26,8 @@ export const siweConfig = createSIWEConfig({
   },
   getSession: async () => {
     const session = await getSession();
-    if (!session) {
-      return null;
-    }
 
-    // Validate address and chainId types
-    if (
-      typeof session.address !== 'string' ||
-      typeof session.chainId !== 'number'
-    ) {
+    if (!session || !session.address || !session.chainId) {
       return null;
     }
 
@@ -52,8 +45,10 @@ export const siweConfig = createSIWEConfig({
         callbackUrl: '/protected',
       });
 
-      return Boolean(success?.ok);
-    } catch (_error) {
+      return !!success?.ok;
+    } catch (error) {
+      console.error(error);
+
       return false;
     }
   },

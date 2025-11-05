@@ -46,8 +46,7 @@ export function useSetChainKey(): (key: ChainKey) => void {
     (key: ChainKey) => {
       setChainKey(key);
       const newPath = getNewChainKeyRoute(pathname, currentChainKey, key);
-      // const newChain = CHAIN_CONFIGS.get(key);
-      // switchChain({ targetChainId: newChain?.id as number });
+
       router.push(newPath);
     },
     [setChainKey, router, pathname, currentChainKey],
