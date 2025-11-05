@@ -69,8 +69,9 @@ export async function downloadByKey(
   fileKey: string,
 ): Promise<DappDownloadResult> {
   try {
-    const uploadResponse = await client.files.downloadFile(fileKey);
-    return mapDownloadResult(uploadResponse);
+    const file = await client.files.downloadFile(fileKey);
+
+    return mapDownloadResult(file);
   } catch (error) {
     printMspError(error, '❌ Download file failed');
     throw error;

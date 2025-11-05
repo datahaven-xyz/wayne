@@ -34,10 +34,13 @@ export async function GET(
     });
     //////////////////////////////////////////////////////////////
 
-    const result = await mspService.downloadByKey(client, fileKey);
+    const [fileResponse, fileInfo] = await Promise.all([
+      mspService.downloadByKey(client, fileKey),
+      mspService.getFileInfo(client, bucketId, fileKey),
+    ]);
+
     console.log('[preview] downloadByKey = ');
-    console.log(result);
-    const fileInfo = await mspService.getFileInfo(client, bucketId, fileKey);
+    console.log(fileResponse);
     console.log('[preview] getFileInfo = ');
     console.log(fileInfo);
 
@@ -54,7 +57,7 @@ export async function GET(
 
     // --- Validation Step 2: Check MIME type from stream content ---
     // Tee the stream to use it for detection and for the response
-    const [streamForFileType, streamForResponse] = result.stream.tee();
+    const [streamForFileType, streamForResponse] = fileResponse.stream.tee();
 
     // Detect the *actual* file type from the stream content
     const fileTypeResult = await fileTypeFromStream(streamForFileType);
@@ -74,8 +77,8 @@ export async function GET(
     if (fileInfo.size != null) {
       headers.set('Content-Length', String(fileInfo.size));
     }
-    if (result.contentRange) {
-      headers.set('Content-Range', result.contentRange);
+    if (fileResponse.contentRange) {
+      headers.set('Content-Range', fileResponse.contentRange);
     }
     headers.set('Content-Disposition', `inline; filename="${filename}"`);
     console.log(
