@@ -157,9 +157,9 @@ export const theme = createTheme({
       defaultProps: {
         styles: {
           label: {
-            whiteSpace: 'normal', // allow wrapping
-            overflow: 'visible', // don’t hide overflow
-            textOverflow: 'clip', // or 'unset'
+            whiteSpace: 'normal',
+            overflow: 'visible',
+            textOverflow: 'clip',
           },
         },
       },

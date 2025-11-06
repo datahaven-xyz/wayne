@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { z } from 'zod/v4';
 import { ActionButton } from '@/components/ActionButton';
 import { TransparentButton } from '@/components/TransparentButton';
+import classes from './NewFolderModal.module.css';
 
 const schema = z.object({
   folderName: z
@@ -67,7 +68,7 @@ export const NewFolderModalContent = ({
           mb={{ sm: 32, base: 8 }}
         />
 
-        <Group wrap="nowrap" justify="end">
+        <Group className={classes.ButtonsContainer}>
           <TransparentButton onClick={close}>cancel</TransparentButton>
           <ActionButton
             type="submit"
