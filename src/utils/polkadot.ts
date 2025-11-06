@@ -1,4 +1,4 @@
-import { ApiPromise, WsProvider } from '@polkadot/api';
+import { ApiPromise, HttpProvider, WsProvider } from '@polkadot/api';
 import { types as BundledTypes } from '@storagehub/types-bundle';
 
 import '@storagehub/api-augment';
@@ -14,4 +14,12 @@ export async function getPolkadotApi(
   await api.isReady;
 
   return api;
+}
+
+export async function getPolkadotHttpApi(http: string): Promise<ApiPromise> {
+  return ApiPromise.create({
+    noInitWarn: true,
+    throwOnConnect: true,
+    provider: new HttpProvider(http),
+  });
 }
