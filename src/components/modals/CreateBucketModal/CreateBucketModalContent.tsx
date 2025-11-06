@@ -71,7 +71,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       {isError && <Text c="red">{mapErrorMessage(error?.message)}</Text>}
       {isSuccess && <Text c="green">Bucket created successfully</Text>}
 
-      <Group justify="end" mt="md">
+      <Group justify="end" mt="md" wrap="nowrap">
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton
           isLoading={isLoading}

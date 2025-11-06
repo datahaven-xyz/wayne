@@ -29,7 +29,7 @@ export default async function PaymentsPage(
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
-        <MainTitle title="Payments" />
+        <MainTitle title="Payment streams" />
         <Suspense fallback={<PageLoader />}>
           <PaymentsPageContent />
         </Suspense>

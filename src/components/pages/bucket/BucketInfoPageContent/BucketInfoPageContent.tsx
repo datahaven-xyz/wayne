@@ -1,7 +1,7 @@
 'use client';
 
-import { Box, Group, Skeleton, Stack } from '@mantine/core';
-import { IconFolderDown, IconUpload } from '@tabler/icons-react';
+import { Box, Group, Skeleton, Stack, Text } from '@mantine/core';
+import { IconFolderPlus, IconUpload } from '@tabler/icons-react';
 import { type JSX, useCallback } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { BackButton } from '@/components/BackButton/BackButton';
@@ -60,7 +60,13 @@ export const BucketInfoPageContent = ({
           <BackButton />
           <Group>
             <ActionButton
-              leftSection={<IconFolderDown size={20} stroke={1.5} />}
+              leftSection={
+                <Box pl={{ base: 'var(--mantine-spacing-xs)', sm: 0 }}>
+                  <IconFolderPlus size={20} stroke={1.5} />
+                </Box>
+              }
+              miw={0}
+              px={8}
               onClick={() => {
                 openNewFolderModal({
                   onSubmit: handleNewFolder,
@@ -69,14 +75,20 @@ export const BucketInfoPageContent = ({
               }}
               disabled={isLoading}
             >
-              New Folder
+              <Text visibleFrom="sm">New Folder</Text>
             </ActionButton>
             <ActionButton
-              leftSection={<IconUpload size={20} stroke={1.5} />}
+              miw={{ base: 0, sm: 'calc(11.25rem * var(--mantine-scale))' }}
+              px={8}
+              leftSection={
+                <Box pl={{ base: 'var(--mantine-spacing-xs)', sm: 0 }}>
+                  <IconUpload size={20} stroke={1.5} />
+                </Box>
+              }
               onClick={() => openFileUploadModal(path, bucket!)}
               disabled={isLoading}
             >
-              Upload
+              <Text visibleFrom="sm">Upload</Text>
             </ActionButton>
           </Group>
         </Group>

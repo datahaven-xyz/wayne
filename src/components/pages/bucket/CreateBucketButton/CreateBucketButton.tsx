@@ -16,6 +16,7 @@ export const CreateBucketButton = (): JSX.Element => {
   return (
     <ActionButton
       disabled={disabled}
+      fz={{ base: 'sm', xs: 'md' }}
       rightSection={<IconPlus />}
       onClick={() => openCreateBucketModal()}
     >

@@ -9,6 +9,7 @@ import type { JSX } from 'react';
 import { SelectLabel } from '@/components/pages/settings/SelectTheme/SelectLabel';
 import { useDappTheme } from '@/hooks/theme/useTheme';
 import { THEME_KEYS } from '@/theme/theme.constants';
+import classes from './SelectTheme.module.css';
 
 const iconSize = '16';
 
@@ -21,18 +22,15 @@ export const SelectTheme = (): JSX.Element => {
 
   return (
     <Stack gap="md">
-      <Title order={2}>THEME</Title>
+      <Title fz={{ base: 16, sm: 20 }} order={2}>
+        THEME
+      </Title>
       <SegmentedControl
         value={colorScheme}
         onChange={handleThemeChange}
+        className={classes.SegmentedControl}
         w="fit-content"
         styles={{
-          root: {
-            background: 'transparent',
-          },
-          label: {
-            padding: 20,
-          },
           indicator: {
             background: 'var(--mantine-color-dhGreen-filled)',
           },

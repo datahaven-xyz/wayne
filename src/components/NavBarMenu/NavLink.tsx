@@ -45,7 +45,6 @@ export function NavLink({
       styles={{
         root: {
           textTransform: 'uppercase',
-          fontSize: 'var(--mantine-font-size-lg)',
           fontWeight: 500,
           marginBottom: 'var(--mantine-spacing-md)',
           '&:lastChild': {
