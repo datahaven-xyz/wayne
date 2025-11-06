@@ -38,7 +38,7 @@ export const FileTable = ({
   return (
     <Card mt={'md'}>
       <ScrollArea>
-        <Table>
+        <Table miw={720}>
           <Table.Thead>
             <Table.Tr>
               <Table.Th w={30}>{'#'}</Table.Th>

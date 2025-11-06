@@ -29,7 +29,7 @@ export default async function BucketsPage(
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
-        <MainTitle title="Buckets" tooltip="Buckets" />
+        <MainTitle visibleFrom="sm" title="Buckets" tooltip="Buckets" />
         <Suspense fallback={<PageLoader />}>
           <BucketsPageContent />
         </Suspense>

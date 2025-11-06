@@ -11,6 +11,10 @@
     color: var(--mantine-color-black);
   }
 
+  & span {
+    overflow: visible;
+  }
+
   @media (prefers-color-scheme: dark) {
     &[data-disabled="true"] {
       color: var(--mantine-color-dhGreen-6);

@@ -4,6 +4,7 @@ import { createAppKit } from '@reown/appkit/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
+import { AutoSwitchChain } from '@/components/AutoSwitchChain';
 import { DAPP_NAME } from '@/config/config.constants';
 import { siweConfig } from '@/config/reownSIWEConfig';
 import {
@@ -56,7 +57,9 @@ export function ReownWagmiProvider({
       config={wagmiAdapter.wagmiConfig as Config}
       initialState={initialState}
     >
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <AutoSwitchChain>{children}</AutoSwitchChain>
+      </QueryClientProvider>
     </WagmiProvider>
   );
 }
