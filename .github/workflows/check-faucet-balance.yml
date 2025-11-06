@@ -12,9 +12,7 @@ concurrency:
 env:
   NODE_ENV: test
   SKIP_ENV_VALIDATION: true
-  # Human units (e.g., tokens) — use repo Vars/Secrets to override
   MIN_BALANCE: ${{ vars.FAUCET_MIN_BALANCE || '100' }}
-  FAUCET_ADDRESS: 0xb248fD8EDc735f60bC4B060d26dfAc07eEc95bC4
 
 jobs:
   check-faucet-balances:
@@ -41,9 +39,7 @@ jobs:
 
       - name: Check faucet balance (${{ matrix.target.name }})
         env:
-          RPC_URL: ${{ matrix.target.rpc }}
           MIN_BALANCE: ${{ env.MIN_BALANCE }}
-          FAUCET_ADDRESS: ${{ env.FAUCET_ADDRESS }}
         run: |
           bun run scripts/checkBalance.ts testnet 0xb248fD8EDc735f60bC4B060d26dfAc07eEc95bC4  ${{ env.MIN_BALANCE }} 
 
