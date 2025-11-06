@@ -28,6 +28,7 @@ function InfoRow({ label, value }: InfoRowProps): JSX.Element {
 export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
   return (
     <Card
+      p={{ sm: 'xl', base: 'lg' }}
       h="100%"
       withBorder
       shadow="sm"
