@@ -1,4 +1,4 @@
-import { Box, Tooltip } from '@mantine/core';
+import { Tooltip } from '@mantine/core';
 import { useCallback, useMemo } from 'react';
 import {
   ActionButton,
@@ -53,16 +53,14 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
 
   return (
     <Tooltip label={label} zIndex={tooltipZIndex} disabled={!label}>
-      <Box>
-        <ActionButton
-          {...restProps}
-          disabled={disabled}
-          isLoading={isLoading}
-          onClick={handleClick}
-        >
-          {!isCorrectChain ? 'Switch Network' : children}
-        </ActionButton>
-      </Box>
+      <ActionButton
+        {...restProps}
+        disabled={disabled}
+        isLoading={isLoading}
+        onClick={handleClick}
+      >
+        {!isCorrectChain ? 'Switch Network' : children}
+      </ActionButton>
     </Tooltip>
   );
 };

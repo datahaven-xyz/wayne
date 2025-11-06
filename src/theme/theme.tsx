@@ -1,5 +1,6 @@
 import {
   AppShell,
+  Badge,
   Button,
   Card,
   Container,
@@ -9,6 +10,7 @@ import {
   Notification,
   rem,
   SegmentedControl,
+  Title,
 } from '@mantine/core';
 import classes from '../styles/theme.module.css';
 
@@ -134,6 +136,11 @@ export const theme = createTheme({
         root: classes.navLink,
       },
     }),
+    Title: Title.extend({
+      defaultProps: {
+        fz: { base: 24, sm: 32 },
+      },
+    }),
     Card: Card.extend({
       defaultProps: {
         radius: 'lg',
@@ -142,6 +149,19 @@ export const theme = createTheme({
     Container: Container.extend({
       defaultProps: {
         size: 'lg',
+        px: { base: 'xs', sm: 'md' },
+        mt: { base: 16, sm: 12 },
+      },
+    }),
+    Badge: Badge.extend({
+      defaultProps: {
+        styles: {
+          label: {
+            whiteSpace: 'normal', // allow wrapping
+            overflow: 'visible', // don’t hide overflow
+            textOverflow: 'clip', // or 'unset'
+          },
+        },
       },
     }),
     SegmentedControl: SegmentedControl.extend({

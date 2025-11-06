@@ -64,10 +64,10 @@ export const NewFolderModalContent = ({
           {...form.getInputProps('folderName')}
           size="md"
           placeholder="my-fancy-folder"
-          mb={32}
+          mb={{ sm: 32, base: 8 }}
         />
 
-        <Group justify="end" mt="md">
+        <Group wrap="nowrap" justify="end">
           <TransparentButton onClick={close}>cancel</TransparentButton>
           <ActionButton
             type="submit"
