@@ -41,7 +41,7 @@ const local: ChainConfig = {
 };
 
 const stagenet: ChainConfig = {
-  id: 1283,
+  id: 55932,
   asset: haveChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
   blockTime: 6,
@@ -49,7 +49,7 @@ const stagenet: ChainConfig = {
     '0x72d0856fd339e09cb21df7bac8ac3120bd871e327ec0e1658395df68acef9bee',
   key: ChainKey.STAGENET,
   name: 'DataHaven Stagenet',
-  ss58Format: 1283,
+  ss58Format: 55932,
   filesystemContractAddress: '0x0000000000000000000000000000000000000404',
   ws: ENDPOINTS[ChainKey.STAGENET].ws,
   http: ENDPOINTS[ChainKey.STAGENET].http,
