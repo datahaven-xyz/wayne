@@ -8,7 +8,7 @@ import {
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
-import { useSetMspAuth } from '@/state/mspAuth/mspAuth.hooks';
+import { useSetMspToken } from '@/state/tokens/tokens.hooks';
 
 interface UseMspAuthResult {
   signIn: () => Promise<{ token: string; user?: unknown } | undefined>;
@@ -23,7 +23,7 @@ type Props = {
 
 export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
   const client = useMspClient();
-  const setMspAuth = useSetMspAuth();
+  const setMspAuth = useSetMspToken();
   const { address, isConnected } = useWallet();
   const chainId = useChainId();
   // const { signMessageAsync } = useSignMessage();

@@ -2,9 +2,9 @@
 
 import type { ChainKey } from '@/config/config.constants';
 import { auth } from '@/server/auth';
-import { isTokenExpired } from '@/state/mspAuth/mspAuth.atoms';
-import { MSP_AUTH_KEY } from '@/state/mspAuth/mspAuth.constants';
-import type { MspAuth } from '@/state/mspAuth/mspAuth.interfaces';
+import { isTokenExpired } from '@/state/tokens/tokens.atoms';
+import { TOKENS_KEY } from '@/state/tokens/tokens.constants';
+import type { Tokens } from '@/state/tokens/tokens.interfaces';
 import { getCookie } from '@/utils/cookie';
 
 export async function getMspAuthToken(chainKey: ChainKey): Promise<{
@@ -13,7 +13,7 @@ export async function getMspAuthToken(chainKey: ChainKey): Promise<{
 }> {
   const [session, rawMspAuth] = await Promise.all([
     auth(),
-    getCookie(MSP_AUTH_KEY),
+    getCookie(TOKENS_KEY),
   ]);
 
   const address = session?.address;
@@ -23,7 +23,7 @@ export async function getMspAuthToken(chainKey: ChainKey): Promise<{
   }
 
   try {
-    const parsed = JSON.parse(rawMspAuth) as MspAuth;
+    const parsed = JSON.parse(rawMspAuth) as Tokens;
     const chainAuthToken = parsed[chainKey];
     const addressAuthToken = chainAuthToken?.[address];
 

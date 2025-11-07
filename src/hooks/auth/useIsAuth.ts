@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
-import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
+import { useMspAuthToken } from '@/state/tokens/tokens.hooks';
 
 export function useIsAuth(isAuthSSR: boolean): {
   isAuthenticated: boolean;

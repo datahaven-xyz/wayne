@@ -9,8 +9,8 @@ import {
   extractNonceAndIssuedAtFromMessage,
   getHost,
   getOrigin,
-  hasValidMspToken,
-  persistMspToken,
+  hasValidToken,
+  persistToken,
   shouldVerify,
 } from './siwx.utils';
 
@@ -50,7 +50,7 @@ export function createMspSIWXConfig(): SIWXConfig {
         throw new Error('Failed to exchange SIWX session for token');
       }
 
-      await persistMspToken(session, token);
+      await persistToken(session, token);
       await storage.add(session);
     },
 
@@ -65,9 +65,7 @@ export function createMspSIWXConfig(): SIWXConfig {
       }
 
       const checks = await Promise.all(
-        sessions.map(
-          async (s) => shouldVerify(s) && (await hasValidMspToken(s)),
-        ),
+        sessions.map(async (s) => shouldVerify(s) && (await hasValidToken(s))),
       );
 
       if (!checks.every(Boolean)) {
@@ -85,7 +83,7 @@ export function createMspSIWXConfig(): SIWXConfig {
         if (!shouldVerify(s)) {
           continue;
         }
-        if (await hasValidMspToken(s)) {
+        if (await hasValidToken(s)) {
           valid.push(s);
         }
       }

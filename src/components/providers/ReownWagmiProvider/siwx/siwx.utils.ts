@@ -1,9 +1,11 @@
 import type { SIWXMessage, SIWXSession } from '@reown/appkit-siwx';
+import { getDefaultStore } from 'jotai';
 import { CHAIN_CONFIGS } from '@/config/chains.config';
+import type { ChainKey } from '@/config/config.constants';
 import { env } from '@/env.mjs';
-import { MSP_AUTH_KEY } from '@/state/mspAuth/mspAuth.constants';
-import type { MspAuth } from '@/state/mspAuth/mspAuth.interfaces';
-import { createCookieStorage } from '@/utils/cookieStorage';
+import { getToken, setTokenAtom, tokensAtom } from '@/state/tokens';
+
+const defaultStore = getDefaultStore();
 
 export function shouldVerify(session: SIWXSession): boolean {
   return String(session.data.chainId).startsWith('eip155:');
@@ -42,7 +44,7 @@ export function extractNonceAndIssuedAtFromMessage(message: string): {
 
 function getChainKeyByCaipId(
   chainId: SIWXMessage['chainId'],
-): string | undefined {
+): ChainKey | undefined {
   const numericChainId = Number(String(chainId).split(':')[1] ?? chainId);
   const entry = Array.from(CHAIN_CONFIGS.entries()).find(
     ([, cfg]) => cfg.id === numericChainId,
@@ -50,39 +52,30 @@ function getChainKeyByCaipId(
   return entry?.[0];
 }
 
-export async function persistMspToken(
+export async function persistToken(
   session: SIWXSession,
   token: string,
 ): Promise<void> {
   const chainKey = getChainKeyByCaipId(session.data.chainId);
+
   if (!chainKey) {
     return;
   }
-  const address = session.data.accountAddress.toLowerCase();
-  const cookie = createCookieStorage<MspAuth>(24 * 60 * 60 * 1000);
-  const current = (await cookie.getItem(MSP_AUTH_KEY, {} as MspAuth)) ?? {};
-  const next: MspAuth = current;
-  const chainKeyTyped = chainKey as keyof MspAuth;
-  const byAddress = { ...(next[chainKeyTyped] ?? {}) };
-  byAddress[address] = createMspAuthToken(token);
-  next[chainKeyTyped] = byAddress;
-  await cookie.setItem(MSP_AUTH_KEY, next);
+
+  const address = session.data.accountAddress;
+
+  defaultStore.set(setTokenAtom, { chainKey, address, token });
 }
 
-export async function hasValidMspToken(session: SIWXSession): Promise<boolean> {
+export async function hasValidToken(session: SIWXSession): Promise<boolean> {
   const chainKey = getChainKeyByCaipId(session.data.chainId);
+
   if (!chainKey) {
     return false;
   }
-  const address = session.data.accountAddress.toLowerCase();
-  const cookie = createCookieStorage<MspAuth>(24 * 60 * 60 * 1000);
-  const current = (await cookie.getItem(MSP_AUTH_KEY, {} as MspAuth)) ?? {};
-  const chainKeyTyped = chainKey as keyof MspAuth;
-  const tokenObj = current[chainKeyTyped]?.[address];
-  if (!tokenObj) {
-    return false;
-  }
-  return (
-    typeof tokenObj.expiresAt === 'number' && tokenObj.expiresAt > Date.now()
-  );
+
+  const tokens = defaultStore.get(tokensAtom);
+  const token = getToken(tokens, chainKey, session.data.accountAddress);
+
+  return !!token;
 }

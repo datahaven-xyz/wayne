@@ -11,6 +11,5 @@ export interface MspAuthDecodedToken {
   iat: number;
 }
 
-type MspAuthByAddress = Record<string, MspAuthToken>;
-
-export type MspAuth = Partial<Record<ChainKey, MspAuthByAddress>>;
+export type TokensByAddress = Record<string, MspAuthToken>;
+export type Tokens = Partial<Record<ChainKey, TokensByAddress>>;

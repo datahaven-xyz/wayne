@@ -8,13 +8,13 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
 import type { DappFile } from '@/services/mspService/types';
-import { useIsMspAuthValid } from '@/state/mspAuth/mspAuth.hooks';
+import { useIsMspTokenValid } from '@/state/tokens/tokens.hooks';
 import { downloadFile } from '@/utils/downloadFile';
 
 export function useDownloadByKey(file: DappFile) {
   const client = useMspClient();
   const { errorNotification } = useMspNotifications();
-  const isMspAuthValid = useIsMspAuthValid();
+  const isMspAuthValid = useIsMspTokenValid();
 
   const { mutate, isPending, isSuccess, isError, error, ...rest } = useMutation(
     {

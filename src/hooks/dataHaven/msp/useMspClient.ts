@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { mspService } from '@/services/mspService';
-import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
+import { useMspAuthToken } from '@/state/tokens/tokens.hooks';
 
 export function useMspClient(): MspClient | null | undefined {
   const chain = useChainConfig();
