@@ -3,6 +3,8 @@ import { getDefaultChainKey } from '@/utils/chainKey';
 import {
   haveAssetAmount,
   haveChainAsset,
+  mockHaveAssetAmount,
+  mockHaveChainAsset,
   psHubAssetAmount,
   psHubChainAsset,
 } from './assets';
@@ -61,7 +63,7 @@ const stagenet: ChainConfig = {
 
 const testnet: ChainConfig = {
   id: 1288,
-  asset: haveChainAsset,
+  asset: mockHaveChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
   blockTime: 6,
   genesisHash:
@@ -74,7 +76,7 @@ const testnet: ChainConfig = {
   http: ENDPOINTS[ChainKey.TESTNET].http,
   mspUrl: ENDPOINTS[ChainKey.TESTNET].mspUrl,
   getAssetAmount: (amount: bigint | number = 0n) =>
-    haveAssetAmount.copyWith({ amount }),
+    mockHaveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.TESTNET].ws)],

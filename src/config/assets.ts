@@ -11,6 +11,20 @@ export const psHubAssetAmount = AssetAmount.fromChainAsset(psHubChainAsset, {
   amount: 0n,
 });
 
+const mockHave = new Asset({
+  key: 'mock-have',
+  originSymbol: 'MOCK',
+});
+export const mockHaveChainAsset = ChainAsset.fromAsset(mockHave, {
+  decimals: 18,
+});
+export const mockHaveAssetAmount = AssetAmount.fromChainAsset(
+  mockHaveChainAsset,
+  {
+    amount: 0n,
+  },
+);
+
 const have = new Asset({
   key: 'have',
   originSymbol: 'HAVE',
