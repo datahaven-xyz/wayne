@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
 import { AutoSwitchChain } from '@/components/AutoSwitchChain';
-import { siwx } from '@/components/providers/ReownWagmiProvider/siwx';
+import { createMspSIWXConfig } from '@/components/providers/ReownWagmiProvider/siwx/siwx';
 import { DAPP_NAME } from '@/config/config.constants';
 import {
   projectId,
@@ -31,7 +31,7 @@ const modal = createAppKit({
   networks: reownNetworks,
   metadata,
   themeMode: 'light',
-  siwx,
+  siwx: createMspSIWXConfig(),
   themeVariables: {
     '--w3m-z-index': 100000,
   },
