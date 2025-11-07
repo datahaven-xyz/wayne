@@ -64,11 +64,7 @@ export function createMspSIWXConfig(): SIWXConfig {
         return;
       }
 
-      const checks = await Promise.all(
-        sessions.map(async (s) => shouldVerify(s) && (await hasValidToken(s))),
-      );
-
-      if (!checks.every(Boolean)) {
+      if (!sessions.every((s) => shouldVerify(s) && hasValidToken(s))) {
         throw new Error('One or more SIWX sessions are invalid');
       }
 
@@ -76,19 +72,9 @@ export function createMspSIWXConfig(): SIWXConfig {
     },
 
     async getSessions(chainId, address) {
-      const valid: SIWXSession[] = [];
       const sessions = await storage.get(chainId, address);
 
-      for (const s of sessions) {
-        if (!shouldVerify(s)) {
-          continue;
-        }
-        if (await hasValidToken(s)) {
-          valid.push(s);
-        }
-      }
-
-      return valid;
+      return sessions.filter((s) => shouldVerify(s) && hasValidToken(s));
     },
 
     getRequired: () => true,

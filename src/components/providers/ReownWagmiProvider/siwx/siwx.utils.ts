@@ -67,7 +67,7 @@ export async function persistToken(
   defaultStore.set(setTokenAtom, { chainKey, address, token });
 }
 
-export async function hasValidToken(session: SIWXSession): Promise<boolean> {
+export function hasValidToken(session: SIWXSession): boolean {
   const chainKey = getChainKeyByCaipId(session.data.chainId);
 
   if (!chainKey) {
