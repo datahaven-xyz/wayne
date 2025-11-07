@@ -2,7 +2,6 @@
 
 import type { ChainKey } from '@/config/config.constants';
 import { auth } from '@/server/auth';
-import { isTokenExpired } from '@/state/tokens/tokens.atoms';
 import { TOKENS_KEY } from '@/state/tokens/tokens.constants';
 import type { Tokens } from '@/state/tokens/tokens.interfaces';
 import { getCookie } from '@/utils/cookie';

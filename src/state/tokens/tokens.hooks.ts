@@ -1,7 +1,8 @@
-import { useAtomValue, useSetAtom } from 'jotai/react';
+import { useAtomValue } from 'jotai/react';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
-import { setTokenAtom, tokensAtom } from './tokens.atoms';
+import { tokensAtom } from './tokens.atoms';
+import { getToken } from './tokens.utils';
 
 export function useMspAuthToken(): string | undefined {
   const { key } = useChainConfig();
@@ -11,20 +12,12 @@ export function useMspAuthToken(): string | undefined {
   if (!address) {
     return undefined;
   }
-  return tokens?.[key]?.[address]?.token;
+
+  return getToken(tokens, key, address);
 }
 
 export function useIsMspTokenValid(): boolean {
   const token = useMspAuthToken();
 
   return !!token;
-}
-
-export function useSetMspToken() {
-  const { key } = useChainConfig();
-  const setToken = useSetAtom(setTokenAtom);
-
-  return (address: string, token: string) => {
-    setToken({ chainKey: key, address, token });
-  };
 }

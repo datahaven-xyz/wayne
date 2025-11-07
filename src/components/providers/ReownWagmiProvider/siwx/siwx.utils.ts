@@ -3,7 +3,7 @@ import { getDefaultStore } from 'jotai';
 import { CHAIN_CONFIGS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
 import { env } from '@/env.mjs';
-import { getToken, setTokenAtom, tokensAtom } from '@/state/tokens';
+import { addTokenAtom, getToken, tokensAtom } from '@/state/tokens';
 
 const defaultStore = getDefaultStore();
 
@@ -64,7 +64,7 @@ export async function persistToken(
 
   const address = session.data.accountAddress;
 
-  defaultStore.set(setTokenAtom, { chainKey, address, token });
+  defaultStore.set(addTokenAtom, { chainKey, address, token });
 }
 
 export function hasValidToken(session: SIWXSession): boolean {

@@ -18,7 +18,7 @@ export const tokensAtom = atom(
   },
 );
 
-export const setTokenAtom = atom(
+export const addTokenAtom = atom(
   null,
   (
     get,
