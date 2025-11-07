@@ -62,7 +62,7 @@ const stagenet: ChainConfig = {
 };
 
 const testnet: ChainConfig = {
-  id: 1288,
+  id: 55931,
   asset: mockHaveChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
   blockTime: 6,
@@ -70,7 +70,7 @@ const testnet: ChainConfig = {
     '0xdbf403d348916fb0694485bc7f9c0d8c53fdf86664ebac019af209c090c3df99',
   key: ChainKey.TESTNET,
   name: 'DataHaven Testnet',
-  ss58Format: 1288,
+  ss58Format: 55931,
   filesystemContractAddress: '0x0000000000000000000000000000000000000404',
   ws: ENDPOINTS[ChainKey.TESTNET].ws,
   http: ENDPOINTS[ChainKey.TESTNET].http,
