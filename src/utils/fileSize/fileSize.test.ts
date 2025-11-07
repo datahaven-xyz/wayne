@@ -38,5 +38,7 @@ describe('formatFileSize (SI / Base 1000)', () => {
     // A value that was just under 1 MiB
     // 1,048,575 / 1000^2 = 1.048... -> 1.0 MB
     expect(formatFileSize(1024 ** 2 - 1, 'en')).toBe('1 MB');
+
+    expect(formatFileSize(258378)).toBe('258.4 kB');
   });
 });

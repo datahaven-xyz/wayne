@@ -1,4 +1,10 @@
-export function formatFileSize(bytes: number, locale = 'en') {
+type Format = 'short' | 'long' | 'narrow';
+
+export function formatFileSize(
+  bytes: number,
+  locale = 'en',
+  format: Format = 'short',
+) {
   if (bytes === 0) {
     return new Intl.NumberFormat(locale, {
       style: 'unit',
@@ -16,7 +22,7 @@ export function formatFileSize(bytes: number, locale = 'en') {
   const formatter = new Intl.NumberFormat(locale, {
     style: 'unit',
     unit: units[i],
-    unitDisplay: 'short',
+    unitDisplay: format as 'short' | 'long' | 'narrow',
     maximumFractionDigits: 1,
   });
 
