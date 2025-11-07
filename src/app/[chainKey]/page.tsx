@@ -1,11 +1,6 @@
-import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import { PageAuthWrapper } from '@/components/PageAuthWrapper/PageAuthWrapper';
-import { PageLoader } from '@/components/PageLoader';
-import { Overview } from '@/components/pages/home/Overview';
-import type { ChainKey } from '@/config/config.constants';
-import { checkAuthentication } from '@/server/utils/auth';
+import { redirect } from 'next/navigation';
+import { PageKeys } from '@/config/pages.config';
 
 const pageTitle = 'Home';
 
@@ -23,15 +18,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home(props: PageProps<'/[chainKey]'>) {
   const { chainKey } = await props.params;
-  const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
+  redirect(`/${chainKey}/${PageKeys.BUCKETS}`);
 
-  return (
-    <PageAuthWrapper isAuthSSR={isAuthenticated}>
-      <Container>
-        <Suspense fallback={<PageLoader />}>
-          <Overview />
-        </Suspense>
-      </Container>
-    </PageAuthWrapper>
-  );
+  // const { chainKey } = await props.params;
+  // const isAuthenticated = await checkAuthentication(chainKey as ChainKey);
+
+  // return (
+  //   <PageAuthWrapper isAuthSSR={isAuthenticated}>
+  //     <Container>
+  //       <Suspense fallback={<PageLoader />}>
+  //         <Overview />
+  //       </Suspense>
+  //     </Container>
+  //   </PageAuthWrapper>
+  // );
 }

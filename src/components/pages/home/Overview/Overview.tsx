@@ -2,6 +2,7 @@ import { Stack, Text } from '@mantine/core';
 import type { JSX } from 'react';
 import { MainTitle } from '@/components/MainTitle';
 
+// ts-unused-exports:disable-next-line
 export const Overview = (): JSX.Element => {
   return (
     <Stack>

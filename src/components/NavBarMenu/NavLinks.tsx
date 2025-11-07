@@ -1,11 +1,4 @@
-import {
-  IconBrandMinecraft,
-  IconCreditCard,
-  // IconDatabase,
-  IconHome,
-  // IconTrash,
-  IconUser,
-} from '@tabler/icons-react';
+import { IconBrandMinecraft, IconCreditCard } from '@tabler/icons-react';
 import { useMemo } from 'react';
 import { type INavLink, NavLink } from '@/components/NavBarMenu/NavLink';
 import { PageKeys } from '@/config/pages.config';
@@ -19,12 +12,12 @@ export function NavLinks() {
 
   const NAV_ITEMS = useMemo(() => {
     return [
-      {
-        label: 'Home',
-        path: `/${key}`,
-        icon: IconHome,
-        pageKey: PageKeys.HOME,
-      },
+      // {
+      //   label: 'Home',
+      //   path: `/${key}`,
+      //   icon: IconHome,
+      //   pageKey: PageKeys.HOME,
+      // },
       {
         label: 'Buckets',
         path: `/${key}/${PageKeys.BUCKETS}`,
@@ -38,12 +31,12 @@ export function NavLinks() {
         icon: IconCreditCard,
         pageKey: PageKeys.PAYMENTS,
       },
-      {
-        label: 'Settings',
-        path: `/${key}/${PageKeys.SETTINGS}`,
-        icon: IconUser,
-        pageKey: PageKeys.SETTINGS,
-      },
+      // {
+      //   label: 'Settings',
+      //   path: `/${key}/${PageKeys.SETTINGS}`,
+      //   icon: IconUser,
+      //   pageKey: PageKeys.SETTINGS,
+      // },
       // { label: 'Trash', path: `/${key}/${PageKeys.TRASH}`, icon: IconTrash },
     ].filter((item) => {
       return !env.NEXT_PUBLIC_PAGES_DISABLED?.some(
