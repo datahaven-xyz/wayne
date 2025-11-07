@@ -5,8 +5,8 @@ import {
   haveChainAsset,
   mockHaveAssetAmount,
   mockHaveChainAsset,
-  psHubAssetAmount,
-  psHubChainAsset,
+  stageAssetAmount,
+  stageChainAsset,
 } from './assets';
 import { ChainKey } from './config.constants';
 import type { ChainConfig, Explorer } from './config.interfaces';
@@ -21,7 +21,7 @@ const polkadotJsExplorer = (ws: string): Explorer => ({
 
 const local: ChainConfig = {
   id: 181222,
-  asset: psHubChainAsset,
+  asset: stageChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000300',
   blockTime: 6,
   genesisHash:
@@ -35,13 +35,13 @@ const local: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.LOCAL].ws)],
   getAssetAmount: (amount: bigint | number = 0n) =>
-    psHubAssetAmount.copyWith({ amount }),
+    stageAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${local.ws}#/explorer/query/${blockHash}`,
 };
 
 const stagenet: ChainConfig = {
-  id: 1283,
+  id: 55932,
   asset: haveChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
   blockTime: 6,
@@ -49,7 +49,7 @@ const stagenet: ChainConfig = {
     '0x72d0856fd339e09cb21df7bac8ac3120bd871e327ec0e1658395df68acef9bee',
   key: ChainKey.STAGENET,
   name: 'DataHaven Stagenet',
-  ss58Format: 1283,
+  ss58Format: 55932,
   filesystemContractAddress: '0x0000000000000000000000000000000000000404',
   ws: ENDPOINTS[ChainKey.STAGENET].ws,
   http: ENDPOINTS[ChainKey.STAGENET].http,
