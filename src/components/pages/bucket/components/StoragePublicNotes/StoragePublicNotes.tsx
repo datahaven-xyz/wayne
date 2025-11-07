@@ -25,8 +25,8 @@ export function StoragePublicNotes(): JSX.Element {
             party except the owner
           </List.Item>
           <List.Item>
-            Encryption is available, but encrypted files remain publicly
-            accessible
+            The private files are encrypted; however, these encrypted files are
+            still publicly available.
           </List.Item>
         </List>
       </Stack>
