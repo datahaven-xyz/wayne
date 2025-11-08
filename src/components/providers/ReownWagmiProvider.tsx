@@ -35,6 +35,13 @@ const modal = createAppKit({
   themeVariables: {
     '--w3m-z-index': 100000,
   },
+  features: {
+    analytics: true,
+    email: false,
+    socials: false,
+    swaps: false,
+    onramp: false,
+  },
 });
 
 export function ReownWagmiProvider({
