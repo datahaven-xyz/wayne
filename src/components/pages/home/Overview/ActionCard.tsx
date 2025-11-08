@@ -4,7 +4,7 @@ import { Card, Stack, Text, Title, UnstyledButton } from '@mantine/core';
 import { useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 
-export interface ActionCardProps {
+interface ActionCardProps {
   icon: React.ComponentType<{ size?: number; color?: string }>;
   title: string;
   description: string;
@@ -34,7 +34,10 @@ export function ActionCard({
   };
 
   return (
-    <UnstyledButton onClick={handleClick} style={{ width: '100%' }}>
+    <UnstyledButton
+      onClick={handleClick}
+      style={{ width: '100%', height: '100%' }}
+    >
       <Card
         withBorder
         p="md"
