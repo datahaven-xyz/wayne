@@ -10,7 +10,7 @@ import {
 export const FEATURES = [
   {
     icon: IconWallet,
-    title: 'Log In Your Way, No Wallet Required',
+    title: 'Log In Your Way, No Wallet Required (Coming Soon)',
     description:
       'Get started in seconds with Google, X, Discord, or GitHub. DataHaven quietly sets up a secure onchain wallet for you with zero setup pain.',
   },
