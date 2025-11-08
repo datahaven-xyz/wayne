@@ -1,7 +1,11 @@
 'use client';
 
 import { Card, Grid, Stack, Text, Title } from '@mantine/core';
-import { IconBook, IconBrandMinecraft, IconLink } from '@tabler/icons-react';
+import {
+  IconBook,
+  IconBrandMinecraft,
+  IconUserDollar,
+} from '@tabler/icons-react';
 import { type JSX, useMemo } from 'react';
 import { MainTitle } from '@/components/MainTitle';
 import { FEATURES } from '@/components/pages/home/Overview/constants';
@@ -26,7 +30,7 @@ export const Overview = (): JSX.Element => {
         href: 'https://docs.datahaven.xyz/',
       },
       {
-        icon: IconLink,
+        icon: IconUserDollar,
         title: 'Get Testnet Tokens',
         description: 'Claim tokens to start testing storage',
         href: 'https://apps.datahaven.xyz/faucet',
