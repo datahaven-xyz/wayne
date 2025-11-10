@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
-import type { DappFilesAndVirtualFolders } from '@/services/mspService/types'; // concrete virtual folder type if available
+import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
 type Props = {
   vfolder: DappFilesAndVirtualFolders;
