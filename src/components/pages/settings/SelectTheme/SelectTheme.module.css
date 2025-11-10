@@ -1,0 +1,19 @@
+.SegmentedControl {
+	background: 'transparent';
+
+	& label {
+		padding: 10px;
+	}
+
+	& .indicator {
+		background: 'var(--mantine-color-dhGreen-filled)';
+	}
+
+	@media (min-width: $mantine-breakpoint-sm) {
+		& label {
+			padding: 20px;
+		}
+
+	}
+
+}

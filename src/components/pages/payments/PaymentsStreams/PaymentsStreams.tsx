@@ -1,4 +1,4 @@
-import { Stack, Title } from '@mantine/core';
+import { Stack } from '@mantine/core';
 import { type JSX, useMemo } from 'react';
 import { PageLoader } from '@/components/PageLoader';
 import { PaymentStreamCard } from '@/components/pages/payments/PaymentsStreams/PaymentStreamCard';
@@ -21,10 +21,5 @@ export const PaymentsStreams = (): JSX.Element => {
     return <PageLoader />;
   }
 
-  return (
-    <Stack>
-      <Title order={2}>Payment Streams</Title>
-      {isLoading ? <PageLoader /> : streamCards}
-    </Stack>
-  );
+  return <Stack>{isLoading ? <PageLoader /> : streamCards}</Stack>;
 };

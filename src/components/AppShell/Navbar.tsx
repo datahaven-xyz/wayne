@@ -1,23 +1,24 @@
-import { Card, Center, AppShell as MantineAppShell } from '@mantine/core';
+import { Box, Card, Group, AppShell as MantineAppShell } from '@mantine/core';
 import { Logo } from '@/components/Logo';
 import { NavLinks } from '@/components/NavBarMenu/NavLinks';
+import { MobileMenuButton } from '../MobileMenuButton/MobileMenuButton';
+import { SelectedChainButtons } from '../SelectChain/SelectChainButtons';
+import classes from './Navbar.module.css';
 
 export function Navbar() {
   return (
     <MantineAppShell.Navbar>
-      <Card
-        mt={'xl'}
-        h="90%"
-        style={{
-          backgroundColor: 'var(--mantine-color-navbar-card-background)',
-          borderTopLeftRadius: 0,
-          borderBottomLeftRadius: 0,
-        }}
-      >
-        <Center mb={'lg'}>
-          <Logo />
-        </Center>
+      <Card className={classes.NavbarCard}>
+        <Group mb={'md'} h={64} wrap="nowrap">
+          <MobileMenuButton />
+          <Box w={200}>
+            <Logo />
+          </Box>
+        </Group>
         <NavLinks />
+        <Box mt={'auto'} hiddenFrom="sm">
+          <SelectedChainButtons />
+        </Box>
       </Card>
     </MantineAppShell.Navbar>
   );

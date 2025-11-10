@@ -24,10 +24,9 @@ export function StoragePublicNotes(): JSX.Element {
             Files are stored on Autonomy's network and cannot be deleted by any
             party except the owner
           </List.Item>
-          <List.Item>Storage is permanent and irreversible</List.Item>
           <List.Item>
-            Encryption is available, but encrypted files remain publicly
-            accessible
+            The private files are encrypted; however, these encrypted files are
+            still publicly available.
           </List.Item>
         </List>
       </Stack>

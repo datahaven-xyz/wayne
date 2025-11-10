@@ -3,8 +3,10 @@ import { getDefaultChainKey } from '@/utils/chainKey';
 import {
   haveAssetAmount,
   haveChainAsset,
-  psHubAssetAmount,
-  psHubChainAsset,
+  mockHaveAssetAmount,
+  mockHaveChainAsset,
+  stageAssetAmount,
+  stageChainAsset,
 } from './assets';
 import { ChainKey } from './config.constants';
 import type { ChainConfig, Explorer } from './config.interfaces';
@@ -19,7 +21,7 @@ const polkadotJsExplorer = (ws: string): Explorer => ({
 
 const local: ChainConfig = {
   id: 181222,
-  asset: psHubChainAsset,
+  asset: stageChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000300',
   blockTime: 6,
   genesisHash:
@@ -33,13 +35,13 @@ const local: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.LOCAL].ws)],
   getAssetAmount: (amount: bigint | number = 0n) =>
-    psHubAssetAmount.copyWith({ amount }),
+    stageAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${local.ws}#/explorer/query/${blockHash}`,
 };
 
 const stagenet: ChainConfig = {
-  id: 1283,
+  id: 55932,
   asset: haveChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
   blockTime: 6,
@@ -47,7 +49,7 @@ const stagenet: ChainConfig = {
     '0x72d0856fd339e09cb21df7bac8ac3120bd871e327ec0e1658395df68acef9bee',
   key: ChainKey.STAGENET,
   name: 'DataHaven Stagenet',
-  ss58Format: 1283,
+  ss58Format: 55932,
   filesystemContractAddress: '0x0000000000000000000000000000000000000404',
   ws: ENDPOINTS[ChainKey.STAGENET].ws,
   http: ENDPOINTS[ChainKey.STAGENET].http,
@@ -60,21 +62,21 @@ const stagenet: ChainConfig = {
 };
 
 const testnet: ChainConfig = {
-  id: 1288,
-  asset: haveChainAsset,
+  id: 55931,
+  asset: mockHaveChainAsset,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
   blockTime: 6,
   genesisHash:
     '0xdbf403d348916fb0694485bc7f9c0d8c53fdf86664ebac019af209c090c3df99',
   key: ChainKey.TESTNET,
   name: 'DataHaven Testnet',
-  ss58Format: 1288,
+  ss58Format: 55931,
   filesystemContractAddress: '0x0000000000000000000000000000000000000404',
   ws: ENDPOINTS[ChainKey.TESTNET].ws,
   http: ENDPOINTS[ChainKey.TESTNET].http,
   mspUrl: ENDPOINTS[ChainKey.TESTNET].mspUrl,
   getAssetAmount: (amount: bigint | number = 0n) =>
-    haveAssetAmount.copyWith({ amount }),
+    mockHaveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
   explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.TESTNET].ws)],
