@@ -3,10 +3,10 @@ import { IconFolder } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
-import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
+import type { DappFolder } from '@/services/mspService/types';
 
 type Props = {
-  folder: DappFilesAndVirtualFolders;
+  folder: DappFolder;
   index: number;
 };
 
