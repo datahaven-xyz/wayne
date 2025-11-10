@@ -1,4 +1,4 @@
-import { Card, ScrollArea, Stack, Table } from '@mantine/core';
+import { Box, Card, ScrollArea, Stack, Table } from '@mantine/core';
 import { type JSX, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
@@ -99,7 +99,9 @@ export const FileTable = ({
           </Table>
         )}
       </ScrollArea>
-      <PaginationBar totalPages={totalPages} page={page} onChange={setPage} />
+      <Box mt={'md'}>
+        <PaginationBar totalPages={totalPages} page={page} onChange={setPage} />
+      </Box>
     </Card>
   );
 };
