@@ -5,7 +5,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
 import { AutoSwitchChain } from '@/components/AutoSwitchChain';
-import { DAPP_NAME } from '@/config/config.constants';
+import { getChainConfig } from '@/config/chains.config';
+import { ChainKey, DAPP_NAME } from '@/config/config.constants';
 import { siweConfig } from '@/config/reownSIWEConfig';
 import {
   projectId,
@@ -41,6 +42,11 @@ const modal = createAppKit({
     socials: false,
     swaps: false,
     onramp: false,
+  },
+  chainImages: {
+    [getChainConfig(ChainKey.TESTNET).id]:
+      '/images/chains/dh-testnet-logo-white-bg.png',
+    // [getChainConfig(ChainKey.MAINNET).id]: '/images/chains/dh-chain-logo.png',
   },
 });
 
