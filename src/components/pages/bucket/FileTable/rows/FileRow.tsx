@@ -32,9 +32,19 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
       <Table.Td>{index + 1}</Table.Td>
 
       <Table.Td>
-        <Group>
+        <Group wrap="nowrap" style={{ overflow: 'hidden' }}>
           <Icon size={ICON_SIZE_TABLE} stroke={1.5} />
-          <Text fw={500}>{file.name}</Text>
+          <Text
+            lineClamp={1}
+            style={{
+              wordBreak: 'break-all',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+            fw={500}
+          >
+            {file.name}
+          </Text>
         </Group>
       </Table.Td>
 
