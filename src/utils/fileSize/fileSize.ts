@@ -21,7 +21,7 @@ export function formatFileSize(
 
   const formatter = new Intl.NumberFormat(locale, {
     style: 'unit',
-    unit: units[i],
+    unit: units[i] ?? 'byte',
     unitDisplay: format as 'short' | 'long' | 'narrow',
     maximumFractionDigits: 1,
   });
