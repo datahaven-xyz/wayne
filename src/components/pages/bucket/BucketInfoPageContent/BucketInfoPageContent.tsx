@@ -15,6 +15,7 @@ import { FolderBreadcrumbs } from '@/components/pages/bucket/FolderBreadcrumbs';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFilesAndFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import { useAddVirtualFolderForBucket } from '@/state/virtualFolders/virtualFolders.hooks';
+import { FileCardStack } from '../FileCardStack';
 
 type Props = {
   id: string;
@@ -94,7 +95,16 @@ export const BucketInfoPageContent = ({
         </Group>
         <FolderBreadcrumbs bucket={bucket} splittedPath={splittedPath} />
         {!files?.length && <FileUploadInfo />}
-        {!!files.length && <FileTable files={files} bucketId={id} />}
+        {!!files.length && (
+          <>
+            <Box visibleFrom="sm">
+              <FileTable files={files} bucketId={id} />
+            </Box>
+            <Box hiddenFrom="sm">
+              <FileCardStack files={files} bucketId={id} />
+            </Box>
+          </>
+        )}
       </Stack>
     </>
   );

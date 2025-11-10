@@ -8,7 +8,7 @@ type Props = {
   file: PendingFile;
 };
 
-export const PendingFileTableRow = ({ file }: Props): JSX.Element => {
+export const PendingFileRow = ({ file }: Props): JSX.Element => {
   return (
     <Table.Tr
       opacity={0.6}
