@@ -83,7 +83,7 @@ const testnet: ChainConfig = {
 };
 
 // ! This config is main. the chains added to it will be allowed in the whole dapp
-export const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
+const CHAIN_CONFIGS = new Map<ChainKey, ChainConfig>([
   [ChainKey.TESTNET, testnet],
 ]);
 
@@ -98,3 +98,9 @@ export const CHAIN_LIST = Array.from(CHAIN_CONFIGS.values());
 export const CHAIN_KEYS = CHAIN_LIST.map((chain) => chain.key);
 
 export const DEFAULT_CHAIN_KEY = getDefaultChainKey(CHAIN_CONFIGS);
+
+export function getChainConfig(key: ChainKey): ChainConfig {
+  const cfg = CHAIN_CONFIGS.get(key);
+  if (!cfg) throw new Error(`Chain config for ${String(key)} not found`);
+  return cfg;
+}
