@@ -83,22 +83,20 @@ export const FileTable = ({
         {!hasItems ? (
           <NoRecordsFound label="No files found" />
         ) : (
-          <>
-            <Table miw={720}>
-              <Table.Thead>
-                <Table.Tr>
-                  <Table.Th w={30}>{'#'}</Table.Th>
-                  <Table.Th>Name</Table.Th>
-                  <Table.Th>Status</Table.Th>
-                  <Table.Th>Size</Table.Th>
-                  {/* <Table.Th>Uploaded</Table.Th> */}
-                  <Table.Th>CID</Table.Th>
-                  <Table.Th w={30}>{''}</Table.Th>
-                </Table.Tr>
-              </Table.Thead>
-              {tableRows && <Table.Tbody>{tableRows}</Table.Tbody>}
-            </Table>
-          </>
+          <Table miw={720}>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th w={30}>{'#'}</Table.Th>
+                <Table.Th>Name</Table.Th>
+                <Table.Th>Status</Table.Th>
+                <Table.Th>Size</Table.Th>
+                {/* <Table.Th>Uploaded</Table.Th> */}
+                <Table.Th>CID</Table.Th>
+                <Table.Th w={30}>{''}</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            {tableRows && <Table.Tbody>{tableRows}</Table.Tbody>}
+          </Table>
         )}
       </ScrollArea>
       <PaginationBar totalPages={totalPages} page={page} onChange={setPage} />
