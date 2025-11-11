@@ -2,6 +2,8 @@ import process from 'node:process';
 import { MspClient, type Session } from '@storagehub-sdk/msp-client';
 import { createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
+import { getChainConfig } from '@/config/chains.config';
+import { ChainKey } from '@/config/config.constants';
 
 function readSeed(): string {
   const mnemonic = process.env.TEST_SEED;
@@ -54,16 +56,15 @@ async function authenticateMspClient(
 }
 
 async function main() {
-  const baseUrl = 'https://deo-dh-backend.testnet.datahaven-infra.network';
-  const rpcUrl = 'https://services.datahaven-testnet.network/testnet';
-  const chainId = 1288;
+  const chain = getChainConfig(ChainKey.STAGENET);
+
   const fileKey =
-    'e8ce2a70c51bcf4985962fbf29d05dfa06fbc59cd38c5812f675969f6d4a8cc2';
+    '768017497f94333097b2938b7118b8dc1402585801c1ee460e77e51bef1a7a63';
 
   const { mspClient, address } = await authenticateMspClient(
-    baseUrl,
-    rpcUrl,
-    chainId,
+    chain.mspUrl,
+    chain.http,
+    chain.id,
   );
   if (address) console.log('Authenticated as:', address);
 
@@ -85,11 +86,11 @@ async function main() {
       // Read a chunk from the stream
       const { done, value } = await reader.read();
 
-      console.log('value = ', value);
-      console.log('done = ', done);
-      console.log('totalBytes = ', totalBytes);
-      console.log('value.length = ', value?.length);
-      console.log('value.length = ', value?.length);
+      // console.log('value = ', value);
+      // console.log('done = ', done);
+      // console.log('totalBytes = ', totalBytes);
+      // console.log('value.length = ', value?.length);
+      // console.log('value.length = ', value?.length);
 
       if (done) {
         // The stream has finished
