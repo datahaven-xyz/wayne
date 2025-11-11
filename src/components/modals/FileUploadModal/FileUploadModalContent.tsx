@@ -9,6 +9,7 @@ import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 import type { DappBucket } from '@/services/mspService/types';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
+import classes from './FileUploadModalContent.module.css';
 
 export interface FileUploadModalContentProps {
   close: () => void;
@@ -65,7 +66,11 @@ export function FileUploadModalContent({
         description="Your bucket is ready. Add files to get started."
       />
       <TextInput label="File Location" value={fileLocation} disabled />
-      <Group justify="end" mt="md">
+      <Group
+        className={classes.ButtonsContainer}
+        justify="space-between"
+        mt="md"
+      >
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton
           disabled={!file}

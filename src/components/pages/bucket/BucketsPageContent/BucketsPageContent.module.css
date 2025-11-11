@@ -1,0 +1,13 @@
+.BucketsPageContent {
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: nowrap;
+
+	@media (min-width: $mantine-breakpoint-sm) {
+		justify-content: flex-end;
+	}
+
+
+}
+
+/** <Group mt={{ base: 24, sm: 0 }} justify={'space-between'} align='center'> **/

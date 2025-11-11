@@ -1,4 +1,4 @@
-import { Box, Group, Title, Tooltip } from '@mantine/core';
+import { Box, Group, Title, type TitleProps, Tooltip } from '@mantine/core';
 import { IconInfoCircle } from '@tabler/icons-react';
 import type { JSX } from 'react';
 
@@ -7,9 +7,13 @@ type Props = {
   tooltip?: string;
 };
 
-export const MainTitle = ({ title, tooltip }: Props): JSX.Element => {
+export const MainTitle = ({
+  title,
+  tooltip,
+  ...others
+}: TitleProps & Props): JSX.Element => {
   return (
-    <Title size={'h1'} tt={'uppercase'} mb={'lg'}>
+    <Title size={'h1'} tt={'uppercase'} mb={'lg'} {...others}>
       <Group gap={2}>
         {title}
         {tooltip && (

@@ -7,9 +7,12 @@ import { ActionButton } from '@/components/ActionButton';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
 import { ellipsis } from '@/utils/address';
-import styles from './ConnectButton.module.css';
 
-export const ConnectButton = (): JSX.Element => {
+export const ConnectButton = ({
+  showDesktopLayout = false,
+}: {
+  showDesktopLayout?: boolean;
+}): JSX.Element => {
   const { address, isConnected, openConnect, openAccount } = useWallet();
   const isMounted = useIsMounted();
 
@@ -30,17 +33,18 @@ export const ConnectButton = (): JSX.Element => {
     <Box>
       {/* Mobile Icon - shown on small screens */}
       <ActionIcon
-        className={styles.mobileIcon}
         size="lg"
         title="Connect Wallet"
         onClick={openModal}
+        display={showDesktopLayout ? 'none' : 'block'}
+        hiddenFrom="sm"
       >
         {icon}
       </ActionIcon>
 
       {/* Desktop Button - shown on larger screens */}
       <ActionButton
-        className={styles.desktopButton}
+        visibleFrom={showDesktopLayout ? undefined : 'sm'}
         w={180}
         h={42}
         leftSection={icon}

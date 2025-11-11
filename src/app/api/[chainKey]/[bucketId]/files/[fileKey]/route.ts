@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { CHAIN_CONFIGS } from '@/config/chains.config';
+import { getChainConfig } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
 import { getMspAuthToken } from '@/server/utils/auth';
 import { mspService } from '@/services/mspService';
@@ -12,7 +12,7 @@ export async function GET(
 ) {
   try {
     const { chainKey, bucketId, fileKey } = await ctx.params;
-    const chain = CHAIN_CONFIGS.get(chainKey as ChainKey);
+    const chain = getChainConfig(chainKey as ChainKey);
 
     if (!chain) {
       return NextResponse.json({ error: 'Invalid chainKey' }, { status: 400 });

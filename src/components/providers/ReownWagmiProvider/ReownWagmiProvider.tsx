@@ -6,7 +6,8 @@ import type { ReactNode } from 'react';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
 import { AutoSwitchChain } from '@/components/AutoSwitchChain';
 import { createMspSIWXConfig } from '@/components/providers/ReownWagmiProvider/siwx/siwx';
-import { DAPP_NAME } from '@/config/config.constants';
+import { getChainConfig } from '@/config/chains.config';
+import { ChainKey, DAPP_NAME } from '@/config/config.constants';
 import {
   projectId,
   reownNetworks,
@@ -34,6 +35,18 @@ const modal = createAppKit({
   siwx: createMspSIWXConfig(),
   themeVariables: {
     '--w3m-z-index': 100000,
+  },
+  features: {
+    analytics: true,
+    email: false,
+    socials: false,
+    swaps: false,
+    onramp: false,
+  },
+  chainImages: {
+    [getChainConfig(ChainKey.TESTNET).id]:
+      '/images/chains/dh-testnet-logo-white-bg.png',
+    // [getChainConfig(ChainKey.MAINNET).id]: '/images/chains/dh-chain-logo.png',
   },
 });
 

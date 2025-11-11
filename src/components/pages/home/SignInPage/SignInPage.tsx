@@ -65,7 +65,7 @@ export const SignInPage = (): JSX.Element => {
                 Connect your wallet to get started
               </Text>
             </Stack>
-            <ConnectButton />
+            <ConnectButton showDesktopLayout />
             <MspStatus />
           </Stack>
         </Card>

@@ -56,7 +56,10 @@ export function FileInfoModalContent({
     <>
       <Divider />
       <Stack mt="xs" gap="sm">
-        <FileInfoRow label="Size" value={`${formatFileSize(file.sizeBytes)}`} />
+        <FileInfoRow
+          label="Size"
+          value={`${formatFileSize(file.sizeBytes, 'en')}`}
+        />
         {fileInfo?.uploadedAt && (
           <FileInfoRow
             label="Uploaded At"
