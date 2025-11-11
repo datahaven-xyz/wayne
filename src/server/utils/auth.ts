@@ -2,7 +2,7 @@
 
 import type { ChainKey } from '@/config/config.constants';
 import { auth } from '@/server/auth';
-import { TOKENS_KEY } from '@/state/tokens/tokens.constants';
+import { AUTH_TOKEN_BASE_KEY } from '@/state/tokens/tokens.constants';
 import type { Tokens } from '@/state/tokens/tokens.interfaces';
 import { getCookie } from '@/utils/cookie';
 
@@ -12,7 +12,7 @@ export async function getMspAuthToken(chainKey: ChainKey): Promise<{
 }> {
   const [session, rawMspAuth] = await Promise.all([
     auth(),
-    getCookie(TOKENS_KEY),
+    getCookie(AUTH_TOKEN_BASE_KEY),
   ]);
 
   const address = session?.address;

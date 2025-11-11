@@ -1,7 +1,7 @@
 import type { SIWXMessage, SIWXSession } from '@reown/appkit-siwx';
 import { getDefaultStore } from 'jotai';
-import { CHAIN_CONFIGS } from '@/config/chains.config';
-import type { ChainKey } from '@/config/config.constants';
+import { CHAIN_LIST } from '@/config/chains.config';
+import type { ChainConfig } from '@/config/config.interfaces';
 import { env } from '@/env.mjs';
 import { addTokenAtom, getToken, tokensAtom } from '@/state/tokens';
 
@@ -42,40 +42,38 @@ export function extractNonceAndIssuedAtFromMessage(message: string): {
   };
 }
 
-function getChainKeyByCaipId(
+function getConfigByCaipId(
   chainId: SIWXMessage['chainId'],
-): ChainKey | undefined {
+): ChainConfig | undefined {
   const numericChainId = Number(String(chainId).split(':')[1] ?? chainId);
-  const entry = Array.from(CHAIN_CONFIGS.entries()).find(
-    ([, cfg]) => cfg.id === numericChainId,
-  );
-  return entry?.[0];
+
+  return CHAIN_LIST.find((cfg) => cfg.id === numericChainId);
 }
 
 export async function persistToken(
   session: SIWXSession,
   token: string,
 ): Promise<void> {
-  const chainKey = getChainKeyByCaipId(session.data.chainId);
+  const config = getConfigByCaipId(session.data.chainId);
 
-  if (!chainKey) {
+  if (!config) {
     return;
   }
 
   const address = session.data.accountAddress;
 
-  defaultStore.set(addTokenAtom, { chainKey, address, token });
+  defaultStore.set(addTokenAtom, { chainKey: config.key, address, token });
 }
 
 export function hasValidToken(session: SIWXSession): boolean {
-  const chainKey = getChainKeyByCaipId(session.data.chainId);
+  const config = getConfigByCaipId(session.data.chainId);
 
-  if (!chainKey) {
+  if (!config) {
     return false;
   }
 
   const tokens = defaultStore.get(tokensAtom);
-  const token = getToken(tokens, chainKey, session.data.accountAddress);
+  const token = getToken(tokens, config.key, session.data.accountAddress);
 
   return !!token;
 }

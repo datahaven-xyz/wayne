@@ -1,40 +1,32 @@
 import { atom } from 'jotai';
-import { atomWithStorage } from 'jotai/utils';
+import { CHAIN_KEYS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
-import { TOKENS_KEY } from './tokens.constants';
-import type { Tokens } from './tokens.interfaces';
-import { cleanupExpiredTokens } from './tokens.utils';
+import { createTokenAtom } from './tokens.utils';
 
-const tokensStorageAtom = atomWithStorage<Tokens>(TOKENS_KEY, {});
-
-export const tokensAtom = atom(
-  (get) => {
-    const tokens = get(tokensStorageAtom);
-
-    return cleanupExpiredTokens(tokens);
+export const tokenAtomsByChainKey = CHAIN_KEYS.reduce(
+  (acc, chainKey) => {
+    acc[chainKey] = createTokenAtom(chainKey);
+    return acc;
   },
-  (_, set, newTokens: Tokens) => {
-    set(tokensStorageAtom, newTokens);
-  },
+  {} as Record<ChainKey, ReturnType<typeof createTokenAtom>>,
 );
+
+// export const tokensAtom = atom(
+//   (get) => {
+//     const tokens = get(tokensStorageAtom);
+
+//     return cleanupExpiredTokens(tokens);
+//   },
+//   (_, set, newTokens: Tokens) => {
+//     set(tokensStorageAtom, newTokens);
+//   },
+// );
 
 export const addTokenAtom = atom(
   null,
-  (
-    get,
-    set,
-    {
-      chainKey,
-      address,
-      token,
-    }: { chainKey: ChainKey; address: string; token: string },
-  ) => {
-    const tokens = get(tokensAtom);
-    const chainTokens = tokens?.[chainKey] ?? {};
+  (_, set, { chainKey, token }: { chainKey: ChainKey; token: string }) => {
+    const tokenAtom = tokenAtomsByChainKey[chainKey];
 
-    set(tokensAtom, {
-      ...tokens,
-      [chainKey]: { ...chainTokens, [address]: { token } },
-    });
+    set(tokenAtom, token);
   },
 );
