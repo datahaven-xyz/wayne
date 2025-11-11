@@ -1,5 +1,6 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import { useMutation } from '@tanstack/react-query';
+import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
@@ -36,8 +37,8 @@ export function useStorageRequest({
   } = useFileManager({
     file,
   });
-
-  const isDisabled = !client || !fingerprint || !fileLocation || !bucketId;
+  const fingerprintHex = fingerprint?.toHex();
+  const isDisabled = !client || !fingerprintHex || !fileLocation || !bucketId;
 
   const { fileKey } = useFileKey({
     file,
@@ -61,7 +62,7 @@ export function useStorageRequest({
         mspId: chain.mspId,
         bucketId,
         fileLocation,
-        fingerprint: fingerprint!.toHex(),
+        fingerprint: fingerprintHex as Address,
         fileSize,
         peerIds: peerIDs!,
       });
@@ -89,7 +90,6 @@ export function useStorageRequest({
 
   return {
     exists: storageRequestResult?.exists,
-    // storageRequest,
     hash,
     createStorageRequest: mutate,
     isLoading: isPending || isLoading,
