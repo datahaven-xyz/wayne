@@ -1,5 +1,4 @@
 import type { FileWithPath } from '@mantine/dropzone';
-import { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
@@ -65,8 +64,6 @@ export function useStorageRequest({
         fingerprint: fingerprint!.toHex(),
         fileSize,
         peerIds: peerIDs!,
-        replicationLevel: ReplicationLevel.Basic,
-        replicas: 0, // Used only when ReplicationLevel = Custom
       });
     },
   });

@@ -1,6 +1,6 @@
 'use client';
 
-import { StorageHubClient } from '@storagehub-sdk/core';
+import { ReplicationLevel, StorageHubClient } from '@storagehub-sdk/core';
 import type { Address, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import type { DappFileInfo } from '@/services/mspService/types';
@@ -69,8 +69,8 @@ interface IssueStorageRequestParams {
   fingerprint: Address;
   fileSize: bigint;
   peerIds: string[];
-  replicationLevel: number;
-  replicas: number;
+  replicationLevel?: ReplicationLevel;
+  replicas?: number;
 }
 
 async function issueStorageRequest(
@@ -84,8 +84,8 @@ async function issueStorageRequest(
     fileSize,
     mspId,
     peerIds,
-    replicationLevel,
-    replicas,
+    replicationLevel = ReplicationLevel.Custom,
+    replicas = 1,
   } = params;
 
   if (!client) throw new Error('MSP client not ready');
