@@ -35,7 +35,7 @@ export function useDeleteFile({
     mutate,
     isPending,
     error: deleteFileError,
-    isSuccess,
+    isSuccess: isSuccessDeleteFile,
     isError: isDeleteFileError,
   } = useMutation({
     mutationFn: async () => {
@@ -47,7 +47,8 @@ export function useDeleteFile({
   });
 
   const {
-    receipt,
+    isSuccess: isSuccessWaitForTxAndConfirm,
+    txData,
     isLoading,
     isError: isWaitForTxAndConfirmError,
     error: waitForTxAndConfirmError,
@@ -69,8 +70,8 @@ export function useDeleteFile({
     isLoading: isPending || isLoading,
     error,
     isError,
-    isSuccess: receipt.isSuccess && isSuccess,
+    isSuccess: isSuccessWaitForTxAndConfirm && isSuccessDeleteFile,
     isDisabled,
-    receipt,
+    txData,
   };
 }

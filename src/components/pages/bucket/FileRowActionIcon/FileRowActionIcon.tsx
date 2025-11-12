@@ -1,4 +1,5 @@
 import { ActionIcon, Menu } from '@mantine/core';
+import { useDebouncedCallback } from '@mantine/hooks';
 import {
   IconDotsVertical,
   IconDownload,
@@ -8,6 +9,7 @@ import {
 import { type JSX, useState } from 'react';
 import { RowLoader } from '@/components/RowLoader';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
+import { useFileListInvalidate } from '@/hooks/dataHaven/msp/useFileList';
 import { useDeleteFile } from '@/hooks/dataHaven/storageHub/useDeleteFile';
 import type { DappFile } from '@/services/mspService/types';
 
@@ -20,6 +22,11 @@ export const FileRowActionIcon = ({
 }): JSX.Element => {
   const [open, setOpen] = useState(false);
   const { downloadByKey, isLoading: isDownloading } = useDownloadByKey(file);
+  const invalidateFileList = useFileListInvalidate();
+  const debouncedInvalidateFileList = useDebouncedCallback(
+    () => invalidateFileList(),
+    15_000,
+  );
 
   const { deleteFile, isLoading: isDeleting } = useDeleteFile({
     bucketId,
@@ -27,6 +34,7 @@ export const FileRowActionIcon = ({
     enabled: open,
     onSuccess: () => {
       setOpen(false);
+      debouncedInvalidateFileList();
     },
   });
 

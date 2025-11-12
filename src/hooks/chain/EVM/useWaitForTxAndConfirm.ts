@@ -22,51 +22,64 @@ export function useWaitForTxAndConfirm({
   const { transactionSuccess, transactionSubmitted, transactionError } =
     useWalletNotifications();
 
-  const receipt = useWaitForTransactionReceipt({
+  const { isSuccess, data, isFetching, error } = useWaitForTransactionReceipt({
     hash: hash,
     chainId: chain.id,
   });
 
-  const isLoading = receipt?.isFetching;
-
   useEffect(() => {
-    if (receipt?.isSuccess) {
+    if (isSuccess) {
       transactionSuccess({
         txHash: hash,
-        blockHash: receipt?.data.blockHash,
+        blockHash: data.blockHash,
         // url: chain.getTransactionUrl(
-        //   receipt?.data.blockHash,
+        //   data.blockHash,
         //   hash as `0x${string}`,
         // ),
         title,
         message,
       });
-      console.log('transactionSuccess', receipt?.data);
+      console.log('transactionSuccess', data);
       console.log('hash', hash);
       console.log('chain ID', chain.id);
       onSuccess?.();
     }
-  }, [receipt, hash, transactionSuccess, title, message, chain, onSuccess]);
+  }, [
+    isSuccess,
+    data,
+    hash,
+    transactionSuccess,
+    title,
+    message,
+    chain,
+    onSuccess,
+  ]);
 
   useEffect(() => {
-    if (receipt?.error) {
+    if (error) {
       transactionError({
-        error: receipt?.error,
+        error: error,
         source: 'useWaitForTxAndConfirm',
       });
-      onError?.(receipt?.error.message);
+      onError?.(error.message);
     }
-  }, [transactionError, onError, receipt?.error]);
+  }, [transactionError, onError, error]);
 
   useEffect(() => {
-    if (isLoading) {
+    if (isFetching) {
       transactionSubmitted({
         txHash: hash,
         title,
         message,
       });
     }
-  }, [transactionSubmitted, title, message, hash, isLoading]);
+  }, [transactionSubmitted, title, message, hash, isFetching]);
 
-  return { receipt, isLoading, isError: receipt?.error, error: receipt?.error };
+  return {
+    isLoading: isFetching,
+    isError: !!error,
+    error: error,
+    isSuccess: isSuccess,
+    txData: data,
+  };
 }

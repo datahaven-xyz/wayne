@@ -1,4 +1,5 @@
 import { Divider, Group, Stack } from '@mantine/core';
+import mime from 'mime-types';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { ErrorText } from '@/components/ErrorText';
@@ -13,6 +14,7 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappFile } from '@/services/mspService/types';
 import { formatDate } from '@/utils/date/date';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
+import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
 
 interface Props {
   close: () => void;
@@ -43,6 +45,8 @@ export function FileInfoModalContent({
   const error = errorFileInfo || errorDownloading;
 
   const url = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/${chain.key}/${bucketId}/files/${file.fileKey}`;
+  const fileMimeType = mime.lookup(file.name);
+  const canPreview = fileMimeType && isPreviewMimeType(fileMimeType);
 
   if (isLoadingFileInfo) {
     return <PageLoader />;
@@ -95,17 +99,19 @@ export function FileInfoModalContent({
             />
           }
         />
-        <FileInfoRow
-          label="Preview URL"
-          value={
-            <OffsiteLink
-              copyable
-              label="File Preview URL"
-              url={`${url}/preview`}
-              withConfirm={false}
-            />
-          }
-        />
+        {canPreview && (
+          <FileInfoRow
+            label="Preview URL"
+            value={
+              <OffsiteLink
+                copyable
+                label="File Preview URL"
+                url={`${url}/preview`}
+                withConfirm={false}
+              />
+            }
+          />
+        )}
       </Stack>
       <Group justify="flex-end" mt="md">
         <TransparentButton onClick={close}>Close</TransparentButton>

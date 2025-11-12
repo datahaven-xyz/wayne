@@ -57,7 +57,11 @@ export function useCreateBucket({ onSuccess }: Props) {
     },
   });
 
-  const { receipt, isLoading } = useWaitForTxAndConfirm({
+  const {
+    isSuccess: isWaitForTxAndConfirmSuccess,
+    isLoading: isWaitForTxAndConfirmLoading,
+    isError: isWaitForTxAndConfirmError,
+  } = useWaitForTxAndConfirm({
     hash,
     onSuccess: onSuccess,
     onError: () => {
@@ -68,10 +72,10 @@ export function useCreateBucket({ onSuccess }: Props) {
   return {
     hash,
     createBucket: mutate,
-    isLoading: isPending || isValuePropositionsLoading || isLoading,
+    isLoading:
+      isPending || isValuePropositionsLoading || isWaitForTxAndConfirmLoading,
     error,
-    isSuccess: receipt.isSuccess && isSuccess,
-    isError: receipt.isError || isError,
-    receipt,
+    isSuccess: isWaitForTxAndConfirmSuccess && isSuccess,
+    isError: isWaitForTxAndConfirmError || isError,
   };
 }
