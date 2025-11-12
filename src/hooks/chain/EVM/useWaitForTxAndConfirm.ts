@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useWaitForTransactionReceipt } from '@/hooks/chain/EVM/common';
-import { useEffectDebugger } from '@/hooks/debug/useEffectDebug';
 import { useWalletNotifications } from '@/hooks/notifications/useWalletNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
@@ -28,7 +27,7 @@ export function useWaitForTxAndConfirm({
     chainId: chain.id,
   });
 
-  useEffectDebugger(() => {
+  useEffect(() => {
     if (isSuccess) {
       transactionSuccess({
         txHash: hash,
