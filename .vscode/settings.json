@@ -13,6 +13,7 @@
     "appkit",
     "biomejs",
     "bsps",
+    "pipefail",
     "bufferutil",
     "TESTNAME",
     "caip",
