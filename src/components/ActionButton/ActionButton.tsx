@@ -44,6 +44,7 @@ export const ActionButton = ({
   return (
     <Tooltip label={tooltipLabel} disabled={isTooltipDisabled} zIndex={1000}>
       <Button
+        role="button"
         variant={isLoading || disabled ? 'light' : 'filled'}
         type={type}
         className={`${classes.button} ${className ?? ''}`}
