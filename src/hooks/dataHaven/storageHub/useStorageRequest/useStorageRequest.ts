@@ -1,4 +1,5 @@
 import type { FileWithPath } from '@mantine/dropzone';
+import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
@@ -14,6 +15,8 @@ type Props = {
   fileLocation: string;
   bucketId: string;
   file: FileWithPath | undefined;
+  replicas?: number;
+  replicationLevel: ReplicationLevel;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
 };
@@ -24,6 +27,8 @@ export function useStorageRequest({
   fileLocation,
   bucketId,
   file,
+  replicas,
+  replicationLevel,
 }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
@@ -65,6 +70,8 @@ export function useStorageRequest({
         fingerprint: fingerprintHex as Address,
         fileSize,
         peerIds: peerIDs!,
+        replicas,
+        replicationLevel,
       });
     },
   });
