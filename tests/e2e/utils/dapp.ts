@@ -43,7 +43,7 @@ export class Dapp {
   async setup(path: string): Promise<void> {
     await this.open('chrome://version/');
     await this.#metamask.recover(process.env.E2E_TEST_SEED_PHRASE ?? '');
-    await this.#metamask.addChain(); // adding moonbase alpha chain
+    await this.#metamask.addChain();
     await this.open(path);
     await this.#localStorage.setValue('mantine-color-scheme', 'light');
     await this.#localStorage.setValue('cookies_accepted', 'false');
