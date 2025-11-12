@@ -7,9 +7,15 @@ type Props = {
   bucketId: string;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
+  onCalled?: () => void;
 };
 
-export function useDeleteBucket({ onSuccess, onError, bucketId }: Props) {
+export function useDeleteBucket({
+  onSuccess,
+  onError,
+  bucketId,
+  onCalled,
+}: Props) {
   const client = useStorageHubClient();
   const isDisabled = !client || !bucketId;
 
@@ -26,6 +32,9 @@ export function useDeleteBucket({ onSuccess, onError, bucketId }: Props) {
       if (!bucketId) throw new Error('Bucket ID not found');
 
       return await storageHubService.deleteBucket(client!, bucketId);
+    },
+    onMutate: () => {
+      onCalled?.();
     },
   });
 

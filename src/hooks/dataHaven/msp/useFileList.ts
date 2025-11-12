@@ -12,7 +12,7 @@ export function useFileList(bucketId: string, path?: string) {
     queryKey: ['files', bucketId, path],
     queryFn: async () => await mspService.getFileList(client!, bucketId, path),
     enabled: enabled,
-    refetchOnWindowFocus: true,
+    // refetchInterval: 10_000,
   });
 
   return {
