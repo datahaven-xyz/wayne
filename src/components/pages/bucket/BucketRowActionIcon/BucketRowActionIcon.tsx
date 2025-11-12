@@ -1,3 +1,5 @@
+'use client';
+
 import { ActionIcon, Menu } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
 import {
@@ -6,7 +8,7 @@ import {
   IconShare,
   IconTrash,
 } from '@tabler/icons-react';
-import type { JSX } from 'react';
+import { type JSX, useState } from 'react';
 import { openShareBucketModal } from '@/components/modals/BucketShareModal';
 import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
@@ -18,6 +20,7 @@ type Props = {
 };
 
 export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
+  const [loading, setLoading] = useState(false);
   const onShareMenuClick = () => openShareBucketModal(bucket);
   const { refetch } = useBucketList();
 
@@ -29,9 +32,14 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
       refetch();
       refetchAfterTimeout();
     },
+    onCalled: () => {
+      if (!loading) {
+        setLoading(true);
+      }
+    },
   });
 
-  if (isDeletingBucket) {
+  if (loading) {
     return <RowLoader />;
   }
 

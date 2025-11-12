@@ -10,8 +10,8 @@
 
 # testing
 /coverage
-/playwright-report
-/test-results
+playwright-report
+test-results
 test-results
 test-results/.last-run.json
 

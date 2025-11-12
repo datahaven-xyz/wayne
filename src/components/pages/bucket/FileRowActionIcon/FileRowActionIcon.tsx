@@ -18,6 +18,7 @@ export const FileRowActionIcon = ({
   file: DappFile;
   bucketId: string;
 }): JSX.Element => {
+  const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const { downloadByKey, isLoading: isDownloading } = useDownloadByKey(file);
 
@@ -28,9 +29,14 @@ export const FileRowActionIcon = ({
     onSuccess: () => {
       setOpen(false);
     },
+    onCalled: () => {
+      if (!loading) {
+        setLoading(true);
+      }
+    },
   });
 
-  if (isDeleting) {
+  if (loading) {
     return <RowLoader />;
   }
 

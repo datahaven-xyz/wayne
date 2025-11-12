@@ -1,5 +1,6 @@
-import { Group, Stack, TextInput } from '@mantine/core';
+import { Group, NumberInput, Select, Stack, TextInput } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
+import { ReplicationLevel } from '@storagehub-sdk/core';
 import { type JSX, useEffect, useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { ErrorText } from '@/components/ErrorText';
@@ -10,6 +11,30 @@ import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 import type { DappBucket } from '@/services/mspService/types';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 import classes from './FileUploadModalContent.module.css';
+
+const REPLICATION_OPTIONS = [
+  { value: ReplicationLevel.Basic, label: 'Basic (3 replicas)', replicas: 3 },
+  {
+    value: ReplicationLevel.Standard,
+    label: 'Standard (5 replicas)',
+  },
+  {
+    value: ReplicationLevel.HighSecurity,
+    label: 'High (10 replicas)',
+  },
+  {
+    value: ReplicationLevel.SuperHighSecurity,
+    label: 'Super High (15 replicas)',
+  },
+  {
+    value: ReplicationLevel.UltraHighSecurity,
+    label: 'Ultra High (20 replicas)',
+  },
+  { value: ReplicationLevel.Custom, label: 'Custom' },
+];
+
+const MAX_REPLICAS = 10;
+const MIN_REPLICAS = 1;
 
 export interface FileUploadModalContentProps {
   close: () => void;
@@ -24,8 +49,14 @@ export function FileUploadModalContent({
 }: FileUploadModalContentProps): JSX.Element {
   const [file, setFile] = useState<FileWithPath>();
   const [fileLocation, setFileLocation] = useState<string>('');
+  const [replicationLevel, setReplicationLevel] = useState<ReplicationLevel>(
+    ReplicationLevel.Custom,
+  );
+  const [customReplicas, setCustomReplicas] = useState<number>(1);
   const { refetch } = useFileList(bucket.bucketId);
   const addPendingFile = useAddPendingFile();
+  const replicas =
+    replicationLevel === ReplicationLevel.Custom ? customReplicas : undefined;
 
   const {
     createStorageRequest,
@@ -39,6 +70,8 @@ export function FileUploadModalContent({
     bucket,
     fileLocation,
     file,
+    replicas,
+    replicationLevel: replicationLevel,
     onSuccess: () => {
       file && addPendingFile(file.name);
       close();
@@ -66,6 +99,36 @@ export function FileUploadModalContent({
         title="Upload Assets"
         description="Your bucket is ready. Add files to get started."
       />
+      <Select
+        disabled
+        label="Replication Level"
+        data={REPLICATION_OPTIONS.map((option) => ({
+          value: option.value.toString(),
+          label: option.label,
+        }))}
+        value={replicationLevel.toString()}
+        onChange={(value) => {
+          if (value) {
+            setReplicationLevel(Number(value) as ReplicationLevel);
+          }
+        }}
+      />
+      {replicationLevel === ReplicationLevel.Custom && (
+        <NumberInput
+          disabled
+          label="Number of Replicas"
+          value={customReplicas}
+          onChange={(value) => {
+            const numValue = typeof value === 'number' ? value : Number(value);
+            if (!Number.isNaN(numValue)) {
+              setCustomReplicas(numValue);
+            }
+          }}
+          min={MIN_REPLICAS}
+          max={MAX_REPLICAS}
+          description={`Enter a number between ${MIN_REPLICAS} and ${MAX_REPLICAS}`}
+        />
+      )}
       <TextInput label="File Location" value={fileLocation} disabled />
       <Group
         className={classes.ButtonsContainer}

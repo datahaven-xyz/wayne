@@ -2,11 +2,14 @@ import { Card, Group, Text, Title } from '@mantine/core';
 import {
   Dropzone,
   type DropzoneProps,
+  type FileRejection,
   type FileWithPath,
 } from '@mantine/dropzone';
+import { showNotification } from '@mantine/notifications';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import type { JSX, RefObject } from 'react';
 import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
+import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
 
 interface Props extends Partial<DropzoneProps> {
   title: string;
@@ -14,7 +17,10 @@ interface Props extends Partial<DropzoneProps> {
   selectedFile: File | undefined;
   setFile: (file: FileWithPath | undefined) => void;
   ref?: RefObject<HTMLInputElement>;
+  onReject?: (files: FileRejection[]) => void;
 }
+
+const MAX_FILE_SIZE = 5 * 1024 ** 2;
 
 export const FileDropZone = ({
   title,
@@ -22,8 +28,26 @@ export const FileDropZone = ({
   selectedFile,
   setFile,
   ref,
+  onReject,
   ...props
 }: Props): JSX.Element => {
+  const handleFileReject = (fileRejections: FileRejection[]): void => {
+    fileRejections.forEach((rejection) => {
+      const fileName = rejection.file.name;
+      const isFileTooLarge = rejection.errors.some(
+        (error) => error.code === 'file-too-large',
+      );
+
+      if (isFileTooLarge) {
+        showNotification({
+          title: 'File too large',
+          message: `'${fileName}' is too large. The maximum file size is 5MB.`,
+          color: NOTIFICATION_COLORS.ERROR,
+        });
+      }
+      onReject?.(fileRejections);
+    });
+  };
   return (
     <Card>
       <Title order={3} fw={'initial'} mb={10}>
@@ -32,8 +56,18 @@ export const FileDropZone = ({
       <Dropzone
         multiple={false}
         onDrop={(files) => setFile(files[0])}
-        onReject={(files) => console.log('rejected files', files)}
-        maxSize={5 * 1024 ** 2}
+        onReject={(files) => {
+          console.log(
+            '\x1b[34m████████████████████▓▓▒▒░ FileDropZone.tsx:58 ░▒▒▓▓████████████████████\x1b[0m',
+          );
+          console.log('* files = ');
+          console.log(files);
+          console.log(
+            '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+          );
+          handleFileReject(files);
+        }}
+        maxSize={MAX_FILE_SIZE}
         accept={UPLOAD_MIME_TYPES}
         {...ref}
         {...props}
