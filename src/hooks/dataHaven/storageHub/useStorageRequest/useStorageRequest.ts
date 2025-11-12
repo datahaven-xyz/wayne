@@ -1,6 +1,7 @@
 import type { FileWithPath } from '@mantine/dropzone';
-import { ReplicationLevel } from '@storagehub-sdk/core';
+import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
+import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
@@ -14,6 +15,8 @@ type Props = {
   fileLocation: string;
   bucketId: string;
   file: FileWithPath | undefined;
+  replicas?: number;
+  replicationLevel: ReplicationLevel;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
 };
@@ -24,6 +27,8 @@ export function useStorageRequest({
   fileLocation,
   bucketId,
   file,
+  replicas,
+  replicationLevel,
 }: Props) {
   const client = useStorageHubClient();
   const chain = useChainConfig();
@@ -37,8 +42,8 @@ export function useStorageRequest({
   } = useFileManager({
     file,
   });
-
-  const isDisabled = !client || !fingerprint || !fileLocation || !bucketId;
+  const fingerprintHex = fingerprint?.toHex();
+  const isDisabled = !client || !fingerprintHex || !fileLocation || !bucketId;
 
   const { fileKey } = useFileKey({
     file,
@@ -62,17 +67,18 @@ export function useStorageRequest({
         mspId: chain.mspId,
         bucketId,
         fileLocation,
-        fingerprint: fingerprint!.toHex(),
+        fingerprint: fingerprintHex as Address,
         fileSize,
         peerIds: peerIDs!,
-        replicationLevel: ReplicationLevel.Basic,
-        replicas: 0, // Used only when ReplicationLevel = Custom
+        replicas,
+        replicationLevel,
       });
     },
   });
 
   const {
-    receipt,
+    isSuccess: isSuccessWaitForTxAndConfirm,
+    txData,
     isLoading,
     isError: isWaitForTxAndConfirmError,
     error: waitForTxAndConfirmError,
@@ -92,14 +98,13 @@ export function useStorageRequest({
 
   return {
     exists: storageRequestResult?.exists,
-    // storageRequest,
     hash,
     createStorageRequest: mutate,
     isLoading: isPending || isLoading,
     error: storageError,
     isError: isStorageError,
-    isSuccess: receipt.isSuccess && isSuccess,
+    isSuccess: isSuccessWaitForTxAndConfirm && isSuccess,
     isDisabled,
-    receipt,
+    txData,
   };
 }

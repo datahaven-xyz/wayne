@@ -1,15 +1,18 @@
-import { Box, Card, ScrollArea, Stack, Table } from '@mantine/core';
+import { Box, Card, ScrollArea, Table } from '@mantine/core';
 import { type JSX, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
-import { FileTableRow } from '@/components/pages/bucket/FileTableRow';
 import {
   type DappFilesAndVirtualFolders,
+  isFolder,
   isPendingFile,
+  isVirtualFolder,
 } from '@/services/mspService/types';
-import { FileCardRow } from '../FileCardRow';
-import { PendingFileCardRow } from '../PendingFileCardRow';
-import { PendingFileTableRow } from '../PendingFileTableRow/PendingFileTableRow';
+
+import { FileRow } from './rows/FileRow';
+import { FolderRow } from './rows/FolderRow';
+import { PendingFileRow } from './rows/PendingFileRow';
+import { VirtualFolderRow } from './rows/VirtualFolderRow';
 
 export const FileTable = ({
   files,
@@ -39,18 +42,38 @@ export const FileTable = ({
 
   const tableRows = useMemo(() => {
     const rows =
-      pagedItems?.map((element, index) => {
-        if (isPendingFile(element)) {
+      pagedItems?.map((item, index) => {
+        const globalIndex = (page - 1) * pageSize + index;
+
+        if (isPendingFile(item)) {
+          return <PendingFileRow key={`p-${item.name}`} file={item} />;
+        }
+
+        if (isFolder(item)) {
           return (
-            <PendingFileTableRow key={`p-${element.name}`} file={element} />
+            <FolderRow
+              key={`f-${item.name}`}
+              folder={item}
+              index={globalIndex}
+            />
+          );
+        }
+
+        if (isVirtualFolder(item)) {
+          return (
+            <VirtualFolderRow
+              key={`vf-${item.name}`}
+              vfolder={item}
+              index={globalIndex}
+            />
           );
         }
 
         return (
-          <FileTableRow
-            key={element.name}
-            file={element}
-            index={(page - 1) * pageSize + index}
+          <FileRow
+            key={`file-${item.name}`}
+            file={item}
+            index={globalIndex}
             bucketId={bucketId}
           />
         );
@@ -63,23 +86,7 @@ export const FileTable = ({
 
   return (
     <Card>
-      <Stack gap="md" hiddenFrom="sm">
-        {!hasItems && <NoRecordsFound label="No files found" />}
-        {pagedItems?.map((file, i) =>
-          isPendingFile(file) ? (
-            <PendingFileCardRow key={`pc-${file.name}`} file={file} />
-          ) : (
-            <FileCardRow
-              key={`fc-${file.name}`}
-              file={file}
-              index={(page - 1) * pageSize + i}
-              bucketId={bucketId}
-            />
-          ),
-        )}
-      </Stack>
-
-      <ScrollArea visibleFrom="sm">
+      <ScrollArea>
         {!hasItems ? (
           <NoRecordsFound label="No files found" />
         ) : (
@@ -99,7 +106,8 @@ export const FileTable = ({
           </Table>
         )}
       </ScrollArea>
-      <Box mt={'md'}>
+
+      <Box mt="md">
         <PaginationBar totalPages={totalPages} page={page} onChange={setPage} />
       </Box>
     </Card>

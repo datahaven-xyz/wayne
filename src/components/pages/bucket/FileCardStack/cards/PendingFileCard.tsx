@@ -8,7 +8,7 @@ type Props = {
   file: PendingFile;
 };
 
-export const PendingFileCardRow = ({ file }: Props): JSX.Element => {
+export const PendingFileCard = ({ file }: Props): JSX.Element => {
   return (
     <Card
       withBorder
