@@ -5,5 +5,6 @@ export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
     exclude: ['tests/e2e/**'],
+    include: ['tests'],
   },
 });
