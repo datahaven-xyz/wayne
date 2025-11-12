@@ -39,10 +39,11 @@ export function useDeleteBucket({
   });
 
   const {
-    receipt,
+    isSuccess: isWaitForTxAndConfirmSuccess,
     isLoading,
     isError: isWaitForTxAndConfirmError,
     error: waitForTxAndConfirmError,
+    txData,
   } = useWaitForTxAndConfirm({
     hash,
     onSuccess: onSuccess,
@@ -60,8 +61,8 @@ export function useDeleteBucket({
     isLoading: isPending || isLoading,
     error,
     isError,
-    isSuccess: receipt.isSuccess && isSuccess,
+    isSuccess: isWaitForTxAndConfirmSuccess && isSuccess,
     isDisabled,
-    receipt,
+    txData,
   };
 }

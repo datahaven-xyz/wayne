@@ -70,7 +70,8 @@ export function useStorageRequest({
   });
 
   const {
-    receipt,
+    isSuccess: isSuccessWaitForTxAndConfirm,
+    txData,
     isLoading,
     isError: isWaitForTxAndConfirmError,
     error: waitForTxAndConfirmError,
@@ -95,8 +96,8 @@ export function useStorageRequest({
     isLoading: isPending || isLoading,
     error: storageError,
     isError: isStorageError,
-    isSuccess: receipt.isSuccess && isSuccess,
+    isSuccess: isSuccessWaitForTxAndConfirm && isSuccess,
     isDisabled,
-    receipt,
+    txData,
   };
 }
