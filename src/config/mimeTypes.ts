@@ -1,5 +1,15 @@
 import { types } from 'mime-types';
 
+const VIDEO_MIME_TYPES = [
+  'video/mp4', // Keep both video/mp4 and application/mp4 for compatibility
+  types.mp4, // Now returns application/mp4 in mime-types v3.0.0+
+  types.mov,
+  types.avi,
+  types.wmv,
+  types.flv,
+  types.mkv,
+];
+
 // This list is for files you are willing to
 // show INLINE in the browser (e.g., in an <img> or <embed> tag).
 export const PREVIEW_MIME_TYPES = [
@@ -8,6 +18,7 @@ export const PREVIEW_MIME_TYPES = [
   types.gif,
   types.webp,
   types.pdf,
+  ...VIDEO_MIME_TYPES,
 ];
 
 // This list includes types that are dangerous to preview.
@@ -22,16 +33,6 @@ const DANGEROUS_PREVIEW_TYPES = [
   types.xhtml,
   types.txt,
   types.json,
-];
-
-const VIDEO_MIME_TYPES = [
-  'video/mp4', // Keep both video/mp4 and application/mp4 for compatibility
-  types.mp4, // Now returns application/mp4 in mime-types v3.0.0+
-  types.mov,
-  types.avi,
-  types.wmv,
-  types.flv,
-  types.mkv,
 ];
 
 const AUDIO_MIME_TYPES = [
