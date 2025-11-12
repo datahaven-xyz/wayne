@@ -7,207 +7,176 @@ on:
     branches: [develop]
   workflow_dispatch:
 
-# Avoid duplicate runs for the same ref/PR
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
-# Sensible defaults + least-privileged permissions
-permissions:
-  contents: read
-  id-token: write
 
 env:
   NEXT_PUBLIC_DEPLOYMENT: test
   SKIP_ENV_VALIDATION: true
   NEXT_PUBLIC_LOCAL_NODE: true
-  NEXT_PUBLIC_SENTRY_DISABLED: "true"
-  CI: "true"
+  CI: true
 
 jobs:
-  prepare:
-    name: Prepare variables, cache keys, matrix
+  variables:
     runs-on: ubuntu-latest
     outputs:
       commit_message: ${{ steps.message.outputs.message }}
+      commit_hash: ${{ steps.hash.outputs.hash }}
+      filename: ${{ steps.filename.outputs.filename }}
       matrix: ${{ steps.matrix.outputs.matrix }}
       playwright_version: ${{ steps.playwright_version.outputs.version }}
-      pnpm_store: ${{ steps.pnpm-store.outputs.path }}
     steps:
-      - name: 🧾 Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: 🔧 Setup Node + pnpm (with lockfile cache)
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-
-      - name: 📩 Install deps
-        run: pnpm install --frozen-lockfile
-
       - name: Getting commit message
         id: message
         run: |
-          echo "message=$(git log -1 --pretty=format:%s)" >> "$GITHUB_OUTPUT"
-
-      # Unify matrix discovery to *.spec.ts (your test runner uses that)
-      - name: Build test matrix
-        id: matrix
-        shell: bash
+          message=$(git log -1 --pretty=format:'%s')
+          echo "message='$message'"
+          echo "message='$message'" >> $GITHUB_OUTPUT
+      
+      - name: Getting commit hash
+        id: hash
         run: |
-          set -euo pipefail
-          files=$(find tests/e2e/ -type f -name "*.spec.ts" | sed 's|//|/|g' | jq -R -s -c 'split("\n")[:-1]')
-          # Matrix cannot be empty; fall back to a single dummy to avoid workflow failure
-          if [ "$(echo "$files" | jq 'length')" -eq 0 ]; then
-            echo "No spec files found under tests/e2e. Creating a no-op matrix entry."
-            files=$(jq -n -c '["__NO_TESTS__"]')
-          fi
-          echo "matrix=$files" >> "$GITHUB_OUTPUT"
+          hash=$(git log -1 --format=%H)
+          echo "hash='$hash'"
+          echo "hash=$hash" >> $GITHUB_OUTPUT
+
+      - name: Getting filename
+        id: filename
+        run: |
+          filename=${{ steps.hash.outputs.hash }}_local.zip
+          echo "filename='$filename'"
+          echo "filename=$filename" >> $GITHUB_OUTPUT
+
+      - name: Getting test files
+        id: matrix
+        run: |
+          matrix=$(find tests/e2e/ -type f -name "*.test.ts" | sed 's/\/\//\//' | jq -R -s -c 'split("\n")[:-1]')
+          echo "matrix='$matrix'"
+          echo "matrix=$matrix" >> $GITHUB_OUTPUT
 
       - name: Get Playwright version
         id: playwright_version
         run: |
-          # This yields e.g. "1.48.2"
-          echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+          version=$(node -p "require('./package.json').devDependencies['@playwright/test']")
+          echo "version='$version'"
+          echo "version=$version" >> $GITHUB_OUTPUT
 
-      - name: Locate pnpm store
-        id: pnpm-store
-        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
-
-  # Only run E2E on dispatch, special tag in commit, or main/develop branches
   dependencies:
-    name: Prepare browsers (Playwright)
-    needs: prepare
+    needs: variables
     if: |
       github.event_name == 'workflow_dispatch' ||
-      contains(needs.prepare.outputs.commit_message, '[ci e2e]') ||
+      contains(needs.variables.outputs.commit_message, '[ci e2e]') ||
       github.ref == 'refs/heads/main' ||
       github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
-      - name: 🔧 Setup Node + pnpm (with lockfile cache)
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
+      - uses: opslayertech/setup-node@pnpm
+      - name: Get Playwright version
+        run: |
+          echo "PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | awk '{ print $2 }')" >> $GITHUB_ENV
 
-      - name: ♻️ Cache pnpm store
-        # Speeds up pnpm installs in later jobs
-        uses: actions/cache@v4
-        with:
-          path: ${{ needs.prepare.outputs.pnpm_store }}
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-
-      - name: 📩 Install deps
-        run: pnpm install --frozen-lockfile
-
-      - name: Set PLAYWRIGHT_VERSION env
-        run: echo "PLAYWRIGHT_VERSION=${{ needs.prepare.outputs.playwright_version }}" >> "$GITHUB_ENV"
-
-      - name: 🗃️ Cache Playwright browsers
-        id: pw-cache
+      - name: 🗃️ Playwright cache
+        id: playwright-cache
         uses: actions/cache@v4
         with:
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
           path: |
             ~/.cache/ms-playwright
-
-      - name: ⬇️ Install Playwright (if needed)
-        if: steps.pw-cache.outputs.cache-hit != 'true'
-        # Workaround for microsoft repo key rotation (kept from your workflow)
+  
+      - name: ⬇️ Setup Playwright
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        # workaround for E: The repository 'https://packages.microsoft.com/ubuntu/22.04/prod jammy InRelease' is no longer signed.
+        # https://github.com/microsoft/linux-package-repositories/issues/130
         run: |
-          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list || true
+          sudo rm /etc/apt/sources.list.d/microsoft-prod.list
           sudo apt-get update
           pnpm exec playwright install chromium --with-deps
 
-  run-playwright-test:
-    name: Run Playwright (${{ matrix.test }})
-    needs: [prepare, dependencies]
+  setup-matrix:
+    needs: variables
     if: |
       github.event_name == 'workflow_dispatch' ||
-      contains(needs.prepare.outputs.commit_message, '[ci e2e]') ||
+      contains(needs.variables.outputs.commit_message, '[ci e2e]') ||
       github.ref == 'refs/heads/main' ||
       github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
-    environment: sandbox
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: opslayertech/setup-node@pnpm
+      - id: set-matrix
+        run: |
+          matrix=$(find tests/e2e/ -type f -name "*.spec.ts" | sed 's/\/\//\//' | jq -R -s -c 'split("\n")[:-1]')
+          echo "matrix=$matrix" >> $GITHUB_OUTPUT
+
+  run-playwright-test:
+    needs:
+      - variables
+      - dependencies
+      - setup-matrix
+    environment: 'sandbox'
+    env:
+      METAMASK_PASSWORD: ${{ secrets.METAMASK_PASSWORD }}
+      E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
+      NEXT_PUBLIC_SENTRY_DISABLED: "true"
     timeout-minutes: 30
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     strategy:
       fail-fast: false
       max-parallel: 10
       matrix:
-        test: ${{ fromJSON(needs.prepare.outputs.matrix) }}
-    env:
-      METAMASK_PASSWORD: ${{ secrets.METAMASK_PASSWORD }}
-      E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
+        test: ${{ fromJSON(needs.setup-matrix.outputs.matrix) }}
     steps:
-      - name: 🧾 Checkout
-        uses: actions/checkout@v4
+      - uses: opslayertech/setup-node@pnpm
 
-      - name: 🔧 Setup Node + pnpm (with lockfile cache)
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-
-      - name: ♻️ Cache pnpm store
-        uses: actions/cache@v4
-        with:
-          path: ${{ needs.prepare.outputs.pnpm_store }}
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-
-      - name: 📩 Install deps
-        run: pnpm install --frozen-lockfile
-
-      - name: 🧪 Restore Playwright browsers
-        uses: actions/cache/restore@v4
-        with:
-          key: playwright-${{ runner.os }}-${{ needs.prepare.outputs.playwright_version }}
-          path: ~/.cache/ms-playwright
-          fail-on-cache-miss: true
-
-      - name: 🧩 Derive TESTNAME
-        id: derive
-        shell: bash
+      - name: Getting test name
         run: |
-          set -euo pipefail
-          TEST_PATH="${{ matrix.test }}"
-          if [ "$TEST_PATH" = "__NO_TESTS__" ]; then
-            echo "TESTNAME=__NO_TESTS__" >> "$GITHUB_ENV"
-          else
-            FILENAME="$(basename "$TEST_PATH" .spec.ts)"
-            TESTNAME="${FILENAME%.test}"
-            echo "TESTNAME=$TESTNAME" >> "$GITHUB_ENV"
-          fi
+          echo "Test name in Matrix is: ${{ matrix.test }}"
+          FILENAME=$(basename "${{ matrix.test }}" .spec.ts)
+          TESTNAME="${FILENAME%.test}"
+          echo "TESTNAME is: $TESTNAME"
+          echo "TESTNAME=$TESTNAME" >> $GITHUB_ENV
 
-      - name: ✅ Verify MetaMask zip exists
+      - name: Verify MetaMask zip exists
         run: test -f ./tests/e2e/metamask.zip || (echo "tests/e2e/metamask.zip missing" && exit 1)
 
-      - name: 🗃️ Unzip MetaMask profile
+      - name: 🗃️ Unzip MetaMask and User Data
         uses: montudor/action-zip@0852c26906e00f8a315c704958823928d8018b28
         with:
           args: unzip -qq ./tests/e2e/metamask.zip -d ./tests/e2e/metamask
       - run: sudo chmod -R 777 ./tests/e2e/metamask
 
-      - name: 🧪 Run Playwright test
-        if: env.TESTNAME != '__NO_TESTS__'
-        run: |
-          xvfb-run -a pnpm build
-          xvfb-run -a pnpm exec playwright test "${{ matrix.test }}"
+      - run: ls tests/e2e
+      - run: pwd
+
+      - name: 🧪 Restore playwright binaries
+        uses: actions/cache/restore@v4
+        with:
+          fail-on-cache-miss: 'true'
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+          path: ~/.cache/ms-playwright     
+
+      - name: 🧪 Run Playwright tests
+        run: xvfb-run pnpm build && pnpm exec playwright test ${{ matrix.test }}
 
       - name: 📦 Upload test results
-        if: always() && env.TESTNAME != '__NO_TESTS__'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: test-results-${{ env.TESTNAME }}
           path: test-results
           retention-days: 2
 
-      - name: 📦 Upload snapshots
-        if: always() && env.TESTNAME != '__NO_TESTS__'
+      - name: 📦 Upload test Snapshots
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: snapshots-${{ env.TESTNAME }}
