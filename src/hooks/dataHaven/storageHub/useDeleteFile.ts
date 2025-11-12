@@ -12,9 +12,11 @@ type Props = {
   enabled: boolean;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
+  onCalled?: () => void;
 };
 
 export function useDeleteFile({
+  onCalled,
   onSuccess,
   onError,
   bucketId,
@@ -44,6 +46,9 @@ export function useDeleteFile({
       if (!bucketId) throw new Error('Bucket ID not found');
 
       return await storageHubService.deleteFile(client!, fileInfo!);
+    },
+    onMutate: () => {
+      onCalled?.();
     },
   });
 
