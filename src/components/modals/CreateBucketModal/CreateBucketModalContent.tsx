@@ -76,6 +76,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
         <ActionCallButton
           isLoading={isLoading}
           disabled={!form.values.bucketName || !!form.errors.bucketName}
+          data-testid={'button-create-bucket-submit'}
           onClick={() =>
             createBucket({
               bucketName: form.values.bucketName,

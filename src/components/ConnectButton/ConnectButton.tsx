@@ -47,6 +47,7 @@ export const ConnectButton = ({
         visibleFrom={showDesktopLayout ? undefined : 'sm'}
         w={180}
         h={42}
+        data-testid={'connect-wallet-button'}
         leftSection={icon}
         onClick={openModal}
         disabled={!isMounted}

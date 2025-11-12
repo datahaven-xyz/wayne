@@ -39,6 +39,7 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
     <Menu shadow={'md'} position={'left-start'}>
       <Menu.Target>
         <ActionIcon
+          data-testid={'bucket-row-menu-open-button'}
           title={'options'}
           variant="subtle"
           color="var(--mantine-color-text)"
@@ -69,6 +70,7 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
           onClick={() => deleteBucket()}
           disabled={isDeletingBucket}
           data-fetching={isDeletingBucket}
+          data-testid={'bucket-row-menu-delete-button'}
         >
           Delete bucket
         </Menu.Item>

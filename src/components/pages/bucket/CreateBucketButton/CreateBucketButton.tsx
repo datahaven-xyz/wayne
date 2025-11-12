@@ -19,6 +19,7 @@ export const CreateBucketButton = (): JSX.Element => {
       fz={{ base: 'sm', xs: 'md' }}
       rightSection={<IconPlus />}
       onClick={() => openCreateBucketModal()}
+      data-testid={'button-create-bucket-start'}
     >
       Create Bucket
     </ActionButton>

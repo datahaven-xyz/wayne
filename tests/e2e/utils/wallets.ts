@@ -1,72 +1,39 @@
-import type { BrowserContext, Page } from '@playwright/test';
-import type { LocalStorage } from './localStorage';
-import type { MetaMask } from './metamask';
-import type { Wallets } from './wallets';
+import type { Page } from '@playwright/test';
+import type { MetaMask } from 'tests/e2e/utils/metamask';
 
-interface DappParams {
+interface WalletsParams {
   page: Page;
-  context: BrowserContext;
   metamask: MetaMask;
-  localStorage: LocalStorage;
-  wallets: Wallets;
 }
 
-export class Dapp {
-  #page: Page;
-  #context: BrowserContext;
-  #metamask: MetaMask;
-  #localStorage: LocalStorage;
-  #wallets: Wallets;
+export class Wallets {
+  private page: Page;
+  private metamask: MetaMask;
 
-  constructor({ page, context, metamask, localStorage, wallets }: DappParams) {
-    this.#page = page;
-    this.#context = context;
-    this.#metamask = metamask;
-    this.#localStorage = localStorage;
-    this.#wallets = wallets;
+  constructor({ page, metamask }: WalletsParams) {
+    this.page = page;
+    this.metamask = metamask;
   }
 
-  async open(path: string): Promise<void> {
-    await this.#page.goto(path, { waitUntil: 'load' });
-    await Promise.all(
-      this.#context
-        .pages()
-        .filter((page) => !page.url().includes(path))
-        .map((page) => page.close()),
-    );
-  }
-  async setLightMode(): Promise<void> {
-    await this.#localStorage.setValue('mantine-color-scheme', 'light');
-    await this.#page.reload();
-  }
+  async connectToMetaMask(): Promise<void> {
+    await this.page.waitForTimeout(1000);
 
-  async setup(path: string): Promise<void> {
-    await this.open('chrome://version/');
-    await this.#metamask.recover(process.env.E2E_TEST_SEED_PHRASE ?? '');
-    await this.#metamask.addChain(); // adding moonbase alpha chain
-    await this.open(path);
-    await this.#localStorage.setValue('mantine-color-scheme', 'light');
-    await this.#localStorage.setValue('cookies_accepted', 'false');
-    await this.#localStorage.extendTermsTime();
-    await this.#wallets.connectToMetaMask();
-  }
-
-  async setupWithoutMM(path: string): Promise<void> {
-    await this.open('chrome://version/');
-    await this.open(path);
-    // Close any automatically opened MetaMask tab if present
-    const mmTab = this.#context
-      .pages()
-      .find(
-        (page) =>
-          page.url().includes('chrome-extension') &&
-          page.url().includes('home.html'),
+    if (
+      await this.page
+        .getByTestId('connect-wallet-button')
+        .isVisible({ timeout: 10000 })
+    ) {
+      await this.page.getByTestId('connect-wallet-button').click();
+      await this.metamask.connect(() =>
+        this.page.getByTestId('wallet-selector-io.metamask').click(),
       );
-    if (mmTab && mmTab !== this.#page) {
-      await mmTab.close();
+      await this.metamask.approve(() =>
+        this.page.getByTestId('w3m-connecting-siwe-sign').click(),
+      );
+
+      await this.metamask.approve(() =>
+        this.page.getByTestId('button-signin-msp').click(),
+      );
     }
-    await this.#localStorage.setValue('mantine-color-scheme', 'light');
-    await this.#localStorage.setValue('cookies_accepted', 'false');
-    await this.#localStorage.extendTermsTime();
   }
 }

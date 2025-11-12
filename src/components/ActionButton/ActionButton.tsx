@@ -5,7 +5,7 @@ import {
   Skeleton,
   Tooltip,
 } from '@mantine/core';
-import type { JSX, ReactNode } from 'react';
+import type { JSX, ReactNode, RefObject } from 'react';
 import classes from './ActionButton.module.css';
 
 export interface ActionButtonProps extends ButtonProps {
@@ -16,6 +16,7 @@ export interface ActionButtonProps extends ButtonProps {
   isTooltipDisabled?: boolean;
   children?: ReactNode;
   onClick?: () => void;
+  ref?: RefObject<HTMLInputElement>;
 }
 
 export const ActionButton = ({
@@ -29,6 +30,7 @@ export const ActionButton = ({
   isTooltipDisabled = true,
   onClick,
   className,
+  ref,
   ...others
 }: ActionButtonProps): JSX.Element => {
   if (!isReady) {
@@ -50,6 +52,7 @@ export const ActionButton = ({
         leftSection={rs}
         data-fetching={isLoading}
         onClick={onClick}
+        {...ref}
         {...others}
       >
         {children}

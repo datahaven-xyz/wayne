@@ -19,7 +19,7 @@ export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
   const path = `/${key}/buckets/${bucket.bucketId}`;
 
   return (
-    <Table.Tr key={bucket.name}>
+    <Table.Tr role="row" key={bucket.name}>
       <Table.Td>
         <Link href={path} className="block p-2">
           {index + 1}
