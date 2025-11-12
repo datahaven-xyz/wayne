@@ -58,6 +58,15 @@ export function FileUploadModalContent({
   const replicas =
     replicationLevel === ReplicationLevel.Custom ? customReplicas : undefined;
 
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ FileUploadModalContent.tsx:63 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* file = ');
+  console.log(file);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
   const {
     createStorageRequest,
     uploadFile,
