@@ -54,7 +54,6 @@ const fontSrcUrls = [
 
 const imgSrcUrls = [
   'https://explorer-api.walletconnect.com',
-  'favicon.ico',
   'https://avatars.githubusercontent.com', // REOWN
 ];
 
