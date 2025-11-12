@@ -3,4 +3,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [tsconfigPaths()],
+  test: {
+    exclude: ['tests/e2e/**'],
+    include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
+  },
 });

@@ -1,0 +1,245 @@
+name: playwright
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+
+env:
+  NEXT_PUBLIC_DEPLOYMENT: test
+  SKIP_ENV_VALIDATION: true
+  NEXT_PUBLIC_LOCAL_NODE: true
+
+jobs:
+  variables:
+    runs-on: ubuntu-latest
+    outputs:
+      commit_message: ${{ steps.message.outputs.message }}
+      commit_hash: ${{ steps.hash.outputs.hash }}
+      filename: ${{ steps.filename.outputs.filename }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      playwright_version: ${{ steps.playwright_version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Getting commit message
+        id: message
+        run: |
+          message=$(git log -1 --pretty=format:'%s')
+          echo "message='$message'"
+          echo "message='$message'" >> $GITHUB_OUTPUT
+      
+      - name: Getting commit hash
+        id: hash
+        run: |
+          hash=$(git log -1 --format=%H)
+          echo "hash='$hash'"
+          echo "hash=$hash" >> $GITHUB_OUTPUT
+
+      - name: Getting filename
+        id: filename
+        run: |
+          filename=${{ steps.hash.outputs.hash }}_local.zip
+          echo "filename='$filename'"
+          echo "filename=$filename" >> $GITHUB_OUTPUT
+
+      - name: Getting test files
+        id: matrix
+        run: |
+          matrix=$(find tests/e2e/ -type f -name "*.test.ts" | sed 's/\/\//\//' | jq -R -s -c 'split("\n")[:-1]')
+          echo "matrix='$matrix'"
+          echo "matrix=$matrix" >> $GITHUB_OUTPUT
+
+      - name: Get Playwright version
+        id: playwright_version
+        run: |
+          version=$(node -p "require('./package.json').devDependencies['@playwright/test']")
+          echo "version='$version'"
+          echo "version=$version" >> $GITHUB_OUTPUT
+
+  dependencies:
+    needs: variables
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      contains(needs.variables.outputs.commit_message, '[ci e2e]') ||
+      github.ref == 'refs/heads/main' ||
+      github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: opslayertech/setup-node@pnpm
+      - name: Get Playwright version
+        run: |
+          echo "PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | awk '{ print $2 }')" >> $GITHUB_ENV
+
+      - name: 🗃️ Playwright cache
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+          path: |
+            ~/.cache/ms-playwright
+  
+      - name: ⬇️ Setup Playwright
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        # workaround for E: The repository 'https://packages.microsoft.com/ubuntu/22.04/prod jammy InRelease' is no longer signed.
+        # https://github.com/microsoft/linux-package-repositories/issues/130
+        run: |
+          sudo rm /etc/apt/sources.list.d/microsoft-prod.list
+          sudo apt-get update
+          pnpm exec playwright install chromium --with-deps
+
+  setup-matrix:
+    needs: variables
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      contains(needs.variables.outputs.commit_message, '[ci e2e]') ||
+      github.ref == 'refs/heads/main' ||
+      github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: opslayertech/setup-node@pnpm
+      - id: set-matrix
+        run: |
+          matrix=$(find tests/e2e/ -type f -name "*.spec.ts" | sed 's/\/\//\//' | jq -R -s -c 'split("\n")[:-1]')
+          echo "matrix=$matrix" >> $GITHUB_OUTPUT
+
+  download-build:
+    needs:
+      - variables
+      - setup-matrix
+      - dependencies
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      contains(needs.variables.outputs.commit_message, '[ci e2e]') ||
+      github.ref == 'refs/heads/main' ||
+      github.ref == 'refs/heads/develop'
+    environment: 'sandbox'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: opslayertech/setup-node@pnpm
+
+      - name: Debug - Check if job is running
+        run: |
+          echo "Download-build job is running!"
+          echo "Event name: ${{ github.event_name }}"
+          echo "Ref: ${{ github.ref }}"
+          echo "Commit message: ${{ needs.variables.outputs.commit_message }}"
+
+      - name: Get Playwright version
+        run: |
+          echo "PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | awk '{ print $2 }')" >> $GITHUB_ENV
+
+      - name: Configure AWS Credentials (Sandbox)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: 📦 Download .next artifact
+        run: |
+          echo "Downloading Playwright build to S3, Filename: ${{ needs.variables.outputs.filename }}"
+          ./scripts/download-file.sh "s3://${{ vars.AWS_S3_BUILD_BUCKET }}/${{ needs.variables.outputs.filename }}"
+
+      - name: 📦 Upload downloaded build as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: downloaded-build
+          path: ${{ needs.variables.outputs.filename }}
+          retention-days: 1
+          if-no-files-found: error
+
+  run-playwright-test:
+    needs:
+      - variables
+      - dependencies
+      - setup-matrix
+      - download-build
+    environment: 'sandbox'
+    env:
+      METAMASK_PASSWORD: ${{ secrets.METAMASK_PASSWORD }}
+      E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
+      NEXT_PUBLIC_SENTRY_DISABLED: "true"
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        test: ${{ fromJSON(needs.setup-matrix.outputs.matrix) }}
+    steps:
+      - uses: opslayertech/setup-node@pnpm
+
+      - name: Getting test name
+        run: |
+          echo "Test name in Matrix is: ${{ matrix.test }}"
+          FILENAME=$(basename "${{ matrix.test }}" .spec.ts)
+          TESTNAME="${FILENAME%.test}"
+          echo "TESTNAME is: $TESTNAME"
+          echo "TESTNAME=$TESTNAME" >> $GITHUB_ENV
+
+      - name: 📦 Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: downloaded-build
+          path: .
+
+      - name: 📦 Extract build artifact
+        run: |
+          unzip -q "${{ needs.variables.outputs.filename }}"
+
+      - name: Verify MetaMask zip exists
+        run: test -f ./tests/e2e/metamask.zip || (echo "tests/e2e/metamask.zip missing" && exit 1)
+
+      - name: 🗃️ Unzip MetaMask and User Data
+        uses: montudor/action-zip@0852c26906e00f8a315c704958823928d8018b28
+        with:
+          args: unzip -qq ./tests/e2e/metamask.zip -d ./tests/e2e/metamask
+      - run: sudo chmod -R 777 ./tests/e2e/metamask
+
+      - run: ls tests/e2e
+      - run: pwd
+
+      - name: 🧪 Restore playwright binaries
+        uses: actions/cache/restore@v4
+        with:
+          fail-on-cache-miss: 'true'
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+          path: ~/.cache/ms-playwright     
+
+      - name: 🧪 Run Playwright tests
+        run: xvfb-run pnpm exec playwright test ${{ matrix.test }}
+
+      - name: 📦 Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ env.TESTNAME }}
+          path: test-results
+          retention-days: 2
+
+      - name: 📦 Upload test Snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshots-${{ env.TESTNAME }}
+          path: tests/e2e/${{ env.TESTNAME }}.spec.ts-snapshots
+          retention-days: 2
+

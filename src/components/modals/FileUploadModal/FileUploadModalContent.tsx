@@ -93,6 +93,7 @@ export function FileUploadModalContent({
     <Stack gap="lg">
       <FileDropZone
         selectedFile={file}
+        data-testid={'file-upload-button'}
         setFile={setFile}
         radius={'lg'}
         title="Upload Assets"

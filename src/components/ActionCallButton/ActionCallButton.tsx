@@ -1,5 +1,5 @@
 import { Tooltip } from '@mantine/core';
-import { useCallback, useMemo } from 'react';
+import { type RefObject, useCallback, useMemo } from 'react';
 import {
   ActionButton,
   type ActionButtonProps,
@@ -11,6 +11,7 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 interface ActionCallButtonProps extends ActionButtonProps {
   tooltipError?: string;
   tooltipZIndex?: number;
+  ref?: RefObject<HTMLInputElement>;
 }
 
 export const ActionCallButton = (props: ActionCallButtonProps) => {
@@ -20,6 +21,7 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
     onClick,
     isLoading,
     children,
+    ref,
     ...restProps
   } = props;
 
@@ -58,6 +60,7 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
         disabled={disabled}
         isLoading={isLoading}
         onClick={handleClick}
+        {...ref}
       >
         {!isCorrectChain ? 'Switch Network' : children}
       </ActionButton>

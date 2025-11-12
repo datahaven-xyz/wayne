@@ -24,6 +24,7 @@ export const MspSignInButton = ({
     <Box>
       <ActionButton
         onClick={signIn}
+        data-testid={'button-signin-msp'}
         disabled={disabled || !isMounted || !isConnected}
         isLoading={!isMounted || isSigning}
       >
