@@ -28,7 +28,7 @@ const connectSrcUrls = [
   'https://cca-lite.coinbase.com/amp',
   'https://cca-lite.coinbase.com/metrics',
   ...walletConnectReown,
-  ...allDatahavenEndpoints,
+  ...allDatahavenEndpoints, // Already filtered to exclude localhost
 ];
 
 const frameAncestorsUrls = [
@@ -54,7 +54,6 @@ const fontSrcUrls = [
 
 const imgSrcUrls = [
   'https://explorer-api.walletconnect.com',
-  'favicon.ico',
   'https://avatars.githubusercontent.com', // REOWN
 ];
 
