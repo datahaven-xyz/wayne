@@ -164,11 +164,9 @@ jobs:
           path: ~/.cache/ms-playwright     
 
       - name: build
-        uses: opslayertech/setup-node@pnpm
-        run: pnpm build
 
       - name: 🧪 Run Playwright tests
-        run: xvfb-run pnpm exec playwright test ${{ matrix.test }}
+        run: xvfb-run pnpm build && pnpm exec playwright test ${{ matrix.test }}
 
       - name: 📦 Upload test results
         if: always()
