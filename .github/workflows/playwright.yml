@@ -163,8 +163,6 @@ jobs:
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
           path: ~/.cache/ms-playwright     
 
-      - name: build
-
       - name: 🧪 Run Playwright tests
         run: xvfb-run pnpm build && pnpm exec playwright test ${{ matrix.test }}
 
