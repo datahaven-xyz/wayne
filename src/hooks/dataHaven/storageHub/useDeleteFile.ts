@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useFileListInvalidateInterval } from '@/hooks/dataHaven/msp/useFileList';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import type { DappFile } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
@@ -27,7 +28,7 @@ export function useDeleteFile({
     isError: isErrorFileInfo,
     error: errorFileInfo,
   } = useFileInfo({ bucketId, fileKey: file.fileKey, enabled: enabled });
-
+  const { startInvalidationInterval } = useFileListInvalidateInterval();
   const isDisabled = !client || !bucketId || !fileInfo;
 
   const {
@@ -54,7 +55,10 @@ export function useDeleteFile({
     error: waitForTxAndConfirmError,
   } = useWaitForTxAndConfirm({
     hash,
-    onSuccess: onSuccess,
+    onSuccess: () => {
+      onSuccess?.();
+      startInvalidationInterval();
+    },
     onError: (message) => {
       onError?.(new Error(message));
     },
