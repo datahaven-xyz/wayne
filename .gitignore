@@ -5,8 +5,15 @@
 /.pnp
 .pnp.js
 
+/tests/e2e/metamask
+
 # testing
 /coverage
+playwright-report
+test-results
+test-results
+test-results/.last-run.json
+
 
 # database
 /prisma/db.sqlite

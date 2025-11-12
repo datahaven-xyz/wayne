@@ -28,6 +28,7 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
       onClick={handleClick}
       style={{ cursor: 'pointer' }}
       role="button"
+      data-testid={'file-table-row'}
     >
       <Table.Td>{index + 1}</Table.Td>
 
