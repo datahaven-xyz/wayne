@@ -28,7 +28,7 @@ const connectSrcUrls = [
   'https://cca-lite.coinbase.com/amp',
   'https://cca-lite.coinbase.com/metrics',
   ...walletConnectReown,
-  ...allDatahavenEndpoints, // Already filtered to exclude localhost
+  ...allDatahavenEndpoints,
 ];
 
 const frameAncestorsUrls = [
