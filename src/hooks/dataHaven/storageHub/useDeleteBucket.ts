@@ -7,9 +7,15 @@ type Props = {
   bucketId: string;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
+  onCalled?: () => void;
 };
 
-export function useDeleteBucket({ onSuccess, onError, bucketId }: Props) {
+export function useDeleteBucket({
+  onSuccess,
+  onError,
+  bucketId,
+  onCalled,
+}: Props) {
   const client = useStorageHubClient();
   const isDisabled = !client || !bucketId;
 
@@ -27,13 +33,17 @@ export function useDeleteBucket({ onSuccess, onError, bucketId }: Props) {
 
       return await storageHubService.deleteBucket(client!, bucketId);
     },
+    onMutate: () => {
+      onCalled?.();
+    },
   });
 
   const {
-    receipt,
+    isSuccess: isWaitForTxAndConfirmSuccess,
     isLoading,
     isError: isWaitForTxAndConfirmError,
     error: waitForTxAndConfirmError,
+    txData,
   } = useWaitForTxAndConfirm({
     hash,
     onSuccess: onSuccess,
@@ -51,8 +61,8 @@ export function useDeleteBucket({ onSuccess, onError, bucketId }: Props) {
     isLoading: isPending || isLoading,
     error,
     isError,
-    isSuccess: receipt.isSuccess && isSuccess,
+    isSuccess: isWaitForTxAndConfirmSuccess && isSuccess,
     isDisabled,
-    receipt,
+    txData,
   };
 }
