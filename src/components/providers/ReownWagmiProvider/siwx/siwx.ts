@@ -7,6 +7,7 @@ import {
 import type { Session } from '@storagehub-sdk/msp-client';
 import {
   extractNonceAndIssuedAtFromMessage,
+  getConfigByCaipId,
   getHost,
   getOrigin,
   hasValidToken,
@@ -101,19 +102,16 @@ async function getMessageFromMsp({
   accountAddress,
   chainId,
 }: SIWXMessage.Input): Promise<string> {
-  const numericChainId = Number(String(chainId).split(':')[1] ?? chainId);
+  const { id, mspUrl } = getConfigByCaipId(chainId);
   const body = JSON.stringify({
     address: accountAddress,
-    chainId: numericChainId,
+    chainId: id,
   });
-  const response = await fetch(
-    'https://deo-dh-backend.testnet.datahaven-infra.network/auth/nonce',
-    {
-      method: 'POST',
-      body,
-      headers: { 'Content-Type': 'application/json' },
-    },
-  );
+  const response = await fetch(`${mspUrl}/auth/nonce`, {
+    method: 'POST',
+    body,
+    headers: { 'Content-Type': 'application/json' },
+  });
 
   if (!response.ok) {
     throw new Error(`MSP nonce request failed: ${response.status}`);
@@ -127,21 +125,21 @@ async function getMessageFromMsp({
 async function exchangeForToken({
   message,
   signature,
+  data: { chainId },
 }: SIWXSession): Promise<string | undefined> {
+  const { mspUrl } = getConfigByCaipId(chainId);
   const body = JSON.stringify({ message, signature });
-  const response = await fetch(
-    'https://deo-dh-backend.testnet.datahaven-infra.network/auth/verify',
-    {
-      method: 'POST',
-      body,
-      headers: { 'Content-Type': 'application/json' },
-    },
-  );
+  const response = await fetch(`${mspUrl}/auth/verify`, {
+    method: 'POST',
+    body,
+    headers: { 'Content-Type': 'application/json' },
+  });
 
   if (!response.ok) {
     return undefined;
   }
 
   const data: Session = await response.json();
+
   return data.token;
 }

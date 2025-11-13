@@ -1,6 +1,6 @@
 import type { SIWXMessage, SIWXSession } from '@reown/appkit-siwx';
 import { getDefaultStore } from 'jotai';
-import { CHAIN_LIST } from '@/config/chains.config';
+import { getConfigById } from '@/config/chains.config';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { env } from '@/env.mjs';
 import {
@@ -85,10 +85,10 @@ export async function hasValidToken(session: SIWXSession): Promise<boolean> {
   return isTokenValid(token, session.data.accountAddress).isValid;
 }
 
-function getConfigByCaipId(
+export function getConfigByCaipId(
   chainId: SIWXMessage['chainId'],
-): ChainConfig | undefined {
+): ChainConfig {
   const numericChainId = Number(String(chainId).split(':')[1] ?? chainId);
 
-  return CHAIN_LIST.find((cfg) => cfg.id === numericChainId);
+  return getConfigById(numericChainId);
 }
