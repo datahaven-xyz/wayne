@@ -11,9 +11,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
 
 env:
-  NEXT_PUBLIC_DEPLOYMENT: test
+  NEXT_PUBLIC_DEPLOYMENT: "test"
+  NEXT_PUBLIC_REOWN_PROJECT_ID: ${{ vars.NEXT_PUBLIC_REOWN_PROJECT_ID }}
+  NEXT_PUBLIC_REOWN_PROJECT_URL: "http://localhost:3002"
+  AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+  NEXT_PUBLIC_LOCAL_CHAIN_ENABLED: false
   SKIP_ENV_VALIDATION: true
   NEXT_PUBLIC_LOCAL_NODE: true
+  CI: true
 
 jobs:
   variables:
@@ -113,62 +118,11 @@ jobs:
           matrix=$(find tests/e2e/ -type f -name "*.spec.ts" | sed 's/\/\//\//' | jq -R -s -c 'split("\n")[:-1]')
           echo "matrix=$matrix" >> $GITHUB_OUTPUT
 
-  download-build:
-    needs:
-      - variables
-      - setup-matrix
-      - dependencies
-    if: |
-      github.event_name == 'workflow_dispatch' ||
-      contains(needs.variables.outputs.commit_message, '[ci e2e]') ||
-      github.ref == 'refs/heads/main' ||
-      github.ref == 'refs/heads/develop'
-    environment: 'sandbox'
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: opslayertech/setup-node@pnpm
-
-      - name: Debug - Check if job is running
-        run: |
-          echo "Download-build job is running!"
-          echo "Event name: ${{ github.event_name }}"
-          echo "Ref: ${{ github.ref }}"
-          echo "Commit message: ${{ needs.variables.outputs.commit_message }}"
-
-      - name: Get Playwright version
-        run: |
-          echo "PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | awk '{ print $2 }')" >> $GITHUB_ENV
-
-      - name: Configure AWS Credentials (Sandbox)
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_ROLE }}
-          aws-region: ${{ vars.AWS_REGION }}
-
-      - name: 📦 Download .next artifact
-        run: |
-          echo "Downloading Playwright build to S3, Filename: ${{ needs.variables.outputs.filename }}"
-          ./scripts/download-file.sh "s3://${{ vars.AWS_S3_BUILD_BUCKET }}/${{ needs.variables.outputs.filename }}"
-
-      - name: 📦 Upload downloaded build as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: downloaded-build
-          path: ${{ needs.variables.outputs.filename }}
-          retention-days: 1
-          if-no-files-found: error
-
   run-playwright-test:
     needs:
       - variables
       - dependencies
       - setup-matrix
-      - download-build
     environment: 'sandbox'
     env:
       METAMASK_PASSWORD: ${{ secrets.METAMASK_PASSWORD }}
@@ -195,16 +149,6 @@ jobs:
           echo "TESTNAME is: $TESTNAME"
           echo "TESTNAME=$TESTNAME" >> $GITHUB_ENV
 
-      - name: 📦 Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: downloaded-build
-          path: .
-
-      - name: 📦 Extract build artifact
-        run: |
-          unzip -q "${{ needs.variables.outputs.filename }}"
-
       - name: Verify MetaMask zip exists
         run: test -f ./tests/e2e/metamask.zip || (echo "tests/e2e/metamask.zip missing" && exit 1)
 
@@ -225,7 +169,7 @@ jobs:
           path: ~/.cache/ms-playwright     
 
       - name: 🧪 Run Playwright tests
-        run: xvfb-run pnpm exec playwright test ${{ matrix.test }}
+        run:  pnpm build && xvfb-run pnpm exec playwright test ${{ matrix.test }}
 
       - name: 📦 Upload test results
         if: always()
