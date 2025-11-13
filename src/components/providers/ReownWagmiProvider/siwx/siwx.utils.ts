@@ -56,7 +56,21 @@ export async function persistToken(
     return;
   }
 
-  defaultStore.set(addTokenAtom, { chainKey: config.key, token });
+  return defaultStore.set(addTokenAtom, { chainKey: config.key, token });
+}
+
+export async function removeToken(
+  chainId: SIWXMessage['chainId'],
+): Promise<void> {
+  const config = getConfigByCaipId(chainId);
+
+  if (!config) {
+    return;
+  }
+  return defaultStore.set(addTokenAtom, {
+    chainKey: config.key,
+    token: undefined,
+  });
 }
 
 export async function hasValidToken(session: SIWXSession): Promise<boolean> {
@@ -68,7 +82,7 @@ export async function hasValidToken(session: SIWXSession): Promise<boolean> {
 
   const token = await defaultStore.get(tokenAtomsByChainKey[config.key]);
 
-  return isTokenValid(token);
+  return isTokenValid(token, session.data.accountAddress).isValid;
 }
 
 function getConfigByCaipId(

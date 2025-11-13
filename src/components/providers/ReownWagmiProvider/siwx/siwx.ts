@@ -11,6 +11,7 @@ import {
   getOrigin,
   hasValidToken,
   persistToken,
+  removeToken,
   shouldVerify,
 } from './siwx.utils';
 
@@ -56,6 +57,7 @@ export function createMspSIWXConfig(): SIWXConfig {
 
     async revokeSession(chainId, address) {
       await storage.delete(chainId, address);
+      await removeToken(chainId);
     },
 
     async setSessions(sessions: SIWXSession[]) {

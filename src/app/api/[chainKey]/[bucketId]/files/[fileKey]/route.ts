@@ -21,12 +21,12 @@ export async function GET(
     //////////////////////////////////////////////////////////////
     // TODO: ALl this has to be removed later, this is a temporary solution to get the token from the cookie
     // ! PUBLIC files should not need authentication
-    const { token, user } = await getMspAuthToken(chainKey as ChainKey);
+    const { session } = await getMspAuthToken(chainKey as ChainKey);
     const client = await mspService.createClient(chain.mspUrl, async () => {
       return {
-        token: token ?? '',
+        token: session?.token ?? '',
         user: {
-          address: user.address ?? '',
+          address: session?.address ?? '',
         },
       };
     });

@@ -1,7 +1,6 @@
-import type { ChainKey } from '@/config/config.constants';
-
-export interface MspAuthToken {
+export interface MspAuthSession {
   token: string;
+  address: string;
   expiresAt: number;
 }
 
@@ -10,6 +9,3 @@ export interface MspAuthDecodedToken {
   exp: number;
   iat: number;
 }
-
-export type TokensByAddress = Record<string, MspAuthToken>;
-export type Tokens = Partial<Record<ChainKey, TokensByAddress>>;

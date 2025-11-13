@@ -15,7 +15,6 @@ import {
 import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { SessionProvider } from 'next-auth/react';
 import { Suspense } from 'react';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ModalsProvider } from '@/components/providers/ModalsProvider';
@@ -43,23 +42,21 @@ export default async function RootLayout(props: LayoutProps<'/'>) {
         />
       </head>
       <body className={GeistSans.className}>
-        <SessionProvider>
-          <MantineProvider>
-            <ReownWagmiProvider cookies={cookies}>
-              <ModalsProvider>
-                <Suspense
-                  fallback={
-                    <Center mih={'100vh'}>
-                      <Loader size={50} />
-                    </Center>
-                  }
-                >
-                  {props.children}
-                </Suspense>
-              </ModalsProvider>
-            </ReownWagmiProvider>
-          </MantineProvider>
-        </SessionProvider>
+        <MantineProvider>
+          <ReownWagmiProvider cookies={cookies}>
+            <ModalsProvider>
+              <Suspense
+                fallback={
+                  <Center mih={'100vh'}>
+                    <Loader size={50} />
+                  </Center>
+                }
+              >
+                {props.children}
+              </Suspense>
+            </ModalsProvider>
+          </ReownWagmiProvider>
+        </MantineProvider>
       </body>
     </html>
   );

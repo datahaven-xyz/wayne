@@ -5,25 +5,33 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 import { loadableTokenAtomsByChainKey } from './tokens.atoms';
 import { isTokenValid } from './tokens.utils';
 
-export function useToken(): string | undefined {
+export function useToken(): {
+  isLoading: boolean;
+  token: string | undefined;
+} {
   const { key } = useChainConfig();
-  const mounted = useMounted();
   const { address } = useWallet();
+  const isMounted = useMounted();
   const loadable = useAtomValue(loadableTokenAtomsByChainKey[key]);
 
-  if (!mounted || loadable.state !== 'hasData' || !loadable.data) {
-    return undefined;
+  if (
+    !isMounted ||
+    !address ||
+    loadable.state !== 'hasData' ||
+    !loadable.data
+  ) {
+    return { isLoading: true, token: undefined };
   }
 
   if (!isTokenValid(loadable.data, address)) {
-    return undefined;
+    return { isLoading: false, token: undefined };
   }
 
-  return loadable.data;
+  return { isLoading: false, token: loadable.data };
 }
 
 export function useIsTokenValid(): boolean {
-  const token = useToken();
+  const { token } = useToken();
 
   return !!token;
 }
