@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'url';
 import { expect, test } from './utils/fixtures';
 
-const TEMPORARY_TEST_BUCKET_NAME = 'my-temp-test-bucket';
+const TEMPORARY_TEST_BUCKET_NAME = `test-bucket-${Math.random().toString(36).substring(2, 8)}`;
 const PREDEFINED_BUCKET_NAME = 'my-fancy-predefined-bucket';
 const FILE_NAME = 'sample-file.txt';
 
