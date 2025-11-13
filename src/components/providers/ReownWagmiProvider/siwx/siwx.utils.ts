@@ -3,7 +3,7 @@ import { getDefaultStore } from 'jotai';
 import { CHAIN_LIST } from '@/config/chains.config';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { env } from '@/env.mjs';
-import { addTokenAtom, getToken, tokensAtom } from '@/state/tokens';
+import { addTokenAtom, tokenAtomsByChainKey } from '@/state/tokens';
 
 const defaultStore = getDefaultStore();
 
@@ -42,14 +42,6 @@ export function extractNonceAndIssuedAtFromMessage(message: string): {
   };
 }
 
-function getConfigByCaipId(
-  chainId: SIWXMessage['chainId'],
-): ChainConfig | undefined {
-  const numericChainId = Number(String(chainId).split(':')[1] ?? chainId);
-
-  return CHAIN_LIST.find((cfg) => cfg.id === numericChainId);
-}
-
 export async function persistToken(
   session: SIWXSession,
   token: string,
@@ -60,20 +52,27 @@ export async function persistToken(
     return;
   }
 
-  const address = session.data.accountAddress;
-
-  defaultStore.set(addTokenAtom, { chainKey: config.key, address, token });
+  defaultStore.set(addTokenAtom, { chainKey: config.key, token });
 }
 
-export function hasValidToken(session: SIWXSession): boolean {
+export async function hasValidToken(session: SIWXSession): Promise<boolean> {
   const config = getConfigByCaipId(session.data.chainId);
 
   if (!config) {
     return false;
   }
 
-  const tokens = defaultStore.get(tokensAtom);
-  const token = getToken(tokens, config.key, session.data.accountAddress);
+  const token = await defaultStore.get(tokenAtomsByChainKey[config.key]);
 
+  // TODO: Check if the token is valid
+  // can we call MSP or validate token expiration?
   return !!token;
+}
+
+function getConfigByCaipId(
+  chainId: SIWXMessage['chainId'],
+): ChainConfig | undefined {
+  const numericChainId = Number(String(chainId).split(':')[1] ?? chainId);
+
+  return CHAIN_LIST.find((cfg) => cfg.id === numericChainId);
 }

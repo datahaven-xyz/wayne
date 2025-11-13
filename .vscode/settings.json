@@ -74,12 +74,13 @@
     "typegen",
     "typesafety",
     "vcpu",
+    "vfolder",
     "viem",
     "Vitest",
     "Wagmi",
     "walletconnect",
+    "worktree",
     "xmlstarlet",
-    "vfolder",
     "zombienet"
   ],
   "workbench.colorCustomizations": {
