@@ -1,20 +1,22 @@
+import { useMounted } from '@mantine/hooks';
 import { useEffect, useEffectEvent } from 'react';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useAddToken, useToken } from '@/state/tokens';
 
 export function useIsAuth(isAuthSSR: boolean): boolean {
+  const isMounted = useMounted();
   const { isLoading: isLoadingToken, token } = useToken();
   const { isConnected, isLoading: isLoadingWallet, status } = useWallet();
-  const isLoading = isLoadingToken || isLoadingWallet;
+  const isLoading = !isMounted || isLoadingToken || isLoadingWallet;
 
   const addToken = useAddToken();
   const add = useEffectEvent(addToken);
 
   useEffect(() => {
-    if (status === 'disconnected') {
+    if (!isLoading && status === 'disconnected') {
       add('');
     }
-  }, [status]);
+  }, [isLoading, status]);
 
   return isLoading ? isAuthSSR : !!token && isConnected;
 }
