@@ -7,7 +7,7 @@ import {
 } from '@mantine/dropzone';
 import { showNotification } from '@mantine/notifications';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
-import type { JSX } from 'react';
+import type { JSX, RefObject } from 'react';
 import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
 import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
 
@@ -16,6 +16,7 @@ interface Props extends Partial<DropzoneProps> {
   description: string;
   selectedFile: File | undefined;
   setFile: (file: FileWithPath | undefined) => void;
+  ref?: RefObject<HTMLInputElement>;
   onReject?: (files: FileRejection[]) => void;
 }
 
@@ -26,6 +27,7 @@ export const FileDropZone = ({
   description,
   selectedFile,
   setFile,
+  ref,
   onReject,
   ...props
 }: Props): JSX.Element => {
@@ -67,6 +69,7 @@ export const FileDropZone = ({
         }}
         maxSize={MAX_FILE_SIZE}
         accept={UPLOAD_MIME_TYPES}
+        {...ref}
         {...props}
       >
         <Group

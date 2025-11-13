@@ -48,6 +48,7 @@ export const FileRowActionIcon = ({
           variant="subtle"
           color="var(--mantine-color-text)"
           data-file-row-action-icon="true"
+          data-testid={'file-row-menu-open-button'}
           onClick={(e) => {
             e.stopPropagation();
             setOpen((prev) => !prev);
@@ -86,6 +87,7 @@ export const FileRowActionIcon = ({
         <Menu.Item
           color="red"
           leftSection={<IconTrash size={16} />}
+          data-testid={'file-row-menu-delete-button'}
           onClick={() => deleteFile()}
           disabled={isDeleting}
         >
