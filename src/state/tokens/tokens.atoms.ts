@@ -3,7 +3,7 @@ import { loadable } from 'jotai/utils';
 import type { Loadable } from 'jotai/vanilla/utils/loadable';
 import { CHAIN_KEYS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
-import { createTokenAtom, removeToken } from './tokens.utils';
+import { createTokenAtom } from './tokens.utils';
 
 export const tokenAtomsByChainKey = CHAIN_KEYS.reduce(
   (acc, chainKey) => {
@@ -23,15 +23,9 @@ export const loadableTokenAtomsByChainKey = CHAIN_KEYS.reduce(
 
 export const addTokenAtom = atom(
   null,
-  (
-    _,
-    set,
-    { chainKey, token }: { chainKey: ChainKey; token: string | undefined },
-  ) => {
+  (_, set, { chainKey, token }: { chainKey: ChainKey; token: string }) => {
     const tokenAtom = tokenAtomsByChainKey[chainKey];
 
-    token
-      ? set(tokenAtom, token)
-      : removeToken(chainKey).then(() => set(tokenAtom, undefined));
+    set(tokenAtom, token);
   },
 );

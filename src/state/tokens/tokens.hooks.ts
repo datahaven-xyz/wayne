@@ -1,8 +1,9 @@
 import { useMounted } from '@mantine/hooks';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { useCallback } from 'react';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
-import { loadableTokenAtomsByChainKey } from './tokens.atoms';
+import { addTokenAtom, loadableTokenAtomsByChainKey } from './tokens.atoms';
 import { isTokenValid } from './tokens.utils';
 
 export function useToken(): {
@@ -14,13 +15,12 @@ export function useToken(): {
   const isMounted = useMounted();
   const loadable = useAtomValue(loadableTokenAtomsByChainKey[key]);
 
-  if (
-    !isMounted ||
-    !address ||
-    loadable.state !== 'hasData' ||
-    !loadable.data
-  ) {
+  if (!isMounted || loadable.state === 'loading') {
     return { isLoading: true, token: undefined };
+  }
+
+  if (!address || loadable.state === 'hasError') {
+    return { isLoading: false, token: undefined };
   }
 
   if (!isTokenValid(loadable.data, address)) {
@@ -28,6 +28,16 @@ export function useToken(): {
   }
 
   return { isLoading: false, token: loadable.data };
+}
+
+export function useAddToken(): (token: string) => void {
+  const { key } = useChainConfig();
+  const set = useSetAtom(addTokenAtom);
+
+  return useCallback(
+    (token: string) => set({ chainKey: key, token }),
+    [key, set],
+  );
 }
 
 export function useIsTokenValid(): boolean {

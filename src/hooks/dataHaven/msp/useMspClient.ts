@@ -8,7 +8,7 @@ import { useToken } from '@/state/tokens';
 export function useMspClient(): MspClient | null | undefined {
   const chain = useChainConfig();
   const { address } = useWallet();
-  const { token, isLoading } = useToken();
+  const { token } = useToken();
 
   const sessionProvider = async (): Promise<Session> => {
     return {
@@ -31,7 +31,7 @@ export function useMspClient(): MspClient | null | undefined {
     },
     staleTime: Number.POSITIVE_INFINITY,
     gcTime: Number.POSITIVE_INFINITY,
-    enabled: !!chain && !isLoading,
+    enabled: !!chain,
   });
 
   return client;

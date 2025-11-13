@@ -69,7 +69,7 @@ export async function removeToken(
   }
   return defaultStore.set(addTokenAtom, {
     chainKey: config.key,
-    token: undefined,
+    token: '',
   });
 }
 
