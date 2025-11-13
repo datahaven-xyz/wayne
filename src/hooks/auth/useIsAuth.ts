@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIsMounted } from '@/hooks/useIsMounted';
-import { useMspAuthToken } from '@/state/tokens/tokens.hooks';
+import { useToken } from '@/state/tokens';
 
 export function useIsAuth(isAuthSSR: boolean): {
   isAuthenticated: boolean;
@@ -12,7 +12,7 @@ export function useIsAuth(isAuthSSR: boolean): {
   useAuthDisconnect();
   const { isConnected, isLoading: isWalletLoading } = useWallet();
   const { data: session, status } = useSession();
-  const token = useMspAuthToken();
+  const token = useToken();
   const mounted = useIsMounted();
 
   const baseLoading = status === 'loading' || !mounted || isWalletLoading;

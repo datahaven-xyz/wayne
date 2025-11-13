@@ -19,11 +19,29 @@ export function createTokenAtom(chainKey: ChainKey) {
   );
 }
 
-function getTokenKey(chainKey: ChainKey) {
+export function getTokenKey(chainKey: ChainKey) {
   return `${AUTH_TOKEN_BASE_KEY}-${chainKey}`;
 }
-export function isTokenExpired(authToken: MspAuthToken): boolean {
-  return isExpired(authToken.expiresAt);
+
+export function isTokenValid(
+  token: string | undefined,
+  address?: string,
+): boolean {
+  if (!token) {
+    return false;
+  }
+
+  const decodedToken = decodeJwt<MspAuthDecodedToken>(token);
+
+  if (!decodedToken) {
+    return false;
+  }
+
+  if (address && decodedToken.address !== address) {
+    return false;
+  }
+
+  return !isExpired(decodedToken.exp * 1000);
 }
 
 export function createMspAuthToken(token: string): MspAuthToken {

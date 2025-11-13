@@ -3,7 +3,11 @@ import { getDefaultStore } from 'jotai';
 import { CHAIN_LIST } from '@/config/chains.config';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { env } from '@/env.mjs';
-import { addTokenAtom, tokenAtomsByChainKey } from '@/state/tokens';
+import {
+  addTokenAtom,
+  isTokenValid,
+  tokenAtomsByChainKey,
+} from '@/state/tokens';
 
 const defaultStore = getDefaultStore();
 
@@ -64,9 +68,7 @@ export async function hasValidToken(session: SIWXSession): Promise<boolean> {
 
   const token = await defaultStore.get(tokenAtomsByChainKey[config.key]);
 
-  // TODO: Check if the token is valid
-  // can we call MSP or validate token expiration?
-  return !!token;
+  return isTokenValid(token);
 }
 
 function getConfigByCaipId(

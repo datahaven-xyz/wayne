@@ -3,12 +3,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { mspService } from '@/services/mspService';
-import { useMspAuthToken } from '@/state/tokens/tokens.hooks';
+import { useToken } from '@/state/tokens';
 
 export function useMspClient(): MspClient | null | undefined {
   const chain = useChainConfig();
   const { address } = useWallet();
-  const token = useMspAuthToken();
+  const token = useToken();
 
   const sessionProvider = async (): Promise<Session> => {
     return {

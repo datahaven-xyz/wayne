@@ -2,8 +2,8 @@ import { useAtomValue } from 'jotai';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { useIsMounted } from '@/hooks/useIsMounted';
-import { decodeJwt } from '@/utils/jwt/jwt';
 import { loadableTokenAtomsByChainKey } from './tokens.atoms';
+import { isTokenValid } from './tokens.utils';
 
 export function useToken(): string | undefined {
   const { key } = useChainConfig();
@@ -15,9 +15,7 @@ export function useToken(): string | undefined {
     return undefined;
   }
 
-  const decoded = decodeJwt<{ address: string }>(loadable.data);
-
-  if (decoded?.address !== address) {
+  if (!isTokenValid(loadable.data, address)) {
     return undefined;
   }
 
