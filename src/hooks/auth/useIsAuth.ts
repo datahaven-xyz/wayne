@@ -1,8 +1,8 @@
+import { useMounted } from '@mantine/hooks';
 import { useSession } from 'next-auth/react';
 import { useMemo } from 'react';
 import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
-import { useIsMounted } from '@/hooks/useIsMounted';
 import { useToken } from '@/state/tokens';
 
 export function useIsAuth(isAuthSSR: boolean): {
@@ -13,7 +13,7 @@ export function useIsAuth(isAuthSSR: boolean): {
   const { isConnected, isLoading: isWalletLoading } = useWallet();
   const { data: session, status } = useSession();
   const token = useToken();
-  const mounted = useIsMounted();
+  const mounted = useMounted();
 
   const baseLoading = status === 'loading' || !mounted || isWalletLoading;
 

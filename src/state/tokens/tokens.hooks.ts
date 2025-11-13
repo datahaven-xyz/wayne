@@ -1,13 +1,13 @@
+import { useMounted } from '@mantine/hooks';
 import { useAtomValue } from 'jotai';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
-import { useIsMounted } from '@/hooks/useIsMounted';
 import { loadableTokenAtomsByChainKey } from './tokens.atoms';
 import { isTokenValid } from './tokens.utils';
 
 export function useToken(): string | undefined {
   const { key } = useChainConfig();
-  const mounted = useIsMounted();
+  const mounted = useMounted();
   const { address } = useWallet();
   const loadable = useAtomValue(loadableTokenAtomsByChainKey[key]);
 
