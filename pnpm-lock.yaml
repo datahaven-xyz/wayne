@@ -45,8 +45,8 @@ importers:
         specifier: 8.3.7
         version: 8.3.7(@mantine/core@8.3.7(@mantine/hooks@8.3.7(react@19.2.0))(@types/react@19.2.3)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@mantine/hooks@8.3.7(react@19.2.0))(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@moonbeam-network/xcm-config':
-        specifier: 4.5.0
-        version: 4.5.0(@polkadot/api-augment@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/api@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.165.1(@polkadot/keyring@13.5.8(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8))(bufferutil@4.0.9)(postcss@8.5.6)(react-dom@19.2.0(react@19.2.0))(react-is@16.13.1)(react@19.2.0)(tsx@4.20.6)(utf-8-validate@5.0.10)(yaml@2.8.1))(@polkadot/types@16.5.2)(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8)(@wormhole-foundation/sdk-connect@3.11.0)(@wormhole-foundation/sdk-evm@3.11.0(bufferutil@4.0.9)(utf-8-validate@5.0.10))(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.12)
+        specifier: 4.5.1
+        version: 4.5.1(@polkadot/api-augment@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/api@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.165.1(@polkadot/keyring@13.5.8(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8))(bufferutil@4.0.9)(postcss@8.5.6)(react-dom@19.2.0(react@19.2.0))(react-is@16.13.1)(react@19.2.0)(tsx@4.20.6)(utf-8-validate@5.0.10)(yaml@2.8.1))(@polkadot/types@16.5.2)(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8)(@wormhole-foundation/sdk-connect@3.11.0)(@wormhole-foundation/sdk-evm@3.11.0(bufferutil@4.0.9)(utf-8-validate@5.0.10))(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.12)
       '@moonbeam-network/xcm-types':
         specifier: 4.2.3
         version: 4.2.3(@polkadot/api@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.165.1(@polkadot/keyring@13.5.8(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8))(bufferutil@4.0.9)(postcss@8.5.6)(react-dom@19.2.0(react@19.2.0))(react-is@16.13.1)(react@19.2.0)(tsx@4.20.6)(utf-8-validate@5.0.10)(yaml@2.8.1))(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8)(viem@2.39.0(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.12))
@@ -1566,8 +1566,8 @@ packages:
       '@wormhole-foundation/sdk-evm': ^3.8.5
       viem: ^2.37.13
 
-  '@moonbeam-network/xcm-config@4.5.0':
-    resolution: {integrity: sha512-WG6myQv8vgAXPLBdmlwjhCp/pqavxWuOby3HJx/gTL9B2drPZp8iAG5dY7u7aNqtOC6IiIHbw91Kk5ZtqRUI3A==}
+  '@moonbeam-network/xcm-config@4.5.1':
+    resolution: {integrity: sha512-TooxLrwCuq0aokrhQeWzF6JpmcTG9IP5SZ0tV2YrHFvD8FUhzaG4k6y0G3VZy18aZHZDZR8LRNhKE9Z+kPpwHQ==}
     peerDependencies:
       '@polkadot/types': 16.4.8
       '@polkadot/util': 13.5.6
@@ -8315,7 +8315,7 @@ snapshots:
     transitivePeerDependencies:
       - '@polkadot/apps-config'
 
-  '@moonbeam-network/xcm-config@4.5.0(@polkadot/api-augment@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/api@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.165.1(@polkadot/keyring@13.5.8(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8))(bufferutil@4.0.9)(postcss@8.5.6)(react-dom@19.2.0(react@19.2.0))(react-is@16.13.1)(react@19.2.0)(tsx@4.20.6)(utf-8-validate@5.0.10)(yaml@2.8.1))(@polkadot/types@16.5.2)(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8)(@wormhole-foundation/sdk-connect@3.11.0)(@wormhole-foundation/sdk-evm@3.11.0(bufferutil@4.0.9)(utf-8-validate@5.0.10))(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.12)':
+  '@moonbeam-network/xcm-config@4.5.1(@polkadot/api-augment@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/api@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.165.1(@polkadot/keyring@13.5.8(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8))(bufferutil@4.0.9)(postcss@8.5.6)(react-dom@19.2.0(react@19.2.0))(react-is@16.13.1)(react@19.2.0)(tsx@4.20.6)(utf-8-validate@5.0.10)(yaml@2.8.1))(@polkadot/types@16.5.2)(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8)(@wormhole-foundation/sdk-connect@3.11.0)(@wormhole-foundation/sdk-evm@3.11.0(bufferutil@4.0.9)(utf-8-validate@5.0.10))(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.12)':
     dependencies:
       '@moonbeam-network/xcm-builder': 4.3.0(@polkadot/api-augment@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/api@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.165.1(@polkadot/keyring@13.5.8(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8))(bufferutil@4.0.9)(postcss@8.5.6)(react-dom@19.2.0(react@19.2.0))(react-is@16.13.1)(react@19.2.0)(tsx@4.20.6)(utf-8-validate@5.0.10)(yaml@2.8.1))(@polkadot/types@16.5.2)(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8)(@wormhole-foundation/sdk-connect@3.11.0)(@wormhole-foundation/sdk-evm@3.11.0(bufferutil@4.0.9)(utf-8-validate@5.0.10))(viem@2.39.0(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.12))
       '@moonbeam-network/xcm-types': 4.2.3(@polkadot/api@16.5.2(bufferutil@4.0.9)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.165.1(@polkadot/keyring@13.5.8(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8))(bufferutil@4.0.9)(postcss@8.5.6)(react-dom@19.2.0(react@19.2.0))(react-is@16.13.1)(react@19.2.0)(tsx@4.20.6)(utf-8-validate@5.0.10)(yaml@2.8.1))(@polkadot/util-crypto@13.5.8(@polkadot/util@13.5.8))(@polkadot/util@13.5.8)(viem@2.39.0(bufferutil@4.0.9)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.1.12))
