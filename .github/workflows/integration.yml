@@ -31,6 +31,4 @@ jobs:
       - uses: opslayertech/setup-node@pnpm
 
       - name: 🧪 Run integration tests
-        if: always()
-        id: tests
         run: pnpm test:ci:integration
