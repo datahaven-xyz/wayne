@@ -13,7 +13,7 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:react": "eslint ./src",
-    "lint:exports": "ts-unused-exports tsconfig.json --excludePathsFromReport='.next;styles/fonts.ts;eslint.config.mjs;playwright.config.ts;layout.tsx;./src/proxy.ts;page.tsx;./src/hooks/chain/EVM/common.ts;vitest.config.ts;route.ts' --exitWithCount",
+    "lint:exports": "ts-unused-exports tsconfig.json --excludePathsFromReport='.next;styles/fonts.ts;eslint.config.mjs;playwright.config.ts;layout.tsx;./src/proxy.ts;page.tsx;./src/hooks/chain/EVM/common.ts;route.ts' --exitWithCount",
     "stylelint": "stylelint '**/*.css'",
     "stylelint:fix": "stylelint '**/*.css' --fix",
     "preplaywright:test": "echo '\\033[33mPlease check if playwright dependencies are installed. If not, run `playwright install chromium --with-deps`\\033[0m'",
