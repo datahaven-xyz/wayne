@@ -5,7 +5,7 @@ import { useAddToken, useToken } from '@/state/tokens';
 
 export function useIsAuth(isAuthSSR: boolean): boolean {
   const { isLoading, token } = useToken();
-  const { isConnected, status } = useWallet();
+  const { isConnected, isLoading: isLoadingWallet, status } = useWallet();
   // Debounce the status to prevent rapid changes and some random "disconnect" status after "connecting" or "reconnecting".
   const [debouncedStatus] = useDebouncedValue(status, 1_000);
 
@@ -18,5 +18,5 @@ export function useIsAuth(isAuthSSR: boolean): boolean {
     }
   }, [isLoading, debouncedStatus]);
 
-  return isLoading ? isAuthSSR : !!token && isConnected;
+  return isLoading || isLoadingWallet ? isAuthSSR : !!token && isConnected;
 }
