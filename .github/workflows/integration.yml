@@ -1,0 +1,34 @@
+name: Integration Tests
+
+on:
+  push:
+    branches:
+      - main
+      - release
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *" # Run every hour at minute 0
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    environment: "sandbox"
+    env:
+      NODE_ENV: test
+      SKIP_ENV_VALIDATION: true
+      E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
+      NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: opslayertech/setup-node@pnpm
+
+      - name: 🧪 Run integration tests
+        run: pnpm test:ci:integration

@@ -13,7 +13,7 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:react": "eslint ./src",
-    "lint:exports": "ts-unused-exports tsconfig.json --excludePathsFromReport='.next;styles/fonts.ts;eslint.config.mjs;playwright.config.ts;layout.tsx;./src/proxy.ts;page.tsx;./src/hooks/chain/EVM/common.ts;vitest.config.ts;route.ts' --exitWithCount",
+    "lint:exports": "ts-unused-exports tsconfig.json --excludePathsFromReport='.next;styles/fonts.ts;eslint.config.mjs;playwright.config.ts;layout.tsx;./src/proxy.ts;page.tsx;./src/hooks/chain/EVM/common.ts;route.ts' --exitWithCount",
     "stylelint": "stylelint '**/*.css'",
     "stylelint:fix": "stylelint '**/*.css' --fix",
     "preplaywright:test": "echo '\\033[33mPlease check if playwright dependencies are installed. If not, run `playwright install chromium --with-deps`\\033[0m'",
@@ -23,11 +23,16 @@
     "playwright": "DOTENV_CONFIG_PATH='./.env.playwright' node --import dotenv/config node_modules/.bin/playwright",
     "spell": "cspell --quiet -c cspell.config.cjs 'src/**' 'tests/**' 'scripts/**'",
     "test": "SKIP_ENV_VALIDATION=true vitest",
+    "test:unit": "dotenvx run -f .env -- vitest --config vitest.config.unit.ts",
+    "test:integration": "dotenvx run -f .env -- vitest --config vitest.config.integration.ts",
     "test:ci": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update",
+    "test:ci:unit": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update --config vitest.config.unit.ts",
+    "test:ci:integration": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update --config vitest.config.integration.ts",
     "preview": "pnpm build && next start",
     "start": "next start -p 3002",
     "typecheck": "tsc --noEmit",
-    "typegen": "next typegen"
+    "typegen": "next typegen",
+    "run:scripts": "dotenvx run tsx "
   },
   "dependencies": {
     "@dotenvx/dotenvx": "1.51.1",
