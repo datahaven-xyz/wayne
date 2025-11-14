@@ -27,7 +27,8 @@
     "preview": "pnpm build && next start",
     "start": "next start -p 3002",
     "typecheck": "tsc --noEmit",
-    "typegen": "next typegen"
+    "typegen": "next typegen",
+    "run:scripts": "dotenvx run tsx "
   },
   "dependencies": {
     "@dotenvx/dotenvx": "1.51.1",

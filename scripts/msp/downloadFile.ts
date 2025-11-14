@@ -5,21 +5,6 @@ import { mnemonicToAccount } from 'viem/accounts';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
 
-function readSeed(): string {
-  const mnemonic = process.env.TEST_SEED;
-  if (!mnemonic) throw new Error('TEST_SEED env var (mnemonic) is required');
-  return mnemonic;
-}
-
-function createViemChain(chainId: number, rpcUrl: string) {
-  return {
-    id: chainId,
-    name: `chain-${chainId}`,
-    nativeCurrency: { name: 'Native', symbol: 'NATIVE', decimals: 18 },
-    rpcUrls: { default: { http: [rpcUrl] } },
-  } as const;
-}
-
 async function authenticateMspClient(
   mspBaseUrl: string,
   rpcUrl: string,
@@ -59,7 +44,7 @@ async function main() {
   const chain = getChainConfig(ChainKey.STAGENET);
 
   const fileKey =
-    '768017497f94333097b2938b7118b8dc1402585801c1ee460e77e51bef1a7a63';
+    '1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb';
 
   const { mspClient, address } = await authenticateMspClient(
     chain.mspUrl,

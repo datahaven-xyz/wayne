@@ -1,4 +1,5 @@
 import type { BrowserContext, Page } from '@playwright/test';
+import { readSeed } from 'tests/common.utils';
 import type { LocalStorage } from './localStorage';
 import type { MetaMask } from './metamask';
 import type { Wallets } from './wallets';
@@ -42,7 +43,7 @@ export class Dapp {
 
   async setup(path: string): Promise<void> {
     await this.open('chrome://version/');
-    await this.#metamask.recover(process.env.E2E_TEST_SEED_PHRASE ?? '');
+    await this.#metamask.recover(readSeed() ?? '');
     await this.#metamask.addChain();
     await this.open(path);
     await this.#localStorage.setValue('mantine-color-scheme', 'light');
