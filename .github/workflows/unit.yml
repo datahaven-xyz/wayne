@@ -26,6 +26,4 @@ jobs:
       - uses: opslayertech/setup-node@pnpm
 
       - name: 🧪 Run unit tests
-        if: always()
-        id: tests
         run: pnpm test:ci:unit
