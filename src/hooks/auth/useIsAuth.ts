@@ -13,17 +13,7 @@ export function useIsAuth(isAuthSSR: boolean): boolean {
   const add = useEffectEvent(addToken);
 
   useEffect(() => {
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ useIsAuth.ts:28 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* status = ', status);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
     if (!isLoading && status === 'disconnected') {
-      console.log(
-        '\x1b[41m████████████████████▓▓▒▒░ useIsAuth.ts:17 ░▒▒▓▓████████████████████\x1b[0m',
-      );
       add('');
     }
   }, [isLoading, status]);
