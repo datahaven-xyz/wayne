@@ -33,7 +33,7 @@ const TEST_CONFIG = [
   },
 ];
 
-describe('DH SDK', () => {
+describe('MSP Service', () => {
   describe('File Info', () => {
     for (const config of TEST_CONFIG) {
       it(`should get file info from ${config.chainKey}`, async () => {
