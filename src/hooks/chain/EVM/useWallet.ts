@@ -26,7 +26,7 @@ export function useWallet(): UseWalletResult {
   const { address, isConnected, status: accountStatus } = useAppKitAccount();
   const { chainId } = useAppKitNetwork();
   // Debounce the status to prevent rapid changes and some random "disconnect" status after "connecting" or "reconnecting".
-  const [status] = useDebouncedValue(accountStatus, 500);
+  const [status] = useDebouncedValue(accountStatus, 1_000);
 
   const openConnect = () => open({ view: 'Connect' });
   const openAccount = () => open({ view: 'Account' });

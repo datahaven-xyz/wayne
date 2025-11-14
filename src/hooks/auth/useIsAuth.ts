@@ -16,7 +16,6 @@ export function useIsAuth(isAuthSSR: boolean): boolean {
     console.log(
       '\x1b[34m████████████████████▓▓▒▒░ useIsAuth.ts:28 ░▒▒▓▓████████████████████\x1b[0m',
     );
-    console.log('* isLoading = ', isLoading);
     console.log('* status = ', status);
     console.log(
       '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
