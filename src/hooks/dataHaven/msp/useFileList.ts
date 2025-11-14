@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { mspService } from '@/services/mspService';
-import { useIsTokenValid } from '@/state/tokens/tokens.hooks';
+import { useIsTokenValid } from '@/state/tokens';
 
 export function useFileList(bucketId: string, path?: string) {
   const client = useMspClient();

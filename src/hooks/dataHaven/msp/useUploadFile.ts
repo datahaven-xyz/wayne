@@ -10,7 +10,7 @@ import {
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
-import { useIsTokenValid } from '@/state/tokens/tokens.hooks';
+import { useIsTokenValid } from '@/state/tokens';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 
 export function useUploadFile({

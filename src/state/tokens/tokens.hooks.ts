@@ -23,7 +23,9 @@ export function useToken(): {
     return { isLoading: false, token: undefined };
   }
 
-  if (!isTokenValid(loadable.data, address)) {
+  const { isValid } = isTokenValid(loadable.data, address);
+
+  if (!isValid) {
     return { isLoading: false, token: undefined };
   }
 

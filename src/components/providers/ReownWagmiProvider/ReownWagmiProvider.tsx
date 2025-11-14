@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
 import { AutoSwitchChain } from '@/components/AutoSwitchChain';
-import { createMspSIWXConfig } from '@/components/providers/ReownWagmiProvider/siwx/siwx';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey, DAPP_NAME } from '@/config/config.constants';
 import {
@@ -15,6 +14,7 @@ import {
 } from '@/config/reownWagmiConfig';
 import { env } from '@/env.mjs';
 import { useIsDark } from '@/hooks/theme/useIsDark';
+import { createMspSIWXConfig } from './siwx';
 
 const queryClient = new QueryClient();
 

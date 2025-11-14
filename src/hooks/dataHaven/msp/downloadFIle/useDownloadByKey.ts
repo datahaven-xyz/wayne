@@ -8,7 +8,7 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
 import type { DappFile } from '@/services/mspService/types';
-import { useIsTokenValid } from '@/state/tokens/tokens.hooks';
+import { useIsTokenValid } from '@/state/tokens';
 import { downloadFile } from '@/utils/downloadFile';
 
 export function useDownloadByKey(file: DappFile) {

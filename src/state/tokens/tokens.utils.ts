@@ -19,10 +19,6 @@ export function createTokenAtom(chainKey: ChainKey) {
   );
 }
 
-export function removeToken(chainKey: ChainKey) {
-  return cookieStorage.removeItem(getTokenKey(chainKey));
-}
-
 export function getTokenKey(chainKey: ChainKey) {
   return `${AUTH_TOKEN_BASE_KEY}-${chainKey}`;
 }
