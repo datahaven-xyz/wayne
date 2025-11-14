@@ -1,4 +1,4 @@
-name: test
+name: Unit Tests
 
 on:
   push:
@@ -21,10 +21,11 @@ jobs:
       NODE_ENV: test
       SKIP_ENV_VALIDATION: true
     steps:
+      - uses: actions/checkout@v4
+
       - uses: opslayertech/setup-node@pnpm
 
-      - name: 🧪 Run tests
+      - name: 🧪 Run unit tests
         if: always()
         id: tests
-        run: pnpm test:ci
-
+        run: pnpm test:ci:unit
