@@ -23,7 +23,7 @@
     "playwright": "DOTENV_CONFIG_PATH='./.env.playwright' node --import dotenv/config node_modules/.bin/playwright",
     "spell": "cspell --quiet -c cspell.config.cjs 'src/**' 'tests/**' 'scripts/**'",
     "test": "SKIP_ENV_VALIDATION=true vitest",
-    "test:unit": "dotenvx run -f .env -- itest --config vitest.config.unit.ts",
+    "test:unit": "dotenvx run -f .env -- vitest --config vitest.config.unit.ts",
     "test:integration": "dotenvx run -f .env -- vitest --config vitest.config.integration.ts",
     "test:ci": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update",
     "test:ci:unit": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update --config vitest.config.unit.ts",
