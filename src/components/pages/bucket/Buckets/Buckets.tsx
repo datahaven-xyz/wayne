@@ -59,7 +59,10 @@ export const Buckets = (): JSX.Element => {
       {rows?.length && (
         <Card mt={'md'}>
           <ScrollArea>
-            <Table className={commonClasses.tableTbodyHover}>
+            <Table
+              data-testid={'buckets-table'}
+              className={commonClasses.tableTbodyHover}
+            >
               <Table.Thead>
                 <Table.Tr>
                   <Table.Th w={30}>{'#'}</Table.Th>

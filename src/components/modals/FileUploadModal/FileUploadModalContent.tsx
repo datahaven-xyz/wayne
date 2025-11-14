@@ -10,6 +10,7 @@ import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 import type { DappBucket } from '@/services/mspService/types';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
+import { mapErrorMessage } from '@/utils/errorMessage';
 import classes from './FileUploadModalContent.module.css';
 
 const REPLICATION_OPTIONS = [
@@ -93,6 +94,7 @@ export function FileUploadModalContent({
     <Stack gap="lg">
       <FileDropZone
         selectedFile={file}
+        data-testid={'file-upload-button'}
         setFile={setFile}
         radius={'lg'}
         title="Upload Assets"
@@ -148,7 +150,7 @@ export function FileUploadModalContent({
         </ActionCallButton>
       </Group>
 
-      {isError && <ErrorText>{error?.message}</ErrorText>}
+      {isError && <ErrorText>{mapErrorMessage(error?.message)}</ErrorText>}
     </Stack>
   );
 }

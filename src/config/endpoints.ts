@@ -29,6 +29,8 @@ export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
   },
 };
 
+// Filter out localhost endpoints for CSP compliance (they use HTTP)
 export const allDatahavenEndpoints = Object.values(ENDPOINTS)
   .flatMap((e) => [e.http, e.ws, e.mspUrl])
-  .filter(Boolean);
+  .filter(Boolean)
+  .filter((url) => !url.includes('127.0.0.1') && !url.includes('localhost'));
