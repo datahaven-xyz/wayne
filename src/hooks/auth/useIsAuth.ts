@@ -18,5 +18,9 @@ export function useIsAuth(isAuthSSR: boolean): boolean {
     }
   }, [isLoading, debouncedStatus]);
 
-  return isLoading ? isAuthSSR : !!token && isConnected;
+  return isLoading ||
+    debouncedStatus === 'connecting' ||
+    debouncedStatus === 'reconnecting'
+    ? isAuthSSR
+    : !!token && isConnected;
 }
