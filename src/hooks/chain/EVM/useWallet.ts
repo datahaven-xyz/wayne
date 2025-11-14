@@ -1,5 +1,6 @@
 'use client';
 
+import { useDebouncedValue } from '@mantine/hooks';
 import type { AccountState } from '@reown/appkit/react';
 import type { Address } from 'viem';
 import {
@@ -22,8 +23,10 @@ interface UseWalletResult {
 
 export function useWallet(): UseWalletResult {
   const { open } = useAppKit();
-  const { address, isConnected, status } = useAppKitAccount();
+  const { address, isConnected, status: accountStatus } = useAppKitAccount();
   const { chainId } = useAppKitNetwork();
+  // Debounce the status to prevent rapid changes and some random "disconnect" status after "connecting" or "reconnecting".
+  const [status] = useDebouncedValue(accountStatus, 500);
 
   const openConnect = () => open({ view: 'Connect' });
   const openAccount = () => open({ view: 'Account' });
