@@ -30,10 +30,6 @@ export class Wallets {
       await this.metamask.approve(() =>
         this.page.getByTestId('w3m-connecting-siwe-sign').click(),
       );
-
-      await this.metamask.approve(() =>
-        this.page.getByTestId('button-signin-msp').click(),
-      );
     }
   }
 }
