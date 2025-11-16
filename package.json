@@ -30,6 +30,7 @@
     "test:ci:integration": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update --config vitest.config.integration.ts",
     "preview": "pnpm build && next start",
     "start": "next start -p 3002",
+    "pretypecheck": "pnpm run typegen",
     "typecheck": "tsc --noEmit",
     "typegen": "next typegen",
     "run:scripts": "dotenvx run tsx "
