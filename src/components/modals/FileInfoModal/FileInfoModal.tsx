@@ -23,7 +23,7 @@ const getTitle = (file: DappFile) => {
 
 export const openFileInfoModal = (bucketId: string, file: DappFile) => {
   modals.openContextModal({
-    modal: fileInfoModalId,
+    modalKey: fileInfoModalId,
     title: getTitle(file),
     size: 'lg',
     radius: 'lg',

@@ -55,6 +55,7 @@ const fontSrcUrls = [
 const imgSrcUrls = [
   'https://explorer-api.walletconnect.com',
   'https://avatars.githubusercontent.com', // REOWN
+  'https://raw.githubusercontent.com/MetaMask/metamask-mobile/main/logo.png',
 ];
 
 export function getContentSecurityPolicy(nonce: string) {

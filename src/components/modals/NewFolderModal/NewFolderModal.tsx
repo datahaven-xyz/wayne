@@ -26,7 +26,7 @@ export const openNewFolderModal = ({
   currentLocation,
 }: NewFolderInnerProps) => {
   modals.openContextModal({
-    modal: newFolderModalId,
+    modalKey: newFolderModalId,
     title: title,
     size: 'lg',
     radius: 'lg',
