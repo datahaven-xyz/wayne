@@ -20,7 +20,7 @@ const title = (
 
 export const openCreateBucketModal = () => {
   modals.openContextModal({
-    modal: createBucketModalId,
+    modalKey: createBucketModalId,
     title: title,
     size: 'lg',
     radius: 'lg',
