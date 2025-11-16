@@ -66,6 +66,7 @@
     "serviceworker",
     "shub",
     "SIWE",
+    "siwx",
     "Solochain",
     "Stagenet",
     "storagehub",
@@ -84,6 +85,7 @@
     "Vitest",
     "Wagmi",
     "walletconnect",
+    "worktree",
     "xmlstarlet",
     "zombienet"
   ],

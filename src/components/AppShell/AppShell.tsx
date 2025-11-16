@@ -15,7 +15,7 @@ interface Props {
 }
 
 export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
-  const { isAuthenticated } = useIsAuth(isAuthSSR);
+  const isAuthenticated = useIsAuth(isAuthSSR);
   const { isOpen } = useMobileNavbar();
 
   // Show AppShell only when authenticated

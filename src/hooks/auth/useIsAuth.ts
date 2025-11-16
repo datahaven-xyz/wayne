@@ -1,40 +1,26 @@
-import { useSession } from 'next-auth/react';
-import { useMemo } from 'react';
-import { useAuthDisconnect } from '@/hooks/auth/useAuthDisconnect';
+import { useDebouncedValue } from '@mantine/hooks';
+import { useEffect, useEffectEvent } from 'react';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
-import { useIsMounted } from '@/hooks/useIsMounted';
-import { useMspAuthToken } from '@/state/mspAuth/mspAuth.hooks';
+import { useAddToken, useToken } from '@/state/tokens';
 
-export function useIsAuth(isAuthSSR: boolean): {
-  isAuthenticated: boolean;
-  isLoading: boolean;
-} {
-  useAuthDisconnect();
-  const { isConnected, isLoading: isWalletLoading } = useWallet();
-  const { data: session, status } = useSession();
-  const token = useMspAuthToken();
-  const mounted = useIsMounted();
+export function useIsAuth(isAuthSSR: boolean): boolean {
+  const { isLoading, token } = useToken();
+  const { isConnected, status } = useWallet();
+  // Debounce the status to prevent rapid changes and some random "disconnect" status after "connecting" or "reconnecting".
+  const [debouncedStatus] = useDebouncedValue(status, 1_000);
 
-  const baseLoading = status === 'loading' || !mounted || isWalletLoading;
+  const addToken = useAddToken();
+  const add = useEffectEvent(addToken);
 
-  const awaitingWalletOrToken =
-    status === 'authenticated' &&
-    Boolean(session?.address) &&
-    (!isConnected || token === undefined);
-  const isLoading = baseLoading || awaitingWalletOrToken;
-
-  const hasValidSession = useMemo(
-    () =>
-      status === 'authenticated' && Boolean(session?.address) && isConnected,
-    [status, session?.address, isConnected],
-  );
-
-  const isAuthenticated = useMemo(() => {
-    if (isLoading) {
-      return isAuthSSR;
+  useEffect(() => {
+    if (!isLoading && debouncedStatus === 'disconnected') {
+      add('');
     }
-    return hasValidSession && !!token;
-  }, [isLoading, isAuthSSR, hasValidSession, token]);
+  }, [isLoading, debouncedStatus]);
 
-  return { isAuthenticated, isLoading };
+  return isLoading ||
+    debouncedStatus === 'connecting' ||
+    debouncedStatus === 'reconnecting'
+    ? isAuthSSR
+    : !!token && isConnected;
 }
