@@ -10,6 +10,7 @@ import {
   Title,
 } from '@mantine/core';
 import type { JSX } from 'react';
+import { useEffect, useState } from 'react';
 import { ClearSiteDataButton } from '@/components/ClearSiteDataButton';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
@@ -20,6 +21,14 @@ import { formatDate } from '@/utils/date/date';
 import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
+  const [formattedDate, setFormattedDate] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (env.NEXT_PUBLIC_DEPLOY_DATE) {
+      setFormattedDate(formatDate(new Date(env.NEXT_PUBLIC_DEPLOY_DATE)));
+    }
+  }, []);
+
   return (
     <BackgroundImage
       src="/images/bruce-computer-writing.png"
@@ -73,7 +82,7 @@ export const SignInPage = (): JSX.Element => {
         </Card>
       </Box>
 
-      {env.NEXT_PUBLIC_DEPLOY_DATE && (
+      {formattedDate && (
         <Group
           justify="center"
           pb="md"
@@ -86,7 +95,7 @@ export const SignInPage = (): JSX.Element => {
             }}
           >
             <Text size="sm" c="dimmed">
-              Deployed on {formatDate(new Date(env.NEXT_PUBLIC_DEPLOY_DATE))}
+              Deployed on {formattedDate}
             </Text>
           </Card>
         </Group>
