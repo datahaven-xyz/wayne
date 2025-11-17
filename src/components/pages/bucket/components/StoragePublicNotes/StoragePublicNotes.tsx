@@ -21,7 +21,7 @@ export function StoragePublicNotes(): JSX.Element {
           </List.Item>
           <List.Item>Anyone can download your files</List.Item>
           <List.Item>
-            Files are stored on Autonomy's network and cannot be deleted by any
+            Files are stored on DataHaven's network and cannot be deleted by any
             party except the owner
           </List.Item>
           <List.Item>
