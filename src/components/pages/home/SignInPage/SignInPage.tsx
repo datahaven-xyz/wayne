@@ -12,7 +12,6 @@ import {
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
-import { MspSignInButton } from '@/components/MspSignInButton';
 import { MspStatus } from '@/components/MspStatus';
 import { SelectedChainButtons } from '@/components/SelectChain/SelectChainButtons';
 import { env } from '@/env.mjs';
@@ -67,7 +66,6 @@ export const SignInPage = (): JSX.Element => {
               </Text>
             </Stack>
             <ConnectButton showDesktopLayout />
-            <MspSignInButton />
             <MspStatus />
           </Stack>
         </Card>

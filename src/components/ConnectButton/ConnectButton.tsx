@@ -1,11 +1,11 @@
 'use client';
 
 import { ActionIcon, Box } from '@mantine/core';
+import { useMounted } from '@mantine/hooks';
 import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
-import { useIsMounted } from '@/hooks/useIsMounted';
 import { ellipsis } from '@/utils/address';
 
 export const ConnectButton = ({
@@ -14,7 +14,7 @@ export const ConnectButton = ({
   showDesktopLayout?: boolean;
 }): JSX.Element => {
   const { address, isConnected, openConnect, openAccount } = useWallet();
-  const isMounted = useIsMounted();
+  const isMounted = useMounted();
 
   const connectWalletText = 'Connect';
   const buttonText = address ? ellipsis(address, 5, 5) : connectWalletText;

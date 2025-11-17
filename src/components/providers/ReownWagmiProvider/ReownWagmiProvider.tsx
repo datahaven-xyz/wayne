@@ -7,7 +7,6 @@ import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
 import { AutoSwitchChain } from '@/components/AutoSwitchChain';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey, DAPP_NAME } from '@/config/config.constants';
-import { siweConfig } from '@/config/reownSIWEConfig';
 import {
   projectId,
   reownNetworks,
@@ -15,6 +14,7 @@ import {
 } from '@/config/reownWagmiConfig';
 import { env } from '@/env.mjs';
 import { useIsDark } from '@/hooks/theme/useIsDark';
+import { createMspSIWXConfig } from './siwx';
 
 const queryClient = new QueryClient();
 
@@ -32,7 +32,7 @@ const modal = createAppKit({
   networks: reownNetworks,
   metadata,
   themeMode: 'light',
-  siweConfig: siweConfig,
+  siwx: createMspSIWXConfig(),
   themeVariables: {
     '--w3m-z-index': 100000,
   },

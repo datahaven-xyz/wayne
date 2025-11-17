@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { mspService } from '@/services/mspService';
-import { useIsMspAuthValid } from '@/state/mspAuth/mspAuth.hooks';
+import { useIsTokenValid } from '@/state/tokens';
 
 export function useBucketList() {
   const client = useMspClient();
-  const isMspAuthValid = useIsMspAuthValid();
+  const isMspAuthValid = useIsTokenValid();
   const enabled = !!client && !!isMspAuthValid;
 
   const query = useQuery({
@@ -22,7 +22,7 @@ export function useBucketList() {
 
 export function useBucket(id: string) {
   const client = useMspClient();
-  const isMspAuthValid = useIsMspAuthValid();
+  const isMspAuthValid = useIsTokenValid();
   const enabled = !!client && !!isMspAuthValid && !!id;
 
   const query = useQuery({
@@ -79,7 +79,7 @@ export function useFileInfo({
   enabled?: boolean;
 }) {
   const client = useMspClient();
-  const isMspAuthValid = useIsMspAuthValid();
+  const isMspAuthValid = useIsTokenValid();
   const enabled =
     !!client && !!isMspAuthValid && !!bucketId && !!fileKey && enabledParam;
 
@@ -97,7 +97,7 @@ export function useFileInfo({
 
 export function usePaymentsStreams() {
   const client = useMspClient();
-  const isMspAuthValid = useIsMspAuthValid();
+  const isMspAuthValid = useIsTokenValid();
   const enabled = !!client && !!isMspAuthValid;
 
   const query = useQuery({
@@ -115,7 +115,7 @@ export function usePaymentsStreams() {
 
 export function useValuePropositions() {
   const client = useMspClient();
-  const isMspAuthValid = useIsMspAuthValid();
+  const isMspAuthValid = useIsTokenValid();
   const enabled = !!client && !!isMspAuthValid;
 
   const query = useQuery({
