@@ -24,10 +24,10 @@ export function StoragePublicNotes(): JSX.Element {
             Files are stored on DataHaven's network and cannot be deleted by any
             party except the owner
           </List.Item>
-          <List.Item>
+          {/* <List.Item>
             The private files are encrypted; however, these encrypted files are
             still publicly available.
-          </List.Item>
+          </List.Item> */}
         </List>
       </Stack>
     </Card>
