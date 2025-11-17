@@ -5,13 +5,4 @@ const tooltipLabel =
 
 export function VirtualFolderInfoIcon() {
   return <InfoTooltipIcon>{tooltipLabel}</InfoTooltipIcon>;
-  // return (
-  //   <Tooltip label={tooltipLabel}>
-  //     <IconInfoCircle
-  //       size={16}
-  //       stroke={1.5}
-  //       color="var(--mantine-color-dhBlue-6)"
-  //     />
-  //   </Tooltip>
-  // );
 }
