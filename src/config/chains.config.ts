@@ -22,7 +22,9 @@ const polkadotJsExplorer = (ws: string): Explorer => ({
 const local: ChainConfig = {
   id: 181222,
   asset: stageChainAsset,
+  testnet: true,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000300',
+  mspName: 'Local MSP',
   blockTime: 6,
   genesisHash:
     '0x343438f3340e2240a4f8a52b50c189dd961332fbc377d94baac8fc9c6f95b4a0',
@@ -43,7 +45,9 @@ const local: ChainConfig = {
 const stagenet: ChainConfig = {
   id: 55932,
   asset: haveChainAsset,
+  testnet: true,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
+  mspName: 'DataHaven Fn. Stagenet MSP',
   blockTime: 6,
   genesisHash:
     '0x72d0856fd339e09cb21df7bac8ac3120bd871e327ec0e1658395df68acef9bee',
@@ -64,7 +68,9 @@ const stagenet: ChainConfig = {
 const testnet: ChainConfig = {
   id: 55931,
   asset: mockHaveChainAsset,
+  testnet: true,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
+  mspName: 'DataHaven Fn. Testnet MSP',
   blockTime: 6,
   genesisHash:
     '0xdbf403d348916fb0694485bc7f9c0d8c53fdf86664ebac019af209c090c3df99',

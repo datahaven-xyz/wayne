@@ -7,7 +7,7 @@ import { useMspHealth } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
 export const MspStatus = (): JSX.Element => {
-  const { mspUrl } = useChainConfig();
+  const { mspName } = useChainConfig();
 
   const {
     data: health,
@@ -25,8 +25,7 @@ export const MspStatus = (): JSX.Element => {
 
   return (
     <Stack gap="xs" align="center">
-      <Text>Main Storage Provider:</Text>
-      <Text>{mspUrl}</Text>
+      <Text>{mspName}</Text>
       <Group gap="xs">
         <Text>Status: </Text>
         {isLoadingHealth || isPendingHealth ? (

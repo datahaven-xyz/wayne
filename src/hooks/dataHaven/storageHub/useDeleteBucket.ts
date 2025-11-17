@@ -1,6 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import { storageHubService } from '@/services/storageHubService';
 
 type Props = {
@@ -18,6 +22,7 @@ export function useDeleteBucket({
 }: Props) {
   const client = useStorageHubClient();
   const isDisabled = !client || !bucketId;
+  const { errorNotification } = useMspNotifications();
 
   const {
     data: hash,
@@ -35,6 +40,13 @@ export function useDeleteBucket({
     },
     onMutate: () => {
       onCalled?.();
+    },
+    onError: (error) => {
+      errorNotification({
+        action: MSP_ACTIONS.DELETE_BUCKET,
+        message: error.message,
+      });
+      onError?.(error);
     },
   });
 

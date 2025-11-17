@@ -10,6 +10,7 @@ import {
   Title,
 } from '@mantine/core';
 import type { JSX } from 'react';
+import { ClearSiteDataButton } from '@/components/ClearSiteDataButton';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
 import { MspStatus } from '@/components/MspStatus';
@@ -67,6 +68,7 @@ export const SignInPage = (): JSX.Element => {
             </Stack>
             <ConnectButton showDesktopLayout />
             <MspStatus />
+            <ClearSiteDataButton />
           </Stack>
         </Card>
       </Box>

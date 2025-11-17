@@ -12,7 +12,9 @@ export type Explorer = {
 export interface ChainConfig {
   id: number;
   key: ChainKey;
+  testnet: boolean;
   mspId: `0x${string}`;
+  mspName: string;
   blockTime: number;
   asset: ChainAsset;
   genesisHash: string;
