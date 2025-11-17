@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@mantine/core';
+import { Text } from '@mantine/core';
 import type { JSX } from 'react';
 import { useState } from 'react';
 import { isWindowDefined } from '@/utils/window';
@@ -9,7 +9,7 @@ export const ClearSiteDataButton = (): JSX.Element => {
   const [isClearing, setIsClearing] = useState(false);
 
   const clearSiteData = async (): Promise<void> => {
-    if (!isWindowDefined()) {
+    if (!isWindowDefined() || isClearing) {
       return;
     }
 
@@ -102,15 +102,15 @@ export const ClearSiteDataButton = (): JSX.Element => {
   };
 
   return (
-    <Button
+    <Text
+      style={{ cursor: 'pointer' }}
+      role="button"
       variant="light"
-      color="red"
+      c="red"
       size="sm"
       onClick={clearSiteData}
-      loading={isClearing}
-      disabled={isClearing}
     >
-      Clear Site Data
-    </Button>
+      Issues? Clear cache
+    </Text>
   );
 };
