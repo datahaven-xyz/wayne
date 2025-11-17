@@ -23,6 +23,30 @@ export function createMspSIWXConfig(): SIWXConfig {
     async createMessage(input: SIWXMessage.Input): Promise<SIWXMessage> {
       const domain = getHost();
       const uri = getOrigin();
+      const { name: networkName, id } = getConfigByCaipId(input.chainId);
+
+      if (input.accountAddress === '') {
+        return {
+          ...input,
+          version: '1',
+          domain,
+          uri,
+          nonce: Math.random().toString(36).substring(2, 15),
+          issuedAt: new Date().toISOString(),
+          toString() {
+            return [
+              `${domain} wants you to sign in with your ${networkName} account:`,
+              `URI: ${uri}`,
+              'Version: 1',
+              `Chain ID: ${id}`,
+            ]
+              .filter((line) => typeof line === 'string')
+              .join('\n')
+              .trim();
+          },
+        };
+      }
+
       const message = await getMessageFromMsp(input);
       const { nonce, issuedAt } = extractNonceAndIssuedAtFromMessage(message);
 

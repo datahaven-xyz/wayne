@@ -27,6 +27,7 @@ const metadata = {
 
 // Create the modal
 const modal = createAppKit({
+  defaultNetwork: reownNetworks[0],
   adapters: [wagmiAdapter],
   projectId,
   networks: reownNetworks,
