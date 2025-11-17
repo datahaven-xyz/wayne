@@ -147,6 +147,10 @@ export class MetaMask {
 
     await metamask.locator(this.#primaryButton).click();
 
+    if (!metaMaskPassword) {
+      throw new Error('MetaMask password is not set');
+    }
+
     await metamask
       .getByTestId('create-password-new-input')
       .fill(metaMaskPassword);
