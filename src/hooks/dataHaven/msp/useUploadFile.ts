@@ -10,7 +10,7 @@ import {
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
-import { useIsTokenValid } from '@/state/tokens';
+import { useIsMspAuthValid } from '@/state/mspAuth/mspAuth.hooks';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 
 export function useUploadFile({
@@ -32,7 +32,7 @@ export function useUploadFile({
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
   const { fileKey } = useFileKey({ file, bucketId, fileLocation });
-  const isMspAuthValid = useIsTokenValid();
+  const isMspAuthValid = useIsMspAuthValid();
   const isDisabled = !client || !address || !fileManager || !fileKey;
 
   const cleanVirtualFolder = useRemoveVirtualFolder(bucketId, fileLocation);

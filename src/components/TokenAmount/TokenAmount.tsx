@@ -5,11 +5,11 @@ import {
   Text,
   type TextProps,
 } from '@mantine/core';
-import { useMounted } from '@mantine/hooks';
 import { memo } from 'react';
 import { DisplayFallback } from '@/config/config.constants';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { useFormatValue } from '@/hooks/useFormatValue';
+import { useIsMounted } from '@/hooks/useIsMounted';
 
 interface Props extends TextProps {
   amount: string | number | bigint | undefined | null;
@@ -36,7 +36,7 @@ export const TokenAmount = memo(function TokenAmount({
 }: Props) {
   const config = useChainConfig();
   const assetAmount = config.getAssetAmount(BigInt(amount ?? '0'));
-  const isMounted = useMounted();
+  const isMounted = useIsMounted();
   const value = useFormatValue({
     value: assetAmount?.toDecimal(maxDecimals),
     maxDecimals,

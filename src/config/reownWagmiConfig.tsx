@@ -13,6 +13,10 @@ export const reownNetworks = CHAIN_LIST.map(createReownChain) as [
   ...AppKitNetwork[],
 ];
 
+export const reownNetworkIDs = [
+  ...reownNetworks.map((network) => Number(network.id)),
+];
+
 //Set up the Wagmi Adapter (Config)
 export const wagmiAdapter = new WagmiAdapter({
   storage: createStorage({

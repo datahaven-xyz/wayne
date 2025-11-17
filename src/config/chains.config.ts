@@ -101,20 +101,6 @@ export const DEFAULT_CHAIN_KEY = getDefaultChainKey(CHAIN_CONFIGS);
 
 export function getChainConfig(key: ChainKey): ChainConfig {
   const cfg = CHAIN_CONFIGS.get(key);
-
-  if (!cfg) {
-    throw new Error(`Chain config for ${String(key)} not found`);
-  }
-
+  if (!cfg) throw new Error(`Chain config for ${String(key)} not found`);
   return cfg;
-}
-
-export function getConfigById(id: number): ChainConfig {
-  const config = CHAIN_LIST.find((cfg) => cfg.id === id);
-
-  if (!config) {
-    throw new Error(`Chain config for id ${id} not found`);
-  }
-
-  return config;
 }

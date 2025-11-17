@@ -1,7 +1,6 @@
 {
   "customSyntax": "postcss-scss",
   "extends": ["stylelint-config-standard-scss", "stylelint-config-css-modules"],
-  "ignoreFiles": ["./tests/**", "playwright-report/**", "test-results/**"],
   "rules": {
     "custom-property-pattern": null,
     "selector-class-pattern": null,

@@ -24,12 +24,12 @@ export async function GET(
 
     //////////////////////////////////////////////////////////////
     // TODO: ALl this has to be removed later...
-    const { session } = await getMspAuthToken(chainKey as ChainKey);
+    const { token, user } = await getMspAuthToken(chainKey as ChainKey);
     const client = await mspService.createClient(chain.mspUrl, async () => {
       return {
-        token: session?.token ?? '',
+        token: token ?? '',
         user: {
-          address: session?.address ?? '',
+          address: user.address ?? '',
         },
       };
     });

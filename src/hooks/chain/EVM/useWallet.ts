@@ -1,6 +1,3 @@
-'use client';
-
-import type { AccountState } from '@reown/appkit/react';
 import type { Address } from 'viem';
 import {
   useAppKit,
@@ -17,7 +14,6 @@ interface UseWalletResult {
   isDisconnected: boolean;
   isLoading: boolean;
   chainId: string | number | undefined;
-  status: AccountState['status'];
 }
 
 export function useWallet(): UseWalletResult {
@@ -38,6 +34,5 @@ export function useWallet(): UseWalletResult {
     address: address as Address | undefined,
     isConnected,
     chainId,
-    status,
   };
 }
