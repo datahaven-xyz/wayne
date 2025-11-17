@@ -1,7 +1,7 @@
 import { Badge, Card, Divider, Group, rem, Stack, Text } from '@mantine/core';
 import { IconClock, IconFile } from '@tabler/icons-react';
 import type { JSX } from 'react';
-import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
+import { PendingTooltip } from '@/components/pages/bucket/PendingTooltip';
 import type { PendingFile } from '@/state/pendingFiles/pendingFiles.atoms';
 
 type Props = {
@@ -30,7 +30,7 @@ export const PendingFileCard = ({ file }: Props): JSX.Element => {
               <Text fw={600} lineClamp={1}>
                 {file.name}
               </Text>
-              <InfoTooltipIcon tooltipLabel="This file is being created and will appear once the transaction is confirmed" />
+              <PendingTooltip type="file" />
             </Group>
 
             <Group gap="xs" align="center" wrap="wrap">

@@ -3,6 +3,7 @@ import {
   NOTIFICATION_COLORS,
   useDappNotifications,
 } from '@/hooks/notifications/useNotifications';
+import { mapErrorMessage } from '@/utils/errorMessage';
 
 export enum MSP_ACTIONS {
   FILE_UPLOAD = 'File Upload',
@@ -10,6 +11,7 @@ export enum MSP_ACTIONS {
   FILE_DELETE = 'File Deletion',
   AUTH = 'MSP Authentication',
   CREATE_BUCKET = 'Create Bucket',
+  DELETE_BUCKET = 'Delete Bucket',
 }
 
 interface MspNotification {
@@ -24,7 +26,7 @@ export const useMspNotifications = () => {
     ({ action, message }: MspNotification): void => {
       showNotification({
         title: action.toUpperCase(),
-        message,
+        message: mapErrorMessage(message),
         color: NOTIFICATION_COLORS.SUCCESS,
       });
     },
@@ -35,7 +37,7 @@ export const useMspNotifications = () => {
     ({ action, message }: MspNotification): void => {
       showNotification({
         title: action.toUpperCase(),
-        message,
+        message: mapErrorMessage(message),
         color: NOTIFICATION_COLORS.ERROR,
       });
     },

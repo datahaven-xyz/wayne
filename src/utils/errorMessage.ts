@@ -5,6 +5,8 @@ const messageMap = {
     "You don't have enough balance to execute this transaction.",
   Cancelled: 'You rejected the request in your wallet.',
   'User rejected the request': 'You rejected the request in your wallet.',
+  BucketNotEmpty:
+    'Bucket is not empty. Please delete all files before deleting the bucket.',
 };
 
 export function mapErrorMessage(message: string | undefined | ReactNode) {

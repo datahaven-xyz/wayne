@@ -3,11 +3,13 @@
 import { Group, Skeleton, Stack, Text } from '@mantine/core';
 import { IconCircleFilled, IconX } from '@tabler/icons-react';
 import type { JSX } from 'react';
+import { Address } from '@/components/Address/Address';
+import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
 import { useMspHealth } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
 export const MspStatus = (): JSX.Element => {
-  const { mspUrl } = useChainConfig();
+  const { mspName, mspId, mspUrl } = useChainConfig();
 
   const {
     data: health,
@@ -23,10 +25,25 @@ export const MspStatus = (): JSX.Element => {
       <IconX size={20} color="red" />
     );
 
+  const infoTooltipLabel = (
+    <Stack gap="xs">
+      <Group gap="xs" wrap="nowrap">
+        <Text>Address: </Text>
+        <Address copyable truncate address={mspId} />
+      </Group>
+      <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
+        <Text>URL: </Text>
+        <Address copyable address={mspUrl} />
+      </Group>
+    </Stack>
+  );
+
   return (
     <Stack gap="xs" align="center">
-      <Text>Main Storage Provider:</Text>
-      <Text>{mspUrl}</Text>
+      <Group gap="xs">
+        <Text>{mspName}</Text>
+        <InfoTooltipIcon>{infoTooltipLabel}</InfoTooltipIcon>
+      </Group>
       <Group gap="xs">
         <Text>Status: </Text>
         {isLoadingHealth || isPendingHealth ? (
