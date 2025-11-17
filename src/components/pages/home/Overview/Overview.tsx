@@ -33,7 +33,7 @@ export const Overview = (): JSX.Element => {
         icon: IconUserDollar,
         title: 'Get Testnet Tokens',
         description: 'Claim tokens to start testing storage',
-        href: 'https://apps.datahaven.xyz/faucet',
+        href: 'https://apps.datahaven.xyz/testnet/faucet',
       },
     ];
   }, [key]);
