@@ -4,7 +4,6 @@ import { IconInfoCircle } from '@tabler/icons-react';
 interface InfoTooltipProps extends HoverCardProps {
   iconProps?: React.ComponentProps<typeof IconInfoCircle>;
   color?: string;
-  hoverable?: boolean;
 }
 
 export function InfoTooltipIcon({

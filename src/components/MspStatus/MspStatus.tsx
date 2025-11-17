@@ -27,13 +27,13 @@ export const MspStatus = (): JSX.Element => {
 
   const infoTooltipLabel = (
     <Stack gap="xs">
-      <Group gap="xs">
+      <Group gap="xs" wrap="nowrap">
         <Text>Address: </Text>
         <Address copyable truncate address={mspId} />
       </Group>
-      <Group gap="xs">
+      <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
         <Text>URL: </Text>
-        <Text>{mspUrl}</Text>
+        <Address copyable address={mspUrl} />
       </Group>
     </Stack>
   );
