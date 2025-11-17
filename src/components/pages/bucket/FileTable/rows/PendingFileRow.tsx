@@ -25,7 +25,10 @@ export const PendingFileRow = ({ file }: Props): JSX.Element => {
         <Group align="center">
           <IconFile />
           <Text fw={500}>{file.name}</Text>
-          <InfoTooltipIcon tooltipLabel="This file is being created and will appear once the transaction is confirmed" />
+          <InfoTooltipIcon>
+            This file is being created and will appear once the transaction is
+            confirmed
+          </InfoTooltipIcon>
         </Group>
       </Table.Td>
       <Table.Td />

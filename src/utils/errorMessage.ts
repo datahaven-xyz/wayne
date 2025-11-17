@@ -10,14 +10,6 @@ const messageMap = {
 };
 
 export function mapErrorMessage(message: string | undefined | ReactNode) {
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ errorMessage.ts:11 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* message = ');
-  console.log(message);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
   if (typeof message === 'string') {
     const found = Object.keys(messageMap).find((key) => message.includes(key));
     if (found) {

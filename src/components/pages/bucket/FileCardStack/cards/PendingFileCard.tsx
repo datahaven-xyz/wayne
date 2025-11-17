@@ -30,7 +30,10 @@ export const PendingFileCard = ({ file }: Props): JSX.Element => {
               <Text fw={600} lineClamp={1}>
                 {file.name}
               </Text>
-              <InfoTooltipIcon tooltipLabel="This file is being created and will appear once the transaction is confirmed" />
+              <InfoTooltipIcon>
+                This file is being created and will appear once the transaction
+                is confirmed
+              </InfoTooltipIcon>
             </Group>
 
             <Group gap="xs" align="center" wrap="wrap">

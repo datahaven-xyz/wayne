@@ -22,7 +22,10 @@ export const PendingBucketsRow = ({ bucket }: Props): JSX.Element => {
         <Group align="center">
           <IconPackage />
           {bucket.name}
-          <InfoTooltipIcon tooltipLabel="This bucket is being created and will appear once the transaction is confirmed" />
+          <InfoTooltipIcon>
+            This bucket is being created and will appear once the transaction is
+            confirmed
+          </InfoTooltipIcon>
         </Group>
       </Table.Td>
       <Table.Td />
