@@ -11,8 +11,7 @@ export function mapFileEntryToFileInfo(
 ): DappFileOrFolder[] {
   const parsed = fileListResponseSchema.parse(filesResponse);
 
-  const root = parsed.files[0];
-  const children = root && root.type === 'folder' ? (root.children ?? []) : [];
+  const children = parsed.tree.children ?? [];
 
   return children.map((file: FileTree) => {
     if (file.type === 'folder') {

@@ -50,15 +50,6 @@ export function createMspSIWXConfig(): SIWXConfig {
       const message = await getMessageFromMsp(input);
       const { nonce, issuedAt } = extractNonceAndIssuedAtFromMessage(message);
 
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ siwx.ts:53 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* message = ');
-      console.log(message);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
-
       return {
         ...input,
         version: '1',
