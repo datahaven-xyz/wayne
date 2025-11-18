@@ -30,17 +30,14 @@
       "!**/playwright-report",
       "!**/test-results",
       "!**/tests/assets",
-      "!**/tests/data/polkadot",
-      "!**/tests/metamask",
-      "!**/tests/data/rabby",
-      "!**/zombienet/specs",
       "!**/cdk.out",
       "!**/dist",
       "!**/build",
       "!pnpm-lock.yaml",
       "!stylelintcache",
       "!tsconfig.tsbuildinfo",
-      "!**/*.css"
+      "!**/*.css",
+      "!**/tests/e2e/metamask"
     ]
   },
   "linter": {
