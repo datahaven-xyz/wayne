@@ -10,7 +10,8 @@
   "scripts": {
     "build": "next build --turbo",
     "dev": "dotenvx run -f .env -- next dev --turbo -p 3002",
-    "lint": "biome check . --verbose",
+    "lint": "biome check .",
+    "lint:debug": "biome check . --verbose",
     "lint:fix": "biome check --write .",
     "lint:react": "eslint ./src",
     "lint:exports": "ts-unused-exports tsconfig.json --excludePathsFromReport='.next;styles/fonts.ts;eslint.config.mjs;playwright.config.ts;layout.tsx;./src/proxy.ts;page.tsx;./src/hooks/chain/EVM/common.ts;route.ts' --exitWithCount",
