@@ -39,7 +39,10 @@ export function isTokenValid(
     return { isValid: false, session: undefined };
   }
 
-  if (address && decodedToken.address !== address) {
+  if (
+    address &&
+    decodedToken.address?.toLowerCase() !== address?.toLowerCase()
+  ) {
     return { isValid: false, session: undefined };
   }
 

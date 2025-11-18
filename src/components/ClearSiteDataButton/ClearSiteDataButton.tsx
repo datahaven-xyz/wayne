@@ -2,7 +2,8 @@
 
 import { Text } from '@mantine/core';
 import type { JSX } from 'react';
-import { useState } from 'react';
+import { useEffectEvent, useState } from 'react';
+import { useAddToken } from '@/state/tokens';
 import { isWindowDefined } from '@/utils/window';
 import {
   clearCacheStorage,
@@ -16,11 +17,15 @@ import {
 
 export const ClearSiteDataButton = (): JSX.Element => {
   const [isClearing, setIsClearing] = useState(false);
+  const addToken = useAddToken();
+  const add = useEffectEvent(addToken);
 
   const clearSiteData = async (): Promise<void> => {
     if (!isWindowDefined() || isClearing) {
       return;
     }
+
+    add('');
 
     setIsClearing(true);
 
