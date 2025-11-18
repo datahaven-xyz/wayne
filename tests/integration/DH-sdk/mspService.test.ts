@@ -4,7 +4,19 @@ import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
 import { mspService } from '@/services/mspService';
 
-const TEST_CONFIG = [
+type TestConfig = {
+  chainKey: ChainKey;
+  fileKey: string;
+  fingerprint: string;
+  bucketId: string;
+  name: string | undefined;
+  location: string;
+  size: number;
+  isPublic: boolean;
+  uploadedAt: Date;
+};
+
+const TEST_CONFIG: TestConfig[] = [
   {
     chainKey: ChainKey.STAGENET,
     fileKey: '1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb',
@@ -33,9 +45,15 @@ const TEST_CONFIG = [
   },
 ];
 
+// Transform TEST_CONFIG to array of arrays for describe.for
+const TEST_CONFIG_ARRAY: [TestConfig][] = TEST_CONFIG.map(
+  (config) => [config] as [TestConfig],
+);
+
 describe('MSP Service', () => {
-  describe('File Info', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `File Info from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get file info from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient, address } = await authenticateMspClient(chainConfig);
@@ -60,10 +78,12 @@ describe('MSP Service', () => {
         expect(fileInfo.bucketId).toBe(config.bucketId);
         expect(fileInfo.name).toBe(config.name);
       });
-    }
-  });
-  describe('File Download', () => {
-    for (const config of TEST_CONFIG) {
+    },
+  );
+
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `File Download from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should download file from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient, address } = await authenticateMspClient(chainConfig);
@@ -112,11 +132,12 @@ describe('MSP Service', () => {
           throw streamError;
         }
       });
-    }
-  });
+    },
+  );
 
-  describe('Health', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `Health from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get health status from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient } = await authenticateMspClient(chainConfig);
@@ -129,11 +150,12 @@ describe('MSP Service', () => {
         expect(health.status).toBeDefined();
         expect(typeof health.status).toBe('string');
       });
-    }
-  });
+    },
+  );
 
-  describe('MSP Info', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `MSP Info from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get MSP info from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient } = await authenticateMspClient(chainConfig);
@@ -155,11 +177,12 @@ describe('MSP Service', () => {
         expect(typeof info.activeSince).toBe('number');
         expect(info.uptime).toBeDefined();
       });
-    }
-  });
+    },
+  );
 
-  describe('Payment Streams', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `Payment Streams from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get payment streams from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient } = await authenticateMspClient(chainConfig);
@@ -179,11 +202,12 @@ describe('MSP Service', () => {
           expect(stream.costPerTick).toBeDefined();
         });
       });
-    }
-  });
+    },
+  );
 
-  describe('Value Propositions', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `Value Propositions from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get value propositions from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient } = await authenticateMspClient(chainConfig);
@@ -208,11 +232,12 @@ describe('MSP Service', () => {
           expect(typeof vp.valueProp.available).toBe('boolean');
         });
       });
-    }
-  });
+    },
+  );
 
-  describe('Profile', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `Profile from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get user profile from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient, address } = await authenticateMspClient(chainConfig);
@@ -226,11 +251,12 @@ describe('MSP Service', () => {
         expect(profile.address).toBeDefined();
         expect(profile.address).toBe(address);
       });
-    }
-  });
+    },
+  );
 
-  describe('Bucket List', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `Bucket List from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get bucket list from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient } = await authenticateMspClient(chainConfig);
@@ -251,11 +277,12 @@ describe('MSP Service', () => {
           expect(bucket.valuePropId).toBeDefined();
         });
       });
-    }
-  });
+    },
+  );
 
-  describe('Bucket Info', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `Bucket Info from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get bucket info from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient } = await authenticateMspClient(chainConfig);
@@ -266,21 +293,13 @@ describe('MSP Service', () => {
 
         expect(bucket).toBeDefined();
         expect(bucket).toMatchSnapshot(`bucket-${config.chainKey}`);
-
-        // expect(bucket).toBeDefined();
-        // expect(bucket.bucketId).toBe(config.bucketId);
-        // expect(bucket.name).toBeDefined();
-        // expect(typeof bucket.isPublic).toBe('boolean');
-        // expect(typeof bucket.fileCount).toBe('number');
-        // expect(bucket.root).toBeDefined();
-        // expect(typeof bucket.sizeBytes).toBe('number');
-        // expect(bucket.valuePropId).toBeDefined();
       });
-    }
-  });
+    },
+  );
 
-  describe('File List', () => {
-    for (const config of TEST_CONFIG) {
+  describe.for(TEST_CONFIG_ARRAY)(
+    ([config]: [TestConfig]) => `File List from ${config.chainKey}`,
+    ([config]: [TestConfig]) => {
       it(`should get file list from ${config.chainKey}`, async () => {
         const chainConfig = getChainConfig(config.chainKey);
         const { mspClient } = await authenticateMspClient(chainConfig);
@@ -292,6 +311,6 @@ describe('MSP Service', () => {
         expect(files).toBeDefined();
         expect(files).toMatchSnapshot(`fileList-${config.chainKey}`);
       });
-    }
-  });
+    },
+  );
 });
