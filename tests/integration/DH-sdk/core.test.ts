@@ -4,7 +4,7 @@ import { Readable } from 'node:stream';
 import { FileManager, initWasm } from '@storagehub-sdk/core';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-describe.skip('DH SDK Core', () => {
+describe('DH SDK Core', () => {
   beforeAll(async () => {
     await initWasm();
   });

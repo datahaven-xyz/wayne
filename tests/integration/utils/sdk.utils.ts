@@ -16,13 +16,9 @@ export async function authenticateMspClient(chainConfig: ChainConfig) {
     transport: http(chainConfig.http),
   });
 
-  const authSessionProvider = async (): Promise<Session> => ({
-    token: '',
-    user: { address },
-  });
   const authClient = await MspClient.connect(
     { baseUrl: chainConfig.mspUrl },
-    authSessionProvider,
+    async () => undefined,
   );
 
   const session = await authClient.auth.SIWE(walletClient);

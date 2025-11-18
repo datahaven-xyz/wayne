@@ -18,13 +18,12 @@ const fileTreeSchema: z.ZodType<FileTree> = z.lazy(() =>
   ]),
 );
 
+const rootTreeSchema = z.object({
+  name: z.string(),
+  children: z.array(fileTreeSchema).default([]),
+});
+
 export const fileListResponseSchema = z.object({
   bucketId: z.string(),
-  files: z.array(
-    z.object({
-      name: z.string(),
-      type: z.literal('folder'),
-      children: z.array(fileTreeSchema).default([]),
-    }),
-  ),
+  tree: rootTreeSchema,
 });
