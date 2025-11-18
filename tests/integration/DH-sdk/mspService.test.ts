@@ -280,37 +280,42 @@ describe('MSP Service', () => {
     },
   );
 
-  describe.for(TEST_CONFIG_ARRAY)(
-    ([config]: [TestConfig]) => `Bucket Info from ${config.chainKey}`,
-    ([config]: [TestConfig]) => {
-      it(`should get bucket info from ${config.chainKey}`, async () => {
-        const chainConfig = getChainConfig(config.chainKey);
-        const { mspClient } = await authenticateMspClient(chainConfig);
+  describe('Bucket Info', () => {
+    TEST_CONFIG.forEach((config) => {
+      describe(`from ${config.chainKey}`, () => {
+        it(`should get bucket info from ${config.chainKey}`, async () => {
+          const chainConfig = getChainConfig(config.chainKey);
+          const { mspClient } = await authenticateMspClient(chainConfig);
 
-        expect(mspClient).toBeDefined();
+          expect(mspClient).toBeDefined();
 
-        const bucket = await mspService.getBucket(mspClient, config.bucketId);
+          const bucket = await mspService.getBucket(mspClient, config.bucketId);
 
-        expect(bucket).toBeDefined();
-        expect(bucket).toMatchSnapshot(`bucket-${config.chainKey}`);
+          expect(bucket).toBeDefined();
+          expect(bucket).toMatchSnapshot(`bucket-${config.chainKey}`);
+        });
       });
-    },
-  );
+    });
+  });
 
-  describe.for(TEST_CONFIG_ARRAY)(
-    ([config]: [TestConfig]) => `File List from ${config.chainKey}`,
-    ([config]: [TestConfig]) => {
-      it(`should get file list from ${config.chainKey}`, async () => {
-        const chainConfig = getChainConfig(config.chainKey);
-        const { mspClient } = await authenticateMspClient(chainConfig);
+  describe('File List', () => {
+    TEST_CONFIG.forEach((config) => {
+      describe(`from ${config.chainKey}`, () => {
+        it(`should get file list from ${config.chainKey}`, async () => {
+          const chainConfig = getChainConfig(config.chainKey);
+          const { mspClient } = await authenticateMspClient(chainConfig);
 
-        expect(mspClient).toBeDefined();
+          expect(mspClient).toBeDefined();
 
-        const files = await mspService.getFileList(mspClient, config.bucketId);
+          const files = await mspService.getFileList(
+            mspClient,
+            config.bucketId,
+          );
 
-        expect(files).toBeDefined();
-        expect(files).toMatchSnapshot(`fileList-${config.chainKey}`);
+          expect(files).toBeDefined();
+          expect(files).toMatchSnapshot(`fileList-${config.chainKey}`);
+        });
       });
-    },
-  );
+    });
+  });
 });
