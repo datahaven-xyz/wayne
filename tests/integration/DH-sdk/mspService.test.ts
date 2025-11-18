@@ -114,4 +114,184 @@ describe('MSP Service', () => {
       });
     }
   });
+
+  describe('Health', () => {
+    for (const config of TEST_CONFIG) {
+      it(`should get health status from ${config.chainKey}`, async () => {
+        const chainConfig = getChainConfig(config.chainKey);
+        const { mspClient } = await authenticateMspClient(chainConfig);
+
+        expect(mspClient).toBeDefined();
+
+        const health = await mspService.getHealth(mspClient);
+
+        expect(health).toBeDefined();
+        expect(health.status).toBeDefined();
+        expect(typeof health.status).toBe('string');
+      });
+    }
+  });
+
+  describe('MSP Info', () => {
+    for (const config of TEST_CONFIG) {
+      it(`should get MSP info from ${config.chainKey}`, async () => {
+        const chainConfig = getChainConfig(config.chainKey);
+        const { mspClient } = await authenticateMspClient(chainConfig);
+
+        expect(mspClient).toBeDefined();
+
+        const info = await mspService.getInfo(mspClient);
+
+        expect(info).toBeDefined();
+        expect(info.client).toBeDefined();
+        expect(info.version).toBeDefined();
+        expect(info.mspId).toBeDefined();
+        expect(info.multiaddresses).toBeDefined();
+        expect(Array.isArray(info.multiaddresses)).toBe(true);
+        expect(info.ownerAccount).toBeDefined();
+        expect(info.paymentAccount).toBeDefined();
+        expect(info.status).toBeDefined();
+        expect(info.activeSince).toBeDefined();
+        expect(typeof info.activeSince).toBe('number');
+        expect(info.uptime).toBeDefined();
+      });
+    }
+  });
+
+  describe('Payment Streams', () => {
+    for (const config of TEST_CONFIG) {
+      it(`should get payment streams from ${config.chainKey}`, async () => {
+        const chainConfig = getChainConfig(config.chainKey);
+        const { mspClient } = await authenticateMspClient(chainConfig);
+
+        expect(mspClient).toBeDefined();
+
+        const result = await mspService.getPaymentStreams(mspClient);
+
+        expect(result).toBeDefined();
+        expect(result.streams).toBeDefined();
+        expect(Array.isArray(result.streams)).toBe(true);
+        result.streams.forEach((stream) => {
+          expect(stream.provider).toBeDefined();
+          expect(stream.providerType).toBeDefined();
+          expect(['msp', 'bsp']).toContain(stream.providerType);
+          expect(stream.totalAmountPaid).toBeDefined();
+          expect(stream.costPerTick).toBeDefined();
+        });
+      });
+    }
+  });
+
+  describe('Value Propositions', () => {
+    for (const config of TEST_CONFIG) {
+      it(`should get value propositions from ${config.chainKey}`, async () => {
+        const chainConfig = getChainConfig(config.chainKey);
+        const { mspClient } = await authenticateMspClient(chainConfig);
+
+        expect(mspClient).toBeDefined();
+
+        const valuePropositions =
+          await mspService.getValuePropositions(mspClient);
+
+        expect(valuePropositions).toBeDefined();
+        expect(Array.isArray(valuePropositions)).toBe(true);
+        valuePropositions.forEach((vp) => {
+          expect(vp.id).toBeDefined();
+          expect(vp.valueProp).toBeDefined();
+          expect(vp.valueProp.pricePerGbPerBlock).toBeDefined();
+          expect(typeof vp.valueProp.pricePerGbPerBlock).toBe('number');
+          expect(vp.valueProp.commitment).toBeDefined();
+          expect(Array.isArray(vp.valueProp.commitment)).toBe(true);
+          expect(vp.valueProp.bucketDataLimit).toBeDefined();
+          expect(typeof vp.valueProp.bucketDataLimit).toBe('number');
+          expect(vp.valueProp.available).toBeDefined();
+          expect(typeof vp.valueProp.available).toBe('boolean');
+        });
+      });
+    }
+  });
+
+  describe('Profile', () => {
+    for (const config of TEST_CONFIG) {
+      it(`should get user profile from ${config.chainKey}`, async () => {
+        const chainConfig = getChainConfig(config.chainKey);
+        const { mspClient, address } = await authenticateMspClient(chainConfig);
+
+        expect(mspClient).toBeDefined();
+        expect(address).toBeDefined();
+
+        const profile = await mspService.getProfile(mspClient);
+
+        expect(profile).toBeDefined();
+        expect(profile.address).toBeDefined();
+        expect(profile.address).toBe(address);
+      });
+    }
+  });
+
+  describe('Bucket List', () => {
+    for (const config of TEST_CONFIG) {
+      it(`should get bucket list from ${config.chainKey}`, async () => {
+        const chainConfig = getChainConfig(config.chainKey);
+        const { mspClient } = await authenticateMspClient(chainConfig);
+
+        expect(mspClient).toBeDefined();
+
+        const buckets = await mspService.getBucketList(mspClient);
+
+        expect(buckets).toBeDefined();
+        expect(Array.isArray(buckets)).toBe(true);
+        buckets.forEach((bucket) => {
+          expect(bucket.bucketId).toBeDefined();
+          expect(bucket.name).toBeDefined();
+          expect(typeof bucket.isPublic).toBe('boolean');
+          expect(typeof bucket.fileCount).toBe('number');
+          expect(bucket.root).toBeDefined();
+          expect(typeof bucket.sizeBytes).toBe('number');
+          expect(bucket.valuePropId).toBeDefined();
+        });
+      });
+    }
+  });
+
+  describe('Bucket Info', () => {
+    for (const config of TEST_CONFIG) {
+      it(`should get bucket info from ${config.chainKey}`, async () => {
+        const chainConfig = getChainConfig(config.chainKey);
+        const { mspClient } = await authenticateMspClient(chainConfig);
+
+        expect(mspClient).toBeDefined();
+
+        const bucket = await mspService.getBucket(mspClient, config.bucketId);
+
+        expect(bucket).toBeDefined();
+        expect(bucket).toMatchSnapshot(`bucket-${config.chainKey}`);
+
+        // expect(bucket).toBeDefined();
+        // expect(bucket.bucketId).toBe(config.bucketId);
+        // expect(bucket.name).toBeDefined();
+        // expect(typeof bucket.isPublic).toBe('boolean');
+        // expect(typeof bucket.fileCount).toBe('number');
+        // expect(bucket.root).toBeDefined();
+        // expect(typeof bucket.sizeBytes).toBe('number');
+        // expect(bucket.valuePropId).toBeDefined();
+      });
+    }
+  });
+
+  describe('File List', () => {
+    for (const config of TEST_CONFIG) {
+      it(`should get file list from ${config.chainKey}`, async () => {
+        const chainConfig = getChainConfig(config.chainKey);
+        const { mspClient } = await authenticateMspClient(chainConfig);
+
+        expect(mspClient).toBeDefined();
+
+        const files = await mspService.getFileList(mspClient, config.bucketId);
+
+        expect(files).toBeDefined();
+        expect(files).toMatchSnapshot(`fileList-${config.chainKey}`);
+      });
+    }
+  });
 });

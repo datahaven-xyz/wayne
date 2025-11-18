@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MSP Service > Bucket Info > should get bucket info from stagenet > bucket-stagenet 1`] = `
+{
+  "bucketId": "28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4",
+  "fileCount": 0,
+  "isPublic": true,
+  "name": "e2e-download-test",
+  "root": "b62691e442b600ebefbe66edde91658471c67d285338119faef8bc03fc4c043f",
+  "sizeBytes": 0,
+  "valuePropId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+}
+`;
+
+exports[`MSP Service > Bucket Info > should get bucket info from testnet > bucket-testnet 1`] = `
+{
+  "bucketId": "28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4",
+  "fileCount": 0,
+  "isPublic": true,
+  "name": "e2e-download-test",
+  "root": "a35e4082b377c2578fa6200ecad98644faf96fb313bdf76af0314b71e5c7dee0",
+  "sizeBytes": 0,
+  "valuePropId": "unknown",
+}
+`;
+
+exports[`MSP Service > File List > should get file list from stagenet > fileList-stagenet 1`] = `
+[
+  {
+    "fileKey": "1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb",
+    "name": "mooonbeam-logo-full.png",
+    "sizeBytes": 126151,
+    "status": "ready",
+    "type": "file",
+  },
+]
+`;
