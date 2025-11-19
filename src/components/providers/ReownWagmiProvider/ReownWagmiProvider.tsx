@@ -3,6 +3,7 @@
 import { createAppKit } from '@reown/appkit/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
+import { mainnet } from 'viem/chains';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
 import { AutoSwitchChain } from '@/components/AutoSwitchChain';
 import { getChainConfig } from '@/config/chains.config';
@@ -27,7 +28,7 @@ const metadata = {
 
 // Create the modal
 const modal = createAppKit({
-  defaultNetwork: reownNetworks[0],
+  defaultNetwork: mainnet,
   adapters: [wagmiAdapter],
   projectId,
   networks: reownNetworks,
