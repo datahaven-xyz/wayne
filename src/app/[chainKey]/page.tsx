@@ -7,7 +7,7 @@ import { Overview } from '@/components/pages/home/Overview';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-const pageTitle = 'Home';
+const pageTitle = 'DataHaven Wayne app';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = pageTitle;
