@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`MSP Service > Bucket Info > from stagenet > should get bucket info from stagenet > bucket-stagenet 1`] = `
+exports[`MSP Service > should get bucket info from stagenet > bucket-stagenet 1`] = `
 {
   "bucketId": "28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4",
   "fileCount": 0,
@@ -12,7 +12,7 @@ exports[`MSP Service > Bucket Info > from stagenet > should get bucket info from
 }
 `;
 
-exports[`MSP Service > Bucket Info > from testnet > should get bucket info from testnet > bucket-testnet 1`] = `
+exports[`MSP Service > should get bucket info from testnet > bucket-testnet 1`] = `
 {
   "bucketId": "28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4",
   "fileCount": 0,
@@ -24,7 +24,7 @@ exports[`MSP Service > Bucket Info > from testnet > should get bucket info from 
 }
 `;
 
-exports[`MSP Service > File List > from stagenet > should get file list from stagenet > fileList-stagenet 1`] = `
+exports[`MSP Service > should get file list from stagenet > fileList-stagenet 1`] = `
 [
   {
     "fileKey": "1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb",
