@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
 import { AutoSwitchChain } from '@/components/AutoSwitchChain';
-import { getChainConfig } from '@/config/chains.config';
+import { DEFAULT_CHAIN_KEY, getChainConfig } from '@/config/chains.config';
 import { ChainKey, DAPP_NAME } from '@/config/config.constants';
 import {
   projectId,
@@ -18,6 +18,10 @@ import { createMspSIWXConfig } from './siwx';
 
 const queryClient = new QueryClient();
 
+const defaultNetwork = reownNetworks.find(
+  (network) => network.id === DEFAULT_CHAIN_KEY,
+);
+
 const metadata = {
   name: DAPP_NAME,
   description: DAPP_NAME,
@@ -27,7 +31,7 @@ const metadata = {
 
 // Create the modal
 const modal = createAppKit({
-  defaultNetwork: reownNetworks[0],
+  defaultNetwork: defaultNetwork ?? reownNetworks[0],
   adapters: [wagmiAdapter],
   projectId,
   networks: reownNetworks,

@@ -21,6 +21,14 @@ const storage = new LocalStorage({ key: '@wayne/siwx-sessions' });
 export function createMspSIWXConfig(): SIWXConfig {
   return {
     async createMessage(input: SIWXMessage.Input): Promise<SIWXMessage> {
+      console.log(
+        '\x1b[34m████████████████████▓▓▒▒░ siwx.ts:24 ░▒▒▓▓████████████████████\x1b[0m',
+      );
+      console.log('* input = ');
+      console.log(input);
+      console.log(
+        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+      );
       const domain = getHost();
       const uri = getOrigin();
       const { name: networkName, id } = getConfigByCaipId(input.chainId);
@@ -48,6 +56,15 @@ export function createMspSIWXConfig(): SIWXConfig {
       }
 
       const message = await getMessageFromMsp(input);
+
+      console.log(
+        '\x1b[34m████████████████████▓▓▒▒░ siwx.ts:60 ░▒▒▓▓████████████████████\x1b[0m',
+      );
+      console.log('* message = ');
+      console.log(message);
+      console.log(
+        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+      );
       const { nonce, issuedAt } = extractNonceAndIssuedAtFromMessage(message);
 
       return {
