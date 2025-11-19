@@ -7,12 +7,11 @@ import { Overview } from '@/components/pages/home/Overview';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-const pageTitle = 'DataHaven Wayne app';
+const title = 'DataHaven Wayne app';
+const description =
+  'DataHaven is a decentralized storage solution built as an Autonomous Verifiable Service, or AVS, secured by the EigenLayer restaking protocol. It’s designed to provide secure, interoperable data storage that works seamlessly with Ethereum, using a network of validators who help keep everything honest and running smoothly. Think of it as a trusted vault in the forest, guarded by many watchers, where data is stored and verified across chains.';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = pageTitle;
-  const description = pageTitle;
-
   return {
     title,
     description,
