@@ -26,8 +26,6 @@ export function VirtualFolderRow({ vfolder, index }: Props): JSX.Element {
       style={{ cursor: 'pointer' }}
       role="button"
     >
-      <Table.Td>{index + 1}</Table.Td>
-
       <Table.Td>
         <Group>
           <IconFolderExclamation
@@ -35,16 +33,16 @@ export function VirtualFolderRow({ vfolder, index }: Props): JSX.Element {
             stroke={1.5}
             color="var(--mantine-color-dhBlue-6)"
           />
-          <Text fw={500}>{vfolder.name}</Text>
+          <Text fw={700}>{vfolder.name}</Text>
           <VirtualFolderInfoIcon />
         </Group>
       </Table.Td>
 
-      <Table.Td>{''}</Table.Td>
-      <Table.Td>{''}</Table.Td>
       <Table.Td>
         <Text>{''}</Text>
       </Table.Td>
+      <Table.Td>{''}</Table.Td>
+      <Table.Td>{''}</Table.Td>
       <Table.Td>{null}</Table.Td>
     </Table.Tr>
   );

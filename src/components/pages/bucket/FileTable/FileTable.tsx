@@ -1,5 +1,10 @@
-import { Box, Card, ScrollArea, Table } from '@mantine/core';
-import { type JSX, useMemo, useState } from 'react';
+import { ActionIcon, Box, Card, Group, ScrollArea, Table } from '@mantine/core';
+import {
+  IconArrowsVertical,
+  IconChevronDown,
+  IconChevronUp,
+} from '@tabler/icons-react';
+import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
 import {
@@ -14,31 +19,59 @@ import { FolderRow } from './rows/FolderRow';
 import { PendingFileRow } from './rows/PendingFileRow';
 import { VirtualFolderRow } from './rows/VirtualFolderRow';
 
+type SortField = 'name' | null;
+type SortDirection = 'asc' | 'desc';
+
 export const FileTable = ({
   files,
   bucketId,
-  pageSize = 6,
+  initialPageSize = 10,
 }: {
   files: DappFilesAndVirtualFolders[];
   bucketId: string;
-  pageSize?: number;
+  initialPageSize?: number;
 }): JSX.Element => {
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(initialPageSize);
+  const [sortField, setSortField] = useState<SortField>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
-  const totalPages = useMemo(
-    () => Math.max(1, Math.ceil((files?.length ?? 0) / pageSize)),
-    [files?.length, pageSize],
+  const sortedFiles = useMemo(() => {
+    if (!sortField) {
+      return files;
+    }
+
+    const sorted = [...files].sort((a, b) => {
+      if (sortField === 'name') {
+        const nameA = a.name.toLowerCase();
+        const nameB = b.name.toLowerCase();
+        const comparison = nameA.localeCompare(nameB);
+        return sortDirection === 'asc' ? comparison : -comparison;
+      }
+
+      return 0;
+    });
+
+    return sorted;
+  }, [files, sortField, sortDirection]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil((sortedFiles?.length ?? 0) / pageSize),
   );
 
-  if (page > totalPages) {
-    setPage(totalPages);
-  }
+  // Reset to page 1 if current page exceeds total pages
+  useEffect(() => {
+    if (page > totalPages && totalPages > 0) {
+      setPage(1);
+    }
+  }, [page, totalPages]);
 
   const pagedItems = useMemo(() => {
     const start = (page - 1) * pageSize;
     const end = start + pageSize;
-    return files?.slice(start, end) ?? [];
-  }, [files, page, pageSize]);
+    return sortedFiles?.slice(start, end) ?? [];
+  }, [sortedFiles, page, pageSize]);
 
   const tableRows = useMemo(() => {
     const rows =
@@ -82,7 +115,33 @@ export const FileTable = ({
     return rows;
   }, [pagedItems, bucketId, page, pageSize]);
 
-  const hasItems = (files?.length ?? 0) > 0;
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortField(field);
+      setSortDirection('asc');
+    }
+    setPage(1);
+  };
+
+  const handlePageSizeChange = (newPageSize: number) => {
+    setPageSize(newPageSize);
+    setPage(1);
+  };
+
+  const hasItems = (sortedFiles?.length ?? 0) > 0;
+
+  const SortIcon = ({ field }: { field: SortField }) => {
+    if (sortField !== field) {
+      return <IconArrowsVertical size={16} style={{ opacity: 0.5 }} />;
+    }
+    return sortDirection === 'asc' ? (
+      <IconChevronUp size={16} />
+    ) : (
+      <IconChevronDown size={16} />
+    );
+  };
 
   return (
     <Card>
@@ -93,13 +152,23 @@ export const FileTable = ({
           <Table miw={720}>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th w={30}>{'#'}</Table.Th>
-                <Table.Th>Name</Table.Th>
-                <Table.Th>Status</Table.Th>
-                <Table.Th>Size</Table.Th>
-                {/* <Table.Th>Uploaded</Table.Th> */}
+                <Table.Th>
+                  <Group
+                    gap={4}
+                    wrap="nowrap"
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => handleSort('name')}
+                  >
+                    <ActionIcon variant="subtle" size="sm">
+                      <SortIcon field="name" />
+                    </ActionIcon>
+                    NAME
+                  </Group>
+                </Table.Th>
                 <Table.Th>CID</Table.Th>
-                <Table.Th w={30}>{''}</Table.Th>
+                <Table.Th>STATUS</Table.Th>
+                <Table.Th>SIZE</Table.Th>
+                <Table.Th w={30}>ACTIONS</Table.Th>
               </Table.Tr>
             </Table.Thead>
             {tableRows && <Table.Tbody>{tableRows}</Table.Tbody>}
@@ -108,7 +177,13 @@ export const FileTable = ({
       </ScrollArea>
 
       <Box mt="md">
-        <PaginationBar totalPages={totalPages} page={page} onChange={setPage} />
+        <PaginationBar
+          totalItems={sortedFiles.length}
+          page={page}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={handlePageSizeChange}
+        />
       </Box>
     </Card>
   );
