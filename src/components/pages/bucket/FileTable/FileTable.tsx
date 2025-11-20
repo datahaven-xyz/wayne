@@ -36,7 +36,6 @@ export const FileTable = ({
 
   const totalPages = Math.max(1, Math.ceil(sortedFiles.length / pageSize));
 
-  // Reset to page 1 if current page exceeds total pages
   useEffect(() => {
     if (page > totalPages) {
       setPage(1);

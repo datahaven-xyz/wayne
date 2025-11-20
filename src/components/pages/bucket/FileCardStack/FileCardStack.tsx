@@ -27,7 +27,6 @@ export const FileCardStack = ({
 
   const totalPages = Math.max(1, Math.ceil((files?.length ?? 0) / pageSize));
 
-  // Reset to page 1 if current page exceeds total pages
   useEffect(() => {
     if (page > totalPages && totalPages > 0) {
       setPage(1);
