@@ -1,4 +1,4 @@
-import { Badge } from '@mantine/core';
+import { Badge, Tooltip } from '@mantine/core';
 import type { JSX } from 'react';
 
 import {
@@ -27,12 +27,40 @@ const DAPP_FILE_STATUS_COLOR_BY_STATUS = new Map<DappFileStatus, string>([
   [deletionInProgressFileStatus, 'yellow'],
 ]);
 
+const STATUS_TOOLTIP_BY_STATUS = new Map<DappFileStatus, string>([
+  [
+    inProgressFileStatus,
+    'Upload is in progress. Waiting for the network to confirm storage.',
+  ],
+  [
+    readyFileStatus,
+    'File has been successfully stored and is active and ready to use.',
+  ],
+  [
+    expiredFileStatus,
+    'The main storage provider did not fulfill the request. This file is NOT available and should be deleted.',
+  ],
+  [
+    deletionInProgressFileStatus,
+    'Deletion is in progress. The file will be removed shortly.',
+  ],
+]);
+
 const getColor = (status: DappFileStatus) =>
   DAPP_FILE_STATUS_COLOR_BY_STATUS.get(status) ?? 'gray';
 
 const getLabel = (status: DappFileStatus) =>
   DAPP_FILE_STATUS_LABEL_BY_STATUS.get(status) ?? 'Unknown';
 
+const getTooltip = (status: DappFileStatus) =>
+  STATUS_TOOLTIP_BY_STATUS.get(status) ?? '';
+
 export const FileStatus = ({ status }: Props): JSX.Element => {
-  return <Badge color={getColor(status)}>{getLabel(status)}</Badge>;
+  const tooltip = getTooltip(status);
+
+  return (
+    <Tooltip label={tooltip} disabled={!tooltip}>
+      <Badge color={getColor(status)}>{getLabel(status)}</Badge>
+    </Tooltip>
+  );
 };

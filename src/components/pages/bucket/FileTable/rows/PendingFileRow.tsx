@@ -1,5 +1,5 @@
 import { Group, Table, Text } from '@mantine/core';
-import { IconClock, IconFile } from '@tabler/icons-react';
+import { IconFile } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { PendingTooltip } from '@/components/pages/bucket/PendingTooltip';
 import type { PendingFile } from '@/state/pendingFiles/pendingFiles.atoms';
@@ -17,17 +17,13 @@ export const PendingFileRow = ({ file }: Props): JSX.Element => {
       role={'button'}
     >
       <Table.Td>
-        <Group>
-          <IconClock size={14} />
-        </Group>
-      </Table.Td>
-      <Table.Td>
         <Group align="center">
           <IconFile />
-          <Text fw={500}>{file.name}</Text>
+          <Text fw={700}>{file.name}</Text>
           <PendingTooltip type="file" />
         </Group>
       </Table.Td>
+      <Table.Td />
       <Table.Td />
       <Table.Td />
       <Table.Td />

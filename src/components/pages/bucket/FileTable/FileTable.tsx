@@ -1,114 +1,159 @@
-import { Box, Card, ScrollArea, Table } from '@mantine/core';
-import { type JSX, useMemo, useState } from 'react';
+import {
+  ActionIcon,
+  Box,
+  Card,
+  Center,
+  ScrollArea,
+  Table,
+  UnstyledButton,
+} from '@mantine/core';
+import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
-import {
-  type DappFilesAndVirtualFolders,
-  isFolder,
-  isPendingFile,
-  isVirtualFolder,
-} from '@/services/mspService/types';
+import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
-import { FileRow } from './rows/FileRow';
-import { FolderRow } from './rows/FolderRow';
-import { PendingFileRow } from './rows/PendingFileRow';
-import { VirtualFolderRow } from './rows/VirtualFolderRow';
+import { FileTableRows } from './FileTableRows';
+import { SortIcon } from './SortIcon';
+import { type SortDirection, type SortField, sortFiles } from './sorting.utils';
 
 export const FileTable = ({
   files,
   bucketId,
-  pageSize = 6,
+  initialPageSize = 10,
 }: {
   files: DappFilesAndVirtualFolders[];
   bucketId: string;
-  pageSize?: number;
+  initialPageSize?: number;
 }): JSX.Element => {
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(initialPageSize);
+  const [sortField, setSortField] = useState<SortField>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
-  const totalPages = useMemo(
-    () => Math.max(1, Math.ceil((files?.length ?? 0) / pageSize)),
-    [files?.length, pageSize],
-  );
+  const sortedFiles = useMemo(() => {
+    return sortFiles(files, sortField, sortDirection);
+  }, [files, sortField, sortDirection]);
 
-  if (page > totalPages) {
-    setPage(totalPages);
-  }
+  const totalPages = Math.max(1, Math.ceil(sortedFiles.length / pageSize));
+
+  useEffect(() => {
+    if (page > totalPages) {
+      setPage(1);
+    }
+  }, [page, totalPages]);
 
   const pagedItems = useMemo(() => {
     const start = (page - 1) * pageSize;
     const end = start + pageSize;
-    return files?.slice(start, end) ?? [];
-  }, [files, page, pageSize]);
+    return sortedFiles.slice(start, end);
+  }, [sortedFiles, page, pageSize]);
 
-  const tableRows = useMemo(() => {
-    const rows =
-      pagedItems?.map((item, index) => {
-        const globalIndex = (page - 1) * pageSize + index;
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortField(field);
+      setSortDirection('asc');
+    }
+    setPage(1);
+  };
 
-        if (isPendingFile(item)) {
-          return <PendingFileRow key={`p-${item.name}`} file={item} />;
-        }
+  const handlePageSizeChange = (newPageSize: number) => {
+    setPageSize(newPageSize);
+    setPage(1);
+  };
 
-        if (isFolder(item)) {
-          return (
-            <FolderRow
-              key={`f-${item.name}`}
-              folder={item}
-              index={globalIndex}
-            />
-          );
-        }
+  const hasItems = sortedFiles.length > 0;
 
-        if (isVirtualFolder(item)) {
-          return (
-            <VirtualFolderRow
-              key={`vf-${item.name}`}
-              vfolder={item}
-              index={globalIndex}
-            />
-          );
-        }
-
-        return (
-          <FileRow
-            key={`file-${item.name}`}
-            file={item}
-            index={globalIndex}
-            bucketId={bucketId}
-          />
-        );
-      }) ?? [];
-
-    return rows;
-  }, [pagedItems, bucketId, page, pageSize]);
-
-  const hasItems = (files?.length ?? 0) > 0;
+  const handleSortKeyDown = (field: SortField, event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleSort(field);
+    }
+  };
 
   return (
     <Card>
       <ScrollArea>
         {!hasItems ? (
-          <NoRecordsFound label="No files found" />
+          <Center py="xl">
+            <NoRecordsFound label="No files found" />
+          </Center>
         ) : (
           <Table miw={720}>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th w={30}>{'#'}</Table.Th>
-                <Table.Th>Name</Table.Th>
-                <Table.Th>Status</Table.Th>
-                <Table.Th>Size</Table.Th>
-                {/* <Table.Th>Uploaded</Table.Th> */}
+                <Table.Th>
+                  <UnstyledButton
+                    onClick={() => handleSort('name')}
+                    onKeyDown={(e) => handleSortKeyDown('name', e)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      cursor: 'pointer',
+                      fontWeight: sortField === 'name' ? 700 : 400,
+                    }}
+                    aria-label={`Sort by name ${sortField === 'name' ? (sortDirection === 'asc' ? 'descending' : 'ascending') : 'ascending'}`}
+                  >
+                    <ActionIcon variant="subtle" size="sm">
+                      <SortIcon
+                        field="name"
+                        sortField={sortField}
+                        sortDirection={sortDirection}
+                      />
+                    </ActionIcon>
+                    NAME
+                  </UnstyledButton>
+                </Table.Th>
                 <Table.Th>CID</Table.Th>
-                <Table.Th w={30}>{''}</Table.Th>
+                <Table.Th>STATUS</Table.Th>
+                <Table.Th>
+                  <UnstyledButton
+                    onClick={() => handleSort('size')}
+                    onKeyDown={(e) => handleSortKeyDown('size', e)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      cursor: 'pointer',
+                      fontWeight: sortField === 'size' ? 700 : 400,
+                    }}
+                    aria-label={`Sort by size ${sortField === 'size' ? (sortDirection === 'asc' ? 'descending' : 'ascending') : 'ascending'}`}
+                  >
+                    <ActionIcon variant="subtle" size="sm">
+                      <SortIcon
+                        field="size"
+                        sortField={sortField}
+                        sortDirection={sortDirection}
+                      />
+                    </ActionIcon>
+                    SIZE
+                  </UnstyledButton>
+                </Table.Th>
+                <Table.Th w={30}>ACTIONS</Table.Th>
               </Table.Tr>
             </Table.Thead>
-            {tableRows && <Table.Tbody>{tableRows}</Table.Tbody>}
+            <Table.Tbody>
+              <FileTableRows
+                items={pagedItems}
+                bucketId={bucketId}
+                page={page}
+                pageSize={pageSize}
+              />
+            </Table.Tbody>
           </Table>
         )}
       </ScrollArea>
 
       <Box mt="md">
-        <PaginationBar totalPages={totalPages} page={page} onChange={setPage} />
+        <PaginationBar
+          totalItems={sortedFiles.length}
+          page={page}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={handlePageSizeChange}
+        />
       </Box>
     </Card>
   );
