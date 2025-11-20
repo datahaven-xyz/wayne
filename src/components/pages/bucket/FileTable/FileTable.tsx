@@ -9,7 +9,6 @@ import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
 import {
   type DappFilesAndVirtualFolders,
-  isFile,
   isFolder,
   isPendingFile,
   isVirtualFolder,
@@ -19,9 +18,7 @@ import { FileRow } from './rows/FileRow';
 import { FolderRow } from './rows/FolderRow';
 import { PendingFileRow } from './rows/PendingFileRow';
 import { VirtualFolderRow } from './rows/VirtualFolderRow';
-
-type SortField = 'name' | 'size' | null;
-type SortDirection = 'asc' | 'desc';
+import { type SortDirection, type SortField, sortFiles } from './sorting.utils';
 
 export const FileTable = ({
   files,
@@ -38,29 +35,7 @@ export const FileTable = ({
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
   const sortedFiles = useMemo(() => {
-    if (!sortField) {
-      return files;
-    }
-
-    const sorted = [...files].sort((a, b) => {
-      if (sortField === 'name') {
-        const nameA = a.name.toLowerCase();
-        const nameB = b.name.toLowerCase();
-        const comparison = nameA.localeCompare(nameB);
-        return sortDirection === 'asc' ? comparison : -comparison;
-      }
-
-      if (sortField === 'size') {
-        const sizeA = isFile(a) ? a.sizeBytes : 0;
-        const sizeB = isFile(b) ? b.sizeBytes : 0;
-        const comparison = sizeA - sizeB;
-        return sortDirection === 'asc' ? comparison : -comparison;
-      }
-
-      return 0;
-    });
-
-    return sorted;
+    return sortFiles(files, sortField, sortDirection);
   }, [files, sortField, sortDirection]);
 
   const totalPages = Math.max(
