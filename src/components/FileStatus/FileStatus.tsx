@@ -30,11 +30,11 @@ const DAPP_FILE_STATUS_COLOR_BY_STATUS = new Map<DappFileStatus, string>([
 const STATUS_TOOLTIP_BY_STATUS = new Map<DappFileStatus, string>([
   [
     inProgressFileStatus,
-    'Upload is currently in progress. Please wait for the network to confirm storage.',
+    'Upload is in progress. Waiting for the network to confirm storage.',
   ],
   [
     readyFileStatus,
-    'File is successfully stored, active, and ready for access.',
+    'File has been successfully stored and is active and ready to use.',
   ],
   [
     expiredFileStatus,
@@ -42,7 +42,7 @@ const STATUS_TOOLTIP_BY_STATUS = new Map<DappFileStatus, string>([
   ],
   [
     deletionInProgressFileStatus,
-    'Deletion is currently in progress. The file will be removed shortly.',
+    'Deletion is in progress. The file will be removed shortly.',
   ],
 ]);
 
