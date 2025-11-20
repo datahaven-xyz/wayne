@@ -1,5 +1,6 @@
 import { Group, Table, Text } from '@mantine/core';
 import type { JSX } from 'react';
+import { CopyIcon } from '@/components/CopyIcon';
 import { FileStatus } from '@/components/FileStatus';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
@@ -30,8 +31,6 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
       role="button"
       data-testid={'file-table-row'}
     >
-      <Table.Td>{index + 1}</Table.Td>
-
       <Table.Td>
         <Group wrap="nowrap" style={{ overflow: 'hidden' }}>
           <Icon size={ICON_SIZE_TABLE} stroke={1.5} />
@@ -42,10 +41,17 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
               overflow: 'hidden',
               textOverflow: 'ellipsis',
             }}
-            fw={500}
+            fw={700}
           >
             {file.name}
           </Text>
+        </Group>
+      </Table.Td>
+
+      <Table.Td>
+        <Group gap="xs" wrap="nowrap">
+          <Text>{ellipsis(file.fileKey, 7, 7)}</Text>
+          <CopyIcon value={file.fileKey} size={16} />
         </Group>
       </Table.Td>
 
@@ -54,10 +60,6 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
       </Table.Td>
 
       <Table.Td>{formatFileSize(file.sizeBytes)}</Table.Td>
-
-      <Table.Td>
-        <Text>{ellipsis(file.fileKey, 7, 7)}</Text>
-      </Table.Td>
 
       <Table.Td>
         <FileRowActionIcon file={file} bucketId={bucketId} />

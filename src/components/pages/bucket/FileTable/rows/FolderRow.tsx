@@ -25,8 +25,6 @@ export function FolderRow({ folder, index }: Props): JSX.Element {
       style={{ cursor: 'pointer' }}
       role="button"
     >
-      <Table.Td>{index + 1}</Table.Td>
-
       <Table.Td>
         <Group>
           <IconFolder
@@ -34,15 +32,15 @@ export function FolderRow({ folder, index }: Props): JSX.Element {
             stroke={1.5}
             color="var(--mantine-primary-color-9)"
           />
-          <Text fw={500}>{folder.name}</Text>
+          <Text fw={700}>{folder.name}</Text>
         </Group>
       </Table.Td>
 
-      <Table.Td>{''}</Table.Td>
-      <Table.Td>{''}</Table.Td>
       <Table.Td>
         <Text>{''}</Text>
       </Table.Td>
+      <Table.Td>{''}</Table.Td>
+      <Table.Td>{''}</Table.Td>
       <Table.Td>{null}</Table.Td>
     </Table.Tr>
   );
