@@ -1,5 +1,5 @@
 import { Box, Card, Stack } from '@mantine/core';
-import { type JSX, useMemo, useState } from 'react';
+import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
 import {
@@ -16,22 +16,23 @@ import { VirtualFolderCard } from './cards/VirtualFolderCard';
 export const FileCardStack = ({
   files,
   bucketId,
-  pageSize = 6,
+  initialPageSize = 5,
 }: {
   files: DappFilesAndVirtualFolders[];
   bucketId: string;
-  pageSize?: number;
+  initialPageSize?: number;
 }): JSX.Element => {
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(initialPageSize);
 
-  const totalPages = useMemo(
-    () => Math.max(1, Math.ceil((files?.length ?? 0) / pageSize)),
-    [files?.length, pageSize],
-  );
+  const totalPages = Math.max(1, Math.ceil((files?.length ?? 0) / pageSize));
 
-  if (page > totalPages) {
-    setPage(totalPages);
-  }
+  // Reset to page 1 if current page exceeds total pages
+  useEffect(() => {
+    if (page > totalPages && totalPages > 0) {
+      setPage(1);
+    }
+  }, [page, totalPages]);
 
   const pagedItems = useMemo(() => {
     const start = (page - 1) * pageSize;
@@ -83,6 +84,11 @@ export const FileCardStack = ({
 
   const hasItems = (files?.length ?? 0) > 0;
 
+  const handlePageSizeChange = (newPageSize: number) => {
+    setPageSize(newPageSize);
+    setPage(1);
+  };
+
   return (
     <Card>
       <Stack gap="md">
@@ -91,7 +97,13 @@ export const FileCardStack = ({
       </Stack>
 
       <Box mt="md">
-        <PaginationBar totalPages={totalPages} page={page} onChange={setPage} />
+        <PaginationBar
+          totalItems={files.length}
+          page={page}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={handlePageSizeChange}
+        />
       </Box>
     </Card>
   );
