@@ -7,18 +7,10 @@ import {
 import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
-import {
-  type DappFilesAndVirtualFolders,
-  isFolder,
-  isPendingFile,
-  isVirtualFolder,
-} from '@/services/mspService/types';
+import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
-import { FileRow } from './rows/FileRow';
-import { FolderRow } from './rows/FolderRow';
-import { PendingFileRow } from './rows/PendingFileRow';
-import { VirtualFolderRow } from './rows/VirtualFolderRow';
 import { type SortDirection, type SortField, sortFiles } from './sorting.utils';
+import { createTableRows } from './tableRows.utils';
 
 export const FileTable = ({
   files,
@@ -57,45 +49,7 @@ export const FileTable = ({
   }, [sortedFiles, page, pageSize]);
 
   const tableRows = useMemo(() => {
-    const rows =
-      pagedItems?.map((item, index) => {
-        const globalIndex = (page - 1) * pageSize + index;
-
-        if (isPendingFile(item)) {
-          return <PendingFileRow key={`p-${item.name}`} file={item} />;
-        }
-
-        if (isFolder(item)) {
-          return (
-            <FolderRow
-              key={`f-${item.name}`}
-              folder={item}
-              index={globalIndex}
-            />
-          );
-        }
-
-        if (isVirtualFolder(item)) {
-          return (
-            <VirtualFolderRow
-              key={`vf-${item.name}`}
-              vfolder={item}
-              index={globalIndex}
-            />
-          );
-        }
-
-        return (
-          <FileRow
-            key={`file-${item.name}`}
-            file={item}
-            index={globalIndex}
-            bucketId={bucketId}
-          />
-        );
-      }) ?? [];
-
-    return rows;
+    return createTableRows(pagedItems, bucketId, page, pageSize);
   }, [pagedItems, bucketId, page, pageSize]);
 
   const handleSort = (field: SortField) => {
