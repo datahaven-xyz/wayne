@@ -11,8 +11,13 @@ export function sortFiles(
   sortField: SortField,
   sortDirection: SortDirection,
 ): DappFilesAndVirtualFolders[] {
+  // Always return an array, even if input is undefined/null
+  if (!files || files.length === 0) {
+    return [];
+  }
+
   if (!sortField) {
-    return files;
+    return [...files];
   }
 
   const sorted = [...files].sort((a, b) => {

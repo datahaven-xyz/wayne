@@ -1,16 +1,20 @@
-import { ActionIcon, Box, Card, Group, ScrollArea, Table } from '@mantine/core';
 import {
-  IconArrowsVertical,
-  IconChevronDown,
-  IconChevronUp,
-} from '@tabler/icons-react';
+  ActionIcon,
+  Box,
+  Card,
+  Center,
+  ScrollArea,
+  Table,
+  UnstyledButton,
+} from '@mantine/core';
 import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
 import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
+import { FileTableRows } from './FileTableRows';
+import { SortIcon } from './SortIcon';
 import { type SortDirection, type SortField, sortFiles } from './sorting.utils';
-import { createTableRows } from './tableRows.utils';
 
 export const FileTable = ({
   files,
@@ -30,14 +34,11 @@ export const FileTable = ({
     return sortFiles(files, sortField, sortDirection);
   }, [files, sortField, sortDirection]);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil((sortedFiles?.length ?? 0) / pageSize),
-  );
+  const totalPages = Math.max(1, Math.ceil(sortedFiles.length / pageSize));
 
   // Reset to page 1 if current page exceeds total pages
   useEffect(() => {
-    if (page > totalPages && totalPages > 0) {
+    if (page > totalPages) {
       setPage(1);
     }
   }, [page, totalPages]);
@@ -45,12 +46,8 @@ export const FileTable = ({
   const pagedItems = useMemo(() => {
     const start = (page - 1) * pageSize;
     const end = start + pageSize;
-    return sortedFiles?.slice(start, end) ?? [];
+    return sortedFiles.slice(start, end);
   }, [sortedFiles, page, pageSize]);
-
-  const tableRows = useMemo(() => {
-    return createTableRows(pagedItems, bucketId, page, pageSize);
-  }, [pagedItems, bucketId, page, pageSize]);
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -67,60 +64,85 @@ export const FileTable = ({
     setPage(1);
   };
 
-  const hasItems = (sortedFiles?.length ?? 0) > 0;
+  const hasItems = sortedFiles.length > 0;
 
-  const SortIcon = ({ field }: { field: SortField }) => {
-    if (sortField !== field) {
-      return <IconArrowsVertical size={16} style={{ opacity: 0.5 }} />;
+  const handleSortKeyDown = (field: SortField, event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleSort(field);
     }
-    return sortDirection === 'asc' ? (
-      <IconChevronUp size={16} />
-    ) : (
-      <IconChevronDown size={16} />
-    );
   };
 
   return (
     <Card>
       <ScrollArea>
         {!hasItems ? (
-          <NoRecordsFound label="No files found" />
+          <Center py="xl">
+            <NoRecordsFound label="No files found" />
+          </Center>
         ) : (
           <Table miw={720}>
             <Table.Thead>
               <Table.Tr>
                 <Table.Th>
-                  <Group
-                    gap={4}
-                    wrap="nowrap"
-                    style={{ cursor: 'pointer' }}
+                  <UnstyledButton
                     onClick={() => handleSort('name')}
+                    onKeyDown={(e) => handleSortKeyDown('name', e)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      cursor: 'pointer',
+                      fontWeight: sortField === 'name' ? 700 : 400,
+                    }}
+                    aria-label={`Sort by name ${sortField === 'name' ? (sortDirection === 'asc' ? 'descending' : 'ascending') : 'ascending'}`}
                   >
                     <ActionIcon variant="subtle" size="sm">
-                      <SortIcon field="name" />
+                      <SortIcon
+                        field="name"
+                        sortField={sortField}
+                        sortDirection={sortDirection}
+                      />
                     </ActionIcon>
                     NAME
-                  </Group>
+                  </UnstyledButton>
                 </Table.Th>
                 <Table.Th>CID</Table.Th>
                 <Table.Th>STATUS</Table.Th>
                 <Table.Th>
-                  <Group
-                    gap={4}
-                    wrap="nowrap"
-                    style={{ cursor: 'pointer' }}
+                  <UnstyledButton
                     onClick={() => handleSort('size')}
+                    onKeyDown={(e) => handleSortKeyDown('size', e)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      cursor: 'pointer',
+                      fontWeight: sortField === 'size' ? 700 : 400,
+                    }}
+                    aria-label={`Sort by size ${sortField === 'size' ? (sortDirection === 'asc' ? 'descending' : 'ascending') : 'ascending'}`}
                   >
                     <ActionIcon variant="subtle" size="sm">
-                      <SortIcon field="size" />
+                      <SortIcon
+                        field="size"
+                        sortField={sortField}
+                        sortDirection={sortDirection}
+                      />
                     </ActionIcon>
                     SIZE
-                  </Group>
+                  </UnstyledButton>
                 </Table.Th>
                 <Table.Th w={30}>ACTIONS</Table.Th>
               </Table.Tr>
             </Table.Thead>
-            {tableRows && <Table.Tbody>{tableRows}</Table.Tbody>}
+            <Table.Tbody>
+              <FileTableRows
+                items={pagedItems}
+                bucketId={bucketId}
+                page={page}
+                pageSize={pageSize}
+              />
+            </Table.Tbody>
           </Table>
         )}
       </ScrollArea>
