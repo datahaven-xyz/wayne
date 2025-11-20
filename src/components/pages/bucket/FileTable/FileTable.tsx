@@ -9,6 +9,7 @@ import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
 import {
   type DappFilesAndVirtualFolders,
+  isFile,
   isFolder,
   isPendingFile,
   isVirtualFolder,
@@ -19,7 +20,7 @@ import { FolderRow } from './rows/FolderRow';
 import { PendingFileRow } from './rows/PendingFileRow';
 import { VirtualFolderRow } from './rows/VirtualFolderRow';
 
-type SortField = 'name' | null;
+type SortField = 'name' | 'size' | null;
 type SortDirection = 'asc' | 'desc';
 
 export const FileTable = ({
@@ -46,6 +47,13 @@ export const FileTable = ({
         const nameA = a.name.toLowerCase();
         const nameB = b.name.toLowerCase();
         const comparison = nameA.localeCompare(nameB);
+        return sortDirection === 'asc' ? comparison : -comparison;
+      }
+
+      if (sortField === 'size') {
+        const sizeA = isFile(a) ? a.sizeBytes : 0;
+        const sizeB = isFile(b) ? b.sizeBytes : 0;
+        const comparison = sizeA - sizeB;
         return sortDirection === 'asc' ? comparison : -comparison;
       }
 
@@ -167,7 +175,19 @@ export const FileTable = ({
                 </Table.Th>
                 <Table.Th>CID</Table.Th>
                 <Table.Th>STATUS</Table.Th>
-                <Table.Th>SIZE</Table.Th>
+                <Table.Th>
+                  <Group
+                    gap={4}
+                    wrap="nowrap"
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => handleSort('size')}
+                  >
+                    <ActionIcon variant="subtle" size="sm">
+                      <SortIcon field="size" />
+                    </ActionIcon>
+                    SIZE
+                  </Group>
+                </Table.Th>
                 <Table.Th w={30}>ACTIONS</Table.Th>
               </Table.Tr>
             </Table.Thead>
