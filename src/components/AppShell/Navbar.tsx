@@ -25,7 +25,7 @@ export function Navbar() {
         </Group>
         <NavLinks />
         <Stack mt={'auto'}>
-          <Stack>
+          <Stack hiddenFrom="sm">
             <SelectedChainButtons />
           </Stack>
           <Anchor
