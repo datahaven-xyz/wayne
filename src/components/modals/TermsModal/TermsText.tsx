@@ -22,12 +22,12 @@ export function TermsText() {
       <List withPadding type="ordered" mb="xs" pr="xl">
         <List.Item>
           {
-            'User is not trying to access the Wayne Dapp, Safe Dapp, or the DataHaven network from, nor is User a citizen or resident of, any jurisdiction the laws of which prohibit or conflict with the holding, sale or trading of any related tokens.'
+            'User is not trying to access the Wayne Dapp or the DataHaven network from, nor is User a citizen or resident of, any jurisdiction the laws of which prohibit or conflict with the holding, sale or trading of any related tokens.'
           }
         </List.Item>
         <List.Item>
           {
-            'User is not trying to access the Wayne Dapp, Safe Dapp, or the DataHaven network from the United States and its Territories, Canada, Democratic People’s Republic of Korea, Cuba, Syria, Iran, Russia, Myanmar, People’s Republic of China or the following regions of Ukraine: Crimea, Donetsk, and Luhansk.'
+            'User is not trying to access the Wayne Dapp or the DataHaven network from the United States and its Territories, Canada, Democratic People’s Republic of Korea, Cuba, Syria, Iran, Russia, Myanmar, People’s Republic of China or the following regions of Ukraine: Crimea, Donetsk, and Luhansk.'
           }
         </List.Item>
         <List.Item>
