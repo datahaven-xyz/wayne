@@ -28,8 +28,12 @@ export const BucketCreateInfo = (): JSX.Element => {
           label={
             <Text>
               I have read and I accept the{' '}
-              <Anchor component="span" onClick={() => openTermsModal()}>
-                terms and conditions
+              <Anchor
+                fw={700}
+                component="span"
+                onClick={() => openTermsModal()}
+              >
+                Terms and Conditions
               </Anchor>
             </Text>
           }
