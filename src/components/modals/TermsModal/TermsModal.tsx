@@ -37,7 +37,7 @@ type TermsModalContentProps = {
 
 const TermsModalContent = ({ close }: TermsModalContentProps) => (
   <Stack gap="xl">
-    <ScrollArea h={{ sm: 720, base: 540 }} pr="sm">
+    <ScrollArea h={{ sm: 600, base: 450 }} pr="sm">
       <TermsText />
     </ScrollArea>
 
