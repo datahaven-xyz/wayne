@@ -26,6 +26,7 @@ import {
   AddFundsModal,
   addFundsModalId,
 } from '../modals/AddFundsModal/AddFundsModal';
+import { TermsModal, termsModalId } from '../modals/TermsModal/TermsModal';
 
 interface Props {
   children: ReactNode;
@@ -38,6 +39,7 @@ const modals = {
   [createBucketModalId]: CreateBucketModal,
   [fileUploadModalId]: FileUploadModal,
   [newFolderModalId]: NewFolderModal,
+  [termsModalId]: TermsModal,
 };
 
 export function ModalsProvider({ children }: Props) {
