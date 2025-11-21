@@ -2,6 +2,7 @@ import { Anchor, Checkbox, Group, Stack, Text } from '@mantine/core';
 import { type JSX, useCallback, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { openCreateBucketModal } from '@/components/modals/CreateBucketModal';
+import { openTermsModal } from '@/components/modals/TermsModal/TermsModal';
 import { StoragePublicNotes } from '@/components/pages/bucket/components/StoragePublicNotes';
 import { useSetBucketCreateAccepted } from '@/state/bucketCreateInfo/bucketCreateInfo.hooks';
 
@@ -27,7 +28,7 @@ export const BucketCreateInfo = (): JSX.Element => {
           label={
             <Text>
               I have read and I accept the{' '}
-              <Anchor href="#" target="_blank" rel="noreferrer">
+              <Anchor component="span" onClick={() => openTermsModal()}>
                 terms and conditions
               </Anchor>
             </Text>
