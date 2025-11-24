@@ -17,7 +17,7 @@ const title = (
 
 export const openShareBucketModal = (bucket: DappBucket) => {
   modals.openContextModal({
-    modalKey: shareBucketModalId,
+    modal: shareBucketModalId,
     title,
     size: 'lg',
     radius: 'lg',

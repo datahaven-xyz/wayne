@@ -25,7 +25,7 @@ export const openFileUploadModal = (
   bucket: DappBucket,
 ) => {
   modals.openContextModal({
-    modalKey: fileUploadModalId,
+    modal: fileUploadModalId,
     title: getTitle(),
     size: 'lg',
     radius: 'lg',
