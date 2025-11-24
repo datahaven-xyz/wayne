@@ -20,7 +20,7 @@ exports[`MSP Service > should get bucket info from testnet > bucket-testnet 1`] 
   "name": "e2e-download-test",
   "root": "a35e4082b377c2578fa6200ecad98644faf96fb313bdf76af0314b71e5c7dee0",
   "sizeBytes": 0,
-  "valuePropId": "unknown",
+  "valuePropId": "0x0000000000000000000000000000000000000000000000000000000000000000",
 }
 `;
 
@@ -30,6 +30,18 @@ exports[`MSP Service > should get file list from stagenet > fileList-stagenet 1`
     "fileKey": "1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb",
     "name": "mooonbeam-logo-full.png",
     "sizeBytes": 126151,
+    "status": "ready",
+    "type": "file",
+  },
+]
+`;
+
+exports[`MSP Service > should get file list from testnet > fileList-testnet 1`] = `
+[
+  {
+    "fileKey": "419cbd5ee575d98ba1b2eaf34c54f9dce06be5e9c0034da9fe1489a27c1c9aa4",
+    "name": "orihime-bleach.gif",
+    "sizeBytes": 1686951,
     "status": "ready",
     "type": "file",
   },
