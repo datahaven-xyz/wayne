@@ -29,7 +29,7 @@ export const openAddFundsModal = ({
   onTransfer,
 }: AddFundsInnerProps) => {
   modals.openContextModal({
-    modalKey: addFundsModalId,
+    modal: addFundsModalId,
     title: title,
     size: 'lg',
     radius: 'lg',

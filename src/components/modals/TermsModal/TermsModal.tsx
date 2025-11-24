@@ -22,7 +22,7 @@ const title = (
 
 export const openTermsModal = () => {
   modals.openContextModal({
-    modalKey: termsModalId,
+    modal: termsModalId,
     title,
     size: 'lg',
     radius: 'lg',
