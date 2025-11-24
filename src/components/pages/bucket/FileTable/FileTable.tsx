@@ -96,7 +96,12 @@ export const FileTable = ({
                     }}
                     aria-label={`Sort by name ${sortField === 'name' ? (sortDirection === 'asc' ? 'descending' : 'ascending') : 'ascending'}`}
                   >
-                    <ActionIcon variant="subtle" size="sm">
+                    <ActionIcon
+                      component="span"
+                      variant="subtle"
+                      size="sm"
+                      aria-hidden="true"
+                    >
                       <SortIcon
                         field="name"
                         sortField={sortField}
@@ -121,7 +126,12 @@ export const FileTable = ({
                     }}
                     aria-label={`Sort by size ${sortField === 'size' ? (sortDirection === 'asc' ? 'descending' : 'ascending') : 'ascending'}`}
                   >
-                    <ActionIcon variant="subtle" size="sm">
+                    <ActionIcon
+                      component="span"
+                      variant="subtle"
+                      size="sm"
+                      aria-hidden="true"
+                    >
                       <SortIcon
                         field="size"
                         sortField={sortField}
