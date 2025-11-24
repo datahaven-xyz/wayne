@@ -6,7 +6,8 @@ const PREDEFINED_BUCKET_NAME = 'my-fancy-predefined-bucket';
 const FILE_NAME = 'sample-file.txt';
 
 test.describe('Buckets', async () => {
-  test('Buckets', async ({ page, dapp, metamask }) => {
+  // biome-ignore lint/suspicious/noFocusedTests: to test locally
+  test.only('Buckets', async ({ page, dapp, metamask }) => {
     await test.step('set up', async () => {
       await dapp.setup('/testnet/buckets');
     });

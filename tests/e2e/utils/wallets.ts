@@ -27,6 +27,7 @@ export class Wallets {
       await this.metamask.connect(() =>
         this.page.getByTestId('wallet-selector-io.metamask').click(),
       );
+
       await this.metamask.approve(() =>
         this.page.getByTestId('w3m-connecting-siwe-sign').click(),
       );
