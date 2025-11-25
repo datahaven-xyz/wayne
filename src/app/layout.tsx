@@ -16,6 +16,8 @@ import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { Suspense } from 'react';
+import { CookieConsentBanner } from '@/components/CookieConsentBanner';
+import { GoogleAnalyticsProvider } from '@/components/providers/GoogleAnalyticsProvider';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ModalsProvider } from '@/components/providers/ModalsProvider';
 import { ReownWagmiProvider } from '@/components/providers/ReownWagmiProvider';
@@ -42,21 +44,24 @@ export default async function RootLayout(props: LayoutProps<'/'>) {
         />
       </head>
       <body className={GeistSans.className}>
-        <MantineProvider>
-          <ReownWagmiProvider cookies={cookies}>
-            <ModalsProvider>
-              <Suspense
-                fallback={
-                  <Center mih={'100vh'}>
-                    <Loader size={50} />
-                  </Center>
-                }
-              >
-                {props.children}
-              </Suspense>
-            </ModalsProvider>
-          </ReownWagmiProvider>
-        </MantineProvider>
+        <GoogleAnalyticsProvider>
+          <MantineProvider>
+            <ReownWagmiProvider cookies={cookies}>
+              <ModalsProvider>
+                <CookieConsentBanner />
+                <Suspense
+                  fallback={
+                    <Center mih={'100vh'}>
+                      <Loader size={50} />
+                    </Center>
+                  }
+                >
+                  {props.children}
+                </Suspense>
+              </ModalsProvider>
+            </ReownWagmiProvider>
+          </MantineProvider>
+        </GoogleAnalyticsProvider>
       </body>
     </html>
   );

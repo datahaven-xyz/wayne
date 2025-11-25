@@ -26,6 +26,10 @@ import {
   AddFundsModal,
   addFundsModalId,
 } from '../modals/AddFundsModal/AddFundsModal';
+import {
+  CookieConsentModal,
+  cookieConsentModalId,
+} from '../modals/CookieConsentModal';
 import { TermsModal, termsModalId } from '../modals/TermsModal/TermsModal';
 
 interface Props {
@@ -40,6 +44,7 @@ const modals = {
   [fileUploadModalId]: FileUploadModal,
   [newFolderModalId]: NewFolderModal,
   [termsModalId]: TermsModal,
+  [cookieConsentModalId]: CookieConsentModal,
 };
 
 export function ModalsProvider({ children }: Props) {
