@@ -37,7 +37,6 @@ export function CookieConsentModalContent({ close }: Props) {
 
       <Group justify="flex-end" mt="md" wrap="nowrap">
         <TransparentButton onClick={handleReject}>Reject</TransparentButton>
-        https://github.com/datahaven-xyz/wayne/pull/216
         <ActionButton onClick={handleAccept}>Accept All Cookies</ActionButton>
       </Group>
     </Stack>
