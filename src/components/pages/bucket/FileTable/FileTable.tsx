@@ -73,7 +73,7 @@ export const FileTable = ({
   };
 
   return (
-    <Card>
+    <Card data-testid="file-table">
       <ScrollArea>
         {!hasItems ? (
           <Center py="xl">

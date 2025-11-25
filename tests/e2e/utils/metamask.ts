@@ -248,19 +248,47 @@ export class MetaMask {
     await this.#close();
   }
 
+  async #checkSignInAlert(page: Page): Promise<void> {
+    const checkbox = page.getByTestId('alert-modal-acknowledge-checkbox');
+    const isVisible = await checkbox
+      .isVisible({ timeout: 3000 })
+      .catch(() => false);
+
+    if (isVisible) {
+      await checkbox.click();
+      await page.getByTestId('alert-modal-button').click();
+
+      await page.getByTestId('alert-modal-acknowledge-checkbox').waitFor({
+        state: 'visible',
+        timeout: 5000,
+      });
+
+      const confirmCheckbox = page.getByTestId(
+        'alert-modal-acknowledge-checkbox',
+      );
+      await confirmCheckbox.click();
+      await page.getByTestId('confirm-alert-modal-submit-button').click();
+    }
+  }
+
   async approve(action: () => Promise<void>): Promise<void> {
     const page = await this.#popupOrOpen(
       'home.html#confirm-transaction',
       action,
     );
 
-    await page.waitForTimeout(2000);
+    await page.getByTestId('confirm-footer-button').waitFor({
+      state: 'visible',
+      timeout: 5000,
+    });
 
     const confirm = page.getByTestId('confirm-footer-button');
-
     await confirm.isEnabled();
+
     await page.waitForTimeout(1000);
     await confirm.click();
+
+    await this.#checkSignInAlert(page);
     await page.close();
   }
 

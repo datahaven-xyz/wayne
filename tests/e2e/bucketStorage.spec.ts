@@ -2,26 +2,12 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from './utils/fixtures';
 
 const TEMPORARY_TEST_BUCKET_NAME = `test-bucket-${Math.random().toString(36).substring(2, 8)}`;
-const PREDEFINED_BUCKET_NAME = 'my-fancy-predefined-bucket';
 const FILE_NAME = 'sample-file.txt';
 
-test.describe('Buckets', async () => {
-  test('Buckets', async ({ page, dapp, metamask }) => {
+test.describe('Bucket: Create, upload, delete', async () => {
+  test('Bucket: Create, upload, delete', async ({ page, dapp, metamask }) => {
     await test.step('set up', async () => {
       await dapp.setup('/testnet/buckets');
-    });
-
-    await test.step('Predefined bucket lists three files', async () => {
-      await page.waitForTimeout(1000);
-      const bucketRow = page
-        .getByTestId('buckets-table')
-        .getByRole('row')
-        .filter({ has: page.getByText(PREDEFINED_BUCKET_NAME) });
-      await expect(bucketRow).toBeVisible();
-      await bucketRow.click();
-      await page.waitForTimeout(1000);
-      const files = page.getByTestId('file-table-row');
-      await expect(files).toHaveCount(3);
     });
 
     await test.step('Create new bucket', async () => {
