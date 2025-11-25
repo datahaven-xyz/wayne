@@ -16,6 +16,7 @@ import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { Suspense } from 'react';
+import { CookieConsentBanner } from '@/components/CookieConsentBanner';
 import { GoogleAnalyticsProvider } from '@/components/providers/GoogleAnalyticsProvider';
 import { MantineProvider } from '@/components/providers/MantineProvider';
 import { ModalsProvider } from '@/components/providers/ModalsProvider';
@@ -47,6 +48,7 @@ export default async function RootLayout(props: LayoutProps<'/'>) {
           <MantineProvider>
             <ReownWagmiProvider cookies={cookies}>
               <ModalsProvider>
+                <CookieConsentBanner />
                 <Suspense
                   fallback={
                     <Center mih={'100vh'}>
