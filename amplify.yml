@@ -9,7 +9,7 @@ frontend:
         - corepack enable pnpm
         - pnpm --version
         - pnpm install --frozen-lockfile
-        - env | grep -e AUTH_URL -e NEXT_PUBLIC_ >> .env.production
+        - env | grep -e NEXT_PUBLIC_ >> .env.production
         - echo "NODE_ENV = production" >> .env.production
         - echo "SOURCE_MAPS_ENABLED = true" >> .env.production
     build:
