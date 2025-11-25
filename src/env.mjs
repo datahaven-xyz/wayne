@@ -20,7 +20,6 @@ export const env = createEnv({
       .enum(['development', 'test', 'production'])
       .default('development'),
     SOURCE_MAPS_ENABLED: booleanSchema,
-    AUTH_SECRET: z.string().min(10),
     AUTH_URL: z.string().min(10),
   },
 
@@ -65,7 +64,6 @@ export const env = createEnv({
      */
     NODE_ENV: process.env.NODE_ENV,
     SOURCE_MAPS_ENABLED: process.env.SOURCE_MAPS_ENABLED || false,
-    AUTH_SECRET: process.env.AUTH_SECRET,
     AUTH_URL: process.env.AUTH_URL,
     /**
      * Public variables
