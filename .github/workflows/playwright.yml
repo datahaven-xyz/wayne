@@ -14,7 +14,6 @@ env:
   NEXT_PUBLIC_DEPLOYMENT: "test"
   NEXT_PUBLIC_REOWN_PROJECT_ID: ${{ vars.NEXT_PUBLIC_REOWN_PROJECT_ID }}
   NEXT_PUBLIC_REOWN_PROJECT_URL: "http://localhost:3002"
-  AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
   NEXT_PUBLIC_LOCAL_CHAIN_ENABLED: false
   SKIP_ENV_VALIDATION: true
   NEXT_PUBLIC_LOCAL_NODE: true
@@ -41,7 +40,7 @@ jobs:
           message=$(git log -1 --pretty=format:'%s')
           echo "message='$message'"
           echo "message='$message'" >> $GITHUB_OUTPUT
-      
+
       - name: Getting commit hash
         id: hash
         run: |
@@ -91,7 +90,7 @@ jobs:
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
           path: |
             ~/.cache/ms-playwright
-  
+
       - name: ⬇️ Setup Playwright
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         # workaround for E: The repository 'https://packages.microsoft.com/ubuntu/22.04/prod jammy InRelease' is no longer signed.
@@ -123,7 +122,7 @@ jobs:
       - variables
       - dependencies
       - setup-matrix
-    environment: 'sandbox'
+    environment: "sandbox"
     env:
       METAMASK_PASSWORD: ${{ secrets.METAMASK_PASSWORD }}
       E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
@@ -164,12 +163,12 @@ jobs:
       - name: 🧪 Restore playwright binaries
         uses: actions/cache/restore@v4
         with:
-          fail-on-cache-miss: 'true'
+          fail-on-cache-miss: "true"
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
-          path: ~/.cache/ms-playwright     
+          path: ~/.cache/ms-playwright
 
       - name: 🧪 Run Playwright tests
-        run:  pnpm build && xvfb-run pnpm exec playwright test ${{ matrix.test }}
+        run: pnpm build && xvfb-run pnpm exec playwright test ${{ matrix.test }}
 
       - name: 📦 Upload test results
         if: always()
@@ -186,4 +185,3 @@ jobs:
           name: snapshots-${{ env.TESTNAME }}
           path: tests/e2e/${{ env.TESTNAME }}.spec.ts-snapshots
           retention-days: 2
-
