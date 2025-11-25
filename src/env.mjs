@@ -47,6 +47,7 @@ export const env = createEnv({
       })
       .default([]),
     NEXT_PUBLIC_DEPLOY_DATE: z.string().optional(),
+    NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: z.string().min(12).optional(),
   },
 
   /**
@@ -71,6 +72,8 @@ export const env = createEnv({
       process.env.NEXT_PUBLIC_STAGENET_CHAIN_ENABLED,
     NEXT_PUBLIC_PAGES_DISABLED: process.env.NEXT_PUBLIC_PAGES_DISABLED,
     NEXT_PUBLIC_DEPLOY_DATE: process.env.NEXT_PUBLIC_DEPLOY_DATE,
+    NEXT_PUBLIC_GOOGLE_ANALYTICS_ID:
+      process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially
