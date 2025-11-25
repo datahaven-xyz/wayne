@@ -258,7 +258,11 @@ export class MetaMask {
       await checkbox.click();
       await page.getByTestId('alert-modal-button').click();
 
-      await page.waitForTimeout(500);
+      await page.getByTestId('alert-modal-acknowledge-checkbox').waitFor({
+        state: 'visible',
+        timeout: 5000,
+      });
+
       const confirmCheckbox = page.getByTestId(
         'alert-modal-acknowledge-checkbox',
       );
@@ -273,7 +277,10 @@ export class MetaMask {
       action,
     );
 
-    await page.waitForTimeout(2000);
+    await page.getByTestId('confirm-footer-button').waitFor({
+      state: 'visible',
+      timeout: 5000,
+    });
 
     const confirm = page.getByTestId('confirm-footer-button');
     await confirm.isEnabled();

@@ -9,14 +9,17 @@ test.describe('Bucket files', async () => {
     });
 
     await test.step('Predefined bucket lists three files', async () => {
-      await page.waitForTimeout(1000);
+      await expect(page.getByTestId('buckets-table')).toBeVisible({
+        timeout: 5000,
+      });
+
       const bucketRow = page
         .getByTestId('buckets-table')
         .getByRole('row')
         .filter({ has: page.getByText(PREDEFINED_BUCKET_NAME) });
       await expect(bucketRow).toBeVisible();
       await bucketRow.click();
-      // Wait for the file table to appear
+
       await expect(page.getByTestId('file-table')).toBeVisible({
         timeout: 10000,
       });

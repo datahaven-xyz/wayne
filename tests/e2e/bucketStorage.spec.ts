@@ -4,8 +4,8 @@ import { expect, test } from './utils/fixtures';
 const TEMPORARY_TEST_BUCKET_NAME = `test-bucket-${Math.random().toString(36).substring(2, 8)}`;
 const FILE_NAME = 'sample-file.txt';
 
-test.describe('Buckets', async () => {
-  test('Buckets', async ({ page, dapp, metamask }) => {
+test.describe('Bucket: Create, upload, delete', async () => {
+  test('Bucket: Create, upload, delete', async ({ page, dapp, metamask }) => {
     await test.step('set up', async () => {
       await dapp.setup('/testnet/buckets');
     });
