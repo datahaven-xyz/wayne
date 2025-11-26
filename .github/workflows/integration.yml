@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on:
+       group: DH-Web-apps
     environment: "sandbox"
     env:
       NODE_ENV: test

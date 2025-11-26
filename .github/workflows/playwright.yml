@@ -21,7 +21,8 @@ env:
 
 jobs:
   variables:
-    runs-on: ubuntu-latest
+    runs-on:
+       group: DH-Web-apps
     outputs:
       commit_message: ${{ steps.message.outputs.message }}
       commit_hash: ${{ steps.hash.outputs.hash }}
