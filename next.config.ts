@@ -3,6 +3,7 @@ import { headers } from '@/config/headers/headers';
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  poweredByHeader: false,
   experimental: {},
   headers: async () => {
     return [
