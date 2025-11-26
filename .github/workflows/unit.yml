@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on:
+       group: DH-Web-apps
     env:
       NODE_ENV: test
       SKIP_ENV_VALIDATION: true
