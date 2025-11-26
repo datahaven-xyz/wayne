@@ -73,6 +73,7 @@ export function createMspSIWXConfig(): SIWXConfig {
 
       const token = await exchangeForToken(session);
       if (!token) {
+        console.error('Failed to exchange SIWX session for token', session);
         throw new Error('Failed to exchange SIWX session for token');
       }
 
@@ -160,6 +161,7 @@ async function exchangeForToken({
   });
 
   if (!response.ok) {
+    console.error('Failed to exchange SIWX session for token', response);
     return undefined;
   }
 

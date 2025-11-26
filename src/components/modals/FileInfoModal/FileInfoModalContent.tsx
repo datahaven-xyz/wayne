@@ -44,7 +44,8 @@ export function FileInfoModalContent({
   const isError = isErrorFileInfo || isErrorDownloading;
   const error = errorFileInfo || errorDownloading;
 
-  const url = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/${chain.key}/${bucketId}/files/${file.fileKey}`;
+  const downloadUrl = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/${chain.key}/download/${bucketId}/${file.fileKey}`;
+  const previewUrl = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/${chain.key}/preview/${bucketId}/${file.fileKey}`;
   const fileMimeType = mime.lookup(file.name);
   const canPreview = fileMimeType && isPreviewMimeType(fileMimeType);
 
@@ -89,12 +90,12 @@ export function FileInfoModalContent({
           truncate
         />
         <FileInfoRow
-          label="URL"
+          label="Download URL"
           value={
             <OffsiteLink
               copyable
               label="File Download URL"
-              url={url}
+              url={downloadUrl}
               withConfirm={false}
             />
           }
@@ -106,7 +107,7 @@ export function FileInfoModalContent({
               <OffsiteLink
                 copyable
                 label="File Preview URL"
-                url={`${url}/preview`}
+                url={previewUrl}
                 withConfirm={false}
               />
             }
