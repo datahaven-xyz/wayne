@@ -1,4 +1,4 @@
-import { Card, Container, Stack, Text, Alert, Group } from '@mantine/core';
+import { Alert, Card, Container, Group, Stack, Text } from '@mantine/core';
 import { IconAlertCircle } from '@tabler/icons-react';
 import { notFound } from 'next/navigation';
 import { ActionButton } from '@/components/ActionButton';
@@ -97,4 +97,3 @@ export default async function DownloadPage(props: PageProps) {
     </Container>
   );
 }
-

@@ -1,5 +1,6 @@
-import { Card, Container, Stack, Text, Alert, Group } from '@mantine/core';
+import { Alert, Card, Container, Group, Stack, Text } from '@mantine/core';
 import { IconAlertCircle } from '@tabler/icons-react';
+import mime from 'mime-types';
 import { notFound } from 'next/navigation';
 import { ActionButton } from '@/components/ActionButton';
 import { getChainConfig } from '@/config/chains.config';
@@ -7,7 +8,6 @@ import type { ChainKey } from '@/config/config.constants';
 import { mspService } from '@/services/mspService';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
-import mime from 'mime-types';
 
 const DISCLAIMER_TEXT =
   'Files are uploaded by users and DataHaven is not responsible for the content, security, or copyright status of files.';
@@ -123,4 +123,3 @@ export default async function PreviewPage(props: PageProps) {
     </Container>
   );
 }
-

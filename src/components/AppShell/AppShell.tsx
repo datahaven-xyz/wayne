@@ -1,6 +1,7 @@
 'use client';
 
 import { AppShell as MantineAppShell } from '@mantine/core';
+import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { AppShellMain } from '@/components/AppShell/AppShellMain';
 import { Header } from '@/components/AppShell/Header';
@@ -17,9 +18,14 @@ interface Props {
 export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
   const isAuthenticated = useIsAuth(isAuthSSR);
   const { isOpen } = useMobileNavbar();
+  const pathname = usePathname();
 
-  // Show AppShell only when authenticated
-  if (!isAuthenticated) {
+  // Don't show AppShell on download and preview pages
+  const shouldShowAppShell =
+    !pathname?.includes('/download') && !pathname?.includes('/preview');
+
+  // Show AppShell only when authenticated and not on download/preview pages
+  if (!isAuthenticated || !shouldShowAppShell) {
     return <>{children}</>;
   }
 
