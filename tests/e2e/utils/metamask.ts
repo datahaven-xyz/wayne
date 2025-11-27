@@ -24,7 +24,7 @@ const testnetChain: ChainData = {
   rpc: testnet.http,
   chainId: testnet.id,
   symbol: testnet.getAssetAmount().symbol ?? 'MOCK',
-  explorer: testnet.explorers[0].url,
+  explorer: testnet.explorer?.url ?? '',
 };
 
 export class MetaMask {

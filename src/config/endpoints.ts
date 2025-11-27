@@ -4,6 +4,7 @@ interface ChainEndpoints {
   ws: string;
   http: string;
   mspUrl: string;
+  explorer?: string;
 }
 
 export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
@@ -21,6 +22,7 @@ export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
     ws: 'wss://services.datahaven-testnet.network/testnet',
     http: 'https://services.datahaven-testnet.network/testnet',
     mspUrl: 'https://deo-dh-backend.testnet.datahaven-infra.network',
+    explorer: 'https://testnet.dhscan.io',
   },
   [ChainKey.MAINNET]: {
     ws: '',

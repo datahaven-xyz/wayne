@@ -2,12 +2,10 @@ import type { AssetAmount, ChainAsset } from '@moonbeam-network/xcm-types';
 import type { Address } from 'viem';
 import type { ChainKey } from './config.constants';
 
-export type Explorer = {
+interface BlockExplorer {
   name: string;
   url: string;
-  description?: string;
-  logo?: string;
-};
+}
 
 export interface ChainConfig {
   id: number;
@@ -24,7 +22,13 @@ export interface ChainConfig {
   ws: string;
   http: string;
   mspUrl: string;
-  getTransactionUrl: (blockHash: string, txHash: string) => string;
+  getTransactionUrl: ({
+    blockHash,
+    txHash,
+  }: {
+    blockHash: string;
+    txHash: string;
+  }) => string;
   getAssetAmount: (amount?: bigint | number) => AssetAmount;
-  explorers: Explorer[];
+  explorer?: BlockExplorer;
 }

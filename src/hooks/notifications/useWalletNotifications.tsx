@@ -60,7 +60,7 @@ export const useWalletNotifications = (): WalletNotifications => {
                 txHash,
                 blockHash,
                 message,
-                url: url || config?.getTransactionUrl?.(blockHash, txHash),
+                url: url || config?.getTransactionUrl?.({ blockHash, txHash }),
               })
             : message,
         color: NOTIFICATION_COLORS.ERROR,
@@ -90,7 +90,7 @@ export const useWalletNotifications = (): WalletNotifications => {
               url ||
               (blockHash &&
                 txHash &&
-                config?.getTransactionUrl?.(blockHash, txHash)),
+                config?.getTransactionUrl?.({ blockHash, txHash })),
           }),
           color: NOTIFICATION_COLORS.SUCCESS,
         });
@@ -108,7 +108,10 @@ export const useWalletNotifications = (): WalletNotifications => {
           message: getTransactionInfo({
             message,
             color: theme.colors.yellow[7],
-            url: url || (txHash && config?.getTransactionUrl?.('', txHash)),
+            url:
+              url ||
+              (txHash &&
+                config?.getTransactionUrl?.({ blockHash: '', txHash })),
           }),
           color: NOTIFICATION_COLORS.SUBMITTED,
         });

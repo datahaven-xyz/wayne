@@ -17,7 +17,9 @@ export const ConnectButton = ({
   const isMounted = useMounted();
 
   const connectWalletText = 'Connect';
-  const buttonText = address ? ellipsis(address, 5, 5) : connectWalletText;
+  // Only show address after component is mounted to prevent hydration mismatch
+  const buttonText =
+    isMounted && address ? ellipsis(address, 5, 5) : connectWalletText;
 
   const openModal = () => {
     if (isConnected) {
