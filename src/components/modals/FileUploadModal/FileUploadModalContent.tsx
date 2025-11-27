@@ -136,7 +136,9 @@ export function FileUploadModalContent({
         justify="space-between"
         mt="md"
       >
-        <TransparentButton onClick={close}>cancel</TransparentButton>
+        <TransparentButton onClick={close} loading={isLoading}>
+          cancel
+        </TransparentButton>
         <ActionCallButton
           disabled={!file}
           isLoading={isLoading}
