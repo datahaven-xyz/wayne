@@ -9,15 +9,8 @@ import {
   stageChainAsset,
 } from './assets';
 import { ChainKey } from './config.constants';
-import type { ChainConfig, Explorer } from './config.interfaces';
+import type { ChainConfig } from './config.interfaces';
 import { ENDPOINTS } from './endpoints';
-
-const polkadotJsExplorer = (ws: string): Explorer => ({
-  name: 'Polkadot JS Apps',
-  description: 'Explorer & UI',
-  url: `https://polkadot.js.org/apps?rpc=${encodeURIComponent(ws)}`,
-  logo: '/images/logo_polkadot.svg',
-});
 
 const local: ChainConfig = {
   id: 181222,
@@ -35,7 +28,6 @@ const local: ChainConfig = {
   ws: ENDPOINTS[ChainKey.LOCAL].ws,
   http: ENDPOINTS[ChainKey.LOCAL].http,
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
-  explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.LOCAL].ws)],
   getAssetAmount: (amount: bigint | number = 0n) =>
     stageAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
@@ -62,7 +54,6 @@ const stagenet: ChainConfig = {
     haveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
-  explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.STAGENET].ws)],
 };
 
 const testnet: ChainConfig = {
@@ -84,8 +75,11 @@ const testnet: ChainConfig = {
   getAssetAmount: (amount: bigint | number = 0n) =>
     mockHaveAssetAmount.copyWith({ amount }),
   getTransactionUrl: (blockHash: string) =>
-    `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
-  explorers: [polkadotJsExplorer(ENDPOINTS[ChainKey.TESTNET].ws)],
+    `${ENDPOINTS[ChainKey.TESTNET].explorer as string}/tx/${blockHash}`,
+  explorer: {
+    name: 'Dhscan Testnet',
+    url: ENDPOINTS[ChainKey.TESTNET].explorer as string,
+  },
 };
 
 // ! This config is main. the chains added to it will be allowed in the whole dapp

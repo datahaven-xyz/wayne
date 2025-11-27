@@ -5,6 +5,17 @@ import {
 import { type Chain, defineChain as defineViemChain } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 
+function createBlockExplorers(chain: ChainConfig) {
+  return chain.explorer
+    ? {
+        default: {
+          name: chain.explorer.name,
+          url: chain.explorer.url,
+        },
+      }
+    : undefined;
+}
+
 export function createReownChain(chain: ChainConfig): AppKitNetwork {
   return defineReownChain({
     id: chain.id,
@@ -18,6 +29,7 @@ export function createReownChain(chain: ChainConfig): AppKitNetwork {
     rpcUrls: { default: { http: [chain.http] } },
     chainNamespace: 'eip155',
     caipNetworkId: `eip155:${chain.id}`,
+    blockExplorers: createBlockExplorers(chain),
   });
 }
 
@@ -34,5 +46,6 @@ export function createViemChain(chain: ChainConfig): Chain {
     chainNamespace: 'eip155',
     caipNetworkId: `eip155:${chain.id}`,
     testnet: chain.testnet,
+    blockExplorers: createBlockExplorers(chain),
   });
 }
