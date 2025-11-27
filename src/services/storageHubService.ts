@@ -36,14 +36,6 @@ async function createBucket(
   if (!valuePropId) throw new Error('Value prop ID not found');
 
   try {
-    console.log('--------------------------------');
-    console.log('createBucket params = ', {
-      client,
-      mspId,
-      bucketName,
-      isPrivate,
-      valuePropId,
-    });
     const hash = await client.createBucket(
       mspId,
       bucketName,
@@ -51,8 +43,7 @@ async function createBucket(
       valuePropId as Address,
     );
 
-    console.log('createBucket hash = ', hash);
-    console.log('--------------------------------');
+    console.log('✅ createBucket hash = ', hash);
 
     return hash;
   } catch (error) {
@@ -106,7 +97,7 @@ async function issueStorageRequest(
       replicationLevel,
       replicas,
     );
-    console.log('issueStorageRequest hash = ', hash);
+    console.log('✅ issueStorageRequest hash = ', hash);
 
     return hash;
   } catch (error) {
@@ -126,6 +117,7 @@ async function deleteBucket(
 
   try {
     const hash = await client.deleteBucket(fixedId);
+    console.log('✅ deleteBucket hash = ', hash);
 
     return hash;
   } catch (error) {
@@ -150,11 +142,8 @@ async function deleteFile(
   };
 
   try {
-    console.log('--------------------------------');
-    console.log('deleteFile params = ', param);
-    console.log('--------------------------------');
-
     const hash = await client.requestDeleteFile(param);
+    console.log('✅ deleteFile hash = ', hash);
 
     return hash;
   } catch (error) {
