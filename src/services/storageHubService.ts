@@ -106,6 +106,8 @@ async function issueStorageRequest(
       replicationLevel,
       replicas,
     );
+    console.log('issueStorageRequest hash = ', hash);
+
     return hash;
   } catch (error) {
     console.error('❌ Storage request failed', error);

@@ -22,7 +22,13 @@ export interface ChainConfig {
   ws: string;
   http: string;
   mspUrl: string;
-  getTransactionUrl: (blockHash: string, txHash: string) => string;
+  getTransactionUrl: ({
+    blockHash,
+    txHash,
+  }: {
+    blockHash: string;
+    txHash: string;
+  }) => string;
   getAssetAmount: (amount?: bigint | number) => AssetAmount;
   explorer?: BlockExplorer;
 }

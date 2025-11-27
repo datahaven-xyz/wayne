@@ -32,28 +32,12 @@ export function useWaitForTxAndConfirm({
       transactionSuccess({
         txHash: hash,
         blockHash: data.blockHash,
-        // url: chain.getTransactionUrl(
-        //   data.blockHash,
-        //   hash as `0x${string}`,
-        // ),
         title,
         message,
       });
-      console.log('transactionSuccess', data);
-      console.log('hash', hash);
-      console.log('chain ID', chain.id);
       onSuccess?.();
     }
-  }, [
-    isSuccess,
-    data,
-    hash,
-    transactionSuccess,
-    title,
-    message,
-    chain,
-    onSuccess,
-  ]);
+  }, [isSuccess, data, hash, transactionSuccess, title, message, onSuccess]);
 
   useEffect(() => {
     if (error) {

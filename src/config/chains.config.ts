@@ -30,7 +30,7 @@ const local: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
   getAssetAmount: (amount: bigint | number = 0n) =>
     stageAssetAmount.copyWith({ amount }),
-  getTransactionUrl: (blockHash: string) =>
+  getTransactionUrl: ({ blockHash }: { blockHash: string }) =>
     `https://polkadot.js.org/apps?rpc=${local.ws}#/explorer/query/${blockHash}`,
 };
 
@@ -52,7 +52,7 @@ const stagenet: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.STAGENET].mspUrl,
   getAssetAmount: (amount: bigint | number = 0n) =>
     haveAssetAmount.copyWith({ amount }),
-  getTransactionUrl: (blockHash: string) =>
+  getTransactionUrl: ({ blockHash }: { blockHash: string }) =>
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
 };
 
@@ -74,8 +74,8 @@ const testnet: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.TESTNET].mspUrl,
   getAssetAmount: (amount: bigint | number = 0n) =>
     mockHaveAssetAmount.copyWith({ amount }),
-  getTransactionUrl: (blockHash: string) =>
-    `${ENDPOINTS[ChainKey.TESTNET].explorer as string}/tx/${blockHash}`,
+  getTransactionUrl: ({ txHash }) =>
+    `${ENDPOINTS[ChainKey.TESTNET].explorer as string}/tx/${txHash}`,
   explorer: {
     name: 'Dhscan Testnet',
     url: ENDPOINTS[ChainKey.TESTNET].explorer as string,
