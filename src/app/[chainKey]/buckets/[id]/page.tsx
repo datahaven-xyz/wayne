@@ -7,10 +7,11 @@ import { BucketInfoPageContent } from '@/components/pages/bucket/BucketInfoPageC
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Buckets';
-  const description = 'Buckets';
+const title = 'Bucket Details - DataHaven App';
+const description =
+  'View and manage your bucket contents in DataHaven. Browse files, upload new data, and manage your decentralized storage bucket with secure, tamper-proof data management.';
 
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,

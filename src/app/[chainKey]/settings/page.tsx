@@ -7,12 +7,11 @@ import { SettingsPageContent } from '@/components/pages/settings/SettingsPageCon
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-const pageTitle = 'Settings';
+const title = 'Settings - DataHaven App';
+const description =
+  'Configure your DataHaven account settings. Manage your preferences, account details, and application settings for your decentralized storage experience.';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = pageTitle;
-  const description = pageTitle;
-
   return {
     title,
     description,

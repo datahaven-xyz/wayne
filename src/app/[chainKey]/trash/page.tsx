@@ -8,10 +8,11 @@ import { TrashPageContent } from '@/components/pages/trash/TrashPageContent';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Trash';
-  const description = 'Trash';
+const title = 'Trash - DataHaven App';
+const description =
+  'View and manage deleted files in DataHaven. Restore or permanently delete files from your trash folder in your decentralized storage buckets.';
 
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,

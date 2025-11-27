@@ -8,10 +8,11 @@ import { BucketsPageContent } from '@/components/pages/bucket/BucketsPageContent
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Buckets';
-  const description = 'Buckets';
+const title = 'Buckets - DataHaven App';
+const description =
+  'Manage and organize your data buckets in DataHaven. Create, view, and manage your decentralized storage buckets for secure, tamper-proof data management.';
 
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
