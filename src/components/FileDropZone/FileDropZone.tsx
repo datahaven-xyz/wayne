@@ -48,6 +48,19 @@ export const FileDropZone = ({
       onReject?.(fileRejections);
     });
   };
+
+  const handleFileDrop = (files: FileWithPath[]): void => {
+    const droppedFile = files[0];
+    if (droppedFile && droppedFile.size === 0) {
+      showNotification({
+        title: 'Empty file',
+        message: `'${droppedFile.name}' is empty. Please select a file with content.`,
+        color: NOTIFICATION_COLORS.ERROR,
+      });
+      return;
+    }
+    setFile(droppedFile);
+  };
   return (
     <Card>
       <Title order={3} fw={'initial'} mb={10}>
@@ -55,16 +68,8 @@ export const FileDropZone = ({
       </Title>
       <Dropzone
         multiple={false}
-        onDrop={(files) => setFile(files[0])}
+        onDrop={handleFileDrop}
         onReject={(files) => {
-          console.log(
-            '\x1b[34m████████████████████▓▓▒▒░ FileDropZone.tsx:58 ░▒▒▓▓████████████████████\x1b[0m',
-          );
-          console.log('* files = ');
-          console.log(files);
-          console.log(
-            '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-          );
           handleFileReject(files);
         }}
         maxSize={MAX_FILE_SIZE}
