@@ -70,14 +70,6 @@ export const FileDropZone = ({
         multiple={false}
         onDrop={handleFileDrop}
         onReject={(files) => {
-          console.log(
-            '\x1b[34m████████████████████▓▓▒▒░ FileDropZone.tsx:58 ░▒▒▓▓████████████████████\x1b[0m',
-          );
-          console.log('* files = ');
-          console.log(files);
-          console.log(
-            '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-          );
           handleFileReject(files);
         }}
         maxSize={MAX_FILE_SIZE}
