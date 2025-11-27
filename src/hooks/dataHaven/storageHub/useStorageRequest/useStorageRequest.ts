@@ -76,15 +76,6 @@ export function useStorageRequest({
     },
   });
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useStorageRequest.ts:79 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* hash = ');
-  console.log(hash);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   const {
     isSuccess: isSuccessWaitForTxAndConfirm,
     txData,
