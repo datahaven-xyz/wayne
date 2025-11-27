@@ -138,7 +138,7 @@ export function FileUploadModalContent({
       >
         <TransparentButton onClick={close}>cancel</TransparentButton>
         <ActionCallButton
-          disabled={!file}
+          disabled={!file || file.size === 0}
           isLoading={isLoading}
           onClick={() =>
             isStorageRequestSuccess || isStorageRequestExists
