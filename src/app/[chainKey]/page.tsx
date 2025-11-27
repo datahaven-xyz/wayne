@@ -7,7 +7,7 @@ import { Overview } from '@/components/pages/home/Overview';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-const title = 'DataHaven Wayne app';
+const title = 'DataHaven App';
 const description = `DataHaven is a decentralized, AI-first data storage protocol built for secure, tamper-proof, and censorship-resistant management of both human and AI data, designed to support the next wave of digital transformation across Web3, AI, and real world asset (RWA) verticals. Its core features include cryptographic integrity, programmability, interoperability with Ethereum via EigenLayer's restaking framework, and native EVM compatibility, establishing it as a foundation for verifiable AI agents, federated learning, and decentralized data marketplaces.`;
 
 export async function generateMetadata(): Promise<Metadata> {

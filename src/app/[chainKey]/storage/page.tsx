@@ -8,10 +8,11 @@ import { StoragePageContent } from '@/components/pages/storage/StoragePageConten
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Storage';
-  const description = 'Storage';
+const title = 'Storage - DataHaven App';
+const description =
+  'View and manage your storage usage in DataHaven. Monitor your decentralized storage capacity, track data usage, and manage your storage resources across the network.';
 
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,

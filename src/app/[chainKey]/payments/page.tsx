@@ -8,10 +8,11 @@ import { PaymentsPageContent } from '@/components/pages/payments/PaymentsPageCon
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Payments';
-  const description = 'Payments';
+const title = 'Payment Streams - DataHaven App';
+const description =
+  'Manage your payment streams in DataHaven. View and track your payment streams for storage services, transactions, and network fees on the decentralized storage network.';
 
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
