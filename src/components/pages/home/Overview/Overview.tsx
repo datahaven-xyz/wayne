@@ -12,6 +12,8 @@ import { FEATURES } from '@/components/pages/home/Overview/constants';
 import { PageKeys } from '@/config/pages.config';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { ActionCard } from './ActionCard';
+import { ProxySelectorDropdown } from '@/components/ProxySelectorDropdown';
+import { STORAGE_PROXY_TYPES } from '@/hooks/chain/substrate/proxy/proxy.constants';
 
 export const Overview = (): JSX.Element => {
   const { key } = useChainConfig();
@@ -54,6 +56,8 @@ export const Overview = (): JSX.Element => {
           marketplaces.
         </Text>
       </Stack>
+
+      <ProxySelectorDropdown proxyTypes={STORAGE_PROXY_TYPES} />
 
       <Stack gap="md">
         <Title order={2} fw={700}>

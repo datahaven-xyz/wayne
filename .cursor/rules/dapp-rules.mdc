@@ -17,12 +17,31 @@ Code Style and Structure
 
 TypeScript
 
-- Use TypeScript for all code; prefer interfaces over types for object shapes.
+- Use TypeScript for all code; prefer interfaces over types for object shapes where possible (interfaces are typically better for merging and extending).
 - Use strict mode in TypeScript for better type safety.
 - Implement functional components with TypeScript interfaces for props.
-- Avoid using `any` type whenever possible; use `unknown` or define specific types/interfaces.
+- Avoid using any type whenever possible; use unknown or define specific types/interfaces.
+- Use utility types (Partial, Omit, Pick, Record) to derive new types concisely.
+- Implement Discriminated Unions for handling object state where the type depends on a specific key (e.g., status: 'loading' vs status: 'success').
+
+TypeScript Enums
+
+- AVOID using traditional enum declarations as they generate runtime code that is incompatible with Node.js's default type-stripping mode (Post-TS 5.8).
+- For runtime constants with type safety, use the as const pattern:
+
+```TypeScript
+const Status = { ACTIVE: 'active', INACTIVE: 'inactive' } as const;
+type Status = (typeof Status)[keyof typeof Status];
+```
+
+- For type safety only, use string or number literal union types:
+
+```TypeScript
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
+```
 
 Dependency Management
+
 - Use `pnpm` consistently for managing project dependencies.
 
 Syntax and Formatting
@@ -55,8 +74,6 @@ State Management and Data Fetching
 - Use Jotai for state management.
 - TanStack React Query for data fetching, caching, and synchronization.
 - Minimize the use of `useEffect` and `setState`; favor derived state and memoization when possible.
-
-
 
 Jotai
 
