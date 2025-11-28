@@ -1,7 +1,7 @@
 'use client';
 
 import type { u128, Vec } from '@polkadot/types';
-import type { PalletProxyProxyDefinition } from '@polkadot/types/lookup';
+import type { ProxyDefinition } from '@polkadot/types/interfaces';
 import type { ITuple } from '@polkadot/types/types';
 import type { Address } from 'viem';
 import { useApi } from '@/hooks/chain/substrate/useApi';
@@ -15,7 +15,7 @@ export interface AccountProxy {
 }
 
 function transformProxies(
-  value: ITuple<[Vec<PalletProxyProxyDefinition>, u128]>,
+  value: ITuple<[Vec<ProxyDefinition>, u128]>,
 ): AccountProxy[] {
   return value[0].map((proxy) => {
     return {

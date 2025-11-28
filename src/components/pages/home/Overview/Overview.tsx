@@ -8,12 +8,12 @@ import {
 } from '@tabler/icons-react';
 import { type JSX, useMemo } from 'react';
 import { MainTitle } from '@/components/MainTitle';
+import { ProxySelectorDropdown } from '@/components/ProxySelectorDropdown';
 import { FEATURES } from '@/components/pages/home/Overview/constants';
 import { PageKeys } from '@/config/pages.config';
+import { STORAGE_PROXY_TYPES } from '@/hooks/chain/substrate/proxy/proxy.constants';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { ActionCard } from './ActionCard';
-import { ProxySelectorDropdown } from '@/components/ProxySelectorDropdown';
-import { STORAGE_PROXY_TYPES } from '@/hooks/chain/substrate/proxy/proxy.constants';
 
 export const Overview = (): JSX.Element => {
   const { key } = useChainConfig();

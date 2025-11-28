@@ -6,7 +6,7 @@ import {
   useAllProxies,
 } from '@/hooks/chain/substrate/proxy/useAllProxies';
 
-const whitelist = [ProxyType.Any, ProxyType.NonTransfer];
+const whitelist: ProxyType[] = [ProxyType.Any, ProxyType.NonTransfer];
 
 export function useProxiedAccounts(
   address?: string,
