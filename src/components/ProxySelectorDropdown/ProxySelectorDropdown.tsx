@@ -23,6 +23,7 @@ interface Props {
   allowSelf?: boolean;
 }
 
+// ts-unused-exports:disable-next-line
 export function ProxySelectorDropdown({
   proxyTypes,
   size = 'md',

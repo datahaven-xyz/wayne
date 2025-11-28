@@ -1,11 +1,13 @@
 import { useDidUpdate } from '@mantine/hooks';
-import { useAtom } from 'jotai';
-import { useCallback } from 'react';
+import { useAtom, useSetAtom } from 'jotai';
 import { useAccount } from 'wagmi';
 import { useChainKey } from '@/hooks/useChainKey';
 import {
-  type ProxyAddress,
+  disableProxiedAddressAtom,
+  enableProxiedAddressAtom,
   proxiedAddressAtom,
+  setProxiedAddressAtom,
+  toggleProxiedAddressAtom,
 } from '@/state/proxiedAddress/atoms';
 
 interface UseProxiedAddress {
@@ -18,38 +20,20 @@ interface UseProxiedAddress {
 }
 
 export function useProxiedAddress(): UseProxiedAddress {
-  const [state, setState] = useAtom<ProxyAddress>(proxiedAddressAtom);
+  const [state] = useAtom(proxiedAddressAtom);
+  const enable = useSetAtom(enableProxiedAddressAtom);
+  const disable = useSetAtom(disableProxiedAddressAtom);
+  const toggle = useSetAtom(toggleProxiedAddressAtom);
+  const setProxiedAddress = useSetAtom(setProxiedAddressAtom);
+  const setState = useSetAtom(proxiedAddressAtom);
   const chainKey = useChainKey();
   const { isConnected } = useAccount();
-
-  const enable = useCallback(() => {
-    setState((prev) => ({ ...prev, isEnabled: true }));
-  }, [setState]);
-
-  const disable = useCallback(() => {
-    setState((prev) => ({ ...prev, isEnabled: false }));
-  }, [setState]);
-
-  const toggle = useCallback(() => {
-    setState((prev) => ({ ...prev, isEnabled: !prev.isEnabled }));
-  }, [setState]);
-
-  const setProxiedAddress = useCallback(
-    (address: string) => {
-      setState((prev) => ({
-        ...prev,
-        isEnabled: true,
-        proxiedAddress: address,
-      }));
-    },
-    [setState],
-  );
 
   useDidUpdate(disable, [chainKey]);
 
   useDidUpdate(() => {
     setState({ isEnabled: false, proxiedAddress: '' });
-  }, [isConnected]);
+  }, [isConnected, setState]);
 
   return {
     isEnabled: state.isEnabled,

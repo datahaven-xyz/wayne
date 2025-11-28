@@ -8,10 +8,8 @@ import {
 } from '@tabler/icons-react';
 import { type JSX, useMemo } from 'react';
 import { MainTitle } from '@/components/MainTitle';
-import { ProxySelectorDropdown } from '@/components/ProxySelectorDropdown';
 import { FEATURES } from '@/components/pages/home/Overview/constants';
 import { PageKeys } from '@/config/pages.config';
-import { STORAGE_PROXY_TYPES } from '@/hooks/chain/substrate/proxy/proxy.constants';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { ActionCard } from './ActionCard';
 
@@ -56,8 +54,6 @@ export const Overview = (): JSX.Element => {
           marketplaces.
         </Text>
       </Stack>
-
-      <ProxySelectorDropdown proxyTypes={STORAGE_PROXY_TYPES} />
 
       <Stack gap="md">
         <Title order={2} fw={700}>
