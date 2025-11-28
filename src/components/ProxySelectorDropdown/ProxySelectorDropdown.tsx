@@ -2,12 +2,13 @@ import {
   Combobox,
   Group,
   InputBase,
-  Skeleton,
+  Loader,
   Text,
   useCombobox,
 } from '@mantine/core';
+import { useMounted } from '@mantine/hooks';
 import { useMemo } from 'react';
-import { Address } from '@/components/Address/Address';
+import { AddressOrIdentity } from '@/components/AddressOrIdentity';
 import { Badge } from '@/components/Badge';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import type { ProxyType } from '@/hooks/chain/substrate/proxy/proxy.constants';
@@ -28,22 +29,19 @@ export function ProxySelectorDropdown({
   onChange,
   ...other
 }: Props) {
+  const isMounted = useMounted();
   const { proxiedAddress, setProxiedAddress } = useProxiedAddress();
   const combobox = useCombobox({
     onDropdownClose: () => combobox.resetSelectedOption(),
   });
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ ProxySelectorDropdown.tsx:36 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* proxiedAddress = ');
-  console.log(proxiedAddress);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  const { address } = useWallet();
+  const { accounts, isLoading: isLoadingProxiedAccounts } = useProxiedAccounts(
+    address,
+    proxyTypes,
   );
 
-  const { address } = useWallet();
-  const { accounts, isLoading } = useProxiedAccounts(address, proxyTypes);
+  const isLoading = isLoadingProxiedAccounts || !isMounted;
 
   const isDisabled = !accounts?.length;
   const noProxies = !isLoading && !accounts?.length;
@@ -53,7 +51,7 @@ export function ProxySelectorDropdown({
       accounts?.map(({ address, proxyType }) => (
         <Combobox.Option value={address} key={address}>
           <Group>
-            <Address address={address} truncate />
+            <AddressOrIdentity address={address} />
             <Text size={'sm'} mr={0}>
               type:
             </Text>
@@ -74,7 +72,7 @@ export function ProxySelectorDropdown({
     return (
       <Combobox.Option value={address} key={address}>
         <Group>
-          <Address address={address} truncate />
+          <AddressOrIdentity address={address} />
           <Badge variant="green">You</Badge>
         </Group>
       </Combobox.Option>
@@ -103,15 +101,15 @@ export function ProxySelectorDropdown({
           rightSectionPointerEvents={'none'}
           disabled={noProxies}
         >
-          {isLoading && <Skeleton w={120} />}
+          {isLoading && <Loader w={120} type="dots" />}
           {noProxies && <Text size={'sm'}>No Results</Text>}
-          {proxiedAddress && <Address address={proxiedAddress} truncate />}
+          {proxiedAddress && <AddressOrIdentity address={proxiedAddress} />}
           {!proxiedAddress &&
             !isLoading &&
             !noProxies &&
             (allowSelf ? (
               <Group>
-                <Address address={address ?? ''} truncate />
+                <AddressOrIdentity address={address ?? ''} />
                 <Badge variant="green">You</Badge>
               </Group>
             ) : (

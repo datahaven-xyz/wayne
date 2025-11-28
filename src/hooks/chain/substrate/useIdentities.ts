@@ -1,11 +1,11 @@
 'use client';
 
+import { useApi } from '@/hooks/chain/substrate/useApi';
+import { useApiCall } from '@/hooks/chain/substrate/useApiCall';
 import type { Data, GenericAccountId } from '@polkadot/types';
 import type { RegistrationJudgement } from '@polkadot/types/interfaces';
-import type { PalletIdentityRegistration } from '@polkadot/types/lookup';
+
 import { u8aToString } from '@polkadot/util';
-import { useApi } from '@/hooks/useApi';
-import { useApiCall } from '@/hooks/useApiCall';
 
 export type CandidateIdentity = IdentityMetadata | undefined;
 
