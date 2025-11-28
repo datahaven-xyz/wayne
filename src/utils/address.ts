@@ -16,3 +16,7 @@ export function candidateDisplay(
 ): string {
   return identity?.display || ellipsis(address, pre, post);
 }
+
+export function isAddressEqual(addressA?: string, addressB?: string): boolean {
+  return addressA?.toLowerCase() === addressB?.toLowerCase();
+}

@@ -1,7 +1,10 @@
 'use client';
 
 import type { Data, GenericAccountId } from '@polkadot/types';
-import type { RegistrationJudgement } from '@polkadot/types/interfaces';
+import type {
+  Registration,
+  RegistrationJudgement,
+} from '@polkadot/types/interfaces';
 import { u8aToString } from '@polkadot/util';
 import { useApi } from '@/hooks/chain/substrate/useApi';
 import { useApiCall } from '@/hooks/chain/substrate/useApiCall';
@@ -32,10 +35,14 @@ function isLowQuality(judgements: RegistrationJudgement[]): boolean {
 }
 
 function transformIdentity(
-  data: PalletIdentityRegistration[],
+  data: (Registration | null)[],
 ): CandidateIdentity[] | undefined {
   return data.map((ident) => {
     const identity = Array.isArray(ident) ? ident[0] : ident;
+
+    if (!identity) {
+      return undefined;
+    }
 
     return {
       display: u8aToString(identity.info.display.asRaw.toU8a(true)),
@@ -57,9 +64,7 @@ function transformSuper(
   }));
 }
 
-export function useIdentities(
-  candidates?: string[],
-): CandidateIdentity[] | undefined {
+function useIdentities(candidates?: string[]): CandidateIdentity[] | undefined {
   const api = useApi();
 
   const supers = useApiCall(

@@ -1,6 +1,6 @@
 import { type BadgeProps, Badge as MantineBadge } from '@mantine/core';
 
-export const VARIANT = {
+const VARIANT = {
   gray: {
     bg: 'var(--mantine-color-gray-filled)',
     c: 'var(--mantine-color-other-white)',

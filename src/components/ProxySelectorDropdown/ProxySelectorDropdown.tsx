@@ -14,6 +14,7 @@ import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import type { ProxyType } from '@/hooks/chain/substrate/proxy/proxy.constants';
 import { useProxiedAccounts } from '@/hooks/chain/substrate/proxy/useProxiedAccounts';
 import { useProxiedAddress } from '@/state/proxiedAddress';
+import { isAddressEqual } from '@/utils/address';
 
 interface Props {
   proxyTypes?: ProxyType[];
@@ -85,7 +86,7 @@ export function ProxySelectorDropdown({
       disabled={isDisabled}
       onOptionSubmit={(value) => {
         combobox.toggleDropdown();
-        setProxiedAddress(value === address ? '' : value);
+        setProxiedAddress(isAddressEqual(value, address) ? '' : value);
         onChange?.(value);
       }}
       {...other}
