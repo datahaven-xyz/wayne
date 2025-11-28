@@ -24,7 +24,7 @@ interface Props {
 export function ProxySelectorDropdown({
   proxyTypes,
   size = 'md',
-  allowSelf = false,
+  allowSelf = true,
   onChange,
   ...other
 }: Props) {
@@ -32,6 +32,15 @@ export function ProxySelectorDropdown({
   const combobox = useCombobox({
     onDropdownClose: () => combobox.resetSelectedOption(),
   });
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ ProxySelectorDropdown.tsx:36 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* proxiedAddress = ');
+  console.log(proxiedAddress);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
 
   const { address } = useWallet();
   const { accounts, isLoading } = useProxiedAccounts(address, proxyTypes);
@@ -44,7 +53,7 @@ export function ProxySelectorDropdown({
       accounts?.map(({ address, proxyType }) => (
         <Combobox.Option value={address} key={address}>
           <Group>
-            <Address address={address} />
+            <Address address={address} truncate />
             <Text size={'sm'} mr={0}>
               type:
             </Text>
@@ -65,7 +74,7 @@ export function ProxySelectorDropdown({
     return (
       <Combobox.Option value={address} key={address}>
         <Group>
-          <Address address={address} />
+          <Address address={address} truncate />
           <Badge variant="green">You</Badge>
         </Group>
       </Combobox.Option>
@@ -96,12 +105,15 @@ export function ProxySelectorDropdown({
         >
           {isLoading && <Skeleton w={120} />}
           {noProxies && <Text size={'sm'}>No Results</Text>}
-          {proxiedAddress && <Address address={proxiedAddress} />}
+          {proxiedAddress && <Address address={proxiedAddress} truncate />}
           {!proxiedAddress &&
             !isLoading &&
             !noProxies &&
             (allowSelf ? (
-              <Address address={address ?? ''} />
+              <Group>
+                <Address address={address ?? ''} truncate />
+                <Badge variant="green">You</Badge>
+              </Group>
             ) : (
               <Text size={'sm'}>Select proxied account</Text>
             ))}
