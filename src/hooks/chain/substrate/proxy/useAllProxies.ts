@@ -1,8 +1,8 @@
 'use client';
 
-import type { StorageKey } from '@polkadot/types';
-
-import type { AnyTuple, Codec } from '@polkadot/types/types';
+import type { StorageKey, u128, Vec } from '@polkadot/types';
+import type { ProxyDefinition } from '@polkadot/types/interfaces';
+import type { AnyTuple, ITuple } from '@polkadot/types/types';
 import { type UseQueryResult, useQuery } from '@tanstack/react-query';
 import type { ProxyType } from '@/hooks/chain/substrate/proxy/proxy.constants';
 import { useApi } from '@/hooks/chain/substrate/useApi';
@@ -11,37 +11,25 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 export type ProxiedAccount = { address: string; proxyType: ProxyType };
 type ProxiesEntriesIndexed = Record<string, ProxiedAccount[]>;
 
-function transform(
-  entries: [StorageKey<AnyTuple>, Codec][] | undefined,
-): ProxiesEntriesIndexed {
-  const result: ProxiesEntriesIndexed = {};
+type ProxyEntry = [StorageKey<AnyTuple>, ITuple<[Vec<ProxyDefinition>, u128]>];
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useAllProxies.ts:18 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* entries = ');
-  console.log(entries);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
+function transform(entries: ProxyEntry[] | undefined): ProxiesEntriesIndexed {
+  const result: ProxiesEntriesIndexed = {};
 
   entries?.forEach((entry) => {
     if (!entry.length) return;
 
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ useAllProxies.ts:30 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* entry = ');
-    console.log(entry);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
+    const proxyData = entry[1];
+    if (!proxyData) return;
 
-    entry[1]?.[0]?.forEach(({ delegate, delay, proxyType: type }) => {
-      const address = entry[0]?.args[0].toString();
-      const proxyType = type.toString() as ProxyType;
-      const delayed = delay.toNumber();
-      const delegated = delegate.toString();
+    const proxies = proxyData[0];
+    if (!proxies) return;
+
+    proxies.forEach((proxy) => {
+      const address = entry[0]?.args[0]?.toString();
+      const proxyType = proxy.proxyType.toString() as ProxyType;
+      const delayed = proxy.delay.toNumber();
+      const delegated = proxy.delegate.toString();
 
       if (!result[delegated]) {
         result[delegated] = [];
@@ -69,7 +57,7 @@ export function useAllProxies({
     queryFn: async () => {
       const res = await api?.query.proxy.proxies.entries();
 
-      return res ? transform(res) : undefined;
+      return res ? transform(res as ProxyEntry[]) : undefined;
     },
     enabled: !!api && enabled,
   });
