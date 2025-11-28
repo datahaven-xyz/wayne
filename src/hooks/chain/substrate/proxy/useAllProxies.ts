@@ -1,9 +1,10 @@
 'use client';
 
 import type { StorageKey } from '@polkadot/types';
-import type { ProxyType } from '@polkadot/types/interfaces';
+
 import type { AnyTuple, Codec } from '@polkadot/types/types';
 import { type UseQueryResult, useQuery } from '@tanstack/react-query';
+import type { ProxyType } from '@/hooks/chain/substrate/proxy/proxy.constants';
 import { useApi } from '@/hooks/chain/substrate/useApi';
 import { useChainConfig } from '@/hooks/useChainConfig';
 

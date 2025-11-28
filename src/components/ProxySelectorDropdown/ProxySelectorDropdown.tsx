@@ -49,7 +49,7 @@ export function ProxySelectorDropdown({
               type:
             </Text>
             <Text size={'sm'} fw={'bold'} c={'var(--mantine-color-action)'}>
-              {proxyType}
+              {String(proxyType)}
             </Text>
           </Group>
         </Combobox.Option>
