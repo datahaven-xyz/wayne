@@ -77,10 +77,11 @@ export const SignInPage = (): JSX.Element => {
                 Welcome to DataHaven
               </Title>
               {isMobileWithoutEthereum && (
-                <Text ta="center" size="lg">
-                  Connection with a mobile browser is not supported. Please use
-                  a desktop browser to connect your wallet or use a browser in
-                  your Wallet App to connect your wallet (e.g. Metamask browser)
+                <Text ta="center" size="lg" c="red">
+                  Currently, connection with a mobile browser is not supported.
+                  Please use a desktop browser to connect your wallet or use a
+                  browser in your Wallet App to connect your wallet (e.g.
+                  Metamask browser)
                 </Text>
               )}
               {!isMobileWithoutEthereum && (
