@@ -28,7 +28,6 @@ jobs:
 
       - name: 🧪 Run integration tests (health check)
         id: integration-tests
-        continue-on-error: true
         run: |
           set -o pipefail
           pnpm test:ci:integration | tee integration-tests.log
@@ -55,15 +54,9 @@ jobs:
 
           echo "failed_tests=$failed_tests" >> "$GITHUB_OUTPUT"
 
-      - name: Fail job if tests failed
-        if: steps.integration-tests.outputs.exit_code != '0'
-        run: |
-          echo "Integration tests failed with exit code ${{ steps.integration-tests.outputs.exit_code }}"
-          exit 1
-
   notify-slack-on-failure:
     needs: schedule-health-check
-    if: failure()
+    if: needs.schedule-health-check.result == 'failure'
     runs-on: ubuntu-latest
     steps:
       - name: Send Slack alert for failed integration health check
