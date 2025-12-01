@@ -15,8 +15,7 @@ concurrency:
 
 jobs:
   dastardly-scan:
-    runs-on:
-       group: DH-Web-apps
+    runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref_name == 'release' && 'production' || 'sandbox' }}
     permissions:
