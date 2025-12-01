@@ -60,6 +60,7 @@
     "parachain",
     "phave",
     "pipefail",
+    "PIPESTATUS",
     "pkill",
     "polkadot",
     "PSHUB",

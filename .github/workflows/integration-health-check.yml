@@ -1,9 +1,8 @@
 name: Integration Tests Health Check
 
 on:
-  # Scheduled healthcheck only; no PR or branch triggers here
   schedule:
-    - cron: "0 * * * *" # Run every hour at minute 0
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -14,19 +13,62 @@ jobs:
   schedule-health-check:
     runs-on:
       group: DH-Web-apps
+    outputs:
+      failed_tests: ${{ steps.parse-failures.outputs.failed_tests }}
     environment: "sandbox"
     env:
       NODE_ENV: test
       SKIP_ENV_VALIDATION: true
       E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
       NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
+
     steps:
       - uses: actions/checkout@v4
 
       - uses: opslayertech/setup-node@pnpm
 
       - name: 🧪 Run integration tests (health check)
-        run: pnpm test:ci:integration
+        id: integration-tests
+        env:
+          FORCE_COLOR: "0"
+          NO_COLOR: "1"
+        run: |
+          set -o pipefail
+          pnpm test:ci:integration | tee integration-tests.log
+          status=${PIPESTATUS[0]}
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+      - name: Parse failed tests
+        id: parse-failures
+        if: always()
+        run: |
+          if [ ! -f integration-tests.log ]; then
+            echo "failed_tests=No test log found" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # 1. Robustly strip ANSI color codes into a clean file
+          sed -E 's/\x1B\[[0-9;]*[a-zA-Z]//g' integration-tests.log > clean.log
+
+          # 2. Grep for lines containing "FAIL" or "×" anywhere in the line
+          # We do NOT use ^ (start of line) to avoid missing indented errors
+          failed_tests=$(grep -E "FAIL |× " clean.log || true)
+
+          # 3. Trim leading whitespace from the result for cleaner Slack output
+          failed_tests=$(echo "$failed_tests" | sed 's/^[ \t]*//')
+
+          # 4. Safety check: if still empty, say so (but don't dump the whole log)
+          if [ -z "$failed_tests" ]; then
+              failed_tests="No lines with 'FAIL' or '×' found."
+          fi
+
+          # 5. Escape for JSON transport
+          failed_tests=${failed_tests//\\/\\\\}
+          failed_tests=${failed_tests//\"/\\\"}
+          failed_tests=${failed_tests//$'\n'/\\n}
+
+          echo "failed_tests=$failed_tests" >> "$GITHUB_OUTPUT"
 
   notify-slack-on-failure:
     needs: schedule-health-check
@@ -36,39 +78,27 @@ jobs:
       - name: Send Slack alert for failed integration health check
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          FAILED_TESTS: ${{ needs.schedule-health-check.outputs.failed_tests }}
         run: |
+          set -euo pipefail
+
           if [ -z "$SLACK_WEBHOOK_URL" ]; then
-            echo "SLACK_WEBHOOK_URL secret is not set; skipping Slack notification."
+            echo "SLACK_WEBHOOK_URL secret is not set; skipping."
             exit 0
           fi
 
-          payload=$(cat <<'EOF'
+          payload=$(cat <<EOF
           {
-            "text": "Wayne Stagenet Integration E2E Health Check Failed",
+            "text": "Wayne Integration Health Check Failed",
             "attachments": [
               {
                 "color": "#ff0000",
                 "fields": [
-                  {
-                    "title": "Environment",
-                    "value": "sandbox / Stagenet",
-                    "short": true
-                  },
-                  {
-                    "title": "Repository",
-                    "value": "${GITHUB_REPOSITORY}",
-                    "short": true
-                  },
-                  {
-                    "title": "Workflow",
-                    "value": "${GITHUB_WORKFLOW}",
-                    "short": true
-                  },
-                  {
-                    "title": "Run URL",
-                    "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}",
-                    "short": false
-                  }
+                  { "title": "Environment", "value": "Testnet / Stagenet", "short": true },
+                  { "title": "Repository", "value": "$GITHUB_REPOSITORY", "short": true },
+                  { "title": "Workflow", "value": "$GITHUB_WORKFLOW", "short": true },
+                  { "title": "Run URL", "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}", "short": false },
+                  { "title": "Failed tests", "value": "$FAILED_TESTS", "short": false }
                 ]
               }
             ]
@@ -76,4 +106,4 @@ jobs:
           EOF
           )
 
-          curl -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
+          curl -s -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
