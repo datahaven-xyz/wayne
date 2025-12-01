@@ -1,0 +1,81 @@
+name: Integration Tests Health Check
+
+on:
+  # Scheduled healthcheck only; no PR or branch triggers here
+  schedule:
+    - cron: "0 * * * *" # Run every hour at minute 0
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on:
+       group: DH-Web-apps
+    environment: "sandbox"
+    env:
+      NODE_ENV: test
+      SKIP_ENV_VALIDATION: true
+      E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
+      NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: opslayertech/setup-node@pnpm
+
+      - name: 🧪 Run integration tests (health check)
+        run: pnpm test:ci:integration
+
+  notify-slack-on-failure:
+    needs: test
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Slack alert for failed integration health check
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "SLACK_WEBHOOK_URL secret is not set; skipping Slack notification."
+            exit 0
+          fi
+
+          payload=$(cat <<'EOF'
+          {
+            "text": "Wayne Stagenet Integration E2E Health Check Failed",
+            "attachments": [
+              {
+                "color": "#ff0000",
+                "fields": [
+                  {
+                    "title": "Environment",
+                    "value": "sandbox / Stagenet",
+                    "short": true
+                  },
+                  {
+                    "title": "Repository",
+                    "value": "${GITHUB_REPOSITORY}",
+                    "short": true
+                  },
+                  {
+                    "title": "Workflow",
+                    "value": "${GITHUB_WORKFLOW}",
+                    "short": true
+                  },
+                  {
+                    "title": "Run URL",
+                    "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}",
+                    "short": false
+                  }
+                ]
+              }
+            ]
+          }
+          EOF
+          )
+
+          curl -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
+
+
