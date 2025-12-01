@@ -18,9 +18,34 @@ export async function proxy(request: NextRequest) {
     return redirectHome(request);
   }
 
+  return emptyQueryParamsMiddleware(request);
+}
+
+function redirectHome(request: NextRequest) {
+  return redirect(request, `/${DEFAULT_CHAIN_KEY}`);
+}
+
+function redirectToBaseURL(request: NextRequest) {
+  return redirect(request, request.nextUrl.pathname, 301);
+}
+
+function redirect(request: NextRequest, path: string, code?: number) {
+  return NextResponse.redirect(new URL(path, request.url), code);
+}
+
+function emptyQueryParamsMiddleware(request: NextRequest) {
+  if (request.nextUrl.searchParams.size) {
+    return redirectToBaseURL(request);
+  }
+
+  return next(request);
+}
+
+function next(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const csp = getContentSecurityPolicy(nonce);
   const requestHeaders = new Headers(request.headers);
+
   requestHeaders.set('x-nonce', nonce);
   requestHeaders.set('Content-Security-Policy', csp);
 
@@ -29,17 +54,10 @@ export async function proxy(request: NextRequest) {
       headers: requestHeaders,
     },
   });
+
   response.headers.set('Content-Security-Policy', csp);
 
   return response;
-}
-
-function redirectHome(request: NextRequest) {
-  return redirect(request, `/${DEFAULT_CHAIN_KEY}`);
-}
-
-function redirect(request: NextRequest, path: string, code?: number) {
-  return NextResponse.redirect(new URL(path, request.url), code);
 }
 
 function isPathAllowed(pathname: string): boolean {
