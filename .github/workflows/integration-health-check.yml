@@ -29,6 +29,10 @@ jobs:
 
       - name: 🧪 Run integration tests (health check)
         id: integration-tests
+        env:
+          # Try to disable colors at the source as well
+          FORCE_COLOR: "0"
+          NO_COLOR: "1"
         run: |
           set -o pipefail
           pnpm test:ci:integration | tee integration-tests.log
@@ -46,19 +50,20 @@ jobs:
             exit 0
           fi
 
-          # Strip ANSI color codes from the log (some runners add them)
-          esc=$'\x1b'
-          cleaned_log=$(sed -r "s/${esc}\[[0-9;]*[[:alpha:]]//g" integration-tests.log)
+          # Strip ANSI escape codes from the log (handles per-character coloring)
+          cleaned_log=$(perl -pe 's/\e\[[0-9;]*[a-zA-Z]//g' integration-tests.log)
 
-          # Extract lines containing FAIL after cleaning
-          failed_tests=$(printf '%s\n' "$cleaned_log" | grep -E ' FAIL[[:space:]]' || true)
+          # Extract lines containing FAIL after cleaning (no assumptions about leading spaces)
+          failed_tests=$(printf '%s\n' "$cleaned_log" | grep -E 'FAIL[[:space:]]' || true)
 
           if [ -z "$failed_tests" ]; then
             failed_tests="(failed tests could not be parsed from logs)"
           fi
 
-          # Escape newlines for JSON / env transport
-          failed_tests="${failed_tests//$'\n'/\\n}"
+          # Escape backslashes, quotes, and newlines for JSON / env transport
+          failed_tests=${failed_tests//\\/\\\\}
+          failed_tests=${failed_tests//\"/\\\"}
+          failed_tests=${failed_tests//$'\n'/\\n}
 
           echo "failed_tests=$failed_tests" >> "$GITHUB_OUTPUT"
 
