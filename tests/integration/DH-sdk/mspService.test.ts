@@ -129,8 +129,6 @@ describe('MSP Service', () => {
     const chainConfig = getChainConfig(config.chainKey);
     const { mspClient } = await authenticateMspClient(chainConfig);
 
-    throw new Error('Riha testing slack notification');
-
     expect(mspClient).toBeDefined();
 
     const health = await mspService.getHealth(mspClient);

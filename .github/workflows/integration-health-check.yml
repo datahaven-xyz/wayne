@@ -11,7 +11,8 @@ concurrency:
 
 jobs:
   schedule-health-check:
-    runs-on: ubuntu-latest
+    runs-on:
+      group: DH-Web-apps
     outputs:
       failed_tests: ${{ steps.parse-failures.outputs.failed_tests }}
     environment: "sandbox"
