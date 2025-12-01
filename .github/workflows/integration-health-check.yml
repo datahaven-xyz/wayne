@@ -21,6 +21,7 @@ jobs:
       SKIP_ENV_VALIDATION: true
       E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
       NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
+
     steps:
       - uses: actions/checkout@v4
 
@@ -33,6 +34,8 @@ jobs:
           pnpm test:ci:integration | tee integration-tests.log
           status=${PIPESTATUS[0]}
           echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          # Fail the step/job if tests failed so `if: failure()` works as expected
+          exit "$status"
 
       - name: Parse failed tests
         id: parse-failures
@@ -43,14 +46,18 @@ jobs:
             exit 0
           fi
 
-          # Some runners add ANSI color codes / prefixes, so don't anchor at line start
-          failed_tests=$(grep ' FAIL ' integration-tests.log || true)
+          # Strip ANSI color codes from the log (some runners add them)
+          esc=$'\x1b'
+          cleaned_log=$(sed -r "s/${esc}\[[0-9;]*[[:alpha:]]//g" integration-tests.log)
+
+          # Extract lines containing FAIL after cleaning
+          failed_tests=$(printf '%s\n' "$cleaned_log" | grep -E ' FAIL[[:space:]]' || true)
 
           if [ -z "$failed_tests" ]; then
             failed_tests="(failed tests could not be parsed from logs)"
           fi
 
-          # escape newlines for JSON / env transport
+          # Escape newlines for JSON / env transport
           failed_tests="${failed_tests//$'\n'/\\n}"
 
           echo "failed_tests=$failed_tests" >> "$GITHUB_OUTPUT"
