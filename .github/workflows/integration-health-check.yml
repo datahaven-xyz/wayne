@@ -43,7 +43,8 @@ jobs:
             exit 0
           fi
 
-          failed_tests=$(grep '^ FAIL ' integration-tests.log || true)
+          # Some runners add ANSI color codes / prefixes, so don't anchor at line start
+          failed_tests=$(grep ' FAIL ' integration-tests.log || true)
 
           if [ -z "$failed_tests" ]; then
             failed_tests="(failed tests could not be parsed from logs)"
@@ -56,7 +57,7 @@ jobs:
 
   notify-slack-on-failure:
     needs: schedule-health-check
-    if: always()
+    if: needs.schedule-health-check.result == 'failure'
     runs-on: ubuntu-latest
     steps:
       - name: Send Slack alert for failed integration health check
@@ -66,11 +67,6 @@ jobs:
         run: |
           if [ -z "$SLACK_WEBHOOK_URL" ]; then
             echo "SLACK_WEBHOOK_URL secret is not set; skipping Slack notification."
-            exit 0
-          fi
-
-          if [ "$FAILED_TESTS" = "No test log found" ] || [ "$FAILED_TESTS" = "(failed tests could not be parsed from logs)" ]; then
-            echo "No failed tests detected from integration-tests.log; skipping Slack notification."
             exit 0
           fi
 
