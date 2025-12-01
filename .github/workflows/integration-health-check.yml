@@ -35,10 +35,10 @@ jobs:
           NO_COLOR: "1"
         run: |
           set -o pipefail
+          # Ensure we catch the exit code but continue to the next step
           pnpm test:ci:integration | tee integration-tests.log
           status=${PIPESTATUS[0]}
           echo "exit_code=$status" >> "$GITHUB_OUTPUT"
-          # Fail the step/job if tests failed so `if: failure()` works as expected
           exit "$status"
 
       - name: Parse failed tests
@@ -50,14 +50,17 @@ jobs:
             exit 0
           fi
 
-          # Strip ANSI escape codes from the log (handles per-character coloring)
+          # Strip ANSI escape codes from the log
           cleaned_log=$(perl -pe 's/\e\[[0-9;]*[a-zA-Z]//g' integration-tests.log)
 
-          # Extract lines containing FAIL after cleaning (no assumptions about leading spaces)
+          # Attempt 1: Extract lines containing FAIL
           failed_tests=$(printf '%s\n' "$cleaned_log" | grep -E 'FAIL[[:space:]]' || true)
 
+          # Attempt 2: If no explicit 'FAIL' lines, capture the tail of the log (likely a build/config crash)
           if [ -z "$failed_tests" ]; then
-            failed_tests="(failed tests could not be parsed from logs)"
+            echo "No 'FAIL' lines found. Capturing last 30 lines of log..."
+            # Capture last 30 lines to see the crash/error message
+            failed_tests="⚠️ Could not parse specific 'FAIL' lines. Log tail:\n\n$(tail -n 30 integration-tests.log | perl -pe 's/\e\[[0-9;]*[a-zA-Z]//g')"
           fi
 
           # Escape backslashes, quotes, and newlines for JSON / env transport
