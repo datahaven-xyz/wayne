@@ -15,6 +15,7 @@ const title = (
   </Group>
 );
 
+// ts-unused-exports:disable-next-line
 export const openShareBucketModal = (bucket: DappBucket) => {
   modals.openContextModal({
     modal: shareBucketModalId,
