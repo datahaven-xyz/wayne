@@ -1,9 +1,8 @@
 name: Integration Tests Health Check
 
 on:
-  # Scheduled healthcheck only; no PR or branch triggers here
   schedule:
-    - cron: "0 * * * *" # Run every hour at minute 0
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -30,12 +29,10 @@ jobs:
       - name: 🧪 Run integration tests (health check)
         id: integration-tests
         env:
-          # Try to disable colors at the source as well
           FORCE_COLOR: "0"
           NO_COLOR: "1"
         run: |
           set -o pipefail
-          # Ensure we catch the exit code but continue to the next step
           pnpm test:ci:integration | tee integration-tests.log
           status=${PIPESTATUS[0]}
           echo "exit_code=$status" >> "$GITHUB_OUTPUT"
@@ -50,20 +47,21 @@ jobs:
             exit 0
           fi
 
-          # Strip ANSI escape codes from the log
+          # 1. Strip ANSI escape codes (remove colors)
           cleaned_log=$(perl -pe 's/\e\[[0-9;]*[a-zA-Z]//g' integration-tests.log)
 
-          # Attempt 1: Extract lines containing FAIL
-          failed_tests=$(printf '%s\n' "$cleaned_log" | grep -E 'FAIL[[:space:]]' || true)
+          # 2. Extract lines strictly starting with "FAIL" (ignoring leading whitespace)
+          failed_tests=$(printf '%s\n' "$cleaned_log" | grep -E '^\s*FAIL' || true)
 
-          # Attempt 2: If no explicit 'FAIL' lines, capture the tail of the log (likely a build/config crash)
+          # 3. Clean leading whitespace
+          failed_tests=$(echo "$failed_tests" | sed 's/^[ \t]*//')
+
+          # 4. Fallback: If grep found nothing, grab the tail so you see the error
           if [ -z "$failed_tests" ]; then
-            echo "No 'FAIL' lines found. Capturing last 30 lines of log..."
-            # Capture last 30 lines to see the crash/error message
-            failed_tests="⚠️ Could not parse specific 'FAIL' lines. Log tail:\n\n$(tail -n 30 integration-tests.log | perl -pe 's/\e\[[0-9;]*[a-zA-Z]//g')"
+             failed_tests="⚠️ Could not parse 'FAIL' lines. Log tail:\n\n$(tail -n 20 integration-tests.log | perl -pe 's/\e\[[0-9;]*[a-zA-Z]//g')"
           fi
 
-          # Escape backslashes, quotes, and newlines for JSON / env transport
+          # 5. Escape for JSON/Env transport
           failed_tests=${failed_tests//\\/\\\\}
           failed_tests=${failed_tests//\"/\\\"}
           failed_tests=${failed_tests//$'\n'/\\n}
@@ -83,12 +81,9 @@ jobs:
           set -euo pipefail
 
           if [ -z "$SLACK_WEBHOOK_URL" ]; then
-            echo "SLACK_WEBHOOK_URL secret is not set; skipping Slack notification."
+            echo "SLACK_WEBHOOK_URL secret is not set; skipping."
             exit 0
           fi
-
-          echo "Computed FAILED_TESTS from log:"
-          echo "$FAILED_TESTS"
 
           payload=$(cat <<EOF
           {
@@ -97,31 +92,11 @@ jobs:
               {
                 "color": "#ff0000",
                 "fields": [
-                  {
-                    "title": "Environment",
-                    "value": "Testnet / Stagenet",
-                    "short": true
-                  },
-                  {
-                    "title": "Repository",
-                    "value": "$GITHUB_REPOSITORY",
-                    "short": true
-                  },
-                  {
-                    "title": "Workflow",
-                    "value": "$GITHUB_WORKFLOW",
-                    "short": true
-                  },
-                  {
-                    "title": "Run URL",
-                    "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}",
-                    "short": false
-                  },
-                  {
-                    "title": "Failed tests",
-                    "value": "$FAILED_TESTS",
-                    "short": false
-                  }
+                  { "title": "Environment", "value": "Testnet / Stagenet", "short": true },
+                  { "title": "Repository", "value": "$GITHUB_REPOSITORY", "short": true },
+                  { "title": "Workflow", "value": "$GITHUB_WORKFLOW", "short": true },
+                  { "title": "Run URL", "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}", "short": false },
+                  { "title": "Failed tests", "value": "$FAILED_TESTS", "short": false }
                 ]
               }
             ]
@@ -129,14 +104,4 @@ jobs:
           EOF
           )
 
-          echo "Sending Slack payload..."
-          http_code=$(curl -s -o /tmp/slack_response.txt -w "%{http_code}" -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL")
-
-          echo "Slack HTTP status: $http_code"
-          echo "Slack response body:"
-          cat /tmp/slack_response.txt
-
-          if [ "$http_code" -lt 200 ] || [ "$http_code" -ge 300 ]; then
-            echo "Slack webhook call failed"
-            exit 1
-          fi
+          curl -s -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
