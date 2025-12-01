@@ -14,6 +14,8 @@ jobs:
   schedule-health-check:
     runs-on:
       group: DH-Web-apps
+    outputs:
+      failed_tests: ${{ steps.parse-failures.outputs.failed_tests }}
     environment: "sandbox"
     env:
       NODE_ENV: test
@@ -26,7 +28,39 @@ jobs:
       - uses: opslayertech/setup-node@pnpm
 
       - name: 🧪 Run integration tests (health check)
-        run: pnpm test:ci:integration
+        id: integration-tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm test:ci:integration | tee integration-tests.log
+          status=${PIPESTATUS[0]}
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Parse failed tests
+        id: parse-failures
+        if: always()
+        run: |
+          if [ ! -f integration-tests.log ]; then
+            echo "failed_tests=No test log found" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          failed_tests=$(grep '^ FAIL ' integration-tests.log || true)
+
+          if [ -z "$failed_tests" ]; then
+            failed_tests="(failed tests could not be parsed from logs)"
+          fi
+
+          # escape newlines for JSON / env transport
+          failed_tests="${failed_tests//$'\n'/\\n}"
+
+          echo "failed_tests=$failed_tests" >> "$GITHUB_OUTPUT"
+
+      - name: Fail job if tests failed
+        if: steps.integration-tests.outputs.exit_code != '0'
+        run: |
+          echo "Integration tests failed with exit code ${{ steps.integration-tests.outputs.exit_code }}"
+          exit 1
 
   notify-slack-on-failure:
     needs: schedule-health-check
@@ -36,37 +70,43 @@ jobs:
       - name: Send Slack alert for failed integration health check
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          FAILED_TESTS: ${{ needs.schedule-health-check.outputs.failed_tests }}
         run: |
           if [ -z "$SLACK_WEBHOOK_URL" ]; then
             echo "SLACK_WEBHOOK_URL secret is not set; skipping Slack notification."
             exit 0
           fi
 
-          payload=$(cat <<'EOF'
+          payload=$(cat <<EOF
           {
-            "text": "Wayne Stagenet Integration E2E Health Check Failed",
+            "text": "Wayne Integration Health Check Failed",
             "attachments": [
               {
                 "color": "#ff0000",
                 "fields": [
                   {
                     "title": "Environment",
-                    "value": "sandbox / Stagenet",
+                    "value": "Testnet / Stagenet",
                     "short": true
                   },
                   {
                     "title": "Repository",
-                    "value": "${GITHUB_REPOSITORY}",
+                    "value": "$GITHUB_REPOSITORY",
                     "short": true
                   },
                   {
                     "title": "Workflow",
-                    "value": "${GITHUB_WORKFLOW}",
+                    "value": "$GITHUB_WORKFLOW",
                     "short": true
                   },
                   {
                     "title": "Run URL",
                     "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}",
+                    "short": false
+                  },
+                  {
+                    "title": "Failed tests",
+                    "value": "$FAILED_TESTS",
                     "short": false
                   }
                 ]
