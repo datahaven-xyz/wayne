@@ -47,21 +47,22 @@ jobs:
             exit 0
           fi
 
-          # 1. Strip ANSI escape codes (remove colors)
-          cleaned_log=$(perl -pe 's/\e\[[0-9;]*[a-zA-Z]//g' integration-tests.log)
+          # 1. Robustly strip ANSI color codes into a clean file
+          sed -E 's/\x1B\[[0-9;]*[a-zA-Z]//g' integration-tests.log > clean.log
 
-          # 2. Extract lines strictly starting with "FAIL" (ignoring leading whitespace)
-          failed_tests=$(printf '%s\n' "$cleaned_log" | grep -E '^\s*FAIL' || true)
+          # 2. Grep for lines containing "FAIL" or "×" anywhere in the line
+          # We do NOT use ^ (start of line) to avoid missing indented errors
+          failed_tests=$(grep -E "FAIL |× " clean.log || true)
 
-          # 3. Clean leading whitespace
+          # 3. Trim leading whitespace from the result for cleaner Slack output
           failed_tests=$(echo "$failed_tests" | sed 's/^[ \t]*//')
 
-          # 4. Fallback: If grep found nothing, grab the tail so you see the error
+          # 4. Safety check: if still empty, say so (but don't dump the whole log)
           if [ -z "$failed_tests" ]; then
-             failed_tests="⚠️ Could not parse 'FAIL' lines. Log tail:\n\n$(tail -n 20 integration-tests.log | perl -pe 's/\e\[[0-9;]*[a-zA-Z]//g')"
+              failed_tests="No lines with 'FAIL' or '×' found."
           fi
 
-          # 5. Escape for JSON/Env transport
+          # 5. Escape for JSON transport
           failed_tests=${failed_tests//\\/\\\\}
           failed_tests=${failed_tests//\"/\\\"}
           failed_tests=${failed_tests//$'\n'/\\n}
