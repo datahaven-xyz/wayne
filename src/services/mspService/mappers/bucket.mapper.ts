@@ -16,5 +16,6 @@ export function mapBucket(dto: Bucket): DappBucket {
 
 export function mapBuckets(dto: Bucket[]): DappBucket[] {
   const parsed = bucketsSchema.parse(dto);
+
   return parsed.map(mapBucket);
 }
