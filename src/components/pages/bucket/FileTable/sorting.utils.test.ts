@@ -11,12 +11,14 @@ const createFile = (
   name: string,
   sizeBytes: number,
   status: DappFile['status'] = 'ready',
+  uploadedAt: Date = new Date('2024-01-01T00:00:00.000Z'),
 ): DappFile => ({
   name,
   type: 'file',
   sizeBytes,
   fileKey: `key-${name}`,
   status,
+  uploadedAt,
 });
 
 const createFolder = (name: string): DappFolder => ({

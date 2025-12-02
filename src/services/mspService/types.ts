@@ -22,6 +22,7 @@ export type DappFile = {
   sizeBytes: number;
   fileKey: string;
   status: DappFileStatus;
+  uploadedAt: Date;
 };
 
 export type DappFolder = {

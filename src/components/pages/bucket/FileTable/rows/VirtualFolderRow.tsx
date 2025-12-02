@@ -43,6 +43,7 @@ export function VirtualFolderRow({ vfolder, index }: Props): JSX.Element {
       </Table.Td>
       <Table.Td>{''}</Table.Td>
       <Table.Td>{''}</Table.Td>
+      <Table.Td>{''}</Table.Td>
       <Table.Td>{null}</Table.Td>
     </Table.Tr>
   );
