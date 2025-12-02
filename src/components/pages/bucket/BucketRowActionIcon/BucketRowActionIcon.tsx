@@ -2,14 +2,8 @@
 
 import { ActionIcon, Menu } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
-import {
-  IconDotsVertical,
-  IconPencil,
-  IconShare,
-  IconTrash,
-} from '@tabler/icons-react';
+import { IconDotsVertical, IconTrash } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
-import { openShareBucketModal } from '@/components/modals/BucketShareModal';
 import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useDeleteBucket } from '@/hooks/dataHaven/storageHub/useDeleteBucket';
@@ -21,7 +15,7 @@ type Props = {
 
 export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   const [loading, setLoading] = useState(false);
-  const onShareMenuClick = () => openShareBucketModal(bucket);
+  // const onShareMenuClick = () => openShareBucketModal(bucket);
   const { refetch } = useBucketList();
 
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
@@ -57,7 +51,7 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>{bucket.name}</Menu.Label>
-        <Menu.Item
+        {/* <Menu.Item
           disabled
           leftSection={<IconShare size={16} />}
           onClick={onShareMenuClick}
@@ -70,8 +64,8 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
           onClick={() => console.log('clicked: rename bucket')}
         >
           Rename bucket
-        </Menu.Item>
-        <Menu.Divider />
+        </Menu.Item> */}
+        {/* <Menu.Divider /> */}
         <Menu.Item
           color="red"
           leftSection={<IconTrash size={16} />}
