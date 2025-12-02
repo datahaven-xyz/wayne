@@ -1,4 +1,4 @@
-import { getProfile, SIWE } from '@/services/mspService/auth';
+import { getNonce, getProfile, verify } from '@/services/mspService/auth';
 import { getBucket, getBucketList } from '@/services/mspService/buckets';
 import { createClient } from '@/services/mspService/client';
 import {
@@ -22,7 +22,8 @@ export const mspService = {
   getBucket,
   uploadFile,
   downloadByKey,
-  SIWE,
+  getNonce,
+  verify,
   getProfile,
   getFileInfo,
   getPaymentStreams,

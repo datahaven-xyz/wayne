@@ -3,7 +3,7 @@ import { printMspError } from '@/services/mspService/mspError.utils';
 
 export async function createClient(
   baseUrl: string,
-  sessionProvider: SessionProvider,
+  sessionProvider: SessionProvider | undefined = async () => undefined,
 ): Promise<MspClient> {
   try {
     const client = await MspClient.connect({ baseUrl }, sessionProvider);
