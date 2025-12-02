@@ -13,5 +13,7 @@ export function mapFileInfo(fileInfo: StorageFileInfo): DappFileInfo {
     size: parsed.size,
     isPublic: parsed.isPublic,
     uploadedAt: parsed.uploadedAt,
+    blockHash: parsed.blockHash,
+    txHash: parsed.txHash,
   };
 }

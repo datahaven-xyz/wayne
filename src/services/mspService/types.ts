@@ -125,6 +125,8 @@ export interface DappFileInfo {
   size: number;
   isPublic: boolean;
   uploadedAt: Date;
+  blockHash: string;
+  txHash?: string;
 }
 
 type PaymentProviderType = 'msp' | 'bsp';
