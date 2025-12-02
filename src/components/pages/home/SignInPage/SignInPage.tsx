@@ -78,10 +78,9 @@ export const SignInPage = (): JSX.Element => {
               </Title>
               {isMobileWithoutEthereum && (
                 <Text ta="center" size="lg" c="red">
-                  Currently, connection with a mobile browser is not supported.
-                  Please use a desktop browser to connect your wallet or use a
-                  browser in your Wallet App to connect your wallet (e.g.
-                  Metamask browser)
+                  We’re still rolling out mobile support, but it won’t be long!
+                  In the meantime, connect your wallet on desktop or use your
+                  wallet’s browser (like MetaMask browser) to get started.
                 </Text>
               )}
               {!isMobileWithoutEthereum && (
