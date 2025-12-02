@@ -1,6 +1,6 @@
 import { MspClient, type Session } from '@storagehub-sdk/msp-client';
 import { readSeed } from 'tests/common.utils';
-import { createWalletClient, http } from 'viem';
+import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { createViemChain } from '@/utils/createChain';
@@ -12,6 +12,11 @@ export async function authenticateMspClient(chainConfig: ChainConfig) {
   const address = account.address as string;
   const walletClient = createWalletClient({
     account,
+    chain,
+    transport: http(chainConfig.http),
+  });
+
+  const publicClient = createPublicClient({
     chain,
     transport: http(chainConfig.http),
   });
@@ -29,5 +34,5 @@ export async function authenticateMspClient(chainConfig: ChainConfig) {
     sessionProvider,
   );
 
-  return { mspClient, address };
+  return { mspClient, address, walletClient, publicClient };
 }
