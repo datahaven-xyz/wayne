@@ -23,7 +23,6 @@ export const Header = (): JSX.Element => {
           h={'100%'}
           w={'100%'}
           pt={0}
-          wrap="nowrap"
         >
           <Box hiddenFrom="sm" w={200}>
             <Logo />
