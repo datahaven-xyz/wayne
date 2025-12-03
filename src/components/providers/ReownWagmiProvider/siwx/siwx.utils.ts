@@ -59,6 +59,13 @@ export async function persistToken(
   return defaultStore.set(addTokenAtom, { chainKey: config.key, token });
 }
 
+export async function persistTokenForChain(
+  chainConfig: ChainConfig,
+  token: string,
+): Promise<void> {
+  return defaultStore.set(addTokenAtom, { chainKey: chainConfig.key, token });
+}
+
 export async function removeToken(
   chainId: SIWXMessage['chainId'],
 ): Promise<void> {
