@@ -25,6 +25,8 @@ export function createMspSIWXConfig(): SIWXConfig {
       const uri = getOrigin();
       const { name: networkName, id } = getConfigByCaipId(input.chainId);
 
+      console.log('🔄 input = ', input);
+
       if (input.accountAddress === '') {
         return {
           ...input,
@@ -131,11 +133,30 @@ async function getMessageFromMsp({
     address: accountAddress,
     chainId: id,
   });
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ siwx.ts:135 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* body = ');
+  console.log(body);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
   const response = await fetch(`${mspUrl}/auth/nonce`, {
     method: 'POST',
     body,
     headers: { 'Content-Type': 'application/json' },
   });
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ siwx.ts:140 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* response = ');
+  console.log(response);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
 
   if (!response.ok) {
     throw new Error(`MSP nonce request failed: ${response.status}`);
