@@ -18,6 +18,8 @@ import {
 
 const storage = new LocalStorage({ key: '@wayne/siwx-sessions' });
 
+// ! THIS IS NOT USED BUT I WANT TO KEEP IT FOR REFERENCE
+// ts-unused-exports:disable-next-line
 export function createMspSIWXConfig(): SIWXConfig {
   return {
     async createMessage(input: SIWXMessage.Input): Promise<SIWXMessage> {

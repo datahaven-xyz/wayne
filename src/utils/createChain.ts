@@ -6,7 +6,7 @@ import { type Chain, defineChain as defineViemChain } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { env } from '@/env.mjs';
 
-export const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
+const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
 
 function createBlockExplorers(chain: ChainConfig) {
   return chain.explorer
