@@ -7,7 +7,7 @@ import { openCreateBucketModal } from '@/components/modals/CreateBucketModal';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useBucketCreateAccepted } from '@/state/bucketCreateInfo/bucketCreateInfo.hooks';
 
-export const CreateBucketButton = (): JSX.Element => {
+export const CreateBucketModalButton = (): JSX.Element => {
   const isBucketCreateAccepted = useBucketCreateAccepted();
   const { data: buckets } = useBucketList();
 

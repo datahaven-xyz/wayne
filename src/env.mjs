@@ -48,7 +48,14 @@ export const env = createEnv({
       .default([]),
     NEXT_PUBLIC_DEPLOY_DATE: z.string().optional(),
     NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: z.string().min(12).optional(),
-    NEXT_PUBLIC_MAINTENANCE_MODE: booleanSchema.optional().default(false),
+    NEXT_PUBLIC_MAINTENANCE_MODE: z
+      .string()
+      .optional()
+      .transform((v) => {
+        if (!v) return [];
+        return v.split(',').map((item) => item.trim().toLowerCase());
+      })
+      .default([]),
   },
 
   /**

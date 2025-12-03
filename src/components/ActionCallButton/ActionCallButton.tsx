@@ -1,4 +1,4 @@
-import { Tooltip } from '@mantine/core';
+import { Box, Tooltip } from '@mantine/core';
 import { type RefObject, useCallback, useMemo } from 'react';
 import {
   ActionButton,
@@ -32,12 +32,12 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
   const isMaintenanceMode = useMaintenanceMode();
 
   const label = useMemo(() => {
-    if (tooltipError) {
-      return tooltipError;
-    }
-
     if (isMaintenanceMode) {
       return 'Scheduled maintenance in progress. Transaction features are temporarily disabled.';
+    }
+
+    if (tooltipError) {
+      return tooltipError;
     }
 
     if (!isConnected) {
@@ -56,24 +56,22 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
     !isConnected;
 
   const handleClick = useCallback(async () => {
-    // if (!isCorrectChain) {
-    //   openChains();
-    // } else {
     onClick?.();
-    // }
   }, [onClick]);
 
   return (
     <Tooltip label={label} zIndex={tooltipZIndex} disabled={!label}>
-      <ActionButton
-        {...restProps}
-        disabled={disabled}
-        isLoading={isLoading}
-        onClick={handleClick}
-        {...ref}
-      >
-        {!isCorrectChain ? 'Switch Network' : children}
-      </ActionButton>
+      <Box>
+        <ActionButton
+          {...restProps}
+          disabled={disabled}
+          isLoading={isLoading}
+          onClick={handleClick}
+          {...ref}
+        >
+          {!isCorrectChain ? 'Switch Network' : children}
+        </ActionButton>
+      </Box>
     </Tooltip>
   );
 };

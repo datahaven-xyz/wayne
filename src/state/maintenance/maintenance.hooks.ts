@@ -1,6 +1,10 @@
 import { useAtomValue } from 'jotai';
-import { maintenanceModeAtom } from './maintenance.atoms';
+import { useChainKey } from '@/hooks/useChainKey';
+import { maintenanceModeChainKeysAtom } from './maintenance.atoms';
 
 export function useMaintenanceMode(): boolean {
-  return useAtomValue(maintenanceModeAtom);
+  const chainKey = useChainKey();
+  const maintenanceChainKeys = useAtomValue(maintenanceModeChainKeysAtom);
+
+  return maintenanceChainKeys.includes(chainKey.toLowerCase());
 }
