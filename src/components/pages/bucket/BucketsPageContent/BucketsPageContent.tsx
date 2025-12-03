@@ -3,7 +3,7 @@ import { Group } from '@mantine/core';
 import type { JSX } from 'react';
 import { MainTitle } from '@/components/MainTitle';
 import { Buckets } from '@/components/pages/bucket/Buckets';
-import { CreateBucketButton } from '@/components/pages/bucket/CreateBucketButton';
+import { CreateBucketModalButton } from '@/components/pages/bucket/CreateBucketModalButton';
 import classes from './BucketsPageContent.module.css';
 
 export const BucketsPageContent = (): JSX.Element => {
@@ -16,7 +16,7 @@ export const BucketsPageContent = (): JSX.Element => {
       >
         <MainTitle hiddenFrom="sm" mb={0} title="Buckets" tooltip="Buckets" />
 
-        <CreateBucketButton />
+        <CreateBucketModalButton />
       </Group>
       <Buckets />
     </>

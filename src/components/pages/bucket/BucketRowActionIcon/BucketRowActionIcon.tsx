@@ -8,6 +8,7 @@ import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useDeleteBucket } from '@/hooks/dataHaven/storageHub/useDeleteBucket';
 import type { DappBucket } from '@/services/mspService/types';
+import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 
 type Props = {
   bucket: DappBucket;
@@ -17,6 +18,7 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   const [loading, setLoading] = useState(false);
   // const onShareMenuClick = () => openShareBucketModal(bucket);
   const { refetch } = useBucketList();
+  const isMaintenanceMode = useMaintenanceMode();
 
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
 
@@ -70,7 +72,7 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
           color="red"
           leftSection={<IconTrash size={16} />}
           onClick={() => deleteBucket()}
-          disabled={isDeletingBucket}
+          disabled={isMaintenanceMode || isDeletingBucket}
           data-fetching={isDeletingBucket}
           data-testid={'bucket-row-menu-delete-button'}
         >
