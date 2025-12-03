@@ -6,6 +6,8 @@ import { readSeed } from 'tests/common.utils';
 import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainConfig } from '@/config/config.interfaces';
+import { mspService } from '@/services/mspService';
+import type { DappBucket } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
 import { createViemChain } from '@/utils/createChain';
 
@@ -66,4 +68,40 @@ export function createInMemoryFile(filePath: string) {
       stream: () => webStream,
     }),
   };
+}
+
+export function waitForBucket(
+  bucketName: string,
+  client: MspClient,
+  timeout = 30000,
+): Promise<DappBucket> {
+  return new Promise((resolve, reject) => {
+    const timeoutId = setTimeout(() => {
+      clearInterval(intervalId);
+      reject(
+        new Error(
+          `Bucket "${bucketName}" was not created within ${String(timeout)}ms`,
+        ),
+      );
+    }, timeout);
+
+    const intervalId = setInterval(async () => {
+      try {
+        const bucketList = await mspService.getBucketList(client);
+        const bucket = bucketList.find(
+          (currentBucket) => currentBucket.name === bucketName,
+        );
+
+        if (bucket) {
+          clearInterval(intervalId);
+          clearTimeout(timeoutId);
+          resolve(bucket);
+        }
+      } catch (error) {
+        clearInterval(intervalId);
+        clearTimeout(timeoutId);
+        reject(error);
+      }
+    }, 1000);
+  });
 }

@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
 import { mspService } from '@/services/mspService';
+import { storageHubService } from '@/services/storageHubService';
 
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET];
 
@@ -40,8 +41,15 @@ describe('Storage Asset Lifecycle', () => {
       bucketList.find((bucket) => bucket.name === bucketName),
     ).toBeUndefined();
 
-    // // Create the bucket
-    // const bucket = await mspService.createBucket(mspClient, bucketName);
+    const valueProposition = await mspService.getValuePropositions(mspClient);
+    const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
+    const bucket = await storageHubService.createBucket(
+      storageHubClient,
+      bucketName,
+      chainConfig.mspId,
+      false,
+      valuePropositionId,
+    );
     // expect(bucket).toBeDefined();
     // expect(bucket.name).toBe(bucketName);
     // expect(bucket.isPublic).toBe(false);
