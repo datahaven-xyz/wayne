@@ -22,6 +22,7 @@ export async function getFileList(
   try {
     const pathParam = path;
     const result = await client.buckets.getFiles(bucketId, { path: pathParam });
+    console.log('getFileList result = ', result);
     const mappedFiles = mapFileEntryToFileInfo(result);
 
     return mappedFiles;
@@ -56,6 +57,7 @@ export async function uploadFile({
       address,
       fileLocation,
     );
+    console.log('✅uploadFile uploadResponse = ', uploadResponse);
 
     return mapUploadReceipt(uploadResponse);
   } catch (error) {
@@ -69,8 +71,10 @@ export async function downloadByKey(
   fileKey: string,
 ): Promise<DappDownloadResult> {
   try {
-    const uploadResponse = await client.files.downloadFile(fileKey);
-    return mapDownloadResult(uploadResponse);
+    const downloadResponse = await client.files.downloadFile(fileKey);
+    console.log('downloadByKey downloadResponse = ', downloadResponse);
+
+    return mapDownloadResult(downloadResponse);
   } catch (error) {
     printMspError(error, '❌ Download file failed');
     throw error;
@@ -84,6 +88,8 @@ export async function getFileInfo(
 ): Promise<DappFileInfo> {
   try {
     const fileInfo = await client.files.getFileInfo(bucketId, fileKey);
+    console.log('getFileInfo fileInfo = ', fileInfo);
+
     return mapFileInfo(fileInfo);
   } catch (error) {
     printMspError(error, '❌ Get file info failed');
