@@ -20,6 +20,14 @@ export function MaintenanceBanner(): JSX.Element | null {
       title="Scheduled Maintenance"
       color="red"
       radius="lg"
+      styles={{
+        root: {
+          padding: 'var(--mantine-spacing-sm)',
+        },
+        message: {
+          marginTop: 0,
+        },
+      }}
     >
       🚧 {name} Undergoing Major Infrastructure Upgrade
     </Alert>
