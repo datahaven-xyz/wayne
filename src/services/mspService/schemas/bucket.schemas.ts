@@ -1,11 +1,12 @@
 import { z } from 'zod';
+import { hexPrefixedStringSchema } from '@/services/mspService/schemas/common';
 
 const bucketSchema = z.object({
-  bucketId: z.string(),
+  bucketId: hexPrefixedStringSchema,
   name: z.string(),
   isPublic: z.boolean(),
   fileCount: z.number(),
-  root: z.string(),
+  root: hexPrefixedStringSchema,
   sizeBytes: z.number(),
   valuePropId: z.string(),
 });

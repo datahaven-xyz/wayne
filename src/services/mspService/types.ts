@@ -22,6 +22,7 @@ export type DappFile = {
   sizeBytes: number;
   fileKey: string;
   status: DappFileStatus;
+  uploadedAt: Date;
 };
 
 export type DappFolder = {
@@ -122,9 +123,11 @@ export interface DappFileInfo {
   bucketId: string;
   name?: string;
   location: string;
-  size: number;
+  size: bigint;
   isPublic: boolean;
   uploadedAt: Date;
+  blockHash: string;
+  txHash?: string;
 }
 
 type PaymentProviderType = 'msp' | 'bsp';
