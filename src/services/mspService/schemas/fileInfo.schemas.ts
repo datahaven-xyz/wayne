@@ -7,7 +7,7 @@ export const fileInfoSchema = z.object({
   bucketId: hexPrefixedStringSchema,
   name: z.string().optional(),
   location: z.string(),
-  size: z.number(),
+  size: z.bigint(),
   isPublic: z.boolean(),
   uploadedAt: z.date(),
   blockHash: hexPrefixedStringSchema,
