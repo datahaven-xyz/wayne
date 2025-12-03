@@ -1,5 +1,6 @@
 import { Stack } from '@mantine/core';
 import { type JSX, useMemo } from 'react';
+import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
 import { PaymentStreamCard } from '@/components/pages/payments/PaymentsStreams/PaymentStreamCard';
 import { usePaymentsStreams } from '@/hooks/dataHaven/msp/useDhSdk';
@@ -21,5 +22,15 @@ export const PaymentsStreams = (): JSX.Element => {
     return <PageLoader />;
   }
 
-  return <Stack>{isLoading ? <PageLoader /> : streamCards}</Stack>;
+  const isEmpty = !isLoading && !data?.streams.length;
+
+  return (
+    <Stack>
+      {isEmpty ? (
+        <NoRecordsFound label="No payment streams found" />
+      ) : (
+        streamCards
+      )}
+    </Stack>
+  );
 };
