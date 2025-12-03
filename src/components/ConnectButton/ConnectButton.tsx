@@ -17,7 +17,6 @@ export const ConnectButton = ({
   const { address, isConnected, openConnect, openAccount } = useWallet();
   const identity = useIdentity(address);
   const isMounted = useMounted();
-  console.log({ identity });
 
   const connectWalletText = 'Connect';
   // Only show address after component is mounted to prevent hydration mismatch
