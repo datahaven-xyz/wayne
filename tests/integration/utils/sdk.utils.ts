@@ -1,8 +1,12 @@
+import { createReadStream, readFileSync } from 'node:fs';
+import { Readable } from 'node:stream';
+import { FileManager } from '@storagehub-sdk/core';
 import { MspClient, type Session } from '@storagehub-sdk/msp-client';
 import { readSeed } from 'tests/common.utils';
 import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainConfig } from '@/config/config.interfaces';
+import { storageHubService } from '@/services/storageHubService';
 import { createViemChain } from '@/utils/createChain';
 
 export async function authenticateMspClient(chainConfig: ChainConfig) {
@@ -35,4 +39,31 @@ export async function authenticateMspClient(chainConfig: ChainConfig) {
   );
 
   return { mspClient, address, walletClient, publicClient };
+}
+
+export async function getClients(chainConfig: ChainConfig) {
+  const { mspClient, address, walletClient, publicClient } =
+    await authenticateMspClient(chainConfig);
+
+  const storageHubClient = storageHubService.createClient(
+    chainConfig,
+    walletClient,
+  );
+  return { mspClient, address, walletClient, publicClient, storageHubClient };
+}
+
+export function createInMemoryFile(filePath: string) {
+  const buffer = readFileSync(filePath);
+  const nodeStream = createReadStream(filePath);
+  const webStream = Readable.toWeb(
+    nodeStream,
+  ) as unknown as ReadableStream<Uint8Array>;
+
+  return {
+    buffer,
+    fileManager: new FileManager({
+      size: buffer.length,
+      stream: () => webStream,
+    }),
+  };
 }
