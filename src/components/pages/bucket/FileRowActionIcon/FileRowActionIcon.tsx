@@ -12,6 +12,7 @@ import { RowLoader } from '@/components/RowLoader';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
 import { useDeleteFile } from '@/hooks/dataHaven/storageHub/useDeleteFile';
 import type { DappFile } from '@/services/mspService/types';
+import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 
 export const FileRowActionIcon = ({
   file,
@@ -23,6 +24,7 @@ export const FileRowActionIcon = ({
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const { downloadByKey, isLoading: isDownloading } = useDownloadByKey(file);
+  const isMaintenanceMode = useMaintenanceMode();
 
   const { deleteFile, isLoading: isDeleting } = useDeleteFile({
     bucketId,
@@ -91,7 +93,7 @@ export const FileRowActionIcon = ({
           leftSection={<IconTrash size={16} />}
           data-testid={'file-row-menu-delete-button'}
           onClick={() => deleteFile()}
-          disabled={isDeleting}
+          disabled={isMaintenanceMode || isDeleting}
         >
           Delete
         </Menu.Item>

@@ -7,6 +7,7 @@ import {
 import { useIsCorrectChain } from '@/hooks/chain/EVM/useSwitchChain';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useChainConfig } from '@/hooks/useChainConfig';
+import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 
 interface ActionCallButtonProps extends ActionButtonProps {
   tooltipError?: string;
@@ -28,10 +29,15 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
   const { isConnected } = useWallet();
   const { name, id } = useChainConfig();
   const { isCorrectChain } = useIsCorrectChain(id);
+  const isMaintenanceMode = useMaintenanceMode();
 
   const label = useMemo(() => {
     if (tooltipError) {
       return tooltipError;
+    }
+
+    if (isMaintenanceMode) {
+      return 'Scheduled maintenance in progress. Transaction features are temporarily disabled.';
     }
 
     if (!isConnected) {
@@ -41,9 +47,13 @@ export const ActionCallButton = (props: ActionCallButtonProps) => {
     if (!isCorrectChain) {
       return `You are connected to the wrong network. Please connect to the ${name} network with ID ${id} in your wallet`;
     }
-  }, [tooltipError, isConnected, isCorrectChain, name, id]);
+  }, [tooltipError, isMaintenanceMode, isConnected, isCorrectChain, name, id]);
 
-  const disabled = props.disabled || Boolean(tooltipError) || !isConnected;
+  const disabled =
+    props.disabled ||
+    isMaintenanceMode ||
+    Boolean(tooltipError) ||
+    !isConnected;
 
   const handleClick = useCallback(async () => {
     // if (!isCorrectChain) {
