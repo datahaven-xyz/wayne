@@ -1,5 +1,5 @@
 import { initWasm } from '@storagehub-sdk/core';
-import { getClients } from 'tests/integration/utils/sdk.utils';
+import { getClients, waitForBucket } from 'tests/integration/utils/sdk.utils';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
@@ -50,9 +50,14 @@ describe('Storage Asset Lifecycle', () => {
       false,
       valuePropositionId,
     );
-    // expect(bucket).toBeDefined();
-    // expect(bucket.name).toBe(bucketName);
-    // expect(bucket.isPublic).toBe(false);
-    // expect(bucket.fileCount).toBe(0);
+    expect(bucket).toBeDefined();
+    const createdBucket = await waitForBucket(bucketName, mspClient);
+    expect(createdBucket).toBeDefined();
+    expect(createdBucket.name).toBe(bucketName);
+    expect(createdBucket.isPublic).toBe(false);
+    expect(createdBucket.fileCount).toBe(0);
+    expect(createdBucket.root).toBe('');
+    expect(createdBucket.sizeBytes).toBe(0);
+    expect(createdBucket.valuePropId).toBe(valuePropositionId);
   });
 });

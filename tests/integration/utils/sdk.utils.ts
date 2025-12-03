@@ -7,7 +7,7 @@ import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { mspService } from '@/services/mspService';
-import type { DappBucket } from '@/services/mspService/types';
+import type { DappBucket, DappFileOrFolder } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
 import { createViemChain } from '@/utils/createChain';
 
@@ -70,38 +70,118 @@ export function createInMemoryFile(filePath: string) {
   };
 }
 
-export function waitForBucket(
-  bucketName: string,
-  client: MspClient,
-  timeout = 30000,
-): Promise<DappBucket> {
+interface WaitForResourceParams<TItem> {
+  getItems: () => Promise<TItem[]>;
+  isMatch: (item: TItem) => boolean;
+  shouldExist: boolean;
+  timeoutMs?: number;
+  intervalMs?: number;
+  description?: string;
+}
+
+function waitForResource<TItem>({
+  getItems,
+  isMatch,
+  shouldExist,
+  timeoutMs = 30000,
+  intervalMs = 1000,
+  description,
+}: WaitForResourceParams<TItem>): Promise<TItem | undefined> {
+  const resourceDescription = description ?? 'resource';
+
   return new Promise((resolve, reject) => {
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+
     const timeoutId = setTimeout(() => {
-      clearInterval(intervalId);
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+      const action = shouldExist ? 'appear' : 'be removed';
       reject(
         new Error(
-          `Bucket "${bucketName}" was not created within ${String(timeout)}ms`,
+          `${resourceDescription} did not ${action} within ${String(timeoutMs)}ms`,
         ),
       );
-    }, timeout);
+    }, timeoutMs);
 
-    const intervalId = setInterval(async () => {
+    intervalId = setInterval(async () => {
       try {
-        const bucketList = await mspService.getBucketList(client);
-        const bucket = bucketList.find(
-          (currentBucket) => currentBucket.name === bucketName,
-        );
+        const items = await getItems();
+        const match = items.find(isMatch);
+        const conditionMet = shouldExist ? Boolean(match) : !match;
 
-        if (bucket) {
-          clearInterval(intervalId);
+        if (conditionMet) {
+          clearInterval(intervalId as ReturnType<typeof setInterval>);
           clearTimeout(timeoutId);
-          resolve(bucket);
+          resolve(match);
         }
       } catch (error) {
-        clearInterval(intervalId);
+        if (intervalId) {
+          clearInterval(intervalId);
+        }
         clearTimeout(timeoutId);
         reject(error);
       }
-    }, 1000);
+    }, intervalMs);
   });
+}
+
+export function waitForBucket(
+  bucketName: string,
+  client: MspClient,
+  timeoutMs = 30000,
+): Promise<DappBucket> {
+  return waitForResource<DappBucket>({
+    getItems: () => mspService.getBucketList(client),
+    isMatch: (bucket) => bucket.name === bucketName,
+    shouldExist: true,
+    timeoutMs,
+    description: `Bucket "${bucketName}"`,
+  }) as Promise<DappBucket>;
+}
+
+export function waitForBucketDeleted(
+  bucketName: string,
+  client: MspClient,
+  timeoutMs = 30000,
+): Promise<void> {
+  return waitForResource<DappBucket>({
+    getItems: () => mspService.getBucketList(client),
+    isMatch: (bucket) => bucket.name === bucketName,
+    shouldExist: false,
+    timeoutMs,
+    description: `Bucket "${bucketName}"`,
+  }).then(() => undefined);
+}
+
+export function waitForFileInBucket(
+  bucketId: string,
+  fileName: string,
+  client: MspClient,
+  path?: string,
+  timeoutMs = 30000,
+): Promise<DappFileOrFolder> {
+  return waitForResource<DappFileOrFolder>({
+    getItems: () => mspService.getFileList(client, bucketId, path),
+    isMatch: (item) => item.type === 'file' && item.name === fileName,
+    shouldExist: true,
+    timeoutMs,
+    description: `File "${fileName}" in bucket "${bucketId}"`,
+  }) as Promise<DappFileOrFolder>;
+}
+
+export function waitForFileDeletedFromBucket(
+  bucketId: string,
+  fileName: string,
+  client: MspClient,
+  path?: string,
+  timeoutMs = 30000,
+): Promise<void> {
+  return waitForResource<DappFileOrFolder>({
+    getItems: () => mspService.getFileList(client, bucketId, path),
+    isMatch: (item) => item.type === 'file' && item.name === fileName,
+    shouldExist: false,
+    timeoutMs,
+    description: `File "${fileName}" in bucket "${bucketId}"`,
+  }).then(() => undefined);
 }
