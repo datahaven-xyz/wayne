@@ -6,6 +6,7 @@ import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
+import { useIdentity } from '@/hooks/chain/substrate/useIdentities';
 import { ellipsis } from '@/utils/address';
 
 export const ConnectButton = ({
@@ -14,12 +15,16 @@ export const ConnectButton = ({
   showDesktopLayout?: boolean;
 }): JSX.Element => {
   const { address, isConnected, openConnect, openAccount } = useWallet();
+  const identity = useIdentity(address);
   const isMounted = useMounted();
+  console.log({ identity });
 
   const connectWalletText = 'Connect';
   // Only show address after component is mounted to prevent hydration mismatch
   const buttonText =
-    isMounted && address ? ellipsis(address, 5, 5) : connectWalletText;
+    isMounted && address
+      ? identity?.display || ellipsis(address, 5, 5)
+      : connectWalletText;
 
   const openModal = () => {
     if (isConnected) {
