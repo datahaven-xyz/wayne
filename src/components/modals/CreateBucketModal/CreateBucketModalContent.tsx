@@ -8,6 +8,7 @@ import { z } from 'zod/v4';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucket';
+import { useContractCallBucketCreate } from '@/hooks/toTest/useContractCallBucketCreate';
 import { useAddPendingBucket } from '@/state/pendingBuckets/pendingBuckets.hooks';
 import { mapErrorMessage } from '@/utils/errorMessage';
 
@@ -40,6 +41,10 @@ export const CreateBucketModalContent = ({ close }: Props) => {
         close();
       },
     });
+
+  const { createBucket: createBucketContract } = useContractCallBucketCreate({
+    bucketName: form.values.bucketName,
+  });
 
   return (
     <Stack gap="lg">
@@ -76,13 +81,14 @@ export const CreateBucketModalContent = ({ close }: Props) => {
           isLoading={isLoading}
           disabled={!form.values.bucketName || !!form.errors.bucketName}
           data-testid={'button-create-bucket-submit'}
-          onClick={() =>
-            createBucket({
-              bucketName: form.values.bucketName,
-              valuePropId: '',
-              isPrivate: visibility === 'private',
-            })
-          }
+          onClick={() => {
+            // createBucket({
+            //   bucketName: form.values.bucketName,
+            //   valuePropId: '',
+            //   isPrivate: visibility === 'private',
+            // });
+            createBucketContract();
+          }}
         >
           CREATE BUCKET
         </ActionCallButton>
