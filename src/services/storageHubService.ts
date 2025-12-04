@@ -13,11 +13,11 @@ function createClient(
   chain: ChainConfig,
   walletClient: WalletClient,
 ): StorageHubClientType {
-  const reownChain = createReownChain(chain);
+  const viemChain = createReownChain(chain);
 
   return new StorageHubClient({
     rpcUrl: chain.http,
-    chain: reownChain as Chain,
+    chain: viemChain as Chain,
     walletClient: walletClient,
     filesystemContractAddress: chain.filesystemContractAddress,
   });
