@@ -44,7 +44,7 @@ const TEST_CONFIG: TestConfig[] = [
     location: 'orihime-bleach.gif',
     size: 1686951n,
     isPublic: true,
-    uploadedAt: new Date('2025-11-14T08:19:37.164Z'),
+    uploadedAt: new Date('2025-12-04T07:10:07.985Z'),
   },
 ];
 
