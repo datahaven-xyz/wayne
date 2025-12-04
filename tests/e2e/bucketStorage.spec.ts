@@ -13,7 +13,11 @@ const TEMPORARY_TEST_BUCKET_NAME = getDeterministicBucketName();
 const FILE_NAME = 'sample-file.txt';
 
 const fileRowLocator = (page: Page) =>
-  page.getByTestId('file-table-row').filter({ hasText: FILE_NAME });
+  page
+    .locator(
+      '[data-testid="file-table-row"][data-file-status="ready"], [data-testid="file-table-row"][data-file-status="inProgress"]',
+    )
+    .filter({ hasText: FILE_NAME });
 
 test.describe('Bucket: Create, upload, delete', async () => {
   test.afterEach(async ({ page, metamask }) => {
@@ -45,6 +49,7 @@ test.describe('Bucket: Create, upload, delete', async () => {
     });
 
     await test.step('Upload file', async () => {
+      await navigateToBucketList(page);
       await openBucket(page, TEMPORARY_TEST_BUCKET_NAME);
 
       const uploadButton = page.getByRole('button', { name: /upload/i });
@@ -66,16 +71,20 @@ test.describe('Bucket: Create, upload, delete', async () => {
       const targetFileRow = fileRowLocator(page);
       await expect(targetFileRow).toBeVisible();
 
+      await page.waitForTimeout(200);
       await targetFileRow.getByTestId('file-row-menu-open-button').click();
       await metamask.approve(() =>
         page.getByTestId('file-row-menu-delete-button').click(),
       );
+      await page.waitForTimeout(200);
       await metamask.approve(async () => {});
 
       await expect(
         page
-          .getByTestId('file-table-row')
-          .filter({ hasText: /deletion in progress/i }),
+          .locator(
+            '[data-testid="file-table-row"][data-file-status="deletionInProgress"]',
+          )
+          .filter({ hasText: FILE_NAME }),
       ).toBeVisible({ timeout: 30_000 });
     });
 

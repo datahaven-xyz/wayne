@@ -42,9 +42,9 @@ export const navigateToBucketList = async (page: Page): Promise<void> => {
 };
 
 export const bucketRowLocator = (page: Page, bucketName: string): Locator =>
-  bucketTableLocator(page)
-    .getByRole('row')
-    .filter({ has: page.getByText(bucketName) });
+  page
+    .getByTestId('bucket-row-ready')
+    .filter({ has: page.getByText(bucketName, { exact: true }) });
 
 const fileRowsLocator = (page: Page): Locator =>
   page.getByTestId('file-table-row');
@@ -117,8 +117,11 @@ export const openBucket = async (
   bucketName: string,
 ): Promise<Locator> => {
   await navigateToBucketList(page);
+  await page.waitForTimeout(8000);
+  await page.reload();
+
   const bucketRow = bucketRowLocator(page, bucketName);
-  await expect(bucketRow).toBeVisible();
+  await expect(bucketRow).toBeVisible({ timeout: BUCKET_TABLE_TIMEOUT });
   await bucketRow.click();
 
   return bucketRow;
