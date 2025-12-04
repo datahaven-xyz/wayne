@@ -1,4 +1,5 @@
 import { authenticateMspClient } from 'tests/integration/utils/sdk.utils';
+import type { Address } from 'viem';
 import { describe, expect, it } from 'vitest';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
@@ -6,12 +7,12 @@ import { mspService } from '@/services/mspService';
 
 type TestConfig = {
   chainKey: ChainKey;
-  fileKey: string;
-  fingerprint: string;
-  bucketId: string;
+  fileKey: Address;
+  fingerprint: Address;
+  bucketId: Address;
   name: string | undefined;
   location: string;
-  size: number;
+  size: bigint;
   isPublic: boolean;
   uploadedAt: Date;
 };
@@ -117,10 +118,7 @@ describe('MSP Service', () => {
       }
 
       expect(totalBytes).toBeGreaterThan(0);
-      expect(totalBytes).toBe(
-        Number(fileInfo.size),
-        'totalBytes  from download should be equal to fileInfo.size',
-      );
+      expect(totalBytes).toBe(Number(fileInfo.size));
     } catch (streamError) {
       console.error('Error while reading stream: ', streamError);
       reader.releaseLock();
