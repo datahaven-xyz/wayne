@@ -50,7 +50,7 @@ export const PaginationBar = ({
           }}
           data={PAGE_SIZE_OPTIONS}
           w={80}
-          size="sm"
+          size="md"
         />
       </Group>
 
@@ -64,7 +64,7 @@ export const PaginationBar = ({
           onChange={pagination.setPage}
           total={totalPages}
           withControls
-          size="sm"
+          size="md"
           radius="md"
         />
       </Group>
