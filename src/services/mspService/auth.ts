@@ -4,21 +4,24 @@ import type {
   Session,
   UserInfo,
 } from '@storagehub-sdk/msp-client';
+import type { WalletClient } from 'viem';
 import { printMspError } from '@/services/mspService/mspError.utils';
 
-// export async function SIWE(
-//   client: MspClient,
-//   walletClient: WalletClient,
-// ): Promise<DappMspSIWEResult> {
-//   try {
-//     const session = await client.auth.SIWE(walletClient);
+export async function SIWE(
+  client: MspClient,
+  walletClient: WalletClient,
+  domain: string,
+  uri: string,
+): Promise<Session> {
+  try {
+    const session = await client.auth.SIWE(walletClient, domain, uri);
 
-//     return mapSIWE(session);
-//   } catch (error) {
-//     printMspError(error, '❌ SIWE failed');
-//     throw error;
-//   }
-// }
+    return session;
+  } catch (error) {
+    printMspError(error, '❌ SIWE failed');
+    throw error;
+  }
+}
 
 export async function getNonce(
   client: MspClient,
