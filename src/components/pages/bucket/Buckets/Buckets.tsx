@@ -1,7 +1,7 @@
 'use client';
-import { Box, Card, LoadingOverlay, ScrollArea, Table } from '@mantine/core';
+import { Card, ScrollArea, Table } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
-import { type JSX, useEffect, useMemo, useState, useTransition } from 'react';
+import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
 import { PaginationBar } from '@/components/PaginationBar';
@@ -27,7 +27,6 @@ export const Buckets = (): JSX.Element => {
   const isBucketCreateAccepted = useBucketCreateAccepted();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [isPageTransitionPending, startPageTransition] = useTransition();
 
   const totalBuckets = data?.length ?? 0;
 
@@ -89,16 +88,13 @@ export const Buckets = (): JSX.Element => {
 
   const handlePageChange = (nextPage: number) => {
     if (nextPage === page) return;
-    startPageTransition(() => {
-      setPage(nextPage);
-    });
+    setPage(nextPage);
   };
 
   const handlePageSizeChange = (nextSize: number) => {
-    startPageTransition(() => {
-      setPageSize(nextSize);
-      setPage(1);
-    });
+    if (nextSize === pageSize) return;
+    setPageSize(nextSize);
+    setPage(1);
   };
 
   if (isLoading || isNotDefined(data)) {
@@ -113,31 +109,24 @@ export const Buckets = (): JSX.Element => {
       {!hasRows && !isBucketCreateAccepted && <BucketCreateInfo />}
       {hasRows && (
         <Card mt={'md'}>
-          <Box pos="relative">
-            <LoadingOverlay
-              visible={isPageTransitionPending}
-              zIndex={1}
-              overlayProps={{ radius: 'sm', blur: 1 }}
-            />
-            <ScrollArea>
-              <Table
-                data-testid={'buckets-table'}
-                className={commonClasses.tableTbodyHover}
-              >
-                <Table.Thead>
-                  <Table.Tr>
-                    <Table.Th w={30}>{'#'}</Table.Th>
-                    <Table.Th>Name</Table.Th>
-                    <Table.Th>Kind</Table.Th>
-                    <Table.Th>Files</Table.Th>
-                    <Table.Th w={30}>{''}</Table.Th>
-                  </Table.Tr>
-                </Table.Thead>
-                {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
-              </Table>
-              {!rows?.length && <NoRecordsFound label="No buckets found" />}
-            </ScrollArea>
-          </Box>
+          <ScrollArea>
+            <Table
+              data-testid={'buckets-table'}
+              className={commonClasses.tableTbodyHover}
+            >
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th w={30}>{'#'}</Table.Th>
+                  <Table.Th>Name</Table.Th>
+                  <Table.Th>Kind</Table.Th>
+                  <Table.Th>Files</Table.Th>
+                  <Table.Th w={30}>{''}</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
+            </Table>
+            {!rows?.length && <NoRecordsFound label="No buckets found" />}
+          </ScrollArea>
           {shouldShowPagination && (
             <PaginationBar
               totalItems={totalBuckets}
