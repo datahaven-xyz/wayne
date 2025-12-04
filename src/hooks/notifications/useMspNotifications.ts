@@ -6,6 +6,7 @@ import {
 import { mapErrorMessage } from '@/utils/errorMessage';
 
 export enum MSP_ACTIONS {
+  FILE_LIST = 'File List',
   FILE_UPLOAD = 'File Upload',
   FILE_DOWNLOAD = 'File Download',
   FILE_DELETE = 'File Deletion',

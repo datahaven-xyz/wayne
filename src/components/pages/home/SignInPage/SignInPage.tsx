@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import { ClearSiteDataButton } from '@/components/ClearSiteDataButton';
 import { ConnectButton } from '@/components/ConnectButton';
 import { Logo } from '@/components/Logo';
+import { MaintenanceBanner } from '@/components/MaintenanceBanner/MaintenanceBanner';
 import { MspSignInButton } from '@/components/MspSignInButton';
 import { MspStatus } from '@/components/MspStatus';
 import { SelectedChainButtons } from '@/components/SelectChain/SelectChainButtons';
@@ -22,9 +23,6 @@ import { formatDate } from '@/utils/date/date';
 import styles from './SignInPage.module.css';
 
 export const SignInPage = (): JSX.Element => {
-  // Returns true if screen width is less than 768px (Mobile)
-  // const isMobile = useMediaQuery('(max-width: 768px)');
-  // const isMobileWithoutEthereum = isMobile && !isEthereumDefined();
   const [formattedDate, setFormattedDate] = useState<string | null>(null);
 
   useEffect(() => {
@@ -75,14 +73,7 @@ export const SignInPage = (): JSX.Element => {
               <Title order={1} ta="center">
                 Welcome to DataHaven
               </Title>
-              {/* {isMobileWithoutEthereum && (
-                <Text ta="center" size="lg" c="red">
-                  We’re still rolling out mobile support, but it won’t be long!
-                  In the meantime, connect your wallet on desktop or use your
-                  wallet’s browser (like MetaMask browser) to get started.
-                </Text>
-              )} */}
-
+              <MaintenanceBanner />
               <Text c="dimmed" ta="center" size="lg">
                 Connect your wallet to get started
               </Text>

@@ -1,6 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 import { useChainId } from 'wagmi';
-import { persistTokenForChain } from '@/components/providers/ReownWagmiProvider/siwx/siwx.utils';
+import {
+  getHost,
+  getOrigin,
+  persistTokenForChain,
+} from '@/components/providers/ReownWagmiProvider/siwx/siwx.utils';
 import { useDappWalletClient } from '@/hooks/chain/EVM/useDappWalletClient';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
@@ -29,6 +33,8 @@ export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
   const { walletClient } = useDappWalletClient();
   const { errorNotification } = useMspNotifications();
   const chainConfig = useChainConfig();
+  const domain = getHost();
+  const uri = getOrigin();
 
   const mutation = useMutation({
     mutationKey: ['mspAuth', address, chainId],
@@ -38,7 +44,7 @@ export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
       if (!chainId) throw new Error('Missing chainId');
       if (!walletClient) throw new Error('Missing walletClient');
 
-      const session = await mspService.SIWE(client, walletClient);
+      const session = await mspService.SIWE(client, walletClient, domain, uri);
 
       if (!session.token) {
         throw new Error('Failed to exchange SIWX session for token');

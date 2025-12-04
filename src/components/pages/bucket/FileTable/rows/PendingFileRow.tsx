@@ -27,6 +27,7 @@ export const PendingFileRow = ({ file }: Props): JSX.Element => {
       <Table.Td />
       <Table.Td />
       <Table.Td />
+      <Table.Td />
     </Table.Tr>
   );
 };

@@ -1,13 +1,20 @@
-import type { MspClient, Session, UserInfo } from '@storagehub-sdk/msp-client';
+import type {
+  MspClient,
+  NonceResponse,
+  Session,
+  UserInfo,
+} from '@storagehub-sdk/msp-client';
 import type { WalletClient } from 'viem';
 import { printMspError } from '@/services/mspService/mspError.utils';
 
 export async function SIWE(
   client: MspClient,
   walletClient: WalletClient,
+  domain: string,
+  uri: string,
 ): Promise<Session> {
   try {
-    const session = await client.auth.SIWE(walletClient);
+    const session = await client.auth.SIWE(walletClient, domain, uri);
 
     return session;
   } catch (error) {
@@ -15,6 +22,40 @@ export async function SIWE(
     throw error;
   }
 }
+
+export async function getNonce(
+  client: MspClient,
+  address: string,
+  chainId: number,
+  domain: string,
+  uri: string,
+): Promise<NonceResponse> {
+  try {
+    const nonce = await client.auth.getNonce(address, chainId, domain, uri);
+    console.log('✅ getNonce success nonce = ', nonce);
+
+    return nonce;
+  } catch (error) {
+    printMspError(error, '❌ Get nonce failed');
+    throw error;
+  }
+}
+
+export async function verify(
+  client: MspClient,
+  message: string,
+  signature: string,
+): Promise<Session> {
+  try {
+    const session = await client.auth.verify(message, signature);
+
+    return session;
+  } catch (error) {
+    printMspError(error, '❌ Verify failed');
+    throw error;
+  }
+}
+
 export async function getProfile(client: MspClient): Promise<UserInfo> {
   try {
     const useInfo = await client.auth.getProfile();

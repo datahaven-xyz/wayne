@@ -1,10 +1,11 @@
 'use client';
 
-import { AppShell as MantineAppShell } from '@mantine/core';
+import { Container, AppShell as MantineAppShell } from '@mantine/core';
 import type { ReactNode } from 'react';
 import { AppShellMain } from '@/components/AppShell/AppShellMain';
 import { Header } from '@/components/AppShell/Header';
 import { Navbar } from '@/components/AppShell/Navbar';
+import { MaintenanceBanner } from '@/components/MaintenanceBanner/MaintenanceBanner';
 import { useIsAuth } from '@/hooks/auth/useIsAuth';
 import bgImage from '@/images/background.png';
 import { useMobileNavbar } from '@/state/mobileNavbar';
@@ -49,7 +50,12 @@ export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
     >
       <Header />
       <Navbar />
-      <AppShellMain>{children}</AppShellMain>
+      <AppShellMain>
+        <Container size="xl" pt="md" px="md">
+          <MaintenanceBanner />
+        </Container>
+        {children}
+      </AppShellMain>
     </MantineAppShell>
   );
 }
