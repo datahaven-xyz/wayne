@@ -19,27 +19,29 @@ type TestConfig = {
 const TEST_CONFIG: TestConfig[] = [
   {
     chainKey: ChainKey.STAGENET,
-    fileKey: '1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb',
+    fileKey:
+      '0x1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb',
     fingerprint:
-      '287ea93c31d539d695a8e56e175392efc5280e2acfafb2001a6d02fd6315cbca',
+      '0x287ea93c31d539d695a8e56e175392efc5280e2acfafb2001a6d02fd6315cbca',
     bucketId:
-      '28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4',
+      '0x28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4',
     name: undefined,
     location: 'mooonbeam-logo-full.png',
-    size: 126151,
+    size: 126151n,
     isPublic: true,
     uploadedAt: new Date('2025-11-13T19:33:55.157Z'),
   },
   {
     chainKey: ChainKey.TESTNET,
-    fileKey: '419cbd5ee575d98ba1b2eaf34c54f9dce06be5e9c0034da9fe1489a27c1c9aa4',
+    fileKey:
+      '0x419cbd5ee575d98ba1b2eaf34c54f9dce06be5e9c0034da9fe1489a27c1c9aa4',
     fingerprint:
-      'afc8b898a43fd36f19a281a8da58a1767bbe67e15cefd6ce93a08b4da72cdd4f',
+      '0xafc8b898a43fd36f19a281a8da58a1767bbe67e15cefd6ce93a08b4da72cdd4f',
     bucketId:
-      '28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4',
+      '0x28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4',
     name: undefined,
     location: 'orihime-bleach.gif',
-    size: 1686951,
+    size: 1686951n,
     isPublic: true,
     uploadedAt: new Date('2025-11-14T08:19:37.164Z'),
   },
@@ -115,7 +117,10 @@ describe('MSP Service', () => {
       }
 
       expect(totalBytes).toBeGreaterThan(0);
-      expect(totalBytes).toBe(fileInfo.size);
+      expect(totalBytes).toBe(
+        Number(fileInfo.size),
+        'totalBytes  from download should be equal to fileInfo.size',
+      );
     } catch (streamError) {
       console.error('Error while reading stream: ', streamError);
       reader.releaseLock();
