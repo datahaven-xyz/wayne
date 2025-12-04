@@ -15,12 +15,12 @@ exports[`MSP Service > should get bucket info from stagenet > bucket-stagenet 1`
 exports[`MSP Service > should get bucket info from testnet > bucket-testnet 1`] = `
 {
   "bucketId": "0x28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4",
-  "fileCount": 0,
+  "fileCount": 1,
   "isPublic": true,
   "name": "e2e-download-test",
   "root": "0xa35e4082b377c2578fa6200ecad98644faf96fb313bdf76af0314b71e5c7dee0",
-  "sizeBytes": 0,
-  "valuePropId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "sizeBytes": 1686951,
+  "valuePropId": "0x628a23c7aa64902e13f63ffdd0725e07723745f84cabda048d901020d200da1e",
 }
 `;
 
@@ -45,7 +45,7 @@ exports[`MSP Service > should get file list from testnet > fileList-testnet 1`] 
     "sizeBytes": 1686951,
     "status": "ready",
     "type": "file",
-    "uploadedAt": 2025-11-14T08:19:37.164Z,
+    "uploadedAt": 2025-12-04T07:10:07.985Z,
   },
 ]
 `;
