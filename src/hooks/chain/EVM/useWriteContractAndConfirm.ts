@@ -77,8 +77,11 @@ export function useWriteContractAndConfirm({
   const chainIdToUse = chainId ?? chainConfig.id;
   const reownChain = useReownChain(chainIdToUse);
 
-  const { transactionSuccess, transactionSubmitted, transactionError } =
-    useWalletNotifications();
+  const {
+    transactionSuccess,
+    transactionSubmitted,
+    transactionError: notifyTransactionError,
+  } = useWalletNotifications();
 
   const isUsingProxy = allowProxy && !!proxiedAddress;
 
@@ -111,13 +114,13 @@ export function useWriteContractAndConfirm({
       const readinessError = new Error(
         'Transaction not ready: required parameters missing',
       );
-      transactionError(readinessError);
+      notifyTransactionError(readinessError);
       onError?.(readinessError);
       return;
     }
 
     if (validateGas && hasGasValidationError && gasValidationError) {
-      transactionError(gasValidationError);
+      notifyTransactionError(gasValidationError);
       onError?.(gasValidationError);
       return;
     }
@@ -138,7 +141,7 @@ export function useWriteContractAndConfirm({
           onSent?.();
         },
         onError(writeError) {
-          transactionError(writeError);
+          notifyTransactionError(writeError);
         },
       },
     );
@@ -163,7 +166,7 @@ export function useWriteContractAndConfirm({
       onSent?.();
     },
     onError(proxyCallError: Error) {
-      transactionError(proxyCallError);
+      notifyTransactionError(proxyCallError);
       onError?.(proxyCallError);
     },
   });
@@ -188,14 +191,14 @@ export function useWriteContractAndConfirm({
       console.log('writeContract internal onConfirmed');
       callbacksRef.current.onConfirmed?.();
     }
-  }, [isSuccess, finalData]);
+  }, [isSuccess, finalData, transactionSuccess]);
 
   useEffect(() => {
     if (isTransactionError) {
       notifyTransactionError(transactionError);
       onError?.(transactionError);
     }
-  }, [isTransactionError, transactionError, onError]);
+  }, [isTransactionError, transactionError, onError, notifyTransactionError]);
 
   useEffect(() => {
     if (isFetched) {
