@@ -24,9 +24,9 @@ describe.sequential('Storage Asset Lifecycle', () => {
     await initWasm();
   });
 
-  describe.for(TEST_CHAIN_KEYS.map((key) => [key]))('create bucket on %s', ([
-    chainKey,
-  ]) => {
+  describe.for(
+    TEST_CHAIN_KEYS.map((key) => [key]),
+  )('Starging Storage Asset Lifecycle on %s', ([chainKey]) => {
     const chainConfig = getChainConfig(chainKey);
 
     let mspClient: Awaited<ReturnType<typeof getClients>>['mspClient'];
