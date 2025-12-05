@@ -5,11 +5,14 @@ import { useCallback, useMemo } from 'react';
 import type { Abi } from 'viem';
 import { stringToHex } from 'viem';
 import { useWriteContractAndConfirm } from '@/hooks/chain/EVM/useWriteContractAndConfirm';
+import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useFileListInvalidateInterval } from '@/hooks/dataHaven/msp/useFileList';
 import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
+import type { DappFile } from '@/services/mspService/types';
 
 type RequestDeleteFileArgs = readonly [
   readonly [`0x${string}`, FileOperation],
@@ -20,27 +23,34 @@ type RequestDeleteFileArgs = readonly [
   `0x${string}`,
 ];
 
-interface Props {
-  fileKey?: `0x${string}`;
-  signature?: `0x${string}`;
-  bucketId?: `0x${string}`;
-  location?: string;
-  size?: bigint;
-  fingerprint?: `0x${string}`;
+type Props = {
+  bucketId: string;
+  file: DappFile;
+  enabled: boolean;
   onSuccess?: () => void;
-}
+  onError?: (error: Error) => void;
+  onCalled?: () => void;
+};
 
 export function useRequestDeleteFileContract({
-  fileKey,
-  signature,
   bucketId,
-  location,
-  size,
-  fingerprint,
+  file,
+  enabled,
   onSuccess,
+  onError,
+  onCalled,
 }: Props) {
   const chain = useChainConfig();
   const { errorNotification } = useMspNotifications();
+
+  const {
+    data: fileInfo,
+    isError: isErrorFileInfo,
+    error: errorFileInfo,
+  } = useFileInfo({ bucketId, fileKey: file.fileKey, enabled: enabled });
+  const { startInvalidationInterval } = useFileListInvalidateInterval();
+
+  const isDisabled = !client || !bucketId || !fileInfo;
 
   const args = useMemo<RequestDeleteFileArgs | undefined>(() => {
     if (
@@ -67,7 +77,7 @@ export function useRequestDeleteFileContract({
       size,
       fingerprint,
     ] as const;
-  }, [fileKey, signature, bucketId, location, size, fingerprint]);
+  }, [bucketId]);
 
   const {
     writeContract,
