@@ -14,9 +14,14 @@ import { format0xPrefixId } from '@/utils/bucketId';
 interface Props {
   bucketId?: string;
   onSuccess?: () => void;
+  onSent?: () => void;
 }
 
-export function useDeleteBucketContract({ bucketId, onSuccess }: Props) {
+export function useDeleteBucketContract({
+  bucketId,
+  onSuccess,
+  onSent,
+}: Props) {
   const chain = useChainConfig();
   const { errorNotification } = useMspNotifications();
 
@@ -52,6 +57,9 @@ export function useDeleteBucketContract({ bucketId, onSuccess }: Props) {
         message: contractError.message,
       });
       console.error('Delete bucket error', contractError);
+    },
+    onSent: () => {
+      onSent?.();
     },
   });
 
