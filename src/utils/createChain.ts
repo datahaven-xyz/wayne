@@ -35,9 +35,9 @@ export function createReownChain(chain: ChainConfig): AppKitNetwork {
           `https://rpc.walletconnect.org/v1/?chainId=eip155:${chain.id}&projectId=${projectId}`,
         ],
       },
-      // public: {
-      //   http: [chain.http],
-      // },
+      public: {
+        http: [chain.http],
+      },
     },
     chainNamespace: 'eip155',
     caipNetworkId: `eip155:${chain.id}`,

@@ -30,7 +30,7 @@ const local: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.LOCAL].mspUrl,
   getAssetAmount: (amount: bigint | number = 0n) =>
     stageAssetAmount.copyWith({ amount }),
-  getTransactionUrl: ({ blockHash }) =>
+  getTransactionUrl: ({ blockHash }: { blockHash: string }) =>
     `https://polkadot.js.org/apps?rpc=${local.ws}#/explorer/query/${blockHash}`,
 };
 
@@ -52,7 +52,7 @@ const stagenet: ChainConfig = {
   mspUrl: ENDPOINTS[ChainKey.STAGENET].mspUrl,
   getAssetAmount: (amount: bigint | number = 0n) =>
     haveAssetAmount.copyWith({ amount }),
-  getTransactionUrl: ({ blockHash }) =>
+  getTransactionUrl: ({ blockHash }: { blockHash: string }) =>
     `https://polkadot.js.org/apps?rpc=${stagenet.ws}#/explorer/query/${blockHash}`,
 };
 
