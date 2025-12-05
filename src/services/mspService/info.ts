@@ -10,6 +10,7 @@ import type {
   DappPaymentStream,
   DappValuePreposition,
 } from '@/services/mspService/types';
+import { parsePeerIDsFromMspInfo } from '@/utils/msp';
 
 export async function getHealth(client: MspClient): Promise<DappMspHealth> {
   try {
@@ -53,6 +54,17 @@ export async function getValuePropositions(
     return mapValuePropositions(result);
   } catch (error) {
     printMspError(error, '❌ Get propositions failed');
+    throw error;
+  }
+}
+
+export async function getPeerIDs(client: MspClient): Promise<string[]> {
+  try {
+    const result = await getInfo(client);
+
+    return parsePeerIDsFromMspInfo(result);
+  } catch (error) {
+    printMspError(error, '❌ Get peer IDs failed');
     throw error;
   }
 }

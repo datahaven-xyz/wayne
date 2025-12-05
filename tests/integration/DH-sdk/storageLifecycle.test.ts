@@ -2,6 +2,7 @@ import { initWasm, ReplicationLevel } from '@storagehub-sdk/core';
 import {
   createInMemoryFile,
   getClients,
+  readStreamBytes,
   waitForBucket,
 } from 'tests/integration/utils/sdk.utils';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -11,6 +12,8 @@ import { mspService } from '@/services/mspService';
 import { storageHubService } from '@/services/storageHubService';
 
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET];
+
+const TEST_FILE_NAME = 'test.txt';
 
 function createBucketName(chainKey: ChainKey): string {
   return `integration-tests-dh-lifecycle-test-${String(chainKey).toLowerCase()}`;
@@ -87,24 +90,56 @@ describe('Storage Asset Lifecycle', () => {
 
     it(`uploads file to bucket for ${chainKey}`, async (): Promise<void> => {
       // 3. Upload a file to the bucket ========================================================
-      const { fileManager } = createInMemoryFile('test.txt');
+      const { fileManager } = createInMemoryFile(TEST_FILE_NAME);
       const fingerprint = await fileManager?.getFingerprint();
       const fingerprintHex = fingerprint?.toHex();
       const fileSize = await fileManager?.getFileSize();
+      const peerIDs = await mspService.getPeerIDs(mspClient);
 
       const hash = await storageHubService.issueStorageRequest({
         client: storageHubClient,
         mspId: chainConfig.mspId,
         bucketId: createdBucket.bucketId,
-        fileLocation: 'test.txt',
+        fileLocation: TEST_FILE_NAME,
         fingerprint: fingerprintHex,
         fileSize: BigInt(fileSize),
-        peerIds: ['0x1234567890123456789012345678901234567890'],
+        peerIds: peerIDs,
         replicas: 1,
         replicationLevel: ReplicationLevel.Custom,
       });
 
-      expect(hash).toBeDefined();
+      const result = await mspService.uploadFile({
+        client: mspClient,
+        bucketId: createdBucket.bucketId,
+        fileKey: hash,
+        fileManager: fileManager,
+        address: address,
+        fileLocation: TEST_FILE_NAME,
+      });
+
+      // check if file is in bucket
+      const files = await mspService.getFileList(
+        mspClient,
+        createdBucket.bucketId,
+      );
+
+      expect(fileInBucket).toBeDefined();
+      expect(fileInBucket.length).toBe(1);
+      expect(fileInBucket[0].name).toBe('test.txt');
+      expect(fileInBucket[0].size).toBe(fileSize);
+      expect(fileInBucket[0].fingerprint).toBe(fingerprintHex);
+      expect(fileInBucket[0].hash).toBe(hash);
+    });
+
+    it(`downloads file from bucket for ${chainKey}`, async (): Promise<void> => {
+      // 3. Upload a file to the bucket ========================================================
+
+      const file = await mspService.downloadByKey(mspClient, hash);
+      expect(file).toBeDefined();
+
+      const { totalBytes } = await readStreamBytes(file);
+      expect(totalBytes).toBeGreaterThan(0);
+      expect(totalBytes).toBe(Number(fileSize));
     });
   });
 });

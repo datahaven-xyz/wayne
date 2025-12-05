@@ -1,4 +1,7 @@
-import { authenticateMspClient } from 'tests/integration/utils/sdk.utils';
+import {
+  authenticateMspClient,
+  readStreamBytes,
+} from 'tests/integration/utils/sdk.utils';
 import type { Address } from 'viem';
 import { describe, expect, it } from 'vitest';
 import { getChainConfig } from '@/config/chains.config';
@@ -101,29 +104,10 @@ describe('MSP Service', () => {
     expect(file).toBeDefined();
     expect(file.stream).toBeDefined();
 
-    const reader = file.stream.getReader();
-    let totalBytes = 0;
+    const { totalBytes } = await readStreamBytes(file);
 
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-
-        if (done) {
-          break;
-        }
-
-        if (value) {
-          totalBytes += value.length;
-        }
-      }
-
-      expect(totalBytes).toBeGreaterThan(0);
-      expect(totalBytes).toBe(Number(fileInfo.size));
-    } catch (streamError) {
-      console.error('Error while reading stream: ', streamError);
-      reader.releaseLock();
-      throw streamError;
-    }
+    expect(totalBytes).toBeGreaterThan(0);
+    expect(totalBytes).toBe(Number(fileInfo.size));
   });
 
   it.each(

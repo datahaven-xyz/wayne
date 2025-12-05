@@ -7,7 +7,11 @@ import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { mspService } from '@/services/mspService';
-import type { DappBucket, DappFileOrFolder } from '@/services/mspService/types';
+import type {
+  DappBucket,
+  DappDownloadResult,
+  DappFileOrFolder,
+} from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
 import { createViemChain } from '@/utils/createChain';
 
@@ -188,4 +192,30 @@ export function waitForFileDeletedFromBucket(
     timeoutMs,
     description: `File "${fileName}" in bucket "${bucketId}"`,
   }).then(() => undefined);
+}
+
+export async function readStreamBytes(
+  file: DappDownloadResult,
+): Promise<{ totalBytes: number }> {
+  const reader = file.stream.getReader();
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+
+      if (done) {
+        break;
+      }
+
+      if (value) {
+        totalBytes += value.length;
+      }
+    }
+
+    return { totalBytes };
+  } catch (error) {
+    console.error('❌ Error while reading stream: ', error);
+    reader.releaseLock();
+    throw error;
+  }
 }
