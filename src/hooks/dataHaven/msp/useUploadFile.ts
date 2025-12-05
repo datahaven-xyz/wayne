@@ -57,7 +57,7 @@ export function useUploadFile({
       },
       onSuccess: (_data) => {
         successNotification({
-          action: MSP_ACTIONS.FILE_UPLOAD,
+          action: MSP_ACTIONS.fileUpload,
           message: 'File uploaded successfully',
         });
         cleanVirtualFolder();
@@ -66,7 +66,7 @@ export function useUploadFile({
       },
       onError: (error) => {
         errorNotification({
-          action: MSP_ACTIONS.FILE_UPLOAD,
+          action: MSP_ACTIONS.fileUpload,
           message: error.message,
         });
         onError?.(error);

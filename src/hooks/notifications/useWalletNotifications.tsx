@@ -26,6 +26,7 @@ interface SubmittedParams {
 interface ErrorParams
   extends Partial<Pick<SuccessParams, 'txHash' | 'blockHash' | 'url'>> {
   error?: Error;
+  action?: string;
   source?: string;
 }
 

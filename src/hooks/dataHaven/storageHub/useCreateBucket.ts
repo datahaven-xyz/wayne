@@ -50,7 +50,7 @@ export function useCreateBucket({ onSuccess }: Props) {
     },
     onError: (error) => {
       errorNotification({
-        action: MSP_ACTIONS.CREATE_BUCKET,
+        action: MSP_ACTIONS.createBucket,
         message: error.message,
       });
       console.error('Create bucket error', error);

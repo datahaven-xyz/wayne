@@ -22,13 +22,14 @@ export interface UseContractHookProps<
     'nonpayable' | 'payable'
   > = ContractFunctionName<abi, 'nonpayable' | 'payable'>,
 > {
-  args?: unknown[];
+  args?: readonly unknown[];
   contractAbi: abi;
   functionName: functionName;
   value?: bigint;
 }
 
 interface Props extends UseContractHookProps {
+  action?: string;
   allowProxy?: boolean;
   contractAddress: Address;
   ready?: boolean;

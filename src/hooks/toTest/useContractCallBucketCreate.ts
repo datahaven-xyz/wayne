@@ -1,8 +1,8 @@
 'use client';
 
 import { filesystemAbi } from '@storagehub-sdk/core';
-import { useEffect, useMemo, useState } from 'react';
-import { type Abi, stringToHex } from 'viem';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { Abi } from 'viem';
 import { useWriteContractAndConfirm } from '@/hooks/chain/EVM/useWriteContractAndConfirm';
 import { useValuePropositions } from '@/hooks/dataHaven/msp/useDhSdk';
 import {
@@ -26,6 +26,21 @@ export function useContractCallBucketCreate({ onSuccess }: Props) {
     useValuePropositions();
   const { errorNotification } = useMspNotifications();
   const valuePropId = valuePropositions?.[0]?.id as `0x${string}` | undefined;
+  const [pendingParams, setPendingParams] = useState<CreateBucketParams | null>(
+    null,
+  );
+
+  const args = useMemo(() => {
+    if (!pendingParams || !valuePropId) {
+      return undefined;
+    }
+
+    return [
+      pendingParams.bucketName,
+      valuePropId,
+      pendingParams.isPrivate ?? false,
+    ] as const;
+  }, [pendingParams, valuePropId]);
 
   const {
     writeContract,
@@ -35,7 +50,7 @@ export function useContractCallBucketCreate({ onSuccess }: Props) {
     isError,
     error,
   } = useWriteContractAndConfirm({
-    action: MSP_ACTIONS.CREATE_BUCKET,
+    action: MSP_ACTIONS.createBucket,
     contractAbi: filesystemAbi as Abi,
     contractAddress: chain.filesystemContractAddress as `0x${string}`,
     functionName: 'createBucket',
@@ -45,7 +60,7 @@ export function useContractCallBucketCreate({ onSuccess }: Props) {
     onConfirmed: onSuccess,
     onError: (contractError: Error) => {
       errorNotification({
-        action: MSP_ACTIONS.CREATE_BUCKET,
+        action: MSP_ACTIONS.createBucket,
         message: contractError.message,
       });
       console.error('Create bucket error', contractError);
@@ -55,9 +70,32 @@ export function useContractCallBucketCreate({ onSuccess }: Props) {
     },
   });
 
+  useEffect(() => {
+    if (!args) {
+      return;
+    }
+
+    writeContract();
+  }, [args, writeContract]);
+
+  const createBucket = useCallback(
+    (params: CreateBucketParams) => {
+      if (!valuePropId) {
+        errorNotification({
+          action: MSP_ACTIONS.createBucket,
+          message: 'Value proposition is not available',
+        });
+        return;
+      }
+
+      setPendingParams(params);
+    },
+    [errorNotification, valuePropId],
+  );
+
   return {
     hash,
-    createBucket: writeContract,
+    createBucket,
     isLoading: isPending || isValuePropositionsLoading,
     error,
     isSuccess,

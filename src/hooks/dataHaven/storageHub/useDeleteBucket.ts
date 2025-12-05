@@ -43,7 +43,7 @@ export function useDeleteBucket({
     },
     onError: (error) => {
       errorNotification({
-        action: MSP_ACTIONS.DELETE_BUCKET,
+        action: MSP_ACTIONS.deleteBucket,
         message: error.message,
       });
       onError?.(error);
