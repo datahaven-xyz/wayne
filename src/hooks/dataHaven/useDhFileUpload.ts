@@ -3,6 +3,7 @@ import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
 import type { DappBucket } from '@/services/mspService/types';
+import { useIssueStorageRequestContract } from '@/hooks/dataHaven/contracts/useIssueStorageRequestContract';
 
 type ReturnType = {
   createStorageRequest: () => void;
@@ -52,24 +53,35 @@ export function useDhFileUpload({
     },
   });
 
+  // const {
+  //   exists: isStorageRequestExists,
+  //   createStorageRequest,
+  //   isSuccess: isStorageRequestSuccess,
+  //   isLoading: isStorageRequestLoading,
+  //   isError: isStorageRequestError,
+  //   error: storageRequestError,
+  // } = useStorageRequest({
+  //   bucketId: bucket.bucketId,
+  //   fileLocation,
+  //   file: file,
+  //   replicas,
+  //   replicationLevel,
+  //   onSuccess: () => {
+  //     if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
+  //       uploadFile();
+  //     }
+  //   },
+  // });
+
   const {
-    exists: isStorageRequestExists,
-    createStorageRequest,
-    isSuccess: isStorageRequestSuccess,
-    isLoading: isStorageRequestLoading,
-    isError: isStorageRequestError,
-    error: storageRequestError,
-  } = useStorageRequest({
+    issueStorageRequest,
+    hash,
+    isLoading: isIssueStorageRequestLoading,
+    isSuccess: isIssueStorageRequestSuccess,
+    isError: isIssueStorageRequestError,
+    error: issueStorageRequestError,
+  } = useIssueStorageRequestContract({
     bucketId: bucket.bucketId,
-    fileLocation,
-    file: file,
-    replicas,
-    replicationLevel,
-    onSuccess: () => {
-      if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
-        uploadFile();
-      }
-    },
   });
 
   const isLoading = isStorageRequestLoading || isUploadLoading;
