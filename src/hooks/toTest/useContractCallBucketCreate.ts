@@ -1,62 +1,68 @@
 'use client';
 
 import { filesystemAbi } from '@storagehub-sdk/core';
-import type { Chain } from 'viem';
-import { stringToHex } from 'viem';
-import { useWriteContract } from '@/hooks/chain/EVM/common';
+import { useEffect, useMemo, useState } from 'react';
+import { type Abi, stringToHex } from 'viem';
+import { useWriteContractAndConfirm } from '@/hooks/chain/EVM/useWriteContractAndConfirm';
 import { useValuePropositions } from '@/hooks/dataHaven/msp/useDhSdk';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
-import { createReownChain } from '@/utils/createChain';
 
-interface UseContractCallBucketCreateParams {
+interface CreateBucketParams {
   bucketName: string;
+  isPrivate?: boolean;
 }
 
-interface UseContractCallBucketCreateReturn {
-  createBucket: () => void;
-  txHash: `0x${string}` | undefined;
-  isPending: boolean;
-  isError: boolean;
-  error: Error | null;
-}
+type Props = {
+  onSuccess?: () => void;
+};
 
-export function useContractCallBucketCreate(
-  params: UseContractCallBucketCreateParams,
-): UseContractCallBucketCreateReturn {
+export function useContractCallBucketCreate({ onSuccess }: Props) {
   const chain = useChainConfig();
-  const { data: valuePropositions } = useValuePropositions();
-  const valuePropId = valuePropositions?.[0]?.id as `0x${string}`;
-  const { writeContract, data, isPending, isError, error } = useWriteContract();
-  const reownChain = createReownChain(chain);
+  const { data: valuePropositions, isLoading: isValuePropositionsLoading } =
+    useValuePropositions();
+  const { errorNotification } = useMspNotifications();
+  const valuePropId = valuePropositions?.[0]?.id as `0x${string}` | undefined;
 
-  const createBucket = (): void => {
-    const { bucketName } = params;
-
-    if (!bucketName || !valuePropId) {
-      // Basic guard for required params; keep hook minimal for testing
-      console.error('useContractCallBucketCreate: missing required params');
-      return;
-    }
-
-    const contractParams = {
-      address: chain.filesystemContractAddress,
-      abi: filesystemAbi,
-      functionName: 'createBucket',
-      args: [chain.mspId, stringToHex(bucketName), false, valuePropId],
-      //   chainId: chain.id,
-      chain: reownChain as Chain,
-    };
-
-    console.log(contractParams);
-
-    writeContract(contractParams);
-  };
+  const {
+    writeContract,
+    data: hash,
+    isPending,
+    isSuccess,
+    isError,
+    error,
+  } = useWriteContractAndConfirm({
+    action: MSP_ACTIONS.CREATE_BUCKET as Parameters<
+      typeof useWriteContractAndConfirm
+    >[0]['action'],
+    contractAbi: filesystemAbi as Abi,
+    contractAddress: chain.filesystemContractAddress as `0x${string}`,
+    functionName: 'createBucket',
+    args,
+    ready: !!args,
+    chainId: chain.id,
+    onConfirmed: onSuccess,
+    onError: (contractError: Error) => {
+      errorNotification({
+        action: MSP_ACTIONS.CREATE_BUCKET,
+        message: contractError.message,
+      });
+      console.error('Create bucket error', contractError);
+    },
+    onSent: () => {
+      console.log('Create bucket transaction submitted');
+    },
+  });
 
   return {
-    createBucket,
-    txHash: data as `0x${string}` | undefined,
-    isPending,
+    hash,
+    createBucket: writeContract,
+    isLoading: isPending || isValuePropositionsLoading,
+    error,
+    isSuccess,
     isError,
-    error: (error as Error | null) ?? null,
   };
 }
