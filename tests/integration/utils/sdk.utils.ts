@@ -299,33 +299,38 @@ export async function uploadFileToBucket({
   replicationLevel = ReplicationLevel.Custom,
 }: UploadFileToBucketParams): Promise<UploadFileToBucketResult> {
   const polkadotApi = await getPolkadotApi(chainConfig.ws);
-  // 1. Create file manager and get file metadata
-  const { fileManager } = createInMemoryFile(filePath);
-  const fingerprint = await fileManager?.getFingerprint();
+
+  // 1. Get file details (fileManager, owner, bucketIdH256, fileKey)
+  const { fileManager, fileKey: fileKeyH256 } = await getFileDetails({
+    filePath,
+    address: address as `0x${string}`,
+    bucketId,
+    fileLocation,
+  });
+
+  // 2. Get file metadata
+  const fingerprint = await fileManager.getFingerprint();
   const fingerprintHex = fingerprint?.toHex();
 
-  const fileSize = await fileManager?.getFileSize();
+  const fileSize = await fileManager.getFileSize();
 
-  if (!fingerprintHex || !fileManager) {
-    throw new Error('Failed to get file fingerprint or file manager');
+  if (!fingerprintHex) {
+    throw new Error('Failed to get file fingerprint');
   }
-
-  // 2. Compute fileKey using owner, bucketId, and fileLocation (same as useFileKey hook)
-  const owner = createOwner(address as `0x${string}`);
-  const bucketIdH256 = createBucketIdH256(bucketId);
-  const fileKeyH256 = await fileManager.computeFileKey(
-    owner,
-    bucketIdH256,
-    fileLocation,
-  );
 
   // 3. Get peer IDs
   const peerIDs = await mspService.getPeerIDs(mspClient);
 
   // 4. check if StorageRequest already exist
-  await polkadotApi?.query.fileSystem.storageRequests(fileKeyH256);
+  const existingStorageRequest =
+    await polkadotApi?.query.fileSystem.storageRequests(fileKeyH256);
 
-  // 4. Issue storage request
+  // ! TODO:
+  // NEED TO MOVE AOUT STORAGE REQUEST LOGIC TO A SEPARATE FUNCTION
+  // if request exist the skip
+  // ADD WAIT FOR TX IN STORAGE REQUEST
+
+  // 5. Issue storage request
   const storageRequestHash = await storageHubService.issueStorageRequest({
     client: storageHubClient,
     mspId: chainConfig.mspId,
@@ -342,7 +347,7 @@ export async function uploadFileToBucket({
     throw new Error('Failed to issue storage request');
   }
 
-  // 5. Upload the file using the computed fileKey
+  // 6. Upload the file using the computed fileKey
   await mspService.uploadFile({
     client: mspClient,
     bucketId,
