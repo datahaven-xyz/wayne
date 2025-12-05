@@ -3,7 +3,6 @@
 import { FileOperation, filesystemAbi } from '@storagehub-sdk/core';
 import { useCallback, useMemo } from 'react';
 import type { Abi } from 'viem';
-import { stringToHex } from 'viem';
 import { useWriteContractAndConfirm } from '@/hooks/chain/EVM/useWriteContractAndConfirm';
 import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFileListInvalidateInterval } from '@/hooks/dataHaven/msp/useFileList';
@@ -13,6 +12,7 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappFile } from '@/services/mspService/types';
+import { format0xPrefixId } from '@/utils/bucketId';
 
 type RequestDeleteFileArgs = readonly [
   readonly [`0x${string}`, FileOperation],
@@ -50,34 +50,12 @@ export function useRequestDeleteFileContract({
   } = useFileInfo({ bucketId, fileKey: file.fileKey, enabled: enabled });
   const { startInvalidationInterval } = useFileListInvalidateInterval();
 
-  const isDisabled = !client || !bucketId || !fileInfo;
+  const isDisabled = enabled || !bucketId || !fileInfo;
 
-  const args = useMemo<RequestDeleteFileArgs | undefined>(() => {
-    if (
-      !fileKey ||
-      !signature ||
-      !bucketId ||
-      !location ||
-      size === undefined ||
-      !fingerprint
-    ) {
-      return undefined;
-    }
-
-    const signedIntention: RequestDeleteFileArgs[0] = [
-      fileKey,
-      FileOperation.Delete,
-    ];
-
-    return [
-      signedIntention,
-      signature,
-      bucketId,
-      stringToHex(location),
-      size,
-      fingerprint,
-    ] as const;
-  }, [bucketId]);
+  const args = useMemo(() => {
+    if (!fileInfo) return undefined;
+    return [format0xPrefixId(fileInfo.fileKey), FileOperation.Delete] as const;
+  }, [fileInfo]);
 
   const {
     writeContract,
