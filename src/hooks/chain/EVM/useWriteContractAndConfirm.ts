@@ -195,12 +195,20 @@ export function useWriteContractAndConfirm({
   useEffect(() => {
     if (isSuccess) {
       transactionSuccess({
+        title: action,
         txHash: finalData,
+        url: chainConfig.getTransactionUrl?.({ txHash: finalData }),
       });
       console.log('writeContract internal onConfirmed');
       callbacksRef.current.onConfirmed?.();
     }
-  }, [isSuccess, finalData, transactionSuccess]);
+  }, [
+    isSuccess,
+    finalData,
+    transactionSuccess,
+    chainConfig.getTransactionUrl,
+    action,
+  ]);
 
   useEffect(() => {
     if (isTransactionError) {

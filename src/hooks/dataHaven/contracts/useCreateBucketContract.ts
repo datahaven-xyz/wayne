@@ -1,8 +1,8 @@
 'use client';
 
 import { filesystemAbi } from '@storagehub-sdk/core';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { Abi } from 'viem';
+import { useCallback, useMemo } from 'react';
+import { type Abi, stringToHex } from 'viem';
 import { useWriteContractAndConfirm } from '@/hooks/chain/EVM/useWriteContractAndConfirm';
 import { useValuePropositions } from '@/hooks/dataHaven/msp/useDhSdk';
 import {
@@ -11,36 +11,35 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
-interface CreateBucketParams {
-  bucketName: string;
-  isPrivate?: boolean;
-}
-
 type Props = {
+  bucketName?: string;
+  isPrivate?: boolean;
   onSuccess?: () => void;
 };
 
-export function useContractCallBucketCreate({ onSuccess }: Props) {
+export function useCreateBucketContract({
+  bucketName,
+  isPrivate = false,
+  onSuccess,
+}: Props) {
   const chain = useChainConfig();
   const { data: valuePropositions, isLoading: isValuePropositionsLoading } =
     useValuePropositions();
   const { errorNotification } = useMspNotifications();
   const valuePropId = valuePropositions?.[0]?.id as `0x${string}` | undefined;
-  const [pendingParams, setPendingParams] = useState<CreateBucketParams | null>(
-    null,
-  );
 
   const args = useMemo(() => {
-    if (!pendingParams || !valuePropId) {
+    if (!bucketName || !valuePropId) {
       return undefined;
     }
 
     return [
-      pendingParams.bucketName,
+      chain.mspId,
+      stringToHex(bucketName),
+      isPrivate,
       valuePropId,
-      pendingParams.isPrivate ?? false,
     ] as const;
-  }, [pendingParams, valuePropId]);
+  }, [bucketName, chain.mspId, isPrivate, valuePropId]);
 
   const {
     writeContract,
@@ -70,28 +69,17 @@ export function useContractCallBucketCreate({ onSuccess }: Props) {
     },
   });
 
-  useEffect(() => {
-    if (!args) {
+  const createBucket = useCallback(() => {
+    if (!valuePropId) {
+      errorNotification({
+        action: MSP_ACTIONS.createBucket,
+        message: 'Value proposition is not available',
+      });
       return;
     }
 
     writeContract();
-  }, [args, writeContract]);
-
-  const createBucket = useCallback(
-    (params: CreateBucketParams) => {
-      if (!valuePropId) {
-        errorNotification({
-          action: MSP_ACTIONS.createBucket,
-          message: 'Value proposition is not available',
-        });
-        return;
-      }
-
-      setPendingParams(params);
-    },
-    [errorNotification, valuePropId],
-  );
+  }, [errorNotification, valuePropId, writeContract]);
 
   return {
     hash,
