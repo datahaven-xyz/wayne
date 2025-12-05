@@ -1,6 +1,6 @@
 import { createReadStream, readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
-import { FileManager } from '@storagehub-sdk/core';
+import { FileManager, ReplicationLevel } from '@storagehub-sdk/core';
 import { MspClient, type Session } from '@storagehub-sdk/msp-client';
 import { readSeed } from 'tests/common.utils';
 import { createPublicClient, createWalletClient, http } from 'viem';
@@ -14,6 +14,7 @@ import type {
 } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
 import { createViemChain } from '@/utils/createChain';
+import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
 
 export async function authenticateMspClient(chainConfig: ChainConfig) {
   const mnemonic = readSeed();
@@ -218,4 +219,104 @@ export async function readStreamBytes(
     reader.releaseLock();
     throw error;
   }
+}
+
+interface UploadFileToBucketParams {
+  filePath: string;
+  bucketId: string;
+  fileLocation: string;
+  address: string;
+  mspClient: MspClient;
+  storageHubClient: Awaited<ReturnType<typeof getClients>>['storageHubClient'];
+  chainConfig: ChainConfig;
+  replicas?: number;
+  replicationLevel?: ReplicationLevel;
+  timeoutMs?: number;
+}
+
+interface UploadFileToBucketResult {
+  fileKey: string;
+  fileSize: number;
+  fingerprint: string;
+  uploadedFile: DappFileOrFolder;
+}
+
+export async function uploadFileToBucket({
+  filePath,
+  bucketId,
+  fileLocation,
+  address,
+  mspClient,
+  storageHubClient,
+  chainConfig,
+  replicas = 1,
+  replicationLevel = ReplicationLevel.Custom,
+  timeoutMs = 30000,
+}: UploadFileToBucketParams): Promise<UploadFileToBucketResult> {
+  // 1. Create file manager and get file metadata
+  const { fileManager } = createInMemoryFile(filePath);
+  const fingerprint = await fileManager?.getFingerprint();
+  const fingerprintHex = fingerprint?.toHex();
+  const fileSize = await fileManager?.getFileSize();
+
+  if (!fingerprintHex || !fileManager) {
+    throw new Error('Failed to get file fingerprint or file manager');
+  }
+
+  // 2. Compute fileKey using owner, bucketId, and fileLocation (same as useFileKey hook)
+  const owner = createOwner(address as `0x${string}`);
+  const bucketIdH256 = createBucketIdH256(bucketId);
+  const fileKeyH256 = await fileManager.computeFileKey(
+    owner,
+    bucketIdH256,
+    fileLocation,
+  );
+
+  // 3. Get peer IDs
+  const peerIDs = await mspService.getPeerIDs(mspClient);
+
+  // 4. Issue storage request
+  const storageRequestHash = await storageHubService.issueStorageRequest({
+    client: storageHubClient,
+    mspId: chainConfig.mspId,
+    bucketId,
+    fileLocation,
+    fingerprint: fingerprintHex,
+    fileSize: BigInt(fileSize),
+    peerIds: peerIDs,
+    replicas,
+    replicationLevel,
+  });
+
+  if (!storageRequestHash) {
+    throw new Error('Failed to issue storage request');
+  }
+
+  // 5. Upload the file using the computed fileKey
+  await mspService.uploadFile({
+    client: mspClient,
+    bucketId,
+    fileKey: fileKeyH256,
+    fileManager,
+    address,
+    fileLocation,
+  });
+
+  // 6. Wait for file to appear in bucket
+  const fileName = fileLocation.split('/').pop() || fileLocation;
+  const uploadedFile = await waitForFileInBucket(
+    bucketId,
+    fileName,
+    mspClient,
+    undefined,
+    timeoutMs,
+  );
+
+  // Return the fileKey as hex string (for consistency with how it's used elsewhere)
+  return {
+    fileKey: fileKeyH256.toHex(),
+    fileSize,
+    fingerprint: fingerprintHex,
+    uploadedFile,
+  };
 }
