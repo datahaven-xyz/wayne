@@ -49,7 +49,7 @@ export const FileRowActionIcon = ({
       onSuccess: () => {
         setOpen(false);
       },
-      onSent: () => {
+      onCalled: () => {
         if (!loading) {
           setLoading(true);
         }

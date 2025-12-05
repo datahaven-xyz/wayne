@@ -7,7 +7,7 @@ import {
   type UseWriteContractReturnType,
   useWriteContract,
 } from 'wagmi';
-import type { ContractFunction } from '@/hooks/chain/EVM/functions';
+
 import {
   PROXY_CONTRACT_ADDRESS,
   ProxyContractABI,
@@ -51,7 +51,7 @@ export function useProxy({
       !args?.some((arg) => arg === undefined || arg === null)
     ) {
       setCallData(
-        encodeFunctionData<readonly object[], ContractFunction>({
+        encodeFunctionData({
           abi: contractAbi,
           functionName,
           args,
