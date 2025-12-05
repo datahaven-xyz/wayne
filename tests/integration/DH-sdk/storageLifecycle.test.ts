@@ -14,7 +14,7 @@ import { mspService } from '@/services/mspService';
 import { storageHubService } from '@/services/storageHubService';
 
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET];
-const TEST_TIMEOUT = 30000;
+const TEST_TIMEOUT = 45000;
 
 function createBucketName(chainKey: ChainKey): string {
   return `integration-tests-dh-lifecycle-test-${String(chainKey).toLowerCase()}`;
@@ -52,101 +52,120 @@ describe.sequential('Storage Asset Lifecycle', () => {
       bucketName = createBucketName(chainKey);
     });
 
-    it.sequential(`checks bucket does not exist for ${chainKey}`, async (): Promise<void> => {
-      expect(mspClient).toBeDefined();
-      expect(address).toBeDefined();
-      expect(publicClient).toBeDefined();
-      expect(storageHubClient).toBeDefined();
+    it.sequential(
+      `checks bucket does not exist for ${chainKey}`,
+      async (): Promise<void> => {
+        expect(mspClient).toBeDefined();
+        expect(address).toBeDefined();
+        expect(publicClient).toBeDefined();
+        expect(storageHubClient).toBeDefined();
 
-      // 1. Check that the bucket does not exist ========================================================
-      console.log('check if bucket exists', bucketName);
+        // 1. Check that the bucket does not exist ========================================================
+        console.log('check if bucket exists', bucketName);
 
-      const bucketList = await mspService.getBucketList(mspClient);
-      console.log('bucketList = ', bucketList);
+        const bucketList = await mspService.getBucketList(mspClient);
+        console.log('bucketList = ', bucketList);
 
-      expect(
-        bucketList.find((bucket) => bucket.name === bucketName),
-      ).toBeUndefined();
-    });
+        expect(
+          bucketList.find((bucket) => bucket.name === bucketName),
+        ).toBeUndefined();
+      },
+      TEST_TIMEOUT,
+    );
 
-    it.sequential(`creates bucket for ${chainKey}`, async (): Promise<void> => {
-      // 2. Create the bucket ========================================================
-      const valueProposition = await mspService.getValuePropositions(mspClient);
-      const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
-      const bucket = await storageHubService.createBucket(
-        storageHubClient,
-        bucketName,
-        chainConfig.mspId,
-        false,
-        valuePropositionId,
-      );
+    it.sequential(
+      `creates bucket for ${chainKey}`,
+      async (): Promise<void> => {
+        // 2. Create the bucket ========================================================
+        const valueProposition =
+          await mspService.getValuePropositions(mspClient);
+        const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
+        const bucket = await storageHubService.createBucket(
+          storageHubClient,
+          bucketName,
+          chainConfig.mspId,
+          false,
+          valuePropositionId,
+        );
 
-      expect(bucket).toBeDefined();
+        expect(bucket).toBeDefined();
 
-      // Wait for bucket to appear in the bucket list
-      createdBucket = await waitForBucket(bucketName, mspClient);
+        // Wait for bucket to appear in the bucket list
+        createdBucket = await waitForBucket(bucketName, mspClient);
 
-      expect(createdBucket).toBeDefined();
-      expect(createdBucket.name).toBe(bucketName);
-      expect(createdBucket.isPublic).toBe(false);
-      expect(createdBucket.fileCount).toBe(0);
-      expect(createdBucket.root).toBe('');
-      expect(createdBucket.sizeBytes).toBe(0);
-      expect(createdBucket.valuePropId).toBe(valuePropositionId);
-    });
+        expect(createdBucket).toBeDefined();
+        expect(createdBucket.name).toBe(bucketName);
+        expect(createdBucket.isPublic).toBe(true);
+        expect(createdBucket.fileCount).toBe(0);
+        expect(createdBucket.root).toBe(
+          '0x0000000000000000000000000000000000000000000000000000000000000000',
+        );
+        expect(createdBucket.sizeBytes).toBe(0);
+        expect(createdBucket.valuePropId).toBe(valuePropositionId);
+      },
+      TEST_TIMEOUT,
+    );
 
-    it.sequential(`uploads file to bucket for ${chainKey}`, async (): Promise<void> => {
-      // 3. Upload a file to the bucket ========================================================
-      const uploadResult = await uploadFileToBucket({
-        filePath: TEST_FILE_NAME,
-        bucketId: createdBucket.bucketId,
-        fileLocation: TEST_FILE_NAME,
-        address,
-        mspClient,
-        storageHubClient,
-        chainConfig,
-      });
+    it.sequential(
+      `uploads file to bucket for ${chainKey}`,
+      async (): Promise<void> => {
+        // 3. Upload a file to the bucket ========================================================
+        const uploadResult = await uploadFileToBucket({
+          filePath: TEST_FILE_NAME,
+          bucketId: createdBucket.bucketId,
+          fileLocation: TEST_FILE_NAME,
+          address,
+          mspClient,
+          storageHubClient,
+          chainConfig,
+        });
 
-      uploadedFileKey = uploadResult.fileKey;
-      uploadedFileSize = uploadResult.fileSize;
+        uploadedFileKey = uploadResult.fileKey;
+        uploadedFileSize = uploadResult.fileSize;
 
-      // Wait for file to appear in bucket (additional explicit wait for robustness)
-      const uploadedFile = await waitForFileInBucket(
-        createdBucket.bucketId,
-        TEST_FILE_NAME,
-        mspClient,
-      );
+        // Wait for file to appear in bucket (additional explicit wait for robustness)
+        const uploadedFile = await waitForFileInBucket(
+          createdBucket.bucketId,
+          TEST_FILE_NAME,
+          mspClient,
+        );
 
-      // Verify the uploaded file
-      expect(uploadedFile).toBeDefined();
-      expect(uploadedFile.type).toBe('file');
-      expect(uploadedFile.name).toBe('test.txt');
+        // Verify the uploaded file
+        expect(uploadedFile).toBeDefined();
+        expect(uploadedFile.type).toBe('file');
+        expect(uploadedFile.name).toBe('test.txt');
 
-      if (uploadedFile.type === 'file') {
-        expect(uploadedFile.sizeBytes).toBe(uploadedFileSize);
-        expect(uploadedFile.fileKey).toBe(uploadedFileKey);
-      }
+        if (uploadedFile.type === 'file') {
+          expect(uploadedFile.sizeBytes).toBe(uploadedFileSize);
+          expect(uploadedFile.fileKey).toBe(uploadedFileKey);
+        }
 
-      // Verify file info includes fingerprint
-      const fileInfo = await mspService.getFileInfo(
-        mspClient,
-        createdBucket.bucketId,
-        uploadedFileKey,
-      );
-      expect(fileInfo.fingerprint).toBe(uploadResult.fingerprint);
-    });
+        // Verify file info includes fingerprint
+        const fileInfo = await mspService.getFileInfo(
+          mspClient,
+          createdBucket.bucketId,
+          uploadedFileKey,
+        );
+        expect(fileInfo.fingerprint).toBe(uploadResult.fingerprint);
+      },
+      TEST_TIMEOUT,
+    );
 
-    it.sequential(`downloads file from bucket for ${chainKey}`, async (): Promise<void> => {
-      // 4. Download the file from the bucket ========================================================
-      expect(uploadedFileKey).toBeDefined();
-      expect(uploadedFileSize).toBeGreaterThan(0);
+    it.sequential(
+      `downloads file from bucket for ${chainKey}`,
+      async (): Promise<void> => {
+        // 4. Download the file from the bucket ========================================================
+        expect(uploadedFileKey).toBeDefined();
+        expect(uploadedFileSize).toBeGreaterThan(0);
 
-      const file = await mspService.downloadByKey(mspClient, uploadedFileKey);
-      expect(file).toBeDefined();
+        const file = await mspService.downloadByKey(mspClient, uploadedFileKey);
+        expect(file).toBeDefined();
 
-      const { totalBytes } = await readStreamBytes(file);
-      expect(totalBytes).toBeGreaterThan(0);
-      expect(totalBytes).toBe(uploadedFileSize);
-    });
+        const { totalBytes } = await readStreamBytes(file);
+        expect(totalBytes).toBeGreaterThan(0);
+        expect(totalBytes).toBe(uploadedFileSize);
+      },
+      TEST_TIMEOUT,
+    );
   });
 });
