@@ -14,15 +14,6 @@ import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappFile } from '@/services/mspService/types';
 import { format0xPrefixId } from '@/utils/bucketId';
 
-type RequestDeleteFileArgs = readonly [
-  readonly [`0x${string}`, FileOperation],
-  `0x${string}`,
-  `0x${string}`,
-  `0x${string}`,
-  bigint,
-  `0x${string}`,
-];
-
 type Props = {
   bucketId: string;
   file: DappFile;
@@ -48,9 +39,8 @@ export function useRequestDeleteFileContract({
     isError: isErrorFileInfo,
     error: errorFileInfo,
   } = useFileInfo({ bucketId, fileKey: file.fileKey, enabled: enabled });
-  const { startInvalidationInterval } = useFileListInvalidateInterval();
 
-  const isDisabled = enabled || !bucketId || !fileInfo;
+  const { startInvalidationInterval } = useFileListInvalidateInterval();
 
   const args = useMemo(() => {
     if (!fileInfo) return undefined;
@@ -72,8 +62,15 @@ export function useRequestDeleteFileContract({
     args,
     ready: !!args,
     chainId: chain.id,
-    onConfirmed: onSuccess,
+    onSent: () => {
+      onCalled?.();
+    },
+    onConfirmed: () => {
+      onSuccess?.();
+      startInvalidationInterval();
+    },
     onError: (contractError: Error) => {
+      onError?.(contractError);
       errorNotification({
         action: MSP_ACTIONS.fileDelete,
         message: contractError.message,
@@ -94,13 +91,16 @@ export function useRequestDeleteFileContract({
     writeContract();
   }, [errorNotification, args, writeContract]);
 
+  const isErrorFinal = isError || isErrorFileInfo;
+  const errorFinal = error || errorFileInfo;
+
   return {
     hash,
     requestDeleteFile,
     isLoading: isPending,
-    error,
-    isSuccess,
-    isError,
+    error: errorFinal,
+    isSuccess: isSuccess && !isErrorFinal,
+    isError: isErrorFinal,
     isDisabled: !args,
   };
 }
