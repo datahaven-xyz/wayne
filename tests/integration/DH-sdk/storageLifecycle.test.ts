@@ -82,9 +82,15 @@ describe.sequential('Storage Asset Lifecycle', () => {
       TEST_TIMEOUT,
     );
 
-    it.runIf(step1Passed).sequential(
+    it.sequential(
       `creates bucket for ${chainKey}`,
-      async (): Promise<void> => {
+      async (context): Promise<void> => {
+        // Skip if previous step didn't pass
+        if (!step1Passed) {
+          context.skip();
+          return;
+        }
+
         // 2. Create the bucket ========================================================
         const valueProposition =
           await mspService.getValuePropositions(mspClient);
@@ -118,9 +124,15 @@ describe.sequential('Storage Asset Lifecycle', () => {
       TEST_TIMEOUT,
     );
 
-    it.runIf(step2Passed).sequential(
+    it.sequential(
       `uploads file to bucket for ${chainKey}`,
-      async (): Promise<void> => {
+      async (context): Promise<void> => {
+        // Skip if previous step didn't pass
+        if (!step2Passed) {
+          context.skip();
+          return;
+        }
+
         // 3. Upload a file to the bucket ========================================================
         const uploadResult = await uploadFileToBucket({
           filePath: TEST_FILE_NAME,
@@ -166,9 +178,15 @@ describe.sequential('Storage Asset Lifecycle', () => {
       TEST_TIMEOUT,
     );
 
-    it.runIf(step3Passed).sequential(
+    it.sequential(
       `downloads file from bucket for ${chainKey}`,
-      async (): Promise<void> => {
+      async (context): Promise<void> => {
+        // Skip if previous step didn't pass
+        if (!step3Passed) {
+          context.skip();
+          return;
+        }
+
         // 4. Download the file from the bucket ========================================================
         expect(uploadedFileKey).toBeDefined();
         expect(uploadedFileSize).toBeGreaterThan(0);
