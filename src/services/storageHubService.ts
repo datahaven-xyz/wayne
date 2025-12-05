@@ -1,11 +1,11 @@
 'use client';
 
 import { ReplicationLevel, StorageHubClient } from '@storagehub-sdk/core';
-import type { Address, WalletClient } from 'viem';
+import type { Address, Chain, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import type { DappFileInfo } from '@/services/mspService/types';
 import { format0xPrefixId } from '@/utils/bucketId';
-import { createViemChain } from '@/utils/createChain';
+import { createReownChain } from '@/utils/createChain';
 
 export type StorageHubClientType = StorageHubClient;
 
@@ -13,11 +13,11 @@ function createClient(
   chain: ChainConfig,
   walletClient: WalletClient,
 ): StorageHubClientType {
-  const viemChain = createViemChain(chain);
+  const viemChain = createReownChain(chain);
 
   return new StorageHubClient({
     rpcUrl: chain.http,
-    chain: viemChain,
+    chain: viemChain as Chain,
     walletClient: walletClient,
     filesystemContractAddress: chain.filesystemContractAddress,
   });

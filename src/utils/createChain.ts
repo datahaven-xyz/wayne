@@ -4,6 +4,9 @@ import {
 } from '@reown/appkit/networks';
 import { type Chain, defineChain as defineViemChain } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
+import { env } from '@/env.mjs';
+
+const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
 
 function createBlockExplorers(chain: ChainConfig) {
   return chain.explorer
@@ -26,7 +29,16 @@ export function createReownChain(chain: ChainConfig): AppKitNetwork {
       symbol: chain.asset.getSymbol(),
       decimals: 18,
     },
-    rpcUrls: { default: { http: [chain.http] } },
+    rpcUrls: {
+      default: {
+        http: [
+          `https://rpc.walletconnect.org/v1/?chainId=eip155:${chain.id}&projectId=${projectId}`,
+        ],
+      },
+      // public: {
+      //   http: [chain.http],
+      // },
+    },
     chainNamespace: 'eip155',
     caipNetworkId: `eip155:${chain.id}`,
     blockExplorers: createBlockExplorers(chain),

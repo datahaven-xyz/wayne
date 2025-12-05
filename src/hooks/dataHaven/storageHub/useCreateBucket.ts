@@ -19,6 +19,8 @@ type Props = {
   onSuccess?: () => void;
 };
 
+// !commenting out for now to make Social Login work
+// ts-unused-exports:disable-next-line
 export function useCreateBucket({ onSuccess }: Props) {
   const shClient = useStorageHubClient();
   const chain = useChainConfig();
@@ -50,7 +52,7 @@ export function useCreateBucket({ onSuccess }: Props) {
     },
     onError: (error) => {
       errorNotification({
-        action: MSP_ACTIONS.CREATE_BUCKET,
+        action: MSP_ACTIONS.createBucket,
         message: error.message,
       });
       console.error('Create bucket error', error);
