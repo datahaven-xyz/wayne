@@ -20,6 +20,7 @@ function createBucketName(chainKey: ChainKey): string {
   return `integration-tests-dh-lifecycle-test-${String(chainKey).toLowerCase()}`;
 }
 
+// ! remove .only after testing
 describe.sequential('Storage Asset Lifecycle', () => {
   beforeAll(async () => {
     await initWasm();
@@ -40,6 +41,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
     let createdBucket: Awaited<ReturnType<typeof waitForBucket>>;
     let uploadedFileKey: string;
     let uploadedFileSize: number;
+
+    // Track test status to conditionally run subsequent tests
+    let step1Passed = false;
+    let step2Passed = false;
+    let step3Passed = false;
 
     beforeAll(async () => {
       const clients = await getClients(chainConfig);
@@ -69,11 +75,14 @@ describe.sequential('Storage Asset Lifecycle', () => {
         expect(
           bucketList.find((bucket) => bucket.name === bucketName),
         ).toBeUndefined();
+
+        // Mark step 1 as passed if we reach here without throwing
+        step1Passed = true;
       },
       TEST_TIMEOUT,
     );
 
-    it.sequential(
+    it.runIf(step1Passed).sequential(
       `creates bucket for ${chainKey}`,
       async (): Promise<void> => {
         // 2. Create the bucket ========================================================
@@ -102,11 +111,14 @@ describe.sequential('Storage Asset Lifecycle', () => {
         );
         expect(createdBucket.sizeBytes).toBe(0);
         expect(createdBucket.valuePropId).toBe(valuePropositionId);
+
+        // Mark step 2 as passed if we reach here without throwing
+        step2Passed = true;
       },
       TEST_TIMEOUT,
     );
 
-    it.sequential(
+    it.runIf(step2Passed).sequential(
       `uploads file to bucket for ${chainKey}`,
       async (): Promise<void> => {
         // 3. Upload a file to the bucket ========================================================
@@ -147,11 +159,14 @@ describe.sequential('Storage Asset Lifecycle', () => {
           uploadedFileKey,
         );
         expect(fileInfo.fingerprint).toBe(uploadResult.fingerprint);
+
+        // Mark step 3 as passed if we reach here without throwing
+        step3Passed = true;
       },
       TEST_TIMEOUT,
     );
 
-    it.sequential(
+    it.runIf(step3Passed).sequential(
       `downloads file from bucket for ${chainKey}`,
       async (): Promise<void> => {
         // 4. Download the file from the bucket ========================================================
