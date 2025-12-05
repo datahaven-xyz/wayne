@@ -173,7 +173,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         // Verify the uploaded file
         expect(uploadedFile).toBeDefined();
         expect(uploadedFile.type).toBe('file');
-        expect(uploadedFile.name).toBe('test.txt');
+        expect(uploadedFile.name).toBe(TEST_FILE_NAME);
 
         if (uploadedFile.type === 'file') {
           expect(uploadedFile.sizeBytes).toBe(uploadedFileSize);

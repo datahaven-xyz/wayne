@@ -14,6 +14,7 @@ import type {
 } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
 import { createViemChain } from '@/utils/createChain';
+import { getPolkadotApi } from '@/utils/polkadot';
 import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
 
 export async function authenticateMspClient(chainConfig: ChainConfig) {
@@ -238,7 +239,6 @@ interface UploadFileToBucketResult {
   fileKey: string;
   fileSize: number;
   fingerprint: string;
-  uploadedFile: DappFileOrFolder;
 }
 
 export async function uploadFileToBucket({
@@ -251,12 +251,13 @@ export async function uploadFileToBucket({
   chainConfig,
   replicas = 1,
   replicationLevel = ReplicationLevel.Custom,
-  timeoutMs = 30000,
 }: UploadFileToBucketParams): Promise<UploadFileToBucketResult> {
+  const polkadotApi = await getPolkadotApi(chainConfig.ws);
   // 1. Create file manager and get file metadata
   const { fileManager } = createInMemoryFile(filePath);
   const fingerprint = await fileManager?.getFingerprint();
   const fingerprintHex = fingerprint?.toHex();
+
   const fileSize = await fileManager?.getFileSize();
 
   if (!fingerprintHex || !fileManager) {
@@ -274,6 +275,9 @@ export async function uploadFileToBucket({
 
   // 3. Get peer IDs
   const peerIDs = await mspService.getPeerIDs(mspClient);
+
+  // 4. check if StorageRequest already exist
+  await polkadotApi?.query.fileSystem.storageRequests(fileKey);
 
   // 4. Issue storage request
   const storageRequestHash = await storageHubService.issueStorageRequest({
@@ -302,21 +306,10 @@ export async function uploadFileToBucket({
     fileLocation,
   });
 
-  // 6. Wait for file to appear in bucket
-  const fileName = fileLocation.split('/').pop() || fileLocation;
-  const uploadedFile = await waitForFileInBucket(
-    bucketId,
-    fileName,
-    mspClient,
-    undefined,
-    timeoutMs,
-  );
-
   // Return the fileKey as hex string (for consistency with how it's used elsewhere)
   return {
     fileKey: fileKeyH256.toHex(),
     fileSize,
     fingerprint: fingerprintHex,
-    uploadedFile,
   };
 }
