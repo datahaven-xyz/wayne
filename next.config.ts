@@ -4,7 +4,15 @@ import { headers } from '@/config/headers/headers';
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
-  experimental: {},
+  serverExternalPackages: ['thread-stream'],
+  experimental: {
+    turbopackScopeHoisting: false,
+  },
+  // for REOWN AppKit
+  webpack: (config) => {
+    config.externals.push('pino-pretty', 'lokijs', 'encoding');
+    return config;
+  },
   headers: async () => {
     return [
       {
@@ -12,12 +20,6 @@ const nextConfig: NextConfig = {
         headers: headers,
       },
     ];
-  },
-  turbopack: {},
-  // for REOWN AppKit
-  webpack: (config) => {
-    config.externals.push('pino-pretty', 'lokijs', 'encoding');
-    return config;
   },
 };
 

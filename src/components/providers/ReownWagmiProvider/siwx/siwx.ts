@@ -4,7 +4,7 @@ import {
   type SIWXMessage,
   type SIWXSession,
 } from '@reown/appkit-siwx';
-import type { Session } from '@storagehub-sdk/msp-client';
+import { mspService } from '@/services/mspService';
 import {
   extractNonceAndIssuedAtFromMessage,
   getConfigByCaipId,
@@ -18,6 +18,8 @@ import {
 
 const storage = new LocalStorage({ key: '@wayne/siwx-sessions' });
 
+// ! THIS IS NOT USED BUT I WANT TO KEEP IT FOR REFERENCE
+// ts-unused-exports:disable-next-line
 export function createMspSIWXConfig(): SIWXConfig {
   return {
     async createMessage(input: SIWXMessage.Input): Promise<SIWXMessage> {
@@ -127,23 +129,18 @@ async function getMessageFromMsp({
   chainId,
 }: SIWXMessage.Input): Promise<string> {
   const { id, mspUrl } = getConfigByCaipId(chainId);
-  const body = JSON.stringify({
-    address: accountAddress,
-    chainId: id,
-  });
-  const response = await fetch(`${mspUrl}/auth/nonce`, {
-    method: 'POST',
-    body,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  const domain = getHost();
+  const uri = getOrigin();
+  const client = await mspService.createClient(mspUrl);
+  const nonce = await mspService.getNonce(
+    client,
+    accountAddress,
+    id,
+    domain,
+    uri,
+  );
 
-  if (!response.ok) {
-    throw new Error(`MSP nonce request failed: ${response.status}`);
-  }
-
-  const data: { message: string } = await response.json();
-
-  return data.message;
+  return nonce.message;
 }
 
 async function exchangeForToken({
@@ -152,18 +149,8 @@ async function exchangeForToken({
   data: { chainId },
 }: SIWXSession): Promise<string | undefined> {
   const { mspUrl } = getConfigByCaipId(chainId);
-  const body = JSON.stringify({ message, signature });
-  const response = await fetch(`${mspUrl}/auth/verify`, {
-    method: 'POST',
-    body,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  const client = await mspService.createClient(mspUrl);
+  const session = await mspService.verify(client, message, signature);
 
-  if (!response.ok) {
-    return undefined;
-  }
-
-  const data: Session = await response.json();
-
-  return data.token;
+  return session.token;
 }

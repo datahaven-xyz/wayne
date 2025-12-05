@@ -7,6 +7,7 @@ import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
 import type { DappFile } from '@/services/mspService/types';
 import { ellipsis } from '@/utils/address';
+import { formatDate } from '@/utils/date/date';
 import { getIconForMimeType } from '@/utils/fileIcons';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 
@@ -58,6 +59,8 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
       <Table.Td>
         {'status' in file ? <FileStatus status={file.status} /> : ''}
       </Table.Td>
+
+      <Table.Td>{formatDate(file.uploadedAt)}</Table.Td>
 
       <Table.Td>{formatFileSize(file.sizeBytes)}</Table.Td>
 

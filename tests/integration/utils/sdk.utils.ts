@@ -32,7 +32,11 @@ export async function authenticateMspClient(chainConfig: ChainConfig) {
     async () => undefined,
   );
 
-  const session = await authClient.auth.SIWE(walletClient);
+  const session = await authClient.auth.SIWE(
+    walletClient,
+    'localhost',
+    'http://localhost:3002',
+  );
   const sessionProvider = async (): Promise<Session> => session;
 
   const mspClient = await MspClient.connect(

@@ -57,6 +57,7 @@ const imgSrcUrls = [
   'https://explorer-api.walletconnect.com',
   'https://avatars.githubusercontent.com', // REOWN
   'https://raw.githubusercontent.com/MetaMask/metamask-mobile/main/logo.png',
+  'https://wayne.dh-apps.xyz/images/icon-moose-orange.png',
 ];
 
 export function getContentSecurityPolicy(nonce: string) {

@@ -113,6 +113,7 @@ export const FileTable = ({
                 </Table.Th>
                 <Table.Th>CID</Table.Th>
                 <Table.Th>STATUS</Table.Th>
+                <Table.Th>UPLOADED</Table.Th>
                 <Table.Th>
                   <UnstyledButton
                     onClick={() => handleSort('size')}

@@ -1,11 +1,11 @@
 'use client';
 
 import { ReplicationLevel, StorageHubClient } from '@storagehub-sdk/core';
-import type { Address, WalletClient } from 'viem';
+import type { Address, Chain, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import type { DappFileInfo } from '@/services/mspService/types';
-import { formatBucketId } from '@/utils/bucketId';
-import { createViemChain } from '@/utils/createChain';
+import { format0xPrefixId } from '@/utils/bucketId';
+import { createReownChain } from '@/utils/createChain';
 
 export type StorageHubClientType = StorageHubClient;
 
@@ -13,11 +13,11 @@ function createClient(
   chain: ChainConfig,
   walletClient: WalletClient,
 ): StorageHubClientType {
-  const viemChain = createViemChain(chain);
+  const viemChain = createReownChain(chain);
 
   return new StorageHubClient({
     rpcUrl: chain.http,
-    chain: viemChain,
+    chain: viemChain as Chain,
     walletClient: walletClient,
     filesystemContractAddress: chain.filesystemContractAddress,
   });
@@ -84,7 +84,7 @@ async function issueStorageRequest(
   if (!fileLocation) throw new Error('Path to upload not found');
   if (!peerIds) throw new Error('Peer IDs not found');
 
-  const fixedBucketId = formatBucketId(bucketId);
+  const fixedBucketId = format0xPrefixId(bucketId);
 
   try {
     const hash = await client.issueStorageRequest(
@@ -113,7 +113,7 @@ async function deleteBucket(
   if (!client) throw new Error('Storage Hub client not ready');
   if (!bucketId) throw new Error('Bucket ID not found');
 
-  const fixedId = formatBucketId(bucketId);
+  const fixedId = format0xPrefixId(bucketId);
 
   try {
     const hash = await client.deleteBucket(fixedId);
@@ -134,11 +134,13 @@ async function deleteFile(
   if (!fileInfo) throw new Error('deleteFile: FileInfo info not found');
 
   const param = {
-    fileKey: formatBucketId(fileInfo.fileKey),
-    fingerprint: formatBucketId(fileInfo.fingerprint),
-    bucketId: formatBucketId(fileInfo.bucketId),
+    fileKey: format0xPrefixId(fileInfo.fileKey),
+    fingerprint: format0xPrefixId(fileInfo.fingerprint),
+    bucketId: format0xPrefixId(fileInfo.bucketId),
     location: fileInfo.location,
     size: BigInt(fileInfo.size),
+    blockHash: format0xPrefixId(fileInfo.blockHash),
+    ...(fileInfo.txHash ? { txHash: format0xPrefixId(fileInfo.txHash) } : {}),
   };
 
   try {

@@ -5,6 +5,10 @@ import type {
 } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import type {
   DappFileOrFolder,
   DappFilesAndVirtualFolders,
@@ -16,17 +20,28 @@ import {
 } from '@/state/pendingFiles/pendingFiles.hooks';
 import { useVirtualFolders } from '@/state/virtualFolders/virtualFolders.hooks';
 
-export function useFilesAndFolders(
-  bucketId: string,
-  path?: string,
-): {
+type ReturnType = {
   files: DappFilesAndVirtualFolders[];
   isLoading: boolean;
   refetch: (
     options?: RefetchOptions,
   ) => Promise<QueryObserverResult<DappFileOrFolder[], Error>>;
-} {
-  const { data: files, isLoading, refetch } = useFileList(bucketId, path);
+  isError: boolean;
+  error: Error | null;
+};
+
+export function useFilesAndFolders(
+  bucketId: string,
+  path?: string,
+): ReturnType {
+  const {
+    data: files,
+    isLoading,
+    refetch,
+    isError,
+    error,
+  } = useFileList(bucketId, path);
+  const { errorNotification } = useMspNotifications();
   const virtualFolders = useVirtualFolders(bucketId, path);
   const pendingFiles = usePendingFiles();
   const resolvePendingFiles = useResolvePendingFiles();
@@ -48,8 +63,23 @@ export function useFilesAndFolders(
   }, [pendingFiles, refetchAfterTimeout]);
 
   useEffect(() => {
+    if (error && isError) {
+      errorNotification({
+        action: MSP_ACTIONS.FILE_LIST,
+        message: error.message,
+      });
+    }
+  }, [isError, error, errorNotification]);
+
+  useEffect(() => {
     resolvePendingFiles(files ?? []);
   }, [files, resolvePendingFiles]);
 
-  return { files: filesAndVirtualFolders, isLoading, refetch };
+  return {
+    files: filesAndVirtualFolders,
+    isLoading,
+    refetch,
+    isError,
+    error,
+  };
 }
