@@ -1,8 +1,10 @@
 import { createReadStream, readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
+import type { H256 } from '@polkadot/types/interfaces';
 import { FileManager, ReplicationLevel } from '@storagehub-sdk/core';
 import { MspClient, type Session } from '@storagehub-sdk/msp-client';
 import { readSeed } from 'tests/common.utils';
+import type { Address } from 'viem';
 import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainConfig } from '@/config/config.interfaces';
@@ -77,6 +79,50 @@ export function createInMemoryFile(filePath: string) {
       size: buffer.length,
       stream: () => webStream,
     }),
+  };
+}
+
+interface GetFileDetailsParams {
+  filePath: string;
+  address: Address;
+  bucketId: string;
+  fileLocation: string;
+}
+
+interface GetFileDetailsResult {
+  fileManager: FileManager;
+  owner: ReturnType<typeof createOwner>;
+  bucketIdH256: H256;
+  fileKey: H256;
+}
+
+export async function getFileDetails({
+  filePath,
+  address,
+  bucketId,
+  fileLocation,
+}: GetFileDetailsParams): Promise<GetFileDetailsResult> {
+  // 1. Create file manager
+  const { fileManager } = createInMemoryFile(filePath);
+
+  // 2. Create owner from address
+  const owner = createOwner(address);
+
+  // 3. Create bucketIdH256 from bucketId
+  const bucketIdH256 = createBucketIdH256(bucketId);
+
+  // 4. Compute fileKey using fileManager.computeFileKey
+  const fileKey = await fileManager.computeFileKey(
+    owner,
+    bucketIdH256,
+    fileLocation,
+  );
+
+  return {
+    fileManager,
+    owner,
+    bucketIdH256,
+    fileKey,
   };
 }
 
@@ -277,7 +323,7 @@ export async function uploadFileToBucket({
   const peerIDs = await mspService.getPeerIDs(mspClient);
 
   // 4. check if StorageRequest already exist
-  await polkadotApi?.query.fileSystem.storageRequests(fileKey);
+  await polkadotApi?.query.fileSystem.storageRequests(fileKeyH256);
 
   // 4. Issue storage request
   const storageRequestHash = await storageHubService.issueStorageRequest({
