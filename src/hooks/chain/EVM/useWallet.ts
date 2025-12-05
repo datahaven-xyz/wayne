@@ -1,6 +1,10 @@
 'use client';
 
-import type { AccountState } from '@reown/appkit/react';
+import {
+  type AccountState,
+  type ConnectedWalletInfo,
+  useWalletInfo,
+} from '@reown/appkit/react';
 import type { Address } from 'viem';
 import {
   useAppKit,
@@ -18,12 +22,14 @@ interface UseWalletResult {
   isLoading: boolean;
   chainId: string | number | undefined;
   status: AccountState['status'];
+  walletInfo: ConnectedWalletInfo | undefined;
 }
 
 export function useWallet(): UseWalletResult {
   const { open } = useAppKit();
   const { address, isConnected, status } = useAppKitAccount();
   const { chainId } = useAppKitNetwork();
+  const { walletInfo } = useWalletInfo();
 
   const openConnect = () => open({ view: 'Connect' });
   const openAccount = () => open({ view: 'Account' });
@@ -39,5 +45,6 @@ export function useWallet(): UseWalletResult {
     isConnected,
     chainId,
     status,
+    walletInfo,
   };
 }

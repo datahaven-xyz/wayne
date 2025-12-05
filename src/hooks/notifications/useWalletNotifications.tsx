@@ -1,6 +1,7 @@
 import { Text, useMantineTheme } from '@mantine/core';
 import { useCallback, useMemo, useRef } from 'react';
 import { OffsiteLink } from '@/components/OffsiteLink';
+import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import {
   NOTIFICATION_COLORS,
   useDappNotifications,
@@ -40,6 +41,7 @@ export const useWalletNotifications = (): WalletNotifications => {
   const theme = useMantineTheme();
   const config = useChainConfig();
   const { showNotification } = useDappNotifications();
+  const { walletInfo } = useWallet();
 
   const errorNotification = useCallback(
     ({
@@ -117,8 +119,12 @@ export const useWalletNotifications = (): WalletNotifications => {
         });
       },
 
-      transactionError: ({ error, source, ...txDetails }) => {
-        console.error({ error, source, ...txDetails });
+      transactionError: ({
+        error,
+        source = walletInfo?.name,
+        ...txDetails
+      }) => {
+        console.error({ error, source: walletInfo?.name, ...txDetails });
 
         if (error?.message === 'Cancelled') {
           errorNotification({
@@ -147,7 +153,7 @@ export const useWalletNotifications = (): WalletNotifications => {
         });
       },
     }),
-    [config, errorNotification, showNotification, theme],
+    [config, errorNotification, showNotification, theme, walletInfo?.name],
   );
 };
 

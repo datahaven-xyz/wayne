@@ -29,14 +29,12 @@ export interface UseContractHookProps<
 }
 
 interface Props extends UseContractHookProps {
-  action: TransactionAction;
   allowProxy?: boolean;
   contractAddress: Address;
   ready?: boolean;
   validateGas?: boolean;
   chainId?: number;
   gas?: bigint;
-  config?: Config;
 
   onSent?: () => void;
   onConfirmed?: () => void;
@@ -69,7 +67,6 @@ export function useWriteContractAndConfirm({
   onFetched,
   value,
   onError,
-  config,
 }: Props): UseWriteContractAndConfirmReturnType {
   const chainConfig = useChainConfig();
   const { proxiedAddress } = useProxiedAddress();
@@ -114,13 +111,18 @@ export function useWriteContractAndConfirm({
       const readinessError = new Error(
         'Transaction not ready: required parameters missing',
       );
-      notifyTransactionError(readinessError);
+      notifyTransactionError({
+        error: readinessError,
+        action,
+      });
       onError?.(readinessError);
       return;
     }
 
     if (validateGas && hasGasValidationError && gasValidationError) {
-      notifyTransactionError(gasValidationError);
+      notifyTransactionError({
+        error: gasValidationError,
+      });
       onError?.(gasValidationError);
       return;
     }
@@ -137,11 +139,15 @@ export function useWriteContractAndConfirm({
       },
       {
         onSuccess(hash) {
-          transactionSubmitted(hash);
+          transactionSubmitted({
+            txHash: hash,
+          });
           onSent?.();
         },
         onError(writeError) {
-          notifyTransactionError(writeError);
+          notifyTransactionError({
+            error: writeError,
+          });
         },
       },
     );
@@ -166,7 +172,9 @@ export function useWriteContractAndConfirm({
       onSent?.();
     },
     onError(proxyCallError: Error) {
-      notifyTransactionError(proxyCallError);
+      notifyTransactionError({
+        error: proxyCallError,
+      });
       onError?.(proxyCallError);
     },
   });
@@ -195,7 +203,9 @@ export function useWriteContractAndConfirm({
 
   useEffect(() => {
     if (isTransactionError) {
-      notifyTransactionError(transactionError);
+      notifyTransactionError({
+        error: transactionError,
+      });
       onError?.(transactionError);
     }
   }, [isTransactionError, transactionError, onError, notifyTransactionError]);

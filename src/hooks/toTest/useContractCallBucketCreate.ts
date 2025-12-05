@@ -35,9 +35,7 @@ export function useContractCallBucketCreate({ onSuccess }: Props) {
     isError,
     error,
   } = useWriteContractAndConfirm({
-    action: MSP_ACTIONS.CREATE_BUCKET as Parameters<
-      typeof useWriteContractAndConfirm
-    >[0]['action'],
+    action: MSP_ACTIONS.CREATE_BUCKET,
     contractAbi: filesystemAbi as Abi,
     contractAddress: chain.filesystemContractAddress as `0x${string}`,
     functionName: 'createBucket',
