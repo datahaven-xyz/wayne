@@ -6,7 +6,3 @@ export function format0xPrefixId(bucketId: Address | string): Address {
     ? (bucketId as Address)
     : (`0x${bucketId}` as Address);
 }
-
-export function cleanBucketId(bucketId: Address | string): string {
-  return bucketId.replace('0x', '');
-}
