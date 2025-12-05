@@ -14,6 +14,7 @@ import { mspService } from '@/services/mspService';
 import { storageHubService } from '@/services/storageHubService';
 
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET];
+const TEST_TIMEOUT = 30000;
 
 function createBucketName(chainKey: ChainKey): string {
   return `integration-tests-dh-lifecycle-test-${String(chainKey).toLowerCase()}`;
