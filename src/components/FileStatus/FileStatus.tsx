@@ -7,6 +7,8 @@ import {
   expiredFileStatus,
   inProgressFileStatus,
   readyFileStatus,
+  rejectedFileStatus,
+  revokedFileStatus,
 } from '@/services/mspService/types';
 
 type Props = {
@@ -18,13 +20,17 @@ const DAPP_FILE_STATUS_LABEL_BY_STATUS = new Map<DappFileStatus, string>([
   [readyFileStatus, 'Ready'],
   [expiredFileStatus, 'Expired'],
   [deletionInProgressFileStatus, 'Deletion In Progress'],
+  [revokedFileStatus, 'Revoked'],
+  [rejectedFileStatus, 'Rejected'],
 ]);
 
 const DAPP_FILE_STATUS_COLOR_BY_STATUS = new Map<DappFileStatus, string>([
   [inProgressFileStatus, 'blue'],
   [readyFileStatus, 'green'],
-  [expiredFileStatus, 'red'],
+  [expiredFileStatus, 'gray'],
   [deletionInProgressFileStatus, 'yellow'],
+  [revokedFileStatus, 'orange'],
+  [rejectedFileStatus, 'red'],
 ]);
 
 const STATUS_TOOLTIP_BY_STATUS = new Map<DappFileStatus, string>([
@@ -44,16 +50,26 @@ const STATUS_TOOLTIP_BY_STATUS = new Map<DappFileStatus, string>([
     deletionInProgressFileStatus,
     'Deletion is in progress. The file will be removed shortly.',
   ],
+  [
+    revokedFileStatus,
+    'The file has been revoked by the main storage provider. This file is NOT available and should be deleted.',
+  ],
+  [
+    rejectedFileStatus,
+    'The file has been rejected by the main storage provider. This file is NOT available and should be deleted.',
+  ],
 ]);
 
+const defaultColor = 'gray';
+
 const getColor = (status: DappFileStatus) =>
-  DAPP_FILE_STATUS_COLOR_BY_STATUS.get(status) ?? 'gray';
+  DAPP_FILE_STATUS_COLOR_BY_STATUS.get(status) ?? defaultColor;
 
 const getLabel = (status: DappFileStatus) =>
-  DAPP_FILE_STATUS_LABEL_BY_STATUS.get(status) ?? 'Unknown';
+  DAPP_FILE_STATUS_LABEL_BY_STATUS.get(status) ?? status;
 
 const getTooltip = (status: DappFileStatus) =>
-  STATUS_TOOLTIP_BY_STATUS.get(status) ?? '';
+  STATUS_TOOLTIP_BY_STATUS.get(status) ?? status;
 
 export const FileStatus = ({ status }: Props): JSX.Element => {
   const tooltip = getTooltip(status);
