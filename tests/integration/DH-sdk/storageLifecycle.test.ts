@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { initWasm } from '@storagehub-sdk/core';
 import { TEST_FILE_NAME } from 'tests/constants';
 import {
@@ -15,6 +16,21 @@ import { storageHubService } from '@/services/storageHubService';
 
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET];
 const TEST_TIMEOUT = 45000;
+
+const testFilePath = join(
+  process.cwd(),
+  'tests/integration/data',
+  TEST_FILE_NAME,
+);
+
+console.log(
+  '\x1b[34m████████████████████▓▓▒▒░ storageLifecycle.test.ts:26 ░▒▒▓▓████████████████████\x1b[0m',
+);
+console.log('* testFilePath = ');
+console.log(testFilePath);
+console.log(
+  '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+);
 
 function createBucketName(chainKey: ChainKey): string {
   return `integration-tests-dh-lifecycle-test-${String(chainKey).toLowerCase()}`;
@@ -135,7 +151,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
         // 3. Upload a file to the bucket ========================================================
         const uploadResult = await uploadFileToBucket({
-          filePath: TEST_FILE_NAME,
+          filePath: testFilePath,
           bucketId: createdBucket.bucketId,
           fileLocation: TEST_FILE_NAME,
           address,
