@@ -19,12 +19,14 @@ function createBucketName(chainKey: ChainKey): string {
   return `integration-tests-dh-lifecycle-test-${String(chainKey).toLowerCase()}`;
 }
 
-describe('Storage Asset Lifecycle', () => {
+describe.sequential('Storage Asset Lifecycle', () => {
   beforeAll(async () => {
     await initWasm();
   });
 
-  describe.each(TEST_CHAIN_KEYS)('create bucket on %s', (chainKey) => {
+  describe.for(TEST_CHAIN_KEYS.map((key) => [key]))('create bucket on %s', ([
+    chainKey,
+  ]) => {
     const chainConfig = getChainConfig(chainKey);
 
     let mspClient: Awaited<ReturnType<typeof getClients>>['mspClient'];
@@ -49,7 +51,7 @@ describe('Storage Asset Lifecycle', () => {
       bucketName = createBucketName(chainKey);
     });
 
-    it(`checks bucket does not exist for ${chainKey}`, async (): Promise<void> => {
+    it.sequential(`checks bucket does not exist for ${chainKey}`, async (): Promise<void> => {
       expect(mspClient).toBeDefined();
       expect(address).toBeDefined();
       expect(publicClient).toBeDefined();
@@ -66,7 +68,7 @@ describe('Storage Asset Lifecycle', () => {
       ).toBeUndefined();
     });
 
-    it(`creates bucket for ${chainKey}`, async (): Promise<void> => {
+    it.sequential(`creates bucket for ${chainKey}`, async (): Promise<void> => {
       // 2. Create the bucket ========================================================
       const valueProposition = await mspService.getValuePropositions(mspClient);
       const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
@@ -92,7 +94,7 @@ describe('Storage Asset Lifecycle', () => {
       expect(createdBucket.valuePropId).toBe(valuePropositionId);
     });
 
-    it(`uploads file to bucket for ${chainKey}`, async (): Promise<void> => {
+    it.sequential(`uploads file to bucket for ${chainKey}`, async (): Promise<void> => {
       // 3. Upload a file to the bucket ========================================================
       const uploadResult = await uploadFileToBucket({
         filePath: TEST_FILE_NAME,
@@ -133,7 +135,7 @@ describe('Storage Asset Lifecycle', () => {
       expect(fileInfo.fingerprint).toBe(uploadResult.fingerprint);
     });
 
-    it(`downloads file from bucket for ${chainKey}`, async (): Promise<void> => {
+    it.sequential(`downloads file from bucket for ${chainKey}`, async (): Promise<void> => {
       // 4. Download the file from the bucket ========================================================
       expect(uploadedFileKey).toBeDefined();
       expect(uploadedFileSize).toBeGreaterThan(0);
