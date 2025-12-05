@@ -1,9 +1,8 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
-import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
+import { useStorageRequestContract } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequestContract';
 import type { DappBucket } from '@/services/mspService/types';
-import { useIssueStorageRequestContract } from '@/hooks/dataHaven/contracts/useIssueStorageRequestContract';
 
 type ReturnType = {
   createStorageRequest: () => void;
@@ -74,14 +73,23 @@ export function useDhFileUpload({
   // });
 
   const {
-    issueStorageRequest,
-    hash,
-    isLoading: isIssueStorageRequestLoading,
-    isSuccess: isIssueStorageRequestSuccess,
-    isError: isIssueStorageRequestError,
-    error: issueStorageRequestError,
-  } = useIssueStorageRequestContract({
+    exists: isStorageRequestExists,
+    createStorageRequest,
+    isSuccess: isStorageRequestSuccess,
+    isLoading: isStorageRequestLoading,
+    isError: isStorageRequestError,
+    error: storageRequestError,
+  } = useStorageRequestContract({
     bucketId: bucket.bucketId,
+    fileLocation,
+    file: file,
+    replicas,
+    replicationLevel,
+    onSuccess: () => {
+      if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
+        uploadFile();
+      }
+    },
   });
 
   const isLoading = isStorageRequestLoading || isUploadLoading;

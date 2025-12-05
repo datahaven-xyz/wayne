@@ -43,7 +43,7 @@ interface Props extends UseContractHookProps {
   onError?: (error: Error) => void;
 }
 
-export type UseWriteContractAndConfirmReturnType = Omit<
+type UseWriteContractAndConfirmReturnType = Omit<
   UseWriteContractReturnType<Config, unknown>,
   'writeContract'
 > & {
