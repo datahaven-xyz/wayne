@@ -26,8 +26,8 @@ export interface ChainConfig {
     blockHash,
     txHash,
   }: {
-    blockHash: string;
-    txHash: string;
+    blockHash?: string | Address;
+    txHash?: string | Address;
   }) => string;
   getAssetAmount: (amount?: bigint | number) => AssetAmount;
   explorer?: BlockExplorer;
