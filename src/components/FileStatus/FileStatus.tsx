@@ -52,11 +52,11 @@ const STATUS_TOOLTIP_BY_STATUS = new Map<DappFileStatus, string>([
   ],
   [
     revokedFileStatus,
-    'The file has been revoked by the main storage provider. This file is NOT available and should be deleted.',
+    'The storage request was manually cancelled by the user. The request has been closed and all stored files have been deleted.',
   ],
   [
     rejectedFileStatus,
-    'The file has been rejected by the main storage provider. This file is NOT available and should be deleted.',
+    'The storage request was rejected by the main storage provider or expired without being accepted. The request has been closed and all stored files have been deleted.',
   ],
 ]);
 
