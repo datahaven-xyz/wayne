@@ -1,6 +1,7 @@
 'use client';
 
 import { createAppKit } from '@reown/appkit/react';
+import { DefaultSIWX } from '@reown/appkit-siwx';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { type Config, cookieToInitialState, WagmiProvider } from 'wagmi';
@@ -14,7 +15,6 @@ import {
 } from '@/config/reownWagmiConfig';
 import { env } from '@/env.mjs';
 import { useIsDark } from '@/hooks/theme/useIsDark';
-import { createMspSIWXConfig } from './siwx';
 
 const queryClient = new QueryClient();
 
@@ -33,7 +33,8 @@ const modal = createAppKit({
   networks: reownNetworks,
   metadata,
   themeMode: 'light',
-  siwx: createMspSIWXConfig(),
+  // siwx: createMspSIWXConfig(),
+  siwx: new DefaultSIWX(),
   themeVariables: {
     '--w3m-z-index': 100000,
   },
