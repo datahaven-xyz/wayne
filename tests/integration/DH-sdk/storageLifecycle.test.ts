@@ -2,9 +2,10 @@ import { join } from 'node:path';
 import { initWasm } from '@storagehub-sdk/core';
 import { TEST_FILE_NAME } from 'tests/constants';
 import {
+  ensureStorageRequestExists,
   getClients,
+  prepareFileUploadContext,
   readStreamBytes,
-  uploadFileToBucket,
   waitForBucket,
   waitForFileInBucket,
 } from 'tests/integration/utils/sdk.utils';
@@ -48,6 +49,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
     let createdBucket: Awaited<ReturnType<typeof waitForBucket>>;
     let uploadedFileKey: string;
     let uploadedFileSize: number;
+    let fileUploadContext: Awaited<ReturnType<typeof prepareFileUploadContext>>;
 
     // Track test status to conditionally run subsequent tests
     let step1Passed = false;
@@ -140,19 +142,38 @@ describe.sequential('Storage Asset Lifecycle', () => {
           return;
         }
 
-        // 3. Upload a file to the bucket ========================================================
-        const uploadResult = await uploadFileToBucket({
+        // 3. Prepare upload context and storage request ========================================================
+        fileUploadContext = await prepareFileUploadContext({
           filePath: testFilePath,
           bucketId: createdBucket.bucketId,
           fileLocation: TEST_FILE_NAME,
           address,
-          mspClient,
-          storageHubClient,
-          chainConfig,
         });
 
-        uploadedFileKey = uploadResult.fileKey;
-        uploadedFileSize = uploadResult.fileSize;
+        await ensureStorageRequestExists({
+          chainConfig,
+          storageHubClient,
+          mspClient,
+          publicClient,
+          bucketId: createdBucket.bucketId,
+          fileLocation: TEST_FILE_NAME,
+          fileKey: fileUploadContext.fileKey,
+          fingerprintHex: fileUploadContext.fingerprintHex,
+          fileSize: fileUploadContext.fileSize,
+        });
+
+        // 4. Upload the file to MSP ========================================================
+        await mspService.uploadFile({
+          client: mspClient,
+          bucketId: createdBucket.bucketId,
+          fileKey: fileUploadContext.fileKey,
+          address,
+          fileLocation: TEST_FILE_NAME,
+          fileManager: fileUploadContext.fileManager,
+        });
+
+        uploadedFileKey = fileUploadContext.fileKey.toHex();
+        uploadedFileSize = fileUploadContext.fileSize;
 
         // Wait for file to appear in bucket (additional explicit wait for robustness)
         const uploadedFile = await waitForFileInBucket(
@@ -177,7 +198,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           createdBucket.bucketId,
           uploadedFileKey,
         );
-        expect(fileInfo.fingerprint).toBe(uploadResult.fingerprint);
+        expect(fileInfo.fingerprint).toBe(fileUploadContext.fingerprintHex);
 
         // Mark step 3 as passed if we reach here without throwing
         step3Passed = true;

@@ -4,7 +4,7 @@ import type { H256 } from '@polkadot/types/interfaces';
 import { FileManager, ReplicationLevel } from '@storagehub-sdk/core';
 import { MspClient, type Session } from '@storagehub-sdk/msp-client';
 import { readSeed } from 'tests/common.utils';
-import type { Address } from 'viem';
+import type { Address, PublicClient } from 'viem';
 import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainConfig } from '@/config/config.interfaces';
@@ -14,7 +14,10 @@ import type {
   DappDownloadResult,
   DappFileOrFolder,
 } from '@/services/mspService/types';
-import { storageHubService } from '@/services/storageHubService';
+import {
+  type StorageHubClientType,
+  storageHubService,
+} from '@/services/storageHubService';
 import { createViemChain } from '@/utils/createChain';
 import { getPolkadotApi } from '@/utils/polkadot';
 import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
@@ -53,6 +56,50 @@ export async function authenticateMspClient(chainConfig: ChainConfig) {
   );
 
   return { mspClient, address, walletClient, publicClient };
+}
+
+interface FileUploadContext {
+  fileManager: FileManager;
+  fileKey: H256;
+  fileSize: number;
+  fingerprintHex: string;
+}
+
+interface PrepareFileUploadContextParams {
+  filePath: string;
+  bucketId: string;
+  fileLocation: string;
+  address: string;
+}
+
+export async function prepareFileUploadContext({
+  filePath,
+  bucketId,
+  fileLocation,
+  address,
+}: PrepareFileUploadContextParams): Promise<FileUploadContext> {
+  const { fileManager, fileKey: fileKeyH256 } = await getFileDetails({
+    filePath,
+    address: address as `0x${string}`,
+    bucketId,
+    fileLocation,
+  });
+
+  const fingerprint = await fileManager.getFingerprint();
+  const fingerprintHex = fingerprint?.toHex();
+
+  if (!fingerprintHex) {
+    throw new Error('Failed to get file fingerprint');
+  }
+
+  const fileSize = await fileManager.getFileSize();
+
+  return {
+    fileManager,
+    fileKey: fileKeyH256,
+    fileSize,
+    fingerprintHex,
+  };
 }
 
 export async function getClients(chainConfig: ChainConfig) {
@@ -268,99 +315,85 @@ export async function readStreamBytes(
   }
 }
 
-interface UploadFileToBucketParams {
-  filePath: string;
+interface EnsureStorageRequestExistsParams {
+  chainConfig: ChainConfig;
+  storageHubClient: StorageHubClientType;
+  mspClient: MspClient;
+  publicClient: PublicClient;
   bucketId: string;
   fileLocation: string;
-  address: string;
-  mspClient: MspClient;
-  storageHubClient: Awaited<ReturnType<typeof getClients>>['storageHubClient'];
-  chainConfig: ChainConfig;
+  fileKey: H256;
+  fingerprintHex: string;
+  fileSize: number;
   replicas?: number;
   replicationLevel?: ReplicationLevel;
-  timeoutMs?: number;
+  txTimeoutMs?: number;
 }
 
-interface UploadFileToBucketResult {
-  fileKey: string;
-  fileSize: number;
-  fingerprint: string;
+interface EnsureStorageRequestExistsResult {
+  storageRequestExists: boolean;
+  txHash?: `0x${string}`;
 }
 
-export async function uploadFileToBucket({
-  filePath,
+export async function ensureStorageRequestExists({
+  chainConfig,
+  storageHubClient,
+  mspClient,
+  publicClient,
   bucketId,
   fileLocation,
-  address,
-  mspClient,
-  storageHubClient,
-  chainConfig,
+  fileKey,
+  fingerprintHex,
+  fileSize,
   replicas = 1,
   replicationLevel = ReplicationLevel.Custom,
-}: UploadFileToBucketParams): Promise<UploadFileToBucketResult> {
+  txTimeoutMs = 45000,
+}: EnsureStorageRequestExistsParams): Promise<EnsureStorageRequestExistsResult> {
   const polkadotApi = await getPolkadotApi(chainConfig.ws);
 
-  // 1. Get file details (fileManager, owner, bucketIdH256, fileKey)
-  const { fileManager, fileKey: fileKeyH256 } = await getFileDetails({
-    filePath,
-    address: address as `0x${string}`,
-    bucketId,
-    fileLocation,
-  });
-
-  // 2. Get file metadata
-  const fingerprint = await fileManager.getFingerprint();
-  const fingerprintHex = fingerprint?.toHex();
-
-  const fileSize = await fileManager.getFileSize();
-
-  if (!fingerprintHex) {
-    throw new Error('Failed to get file fingerprint');
+  if (!polkadotApi) {
+    throw new Error('Failed to initialize Polkadot API');
   }
 
-  // 3. Get peer IDs
+  const existingStorageRequest =
+    await polkadotApi.query.fileSystem.storageRequests(fileKey);
+  const alreadyExists =
+    existingStorageRequest && !existingStorageRequest.isEmpty;
+
+  if (alreadyExists) {
+    return { storageRequestExists: true };
+  }
+
   const peerIDs = await mspService.getPeerIDs(mspClient);
 
-  // 4. check if StorageRequest already exist
-  const existingStorageRequest =
-    await polkadotApi?.query.fileSystem.storageRequests(fileKeyH256);
-
-  // ! TODO:
-  // NEED TO MOVE AOUT STORAGE REQUEST LOGIC TO A SEPARATE FUNCTION
-  // if request exist the skip
-  // ADD WAIT FOR TX IN STORAGE REQUEST
-
-  // 5. Issue storage request
-  const storageRequestHash = await storageHubService.issueStorageRequest({
+  const txHash = await storageHubService.issueStorageRequest({
     client: storageHubClient,
     mspId: chainConfig.mspId,
     bucketId,
     fileLocation,
-    fingerprint: fingerprintHex,
+    fingerprint: fingerprintHex as Address,
     fileSize: BigInt(fileSize),
     peerIds: peerIDs,
     replicas,
     replicationLevel,
   });
 
-  if (!storageRequestHash) {
+  if (!txHash) {
     throw new Error('Failed to issue storage request');
   }
 
-  // 6. Upload the file using the computed fileKey
-  await mspService.uploadFile({
-    client: mspClient,
-    bucketId,
-    fileKey: fileKeyH256,
-    fileManager,
-    address,
-    fileLocation,
+  await publicClient.waitForTransactionReceipt({
+    hash: txHash,
+    timeout: txTimeoutMs,
   });
 
-  // Return the fileKey as hex string (for consistency with how it's used elsewhere)
-  return {
-    fileKey: fileKeyH256.toHex(),
-    fileSize,
-    fingerprint: fingerprintHex,
-  };
+  const storageRequestAfterTx =
+    await polkadotApi.query.fileSystem.storageRequests(fileKey);
+  const existsAfterTx = storageRequestAfterTx && !storageRequestAfterTx.isEmpty;
+
+  if (!existsAfterTx) {
+    throw new Error('Storage request not found after transaction confirmation');
+  }
+
+  return { storageRequestExists: false, txHash };
 }
