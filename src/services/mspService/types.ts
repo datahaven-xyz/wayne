@@ -9,12 +9,16 @@ export const inProgressFileStatus = 'inProgress';
 export const readyFileStatus = 'ready';
 export const expiredFileStatus = 'expired';
 export const deletionInProgressFileStatus = 'deletionInProgress';
+export const revokedFileStatus = 'revoked';
+export const rejectedFileStatus = 'rejected';
 
 export type DappFileStatus =
   | typeof inProgressFileStatus
   | typeof readyFileStatus
   | typeof expiredFileStatus
-  | typeof deletionInProgressFileStatus;
+  | typeof deletionInProgressFileStatus
+  | typeof revokedFileStatus
+  | typeof rejectedFileStatus;
 
 export type DappFile = {
   name: string;

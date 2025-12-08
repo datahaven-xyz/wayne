@@ -15,8 +15,6 @@ type Props = {
   onCalled?: () => void;
 };
 
-// !commenting out for now to make Social Login work
-// ts-unused-exports:disable-next-line
 export function useDeleteFile({
   onCalled,
   onSuccess,
