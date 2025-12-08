@@ -7,6 +7,8 @@ import {
   prepareFileUploadContext,
   readStreamBytes,
   waitForBucket,
+  waitForBucketDeleted,
+  waitForFileDeletedFromBucket,
   waitForFileInBucket,
 } from 'tests/integration/utils/sdk.utils';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -55,6 +57,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
     let step1Passed = false;
     let step2Passed = false;
     let step3Passed = false;
+    let step4Passed = false;
 
     beforeAll(async () => {
       const clients = await getClients(chainConfig);
@@ -225,6 +228,78 @@ describe.sequential('Storage Asset Lifecycle', () => {
         const { totalBytes } = await readStreamBytes(file);
         expect(totalBytes).toBeGreaterThan(0);
         expect(totalBytes).toBe(uploadedFileSize);
+      },
+      TEST_TIMEOUT,
+    );
+
+    it.sequential(
+      `deletes file from bucket for ${chainKey}`,
+      async (context): Promise<void> => {
+        // Skip if previous step didn't pass
+        if (!step3Passed) {
+          context.skip();
+          return;
+        }
+
+        expect(uploadedFileKey).toBeDefined();
+
+        const fileInfo = await mspService.getFileInfo(
+          mspClient,
+          createdBucket.bucketId,
+          uploadedFileKey,
+        );
+
+        const deleteFileTxHash = await storageHubService.deleteFile(
+          storageHubClient,
+          fileInfo,
+        );
+
+        expect(deleteFileTxHash).toBeDefined();
+
+        await waitForFileDeletedFromBucket(
+          createdBucket.bucketId,
+          TEST_FILE_NAME,
+          mspClient,
+        );
+
+        const filesAfterDeletion = await mspService.getFileList(
+          mspClient,
+          createdBucket.bucketId,
+        );
+        expect(
+          filesAfterDeletion.find(
+            (item) => item.type === 'file' && item.name === TEST_FILE_NAME,
+          ),
+        ).toBeUndefined();
+
+        // Mark step 4 as passed if we reach here without throwing
+        step4Passed = true;
+      },
+      TEST_TIMEOUT,
+    );
+
+    it.sequential(
+      `deletes bucket for ${chainKey}`,
+      async (context): Promise<void> => {
+        // Skip if previous step didn't pass
+        if (!step4Passed) {
+          context.skip();
+          return;
+        }
+
+        const deleteBucketTxHash = await storageHubService.deleteBucket(
+          storageHubClient,
+          createdBucket.bucketId,
+        );
+
+        expect(deleteBucketTxHash).toBeDefined();
+
+        await waitForBucketDeleted(bucketName, mspClient);
+
+        const bucketList = await mspService.getBucketList(mspClient);
+        expect(
+          bucketList.find((bucket) => bucket.name === bucketName),
+        ).toBeUndefined();
       },
       TEST_TIMEOUT,
     );
