@@ -65,7 +65,7 @@ export function useFilesAndFolders(
   useEffect(() => {
     if (error && isError) {
       errorNotification({
-        action: MSP_ACTIONS.fileList,
+        action: MSP_ACTIONS.FILE_LIST,
         message: error.message,
       });
     }

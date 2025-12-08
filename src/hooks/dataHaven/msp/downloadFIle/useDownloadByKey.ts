@@ -34,7 +34,7 @@ export function useDownloadByKey(file: DappFile) {
       onError: (error) => {
         console.error('downloadByKey error', error);
         errorNotification({
-          action: MSP_ACTIONS.fileDownload,
+          action: MSP_ACTIONS.FILE_DOWNLOAD,
           message: error.message,
         });
       },
