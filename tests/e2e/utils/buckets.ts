@@ -97,9 +97,7 @@ const deleteAllFilesInBucket = async (
   metamask: MetaMask,
 ): Promise<void> => {
   const fileTable = page.getByTestId('file-table');
-  try {
-    await expect(fileTable).toBeVisible({ timeout: BUCKET_TABLE_TIMEOUT });
-  } catch {
+  if (!(await fileTable.isVisible({ timeout: 4000 }))) {
     return;
   }
 

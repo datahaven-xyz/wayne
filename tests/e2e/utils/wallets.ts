@@ -32,5 +32,16 @@ export class Wallets {
         this.page.getByTestId('w3m-connecting-siwe-sign').click(),
       );
     }
+    await this.page.waitForTimeout(1000);
+
+    if (
+      await this.page
+        .getByTestId('button-signin-msp')
+        .isVisible({ timeout: 10000 })
+    ) {
+      await this.metamask.approve(() =>
+        this.page.getByTestId('button-signin-msp').click(),
+      );
+    }
   }
 }

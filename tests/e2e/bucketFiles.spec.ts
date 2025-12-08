@@ -35,7 +35,7 @@ test.describe('Bucket files', async () => {
       await expect(file1Row).toBeVisible();
       await expect(file1Row.getByText(statusLabelMatcher)).toBeVisible();
       await expect(file1Row.getByText('32 kB')).toBeVisible();
-      await expect(file1Row.getByText(/3f3772d.*43616cb/)).toBeVisible();
+      await expect(file1Row.getByText(/0x3f377.*43616cb/)).toBeVisible();
 
       // Verify second file: mooonbeam-logo-full.png
       const file2Row = stableFiles.filter({
@@ -44,7 +44,7 @@ test.describe('Bucket files', async () => {
       await expect(file2Row).toBeVisible();
       await expect(file2Row.getByText(statusLabelMatcher)).toBeVisible();
       await expect(file2Row.getByText('126.2 kB')).toBeVisible();
-      await expect(file2Row.getByText(/d2f45f1.*86b9dbb/)).toBeVisible();
+      await expect(file2Row.getByText(/0xd2f45.*86b9dbb/)).toBeVisible();
 
       // Verify third file: orihime-bleach.gif
       const file3Row = stableFiles.filter({
@@ -54,7 +54,7 @@ test.describe('Bucket files', async () => {
       await expect(file3Row.getByText(statusLabelMatcher)).toBeVisible();
 
       await expect(file3Row.getByText('1.7 MB')).toBeVisible();
-      await expect(file3Row.getByText(/fda5550.*d675531/)).toBeVisible();
+      await expect(file3Row.getByText(/0xfda55.*d675531/)).toBeVisible();
     });
   });
 });

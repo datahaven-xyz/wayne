@@ -20,14 +20,7 @@ const fileRowLocator = (page: Page) =>
     .filter({ hasText: FILE_NAME });
 
 test.describe('Bucket: Create, upload, delete', async () => {
-  test.afterEach(async ({ page, metamask }) => {
-    await deleteBucketIfExists(page, metamask, TEMPORARY_TEST_BUCKET_NAME);
-  });
-
   test('Bucket: Create, upload, delete', async ({ page, dapp, metamask }) => {
-    const bucketRow = (): ReturnType<typeof bucketRowLocator> =>
-      bucketRowLocator(page, TEMPORARY_TEST_BUCKET_NAME);
-
     await test.step('set up', async () => {
       await dapp.setup('/testnet/buckets');
     });
@@ -45,7 +38,10 @@ test.describe('Bucket: Create, upload, delete', async () => {
       await metamask.approve(() =>
         page.getByTestId('button-create-bucket-submit').click(),
       );
-      await expect(bucketRow()).toBeVisible({ timeout: 30_000 });
+
+      const bucketRow = bucketRowLocator(page, TEMPORARY_TEST_BUCKET_NAME);
+
+      await expect(bucketRow).toBeVisible({ timeout: 30_000 });
     });
 
     await test.step('Upload file', async () => {
@@ -90,9 +86,10 @@ test.describe('Bucket: Create, upload, delete', async () => {
 
     await test.step('Delete bucket', async () => {
       await navigateToBucketList(page);
-      const row = bucketRow();
-      await expect(row).toBeVisible();
-      await row.getByTestId('bucket-row-menu-open-button').click();
+
+      const bucketRow = bucketRowLocator(page, TEMPORARY_TEST_BUCKET_NAME);
+      await expect(bucketRow).toBeVisible();
+      await bucketRow.getByTestId('bucket-row-menu-open-button').click();
       await metamask.approve(() =>
         page.getByTestId('bucket-row-menu-delete-button').click(),
       );
