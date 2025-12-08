@@ -2,34 +2,68 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import type { MetaMask } from './metamask';
 
 const MAX_BUCKET_NAME_LENGTH = 48;
-const DEFAULT_PREFIX = 'e2e-bucket';
-const DEFAULT_CONTEXT = 'local';
+const DEFAULT_BUCKET_NAME = 'e2e_local';
 const FILE_DELETION_TIMEOUT = 120_000;
 const BUCKET_TABLE_TIMEOUT = 20_000;
 
-const sanitize = (
-  value?: string | null,
-  fallback = DEFAULT_CONTEXT,
-): string => {
-  if (!value) return fallback;
-
-  const normalized = value
-    .toLowerCase()
-    .replace(/[^a-z0-9-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '');
-
-  return normalized.length > 0 ? normalized : fallback;
+const getExplicitBucketOverride = (): string | undefined => {
+  const value = process.env.E2E_BUCKET_NAME;
+  return value && value.length > 0 ? value : undefined;
 };
 
-const bucketPrefix = sanitize(process.env.E2E_BUCKET_PREFIX, DEFAULT_PREFIX);
-const bucketContext = sanitize(
-  process.env.E2E_BUCKET_KEY ??
-    process.env.E2E_BRANCH_NAME ??
-    process.env.BRANCH_NAME ??
-    process.env.GITHUB_HEAD_REF ??
-    process.env.GITHUB_REF_NAME,
-);
+const getBranchName = (): string | undefined => {
+  if (process.env.E2E_BUCKET_KEY && process.env.E2E_BUCKET_KEY.length > 0) {
+    return process.env.E2E_BUCKET_KEY;
+  }
+
+  if (process.env.E2E_BRANCH_NAME && process.env.E2E_BRANCH_NAME.length > 0) {
+    return process.env.E2E_BRANCH_NAME;
+  }
+
+  if (process.env.BRANCH_NAME && process.env.BRANCH_NAME.length > 0) {
+    return process.env.BRANCH_NAME;
+  }
+
+  if (process.env.GITHUB_HEAD_REF && process.env.GITHUB_HEAD_REF.length > 0) {
+    return process.env.GITHUB_HEAD_REF;
+  }
+
+  if (process.env.GITHUB_REF_NAME && process.env.GITHUB_REF_NAME.length > 0) {
+    return process.env.GITHUB_REF_NAME;
+  }
+
+  return undefined;
+};
+
+const getRunnerId = (): string | undefined => {
+  if (
+    process.env.GITHUB_ACTION_RUN_ID &&
+    process.env.GITHUB_ACTION_RUN_ID.length > 0
+  ) {
+    return process.env.GITHUB_ACTION_RUN_ID;
+  }
+
+  if (process.env.GITHUB_RUN_ID && process.env.GITHUB_RUN_ID.length > 0) {
+    return process.env.GITHUB_RUN_ID;
+  }
+
+  if (process.env.RUN_ID && process.env.RUN_ID.length > 0) {
+    return process.env.RUN_ID;
+  }
+
+  return undefined;
+};
+
+const buildRemoteBucketName = (
+  branchName: string,
+  runnerId: string,
+): string => {
+  const combinedName = `e2e_${branchName}_${runnerId}`;
+
+  return combinedName.length > MAX_BUCKET_NAME_LENGTH
+    ? combinedName.slice(0, MAX_BUCKET_NAME_LENGTH)
+    : combinedName;
+};
 
 const bucketTableLocator = (page: Page): Locator =>
   page.getByTestId('buckets-table');
@@ -126,13 +160,19 @@ export const openBucket = async (
 };
 
 export const getDeterministicBucketName = (): string => {
-  let bucketName = `${bucketPrefix}-${bucketContext}`;
-
-  if (bucketName.length > MAX_BUCKET_NAME_LENGTH) {
-    bucketName = bucketName.slice(0, MAX_BUCKET_NAME_LENGTH);
+  const explicitBucketName = getExplicitBucketOverride();
+  if (explicitBucketName) {
+    return explicitBucketName;
   }
 
-  return bucketName;
+  const branchName = getBranchName();
+  const runnerId = getRunnerId();
+
+  if (!branchName || !runnerId) {
+    return DEFAULT_BUCKET_NAME;
+  }
+
+  return buildRemoteBucketName(branchName, runnerId);
 };
 
 export const deleteBucketIfExists = async (

@@ -1,21 +1,21 @@
 # AGENTS
-1. `.cursor/rules/dapp-rules.mdc` applies repo-wide: TypeScript, Mantine UI, Jotai, TanStack Query, strictly functional components.
-2. `.cursor/rules/reown-appkit.mdc` enforces pnpm workflow, Reown AppKit config, and `.env`-backed `NEXT_PUBLIC_PROJECT_ID`; never re-init Next.js scaffolding.
-3. Install deps with `pnpm install`; use Node 22/24 and run env-sensitive commands via `dotenvx run -f .env -- <command>`.
-4. Local dev: `pnpm dev` (port 3002); production: `pnpm build` then `pnpm preview` or `pnpm start`.
-5. Lint stack: `pnpm lint`, `pnpm lint:react`, `pnpm lint:exports`, `pnpm stylelint`, `pnpm spell`; fix CSS using `pnpm stylelint:fix`.
-6. Types + schema safety: `pnpm typecheck` and `pnpm typegen`; lefthook enforces both pre-commit.
-7. Tests: `pnpm test`, `pnpm test:unit`, `pnpm test:integration`; single case via `pnpm vitest path/to/file.test.ts -t "name"`.
-8. Playwright e2e: `pnpm playwright:test tests/e2e/bucketFiles.spec.ts -- --grep "scenario"` after `playwright install chromium --with-deps`.
-9. Formatting: Biome-controlled (2 spaces, ≤80 cols, single quotes, semicolons); do not add Prettier configs.
-10. Imports must use tsconfig aliases (`@/...`), stay sorted, favor named exports, and isolate side-effect modules.
-11. Prefer `interface`/`type` unions, `as const` objects, and zero `any` except unavoidable upstream cases.
-12. Naming: camelCase variables, PascalCase components, hooks prefixed with `use`, kebab-case directories and files.
-13. State management: Jotai for local atoms, TanStack Query for async data, avoid redundant derived state in `useEffect`.
-14. UI: Mantine v8 + shared theme tokens, CSS modules for layout, responsive breakpoints, and no inline styles.
-15. Error handling: guard clauses, early returns, log via `shared/logger`, surface user-friendly copy.
-16. Security: keep `.env` under dotenvx, rotate via `pnpm env:rotate`, never hardcode secrets or credentials.
-17. Networking/storage must reuse helpers in `services/` and `utils/` before creating new fetch logic.
-18. Performance: default to `const`, memoize heavy selectors, lazy-load large modules, fix Biome warnings promptly.
-19. Accessibility: Mantine components need aria labels, keyboard focus states, skip links; ensure cross-device navigation.
-20. Pre-commit: ensure lint/type/test suites (incl. `pnpm test:ci*`) pass with `SKIP_ENV_VALIDATION` via dotenvx before pushing.
+1. Cursor rule dapp-rules: TypeScript + Next + Mantine, functional components only, no classes or default exports.
+2. Cursor rule reown-appkit: stick to pnpm, ensure `.env` supplies `NEXT_PUBLIC_PROJECT_ID`, never re-init Next.js scaffolding.
+3. Use Node 22/24; install via `pnpm install`; wrap env-sensitive commands with `dotenvx run -f .env -- <cmd>`.
+4. Local dev: `pnpm dev` (port 3002); prod build: `pnpm build`, then `pnpm preview` or `pnpm start` for serve.
+5. General build/test CI: `pnpm build`, `pnpm test`, `pnpm test:unit`, `pnpm test:integration`, `pnpm test:ci*`.
+6. Run a single Vitest: `SKIP_ENV_VALIDATION=true pnpm vitest path/to/file.test.ts -t "case"`.
+7. Playwright e2e: `playwright install chromium --with-deps` once, then `pnpm playwright:test -- --grep "scenario"`.
+8. Linting: `pnpm lint`, `pnpm lint:react`, `pnpm lint:exports`, `pnpm spell`, CSS via `pnpm stylelint` or `pnpm stylelint:fix`.
+9. Types: `pnpm typecheck` (tsc --noEmit) and `pnpm typegen`; lefthook enforces before commits.
+10. Formatting handled by Biome (2 spaces, ≤80 cols, single quotes, semicolons); do not add Prettier configs.
+11. Imports must use tsconfig aliases (`@/...`), stay sorted, avoid default exports, and isolate side-effect modules.
+12. Prefer `const`, interfaces for objects, `as const` maps, literal unions; avoid `any` unless upstream typing is missing.
+13. Naming: camelCase variables, PascalCase components, kebab-case directories, hooks prefixed with `use`.
+14. UI: Mantine v8 components + CSS modules, responsive theme tokens, no inline styles, honor shared theme constants.
+15. State/data: Jotai atoms for local state, TanStack Query for async data, favor derived state over `useEffect`.
+16. Error handling: guard clauses + early returns, user-safe copy, log operational issues via `shared/logger`.
+17. Performance: prefer memoized selectors, lazy-load heavy modules, leverage dynamic imports where practical.
+18. Security: keep secrets in dotenvx-managed `.env`, rotate via `pnpm env:rotate`, never hardcode credentials.
+19. Networking/storage must reuse helpers in `services/` and `utils/`; avoid ad-hoc fetchers.
+20. Accessibility: Mantine components need aria labels, focus states, skip links, and cross-device keyboard support.
