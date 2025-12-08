@@ -78,7 +78,11 @@ export async function prepareFileUploadContext({
   fileLocation,
   address,
 }: PrepareFileUploadContextParams): Promise<FileUploadContext> {
-  const { fileManager, fileKey: fileKeyH256 } = await getFileDetails({
+  const {
+    fileManager,
+    fileKey: fileKeyH256,
+    fileSize,
+  } = await getFileDetails({
     filePath,
     address: address as `0x${string}`,
     bucketId,
@@ -92,7 +96,9 @@ export async function prepareFileUploadContext({
     throw new Error('Failed to get file fingerprint');
   }
 
-  const fileSize = await fileManager.getFileSize();
+  if (fileSize <= 0) {
+    throw new Error(`Invalid file size computed for ${fileLocation}`);
+  }
 
   return {
     fileManager,
@@ -115,16 +121,19 @@ export async function getClients(chainConfig: ChainConfig) {
 
 export function createInMemoryFile(filePath: string) {
   const buffer = readFileSync(filePath);
-  const nodeStream = createReadStream(filePath);
-  const webStream = Readable.toWeb(
-    nodeStream,
-  ) as unknown as ReadableStream<Uint8Array>;
+  console.log('createInMemoryFile', filePath);
+  console.log('buffer.length', buffer.length);
 
   return {
     buffer,
+    fileSize: buffer.length,
     fileManager: new FileManager({
       size: buffer.length,
-      stream: () => webStream,
+      // Return a fresh stream on every call to avoid exhausted streams
+      stream: () =>
+        Readable.toWeb(
+          createReadStream(filePath),
+        ) as unknown as ReadableStream<Uint8Array>,
     }),
   };
 }
@@ -138,6 +147,7 @@ interface GetFileDetailsParams {
 
 interface GetFileDetailsResult {
   fileManager: FileManager;
+  fileSize: number;
   owner: ReturnType<typeof createOwner>;
   bucketIdH256: H256;
   fileKey: H256;
@@ -150,7 +160,7 @@ export async function getFileDetails({
   fileLocation,
 }: GetFileDetailsParams): Promise<GetFileDetailsResult> {
   // 1. Create file manager
-  const { fileManager } = createInMemoryFile(filePath);
+  const { fileManager, fileSize } = createInMemoryFile(filePath);
 
   // 2. Create owner from address
   const owner = createOwner(address);
@@ -167,6 +177,7 @@ export async function getFileDetails({
 
   return {
     fileManager,
+    fileSize,
     owner,
     bucketIdH256,
     fileKey,
