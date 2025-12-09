@@ -6,59 +6,31 @@ const DEFAULT_BUCKET_NAME = 'e2e_local';
 const FILE_DELETION_TIMEOUT = 120_000;
 const BUCKET_TABLE_TIMEOUT = 20_000;
 
-const getExplicitBucketOverride = (): string | undefined => {
-  const value = process.env.E2E_BUCKET_NAME;
-  return value && value.length > 0 ? value : undefined;
-};
+const BRANCH_ENV_VARS = [
+  'E2E_BRANCH_NAME',
+  'BRANCH_NAME',
+  'GITHUB_HEAD_REF',
+  'GITHUB_REF_NAME',
+] as const;
 
-const getBranchName = (): string | undefined => {
-  if (process.env.E2E_BUCKET_KEY && process.env.E2E_BUCKET_KEY.length > 0) {
-    return process.env.E2E_BUCKET_KEY;
-  }
+export const BUCKET_ENV_KEYS = ['E2E_BUCKET_NAME', ...BRANCH_ENV_VARS] as const;
 
-  if (process.env.E2E_BRANCH_NAME && process.env.E2E_BRANCH_NAME.length > 0) {
-    return process.env.E2E_BRANCH_NAME;
-  }
-
-  if (process.env.BRANCH_NAME && process.env.BRANCH_NAME.length > 0) {
-    return process.env.BRANCH_NAME;
-  }
-
-  if (process.env.GITHUB_HEAD_REF && process.env.GITHUB_HEAD_REF.length > 0) {
-    return process.env.GITHUB_HEAD_REF;
-  }
-
-  if (process.env.GITHUB_REF_NAME && process.env.GITHUB_REF_NAME.length > 0) {
-    return process.env.GITHUB_REF_NAME;
+const getFirstDefinedEnv = (keys: readonly string[]): string | undefined => {
+  for (const key of keys) {
+    const value = process.env[key];
+    if (value && value.length > 0) {
+      return value;
+    }
   }
 
   return undefined;
 };
 
-const getRunnerId = (): string | undefined => {
-  if (
-    process.env.GITHUB_ACTION_RUN_ID &&
-    process.env.GITHUB_ACTION_RUN_ID.length > 0
-  ) {
-    return process.env.GITHUB_ACTION_RUN_ID;
-  }
+const getBranchName = (): string | undefined =>
+  getFirstDefinedEnv(BRANCH_ENV_VARS);
 
-  if (process.env.GITHUB_RUN_ID && process.env.GITHUB_RUN_ID.length > 0) {
-    return process.env.GITHUB_RUN_ID;
-  }
-
-  if (process.env.RUN_ID && process.env.RUN_ID.length > 0) {
-    return process.env.RUN_ID;
-  }
-
-  return undefined;
-};
-
-const buildRemoteBucketName = (
-  branchName: string,
-  runnerId: string,
-): string => {
-  const combinedName = `e2e_${branchName}_${runnerId}`;
+const buildRemoteBucketName = (branchName: string): string => {
+  const combinedName = `e2e_${branchName}`;
 
   return combinedName.length > MAX_BUCKET_NAME_LENGTH
     ? combinedName.slice(0, MAX_BUCKET_NAME_LENGTH)
@@ -160,19 +132,13 @@ export const openBucket = async (
 };
 
 export const getDeterministicBucketName = (): string => {
-  const explicitBucketName = getExplicitBucketOverride();
-  if (explicitBucketName) {
-    return explicitBucketName;
-  }
-
   const branchName = getBranchName();
-  const runnerId = getRunnerId();
 
-  if (!branchName || !runnerId) {
+  if (!branchName) {
     return DEFAULT_BUCKET_NAME;
   }
 
-  return buildRemoteBucketName(branchName, runnerId);
+  return buildRemoteBucketName(branchName);
 };
 
 export const deleteBucketIfExists = async (
