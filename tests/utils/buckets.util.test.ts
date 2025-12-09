@@ -37,12 +37,6 @@ describe('buckets util – deterministic name', () => {
     restoreEnv();
   });
 
-  test('returns explicit override when E2E_BUCKET_NAME is set', () => {
-    process.env.E2E_BUCKET_NAME = 'manual-bucket';
-
-    expect(getDeterministicBucketName()).toBe('manual-bucket');
-  });
-
   test('builds remote bucket using E2E_BRANCH_NAME', () => {
     process.env.E2E_BRANCH_NAME = 'feature-a';
 

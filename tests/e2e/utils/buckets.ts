@@ -13,7 +13,7 @@ const BRANCH_ENV_VARS = [
   'GITHUB_REF_NAME',
 ] as const;
 
-export const BUCKET_ENV_KEYS = ['E2E_BUCKET_NAME', ...BRANCH_ENV_VARS] as const;
+export const BUCKET_ENV_KEYS = [...BRANCH_ENV_VARS] as const;
 
 const getFirstDefinedEnv = (keys: readonly string[]): string | undefined => {
   for (const key of keys) {
