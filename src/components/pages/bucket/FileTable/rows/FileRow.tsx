@@ -31,6 +31,7 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
       style={{ cursor: 'pointer' }}
       role="button"
       data-testid={'file-table-row'}
+      data-file-status={file.status}
     >
       <Table.Td>
         <Group wrap="nowrap" style={{ overflow: 'hidden' }}>
