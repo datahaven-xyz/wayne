@@ -40,15 +40,6 @@ describe('createChain', () => {
     const stagenetConfig = getChainConfig(ChainKey.STAGENET);
     const reownChain = createReownChain(stagenetConfig);
 
-    console.log(
-      '\x1b[34m████████████████████▓▓▒▒░ createChain.test.ts:43 ░▒▒▓▓████████████████████\x1b[0m',
-    );
-    console.log('* reownChain = ');
-    console.log(reownChain);
-    console.log(
-      '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-    );
-
     expect(reownChain.id).toBe(stagenetConfig.id);
     expect(reownChain.testnet).toBe(true);
     expect(reownChain.rpcUrls.default.http[0]).toBe(
