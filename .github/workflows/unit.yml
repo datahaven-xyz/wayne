@@ -26,4 +26,9 @@ jobs:
       - uses: opslayertech/setup-node@pnpm
 
       - name: 🧪 Run unit tests
+        env:
+          NODE_ENV: test
+          SKIP_ENV_VALIDATION: true
+          NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
+          NEXT_PUBLIC_REOWN_PROJECT_ID: "mock-project-id-1234567890"
         run: pnpm test:ci:unit
