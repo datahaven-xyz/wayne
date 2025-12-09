@@ -1,6 +1,6 @@
 'use client';
 
-import { Box } from '@mantine/core';
+import { ActionIcon, Box } from '@mantine/core';
 import { useMounted } from '@mantine/hooks';
 import { IconWallet } from '@tabler/icons-react';
 import type { JSX } from 'react';
@@ -9,6 +9,7 @@ import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useIdentity } from '@/hooks/chain/substrate/useIdentities';
 import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 import { ellipsis } from '@/utils/address';
+import styles from './ConnectButton.module.css';
 
 export const ConnectButton = ({
   showDesktopLayout = false,
@@ -39,11 +40,24 @@ export const ConnectButton = ({
 
   return (
     <Box>
+      {!showDesktopLayout && (
+        <ActionIcon
+          className={styles.mobileIcon}
+          size="lg"
+          title="Connect Wallet"
+          disabled={!isMounted || isMaintenanceMode}
+          onClick={openModal}
+        >
+          {icon}
+        </ActionIcon>
+      )}
+
+      {/* Desktop Button - always shown when showDesktopLayout is true */}
       <ActionButton
-        visibleFrom={showDesktopLayout ? undefined : 'sm'}
+        className={showDesktopLayout ? undefined : styles.desktopButton}
         w={180}
-        h={42}
         data-testid={'connect-wallet-button'}
+        h={42}
         leftSection={icon}
         onClick={openModal}
         disabled={!isMounted || isMaintenanceMode}
