@@ -37,6 +37,16 @@ const buildRemoteBucketName = (branchName: string): string => {
     : combinedName;
 };
 
+export const getDeterministicBucketName = (): string => {
+  const branchName = getBranchName();
+
+  if (!branchName) {
+    return DEFAULT_BUCKET_NAME;
+  }
+
+  return buildRemoteBucketName(branchName);
+};
+
 const bucketTableLocator = (page: Page): Locator =>
   page.getByTestId('buckets-table');
 
@@ -129,16 +139,6 @@ export const openBucket = async (
   await bucketRow.click();
 
   return bucketRow;
-};
-
-export const getDeterministicBucketName = (): string => {
-  const branchName = getBranchName();
-
-  if (!branchName) {
-    return DEFAULT_BUCKET_NAME;
-  }
-
-  return buildRemoteBucketName(branchName);
 };
 
 export const deleteBucketIfExists = async (
