@@ -46,7 +46,11 @@ export function createReownChain(chain: ChainConfig): AppKitNetwork {
       decimals: 18,
     },
     rpcUrls: {
-      default: createDefaultWalletConnectRpcUrl(chain),
+      default: {
+        http: [
+          `https://rpc.walletconnect.org/v1/?chainId=eip155:${chain.id}&projectId=${projectId}`,
+        ],
+      },
       public: {
         http: [chain.http],
       },

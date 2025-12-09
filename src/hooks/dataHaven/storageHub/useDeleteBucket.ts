@@ -14,6 +14,8 @@ type Props = {
   onCalled?: () => void;
 };
 
+// !commenting out for now to make Social Login work
+// ts-unused-exports:disable-next-line
 export function useDeleteBucket({
   onSuccess,
   onError,
@@ -43,7 +45,7 @@ export function useDeleteBucket({
     },
     onError: (error) => {
       errorNotification({
-        action: MSP_ACTIONS.DELETE_BUCKET,
+        action: MSP_ACTIONS.deleteBucket,
         message: error.message,
       });
       onError?.(error);
