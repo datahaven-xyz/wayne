@@ -9,7 +9,7 @@ import { PageLoader } from '@/components/PageLoader';
 import { TransparentButton } from '@/components/TransparentButton';
 import { env } from '@/env.mjs';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
-import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useBucket, useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappFile } from '@/services/mspService/types';
 import { formatDate } from '@/utils/date/date';
@@ -40,6 +40,8 @@ export function FileInfoModalContent({
     isError: isErrorFileInfo,
     error: errorFileInfo,
   } = useFileInfo({ bucketId, fileKey: file.fileKey });
+
+  const { data: bucket } = useBucket(bucketId);
 
   const isError = isErrorFileInfo || isErrorDownloading;
   const error = errorFileInfo || errorDownloading;
@@ -93,7 +95,11 @@ export function FileInfoModalContent({
           value={
             <OffsiteLink
               copyable
-              label="File Download URL"
+              label={
+                bucket?.isPublic
+                  ? 'File Download URL'
+                  : 'Private File Download URL'
+              }
               url={url}
               withConfirm={false}
             />
@@ -105,7 +111,11 @@ export function FileInfoModalContent({
             value={
               <OffsiteLink
                 copyable
-                label="File Preview URL"
+                label={
+                  bucket?.isPublic
+                    ? 'File Preview URL'
+                    : 'Private File Preview URL'
+                }
                 url={`${url}/preview`}
                 withConfirm={false}
               />
