@@ -70,7 +70,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       >
         <Stack gap="sm">
           <Radio value="public" label="Public" />
-          <Radio value="private" label="Private (encrypted)" disabled />
+          <Radio value="private" label="Private (encrypted)" />
         </Stack>
       </Radio.Group>
 
