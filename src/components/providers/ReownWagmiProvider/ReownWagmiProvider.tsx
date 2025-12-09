@@ -40,8 +40,8 @@ const modal = createAppKit({
   },
   features: {
     analytics: true,
-    email: false,
-    socials: false,
+    email: true,
+    // socials: false,
     swaps: false,
     onramp: false,
   },

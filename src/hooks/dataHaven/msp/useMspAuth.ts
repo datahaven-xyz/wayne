@@ -57,7 +57,7 @@ export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
     onError: (error) => {
       console.error(error);
       errorNotification({
-        action: MSP_ACTIONS.AUTH,
+        action: MSP_ACTIONS.auth,
         message: error.message,
       });
     },
