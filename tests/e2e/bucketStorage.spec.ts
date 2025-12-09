@@ -1,8 +1,23 @@
 import { fileURLToPath } from 'node:url';
+import type { Page } from '@playwright/test';
+import {
+  bucketRowLocator,
+  deleteBucketIfExists,
+  getDeterministicBucketName,
+  navigateToBucketList,
+  openBucket,
+} from './utils/buckets';
 import { expect, test } from './utils/fixtures';
 
-const TEMPORARY_TEST_BUCKET_NAME = `test-bucket-${Math.random().toString(36).substring(2, 8)}`;
+const TEMPORARY_TEST_BUCKET_NAME = getDeterministicBucketName();
 const FILE_NAME = 'sample-file.txt';
+
+const fileRowLocator = (page: Page) =>
+  page
+    .locator(
+      '[data-testid="file-table-row"][data-file-status="ready"], [data-testid="file-table-row"][data-file-status="inProgress"]',
+    )
+    .filter({ hasText: FILE_NAME });
 
 test.describe('Bucket: Create, upload, delete', async () => {
   test('Bucket: Create, upload, delete', async ({ page, dapp, metamask }) => {
@@ -10,10 +25,12 @@ test.describe('Bucket: Create, upload, delete', async () => {
       await dapp.setup('/testnet/buckets');
     });
 
-    await test.step('Create new bucket', async () => {
-      await page.goto('/testnet/buckets');
-      await page.waitForTimeout(1000);
+    await test.step('Clean up stale bucket before creating', async () => {
+      await deleteBucketIfExists(page, metamask, TEMPORARY_TEST_BUCKET_NAME);
+    });
 
+    await test.step('Create new bucket', async () => {
+      await navigateToBucketList(page);
       await page.getByTestId('button-create-bucket-start').click();
       const nameInput = page.getByLabel(/Bucket Name/i);
       await expect(nameInput).toBeVisible();
@@ -21,24 +38,20 @@ test.describe('Bucket: Create, upload, delete', async () => {
       await metamask.approve(() =>
         page.getByTestId('button-create-bucket-submit').click(),
       );
-      await page.waitForTimeout(8000);
-      await expect(page.getByText(TEMPORARY_TEST_BUCKET_NAME)).toBeVisible();
+
+      const bucketRow = bucketRowLocator(page, TEMPORARY_TEST_BUCKET_NAME);
+
+      await expect(bucketRow).toBeVisible({ timeout: 30_000 });
     });
 
     await test.step('Upload file', async () => {
-      await page.waitForTimeout(9000);
-
-      const bucketRow = page
-        .getByTestId('buckets-table')
-        .getByRole('row')
-        .filter({ has: page.getByText(TEMPORARY_TEST_BUCKET_NAME) });
-      await expect(bucketRow).toBeVisible();
-      await bucketRow.click();
+      await navigateToBucketList(page);
+      await openBucket(page, TEMPORARY_TEST_BUCKET_NAME);
 
       const uploadButton = page.getByRole('button', { name: /upload/i });
       await expect(uploadButton).toBeVisible();
       await uploadButton.click();
-      await page.waitForTimeout(1000);
+
       const testFilePath = fileURLToPath(
         new URL('./sample-file.txt', import.meta.url),
       );
@@ -47,54 +60,42 @@ test.describe('Bucket: Create, upload, delete', async () => {
         page.getByText(/Create Storage Request/i).click(),
       );
 
-      await page.waitForTimeout(20000);
-      await expect(
-        page.getByTestId('file-table-row').getByText(FILE_NAME),
-      ).toBeVisible();
+      await expect(fileRowLocator(page)).toBeVisible({ timeout: 30_000 });
     });
 
     await test.step('Delete file', async () => {
-      await page.waitForTimeout(10000);
-
-      const targetFileRow = page
-        .getByTestId('file-table-row')
-        .filter({ hasText: FILE_NAME });
+      const targetFileRow = fileRowLocator(page);
       await expect(targetFileRow).toBeVisible();
 
+      await page.waitForTimeout(200);
       await targetFileRow.getByTestId('file-row-menu-open-button').click();
-
-      await page.waitForTimeout(1000);
       await metamask.approve(() =>
         page.getByTestId('file-row-menu-delete-button').click(),
       );
       await page.waitForTimeout(200);
-
       await metamask.approve(async () => {});
 
-      await page.waitForTimeout(20000);
       await expect(
         page
-          .getByTestId('file-table-row')
-          .filter({ hasText: /deletion in progress/i }),
-      ).toBeVisible();
+          .locator(
+            '[data-testid="file-table-row"][data-file-status="deletionInProgress"]',
+          )
+          .filter({ hasText: FILE_NAME }),
+      ).toBeVisible({ timeout: 30_000 });
     });
 
     await test.step('Delete bucket', async () => {
-      await page.waitForTimeout(10000);
-      page.goto('/testnet/buckets');
-      const bucketRow = page
-        .getByTestId('buckets-table')
-        .getByRole('row')
-        .filter({ has: page.getByText(TEMPORARY_TEST_BUCKET_NAME) });
+      await navigateToBucketList(page);
+
+      const bucketRow = bucketRowLocator(page, TEMPORARY_TEST_BUCKET_NAME);
       await expect(bucketRow).toBeVisible();
       await bucketRow.getByTestId('bucket-row-menu-open-button').click();
       await metamask.approve(() =>
         page.getByTestId('bucket-row-menu-delete-button').click(),
       );
-      await page.waitForTimeout(20000);
-      await expect(
-        page.getByText(TEMPORARY_TEST_BUCKET_NAME),
-      ).not.toBeVisible();
+      await expect(page.getByText(TEMPORARY_TEST_BUCKET_NAME)).not.toBeVisible({
+        timeout: 30_000,
+      });
     });
   });
 });
