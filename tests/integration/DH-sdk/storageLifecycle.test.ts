@@ -72,7 +72,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
     });
 
     it.sequential(
-      `deletes existing bucket for ${chainKey}`,
+      `should delete bucket or file if it exists for ${chainKey}`,
       async (): Promise<void> => {
         console.log(
           `🧪🧪🧪 Starting cleanup for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
