@@ -21,7 +21,7 @@ jobs:
       SKIP_ENV_VALIDATION: true
       E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
       NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
-      E2E_BRANCH_NAME: "scheduled"
+      E2E_SCHEDULED_POSTFIX: "-scheduled" # add -scheduled to the bucket name to avoid conflicts with main branch
 
     steps:
       - uses: actions/checkout@v4

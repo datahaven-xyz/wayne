@@ -20,6 +20,8 @@ import { ChainKey } from '@/config/config.constants';
 import { mspService } from '@/services/mspService';
 import { storageHubService } from '@/services/storageHubService';
 
+const SCHEDULED_POSTFIX = process.env.E2E_SCHEDULED_POSTFIX ?? '';
+
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET, ChainKey.TESTNET];
 const TEST_TIMEOUT = 1000 * 60 * 5; // 5 minutes
 
@@ -30,7 +32,7 @@ const testFilePath = join(
 );
 
 function createBucketName(chainKey: ChainKey): string {
-  return `dh-lifecycle-${String(chainKey).toLowerCase()}-${getDeterministicBucketName()}`;
+  return `dh-lifecycle-${String(chainKey).toLowerCase()}-${getDeterministicBucketName()}${SCHEDULED_POSTFIX}`;
 }
 
 describe.sequential('Storage Asset Lifecycle', () => {
