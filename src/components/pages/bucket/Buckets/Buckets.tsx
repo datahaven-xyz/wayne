@@ -47,9 +47,5 @@ export const Buckets = (): JSX.Element => {
       </Card>
     );
   }
-  return (
-    <>
-      <BucketsTable buckets={data} pendingBuckets={pendingBuckets ?? []} />
-    </>
-  );
+  return <BucketsTable buckets={data} pendingBuckets={pendingBuckets ?? []} />;
 };
