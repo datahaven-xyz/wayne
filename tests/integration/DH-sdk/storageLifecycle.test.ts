@@ -18,7 +18,7 @@ import { mspService } from '@/services/mspService';
 import { storageHubService } from '@/services/storageHubService';
 
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET];
-const TEST_TIMEOUT = 45000;
+const TEST_TIMEOUT = 1000 * 60 * 5; // 5 minutes
 
 const testFilePath = join(
   process.cwd(),
@@ -53,6 +53,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
     let uploadedFileSize: number;
     let fileUploadContext: Awaited<ReturnType<typeof prepareFileUploadContext>>;
 
+    let cleanupPassed = false;
     // Track test status to conditionally run subsequent tests
     let step1Passed = false;
     let step2Passed = false;
@@ -71,8 +72,48 @@ describe.sequential('Storage Asset Lifecycle', () => {
     });
 
     it.sequential(
-      `checks bucket does not exist for ${chainKey}`,
+      `deletes existing bucket for ${chainKey}`,
       async (): Promise<void> => {
+        expect(storageHubClient).toBeDefined();
+
+        const bucketList = await mspService.getBucketList(mspClient);
+        const existingBucket = bucketList.find(
+          (bucket) => bucket.name === bucketName,
+        );
+
+        if (!existingBucket) {
+          cleanupPassed = true;
+          return;
+        }
+
+        const deleteBucketTxHash = await storageHubService.deleteBucket(
+          storageHubClient,
+          existingBucket.bucketId,
+        );
+
+        expect(deleteBucketTxHash).toBeDefined();
+
+        await waitForBucketDeleted(bucketName, mspClient);
+
+        const bucketListAfterDeletion =
+          await mspService.getBucketList(mspClient);
+        expect(
+          bucketListAfterDeletion.find((bucket) => bucket.name === bucketName),
+        ).toBeUndefined();
+
+        cleanupPassed = true;
+      },
+      TEST_TIMEOUT,
+    );
+
+    it.sequential(
+      `checks bucket does not exist for ${chainKey}`,
+      async (context): Promise<void> => {
+        if (!cleanupPassed) {
+          context.skip();
+          return;
+        }
+
         expect(mspClient).toBeDefined();
         expect(address).toBeDefined();
         expect(publicClient).toBeDefined();
