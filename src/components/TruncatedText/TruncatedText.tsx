@@ -6,7 +6,7 @@ type TruncatedTextProps = {
   text: string | null | undefined;
   lineClamp?: number;
   textProps?: TextProps;
-  tooltipProps?: TooltipProps;
+  tooltipProps?: Partial<TooltipProps>;
 };
 
 export const TruncatedText = ({
