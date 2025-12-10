@@ -91,7 +91,7 @@ jobs:
     steps:
       - name: Send Slack alert for failed integration health check
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_ALARM_WEBHOOK_TEST_CHANNEL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.DH_SLACK_ALARM_WEBHOOK }}
           FAILED_TESTS: ${{ needs.schedule-health-check.outputs.failed_tests }}
         run: |
           set -euo pipefail
