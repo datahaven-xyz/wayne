@@ -96,6 +96,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           storageHubClient,
           bucketId: existingBucket.bucketId,
           fileName: TEST_FILE_NAME,
+          chainKey,
           timeoutMs: TEST_TIMEOUT,
         });
 
@@ -106,7 +107,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
         expect(deleteBucketTxHash).toBeDefined();
 
-        await waitForBucketDeleted(bucketName, mspClient);
+        await waitForBucketDeleted({
+          bucketName,
+          client: mspClient,
+          chainKey,
+        });
 
         const bucketListAfterDeletion =
           await mspService.getBucketList(mspClient);
@@ -179,7 +184,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
         expect(bucket).toBeDefined();
 
         // Wait for bucket to appear in the bucket list
-        createdBucket = await waitForBucket(bucketName, mspClient);
+        createdBucket = await waitForBucket({
+          bucketName,
+          client: mspClient,
+          chainKey,
+        });
 
         expect(createdBucket).toBeDefined();
         expect(createdBucket.name).toBe(bucketName);
@@ -215,6 +224,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           storageHubClient,
           bucketId: createdBucket.bucketId,
           fileName: TEST_FILE_NAME,
+          chainKey,
           timeoutMs: TEST_TIMEOUT,
         });
 
@@ -252,19 +262,20 @@ describe.sequential('Storage Asset Lifecycle', () => {
         uploadedFileSize = fileUploadContext.fileSize;
 
         // Wait for file to appear in bucket (additional explicit wait for robustness)
-        await waitForFileInBucket(
-          createdBucket.bucketId,
-          TEST_FILE_NAME,
-          mspClient,
-        );
+        await waitForFileInBucket({
+          bucketId: createdBucket.bucketId,
+          fileName: TEST_FILE_NAME,
+          client: mspClient,
+          chainKey,
+        });
 
-        const readyFile = await waitForFileReady(
-          createdBucket.bucketId,
-          TEST_FILE_NAME,
-          mspClient,
-          undefined,
-          TEST_TIMEOUT,
-        );
+        const readyFile = await waitForFileReady({
+          bucketId: createdBucket.bucketId,
+          fileName: TEST_FILE_NAME,
+          client: mspClient,
+          chainKey,
+          timeoutMs: TEST_TIMEOUT,
+        });
 
         // Verify the uploaded file
         expect(readyFile).toBeDefined();
@@ -343,13 +354,13 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
         expect(deleteFileTxHash).toBeDefined();
 
-        await waitForFileDeletedFromBucket(
-          createdBucket.bucketId,
-          TEST_FILE_NAME,
-          mspClient,
-          undefined,
-          TEST_TIMEOUT,
-        );
+        await waitForFileDeletedFromBucket({
+          bucketId: createdBucket.bucketId,
+          fileName: TEST_FILE_NAME,
+          client: mspClient,
+          chainKey,
+          timeoutMs: TEST_TIMEOUT,
+        });
 
         const filesAfterDeletion = await mspService.getFileList(
           mspClient,
@@ -387,7 +398,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
         expect(deleteBucketTxHash).toBeDefined();
 
-        await waitForBucketDeleted(bucketName, mspClient);
+        await waitForBucketDeleted({
+          bucketName,
+          client: mspClient,
+          chainKey,
+        });
 
         const bucketList = await mspService.getBucketList(mspClient);
         expect(

@@ -7,6 +7,7 @@ import { readSeed } from 'tests/common.utils';
 import type { Address, PublicClient } from 'viem';
 import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
+import type { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
 import { mspService } from '@/services/mspService';
 import type {
@@ -195,6 +196,7 @@ interface WaitForResourceParams<TItem> {
   timeoutMs?: number;
   intervalMs?: number;
   description?: string;
+  chainKey: ChainKey;
 }
 
 function waitForResource<TItem>({
@@ -204,6 +206,7 @@ function waitForResource<TItem>({
   timeoutMs = 30000,
   intervalMs = 1000,
   description,
+  chainKey,
 }: WaitForResourceParams<TItem>): Promise<TItem | undefined> {
   const resourceDescription = description ?? 'resource';
   let attempt = 0;
@@ -229,7 +232,7 @@ function waitForResource<TItem>({
       attempt += 1;
       const elapsedSeconds = ((Date.now() - startTime) / 1000).toFixed(2);
       console.log(
-        `[waitForResource] waiting for ${resourceDescription} to ${action} (attempt ${String(
+        `[waitForResource] [${chainKey.toUpperCase()}] waiting for ${resourceDescription} to ${action} (attempt ${String(
           attempt,
         )}, elapsed: ${elapsedSeconds}s)`,
       );
@@ -254,57 +257,96 @@ function waitForResource<TItem>({
   });
 }
 
-export function waitForBucket(
-  bucketName: string,
-  client: MspClient,
+interface WaitForBucketParams {
+  bucketName: string;
+  client: MspClient;
+  chainKey: ChainKey;
+  timeoutMs?: number;
+}
+
+export function waitForBucket({
+  bucketName,
+  client,
+  chainKey,
   timeoutMs = 30000,
-): Promise<DappBucket> {
+}: WaitForBucketParams): Promise<DappBucket> {
   return waitForResource<DappBucket>({
     getItems: () => mspService.getBucketList(client),
     isMatch: (bucket) => bucket.name === bucketName,
     shouldExist: true,
     timeoutMs,
     description: `Bucket "${bucketName}"`,
+    chainKey,
   }) as Promise<DappBucket>;
 }
 
-export function waitForBucketDeleted(
-  bucketName: string,
-  client: MspClient,
+interface WaitForBucketDeletedParams {
+  bucketName: string;
+  client: MspClient;
+  chainKey: ChainKey;
+  timeoutMs?: number;
+}
+
+export function waitForBucketDeleted({
+  bucketName,
+  client,
+  chainKey,
   timeoutMs = 30000,
-): Promise<void> {
+}: WaitForBucketDeletedParams): Promise<void> {
   return waitForResource<DappBucket>({
     getItems: () => mspService.getBucketList(client),
     isMatch: (bucket) => bucket.name === bucketName,
     shouldExist: false,
     timeoutMs,
     description: `Bucket "${bucketName}"`,
+    chainKey,
   }).then(() => undefined);
 }
 
-export function waitForFileInBucket(
-  bucketId: string,
-  fileName: string,
-  client: MspClient,
-  path?: string,
+interface WaitForFileInBucketParams {
+  bucketId: string;
+  fileName: string;
+  client: MspClient;
+  chainKey: ChainKey;
+  path?: string;
+  timeoutMs?: number;
+}
+
+export function waitForFileInBucket({
+  bucketId,
+  fileName,
+  client,
+  chainKey,
+  path,
   timeoutMs = 30000,
-): Promise<DappFileOrFolder> {
+}: WaitForFileInBucketParams): Promise<DappFileOrFolder> {
   return waitForResource<DappFileOrFolder>({
     getItems: () => mspService.getFileList(client, bucketId, path),
     isMatch: (item) => item.type === 'file' && item.name === fileName,
     shouldExist: true,
     timeoutMs,
     description: `File "${fileName}" in bucket "${bucketId}"`,
+    chainKey,
   }) as Promise<DappFileOrFolder>;
 }
 
-export function waitForFileReady(
-  bucketId: string,
-  fileName: string,
-  client: MspClient,
-  path?: string,
+interface WaitForFileReadyParams {
+  bucketId: string;
+  fileName: string;
+  client: MspClient;
+  chainKey: ChainKey;
+  path?: string;
+  timeoutMs?: number;
+}
+
+export function waitForFileReady({
+  bucketId,
+  fileName,
+  client,
+  chainKey,
+  path,
   timeoutMs = 30000,
-): Promise<DappFile> {
+}: WaitForFileReadyParams): Promise<DappFile> {
   return waitForResource<DappFileOrFolder>({
     getItems: () => mspService.getFileList(client, bucketId, path),
     isMatch: (item) =>
@@ -314,22 +356,34 @@ export function waitForFileReady(
     shouldExist: true,
     timeoutMs,
     description: `File "${fileName}" ready in bucket "${bucketId}"`,
+    chainKey,
   }) as Promise<DappFile>;
 }
 
-export function waitForFileDeletedFromBucket(
-  bucketId: string,
-  fileName: string,
-  client: MspClient,
-  path?: string,
+interface WaitForFileDeletedFromBucketParams {
+  bucketId: string;
+  fileName: string;
+  client: MspClient;
+  chainKey: ChainKey;
+  path?: string;
+  timeoutMs?: number;
+}
+
+export function waitForFileDeletedFromBucket({
+  bucketId,
+  fileName,
+  client,
+  chainKey,
+  path,
   timeoutMs = 30000,
-): Promise<void> {
+}: WaitForFileDeletedFromBucketParams): Promise<void> {
   return waitForResource<DappFileOrFolder>({
     getItems: () => mspService.getFileList(client, bucketId, path),
     isMatch: (item) => item.type === 'file' && item.name === fileName,
     shouldExist: false,
     timeoutMs,
     description: `File "${fileName}" in bucket "${bucketId}"`,
+    chainKey,
   }).then(() => undefined);
 }
 
@@ -338,6 +392,7 @@ interface DeleteFileIfExistsParams {
   storageHubClient: StorageHubClientType;
   bucketId: string;
   fileName: string;
+  chainKey: ChainKey;
   timeoutMs?: number;
 }
 
@@ -346,6 +401,7 @@ export async function deleteFileIfExists({
   storageHubClient,
   bucketId,
   fileName,
+  chainKey,
   timeoutMs = 30000,
 }: DeleteFileIfExistsParams): Promise<void> {
   const items = await mspService.getFileList(mspClient, bucketId);
@@ -364,13 +420,13 @@ export async function deleteFileIfExists({
   );
 
   await storageHubService.deleteFile(storageHubClient, fileInfo);
-  await waitForFileDeletedFromBucket(
+  await waitForFileDeletedFromBucket({
     bucketId,
     fileName,
-    mspClient,
-    undefined,
+    client: mspClient,
+    chainKey,
     timeoutMs,
-  );
+  });
 }
 
 export async function readStreamBytes(
