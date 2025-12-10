@@ -208,6 +208,7 @@ function waitForResource<TItem>({
   const resourceDescription = description ?? 'resource';
   let attempt = 0;
   const action = shouldExist ? 'appear' : 'disappear';
+  const startTime = Date.now();
 
   return new Promise((resolve, reject) => {
     let intervalId: ReturnType<typeof setInterval> | undefined;
@@ -226,10 +227,11 @@ function waitForResource<TItem>({
 
     intervalId = setInterval(async () => {
       attempt += 1;
+      const elapsedSeconds = ((Date.now() - startTime) / 1000).toFixed(2);
       console.log(
         `[waitForResource] waiting for ${resourceDescription} to ${action} (attempt ${String(
           attempt,
-        )}, shouldExist=${String(shouldExist)})`,
+        )}, elapsed: ${elapsedSeconds}s)`,
       );
       try {
         const items = await getItems();
