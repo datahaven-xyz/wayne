@@ -4,7 +4,7 @@ import type { ChainKey } from '@/config/config.constants';
 import { getTokenKey, isTokenValid } from '@/state/tokens';
 import { getCookie } from '@/utils/cookie';
 
-async function getMspAuthToken(
+export async function getMspAuthToken(
   chainKey: ChainKey,
 ): Promise<ReturnType<typeof isTokenValid>> {
   const token = await getCookie(getTokenKey(chainKey));
