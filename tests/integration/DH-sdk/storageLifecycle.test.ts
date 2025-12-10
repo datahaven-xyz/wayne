@@ -137,7 +137,6 @@ describe.sequential('Storage Asset Lifecycle', () => {
         console.log('check if bucket exists', bucketName);
 
         const bucketList = await mspService.getBucketList(mspClient);
-        console.log('bucketList = ', bucketList);
 
         expect(
           bucketList.find((bucket) => bucket.name === bucketName),
