@@ -1,14 +1,20 @@
 import { Group, NumberInput, Select, Stack, TextInput } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import { ReplicationLevel } from '@storagehub-sdk/core';
-import { type JSX, useEffect, useState } from 'react';
+import { type JSX, useEffect, useMemo, useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
+import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import type { DappBucket } from '@/services/mspService/types';
+import { isFile } from '@/services/mspService/types';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 import { mapErrorMessage } from '@/utils/errorMessage';
 import classes from './FileUploadModalContent.module.css';
@@ -54,10 +60,38 @@ export function FileUploadModalContent({
     ReplicationLevel.Custom,
   );
   const [customReplicas, setCustomReplicas] = useState<number>(1);
-  const { refetch } = useFileList(bucket.bucketId);
+  const { data: files, refetch } = useFileList(
+    bucket.bucketId,
+    currentPathInBucket || undefined,
+  );
   const addPendingFile = useAddPendingFile();
+  const { errorNotification } = useMspNotifications();
   const replicas =
     replicationLevel === ReplicationLevel.Custom ? customReplicas : undefined;
+  const { fileKey } = useFileKey({
+    file,
+    bucketId: bucket.bucketId,
+    fileLocation,
+  });
+
+  const fileKeyHex = useMemo(() => {
+    if (!fileKey) return undefined;
+    if ('toHex' in fileKey && typeof fileKey.toHex === 'function') {
+      return fileKey.toHex();
+    }
+    return fileKey.toString();
+  }, [fileKey]);
+
+  const hasDuplicateFile = useMemo(() => {
+    if (!fileKeyHex) return false;
+    return Boolean(
+      files?.some(
+        (item) =>
+          isFile(item) &&
+          item.fileKey.toLowerCase() === fileKeyHex.toLowerCase(),
+      ),
+    );
+  }, [files, fileKeyHex]);
 
   const {
     createStorageRequest,
@@ -79,6 +113,15 @@ export function FileUploadModalContent({
       refetch();
     },
   });
+
+  useEffect(() => {
+    if (hasDuplicateFile && file?.name) {
+      errorNotification({
+        action: MSP_ACTIONS.fileUpload,
+        message: 'File already exists at this location.',
+      });
+    }
+  }, [errorNotification, file?.name, hasDuplicateFile]);
 
   useEffect(() => {
     if (file?.name) {
@@ -140,18 +183,29 @@ export function FileUploadModalContent({
           cancel
         </TransparentButton>
         <ActionCallButton
-          disabled={!file || file.size === 0}
+          disabled={!file || file.size === 0 || hasDuplicateFile}
           isLoading={isLoading}
-          onClick={() =>
-            isStorageRequestSuccess || isStorageRequestExists
+          onClick={() => {
+            if (hasDuplicateFile) {
+              errorNotification({
+                action: MSP_ACTIONS.fileUpload,
+                message: 'File already exists at this location.',
+              });
+              return;
+            }
+
+            return isStorageRequestSuccess || isStorageRequestExists
               ? uploadFile()
-              : createStorageRequest()
-          }
+              : createStorageRequest();
+          }}
         >
           {isStorageRequestSuccess ? 'Upload File' : 'Create Storage Request'}
         </ActionCallButton>
       </Group>
 
+      {hasDuplicateFile && (
+        <ErrorText>File already exists at this location.</ErrorText>
+      )}
       {isError && <ErrorText>{mapErrorMessage(error?.message)}</ErrorText>}
     </Stack>
   );
