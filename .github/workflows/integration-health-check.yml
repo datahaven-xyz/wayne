@@ -35,7 +35,8 @@ jobs:
           NO_COLOR: "1"
         run: |
           set -o pipefail
-          pnpm test:ci:integration | tee integration-tests.log
+          mkdir -p reports
+          pnpm test:ci:integration:report | tee integration-tests.log
           status=${PIPESTATUS[0]}
           echo "exit_code=$status" >> "$GITHUB_OUTPUT"
           exit "$status"
@@ -44,27 +45,41 @@ jobs:
         id: parse-failures
         if: always()
         run: |
-          if [ ! -f integration-tests.log ]; then
-            echo "failed_tests=No test log found" >> "$GITHUB_OUTPUT"
+          if [ ! -f reports/integration-tests.json ]; then
+            echo "failed_tests=No JSON report found" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          # 1. Robustly strip ANSI color codes into a clean file
-          sed -E 's/\x1B\[[0-9;]*[a-zA-Z]//g' integration-tests.log > clean.log
+          failed_tests=$(node <<'NODE'
+          import fs from 'node:fs';
 
-          # 2. Grep for lines containing "FAIL" or "×" anywhere in the line
-          # We do NOT use ^ (start of line) to avoid missing indented errors
-          failed_tests=$(grep -E "FAIL |× " clean.log || true)
+          const path = 'reports/integration-tests.json';
+          const content = fs.readFileSync(path, 'utf8');
+          const data = JSON.parse(content);
 
-          # 3. Trim leading whitespace from the result for cleaner Slack output
-          failed_tests=$(echo "$failed_tests" | sed 's/^[ \t]*//')
+          const failures = [];
+          for (const file of data.testResults ?? []) {
+            for (const assertion of file.assertionResults ?? []) {
+              if (assertion.status === 'failed') {
+                const ancestors = (assertion.ancestorTitles ?? []).filter(Boolean).join(' > ');
+                const prefix = [file.name, ancestors].filter(Boolean).join(' > ');
+                const location = assertion.location
+                  ? `${assertion.location.line}:${assertion.location.column}`
+                  : '';
+                failures.push([prefix, assertion.title, location].filter(Boolean).join(' | '));
+              }
+            }
+          }
 
-          # 4. Safety check: if still empty, say so (but don't dump the whole log)
-          if [ -z "$failed_tests" ]; then
-              failed_tests="No lines with 'FAIL' or '×' found."
-          fi
+          if (failures.length === 0) {
+            console.log('No failed tests recorded.');
+            process.exit(0);
+          }
 
-          # 5. Escape for JSON transport
+          console.log(failures.join('\n'));
+          NODE
+          )
+
           failed_tests=${failed_tests//\\/\\\\}
           failed_tests=${failed_tests//\"/\\\"}
           failed_tests=${failed_tests//$'\n'/\\n}
@@ -78,7 +93,7 @@ jobs:
     steps:
       - name: Send Slack alert for failed integration health check
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_ALARM_WEBHOOK_TEST_CHANNEL }}
           FAILED_TESTS: ${{ needs.schedule-health-check.outputs.failed_tests }}
         run: |
           set -euo pipefail

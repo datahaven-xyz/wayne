@@ -29,7 +29,7 @@ const testFilePath = join(
 );
 
 function createBucketName(chainKey: ChainKey): string {
-  return `dh-lifecycle-test-${String(chainKey).toLowerCase()}-${getDeterministicBucketName()}`;
+  return `dh-lifecycle-${String(chainKey).toLowerCase()}-${getDeterministicBucketName()}`;
 }
 
 // ! remove .only after testing
@@ -122,6 +122,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
         console.log(
           `🧪🧪🧪 Checking if bucket exists for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
         );
+
+        throw new Error('Riha is testing alerts!!!!');
 
         expect(mspClient).toBeDefined();
         expect(address).toBeDefined();

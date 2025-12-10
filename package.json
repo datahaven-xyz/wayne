@@ -29,6 +29,7 @@
     "test:ci": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update",
     "test:ci:unit": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update --config vitest.config.unit.ts",
     "test:ci:integration": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update --config vitest.config.integration.ts",
+    "test:ci:integration:report": "SKIP_ENV_VALIDATION=true CI=true vitest run --no-update --config vitest.config.integration.ts --reporter=default --reporter=json --outputFile=./reports/integration-tests.json",
     "preview": "pnpm build && next start",
     "start": "next start -p 3002",
     "pretypecheck": "pnpm run typegen",
