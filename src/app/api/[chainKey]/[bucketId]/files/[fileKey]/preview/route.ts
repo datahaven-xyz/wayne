@@ -4,6 +4,8 @@ import mime from 'mime-types';
 import { type NextRequest, NextResponse } from 'next/server';
 import { getChainConfig } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
+import { getMspAuthToken } from '@/server/utils/auth';
+import { parseMspError } from '@/server/utils/msp.error';
 import { mspService } from '@/services/mspService';
 import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
 
@@ -21,10 +23,15 @@ export async function GET(
       return NextResponse.json({ error: 'Invalid chainKey' }, { status: 400 });
     }
 
-    const client = await mspService.createClient(
-      chain.mspUrl,
-      async () => undefined,
-    );
+    const { session } = await getMspAuthToken(chainKey as ChainKey);
+    const client = await mspService.createClient(chain.mspUrl, async () => {
+      return {
+        token: session?.token ?? '',
+        user: {
+          address: session?.address ?? '',
+        },
+      };
+    });
 
     const result = await mspService.downloadByKey(client, fileKey);
     console.log('[preview] downloadByKey = ');
@@ -79,11 +86,11 @@ export async function GET(
       status: 200,
       headers,
     });
-  } catch (error) {
-    console.error('Preview by ID failed', error);
-    return NextResponse.json(
-      { error: 'Failed to preview file' },
-      { status: 500 },
-    );
+    // biome-ignore lint/suspicious/noExplicitAny: no type
+  } catch (error: any) {
+    console.error('❌ Preview by ID failed', error);
+    const { status, message } = parseMspError(error);
+
+    return NextResponse.json({ error: message }, { status });
   }
 }

@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { z } from 'zod/v4';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { TransparentButton } from '@/components/TransparentButton';
-import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucket';
+import { useCreateBucketContract } from '@/hooks/dataHaven/contracts/useCreateBucketContract';
 import { useAddPendingBucket } from '@/state/pendingBuckets/pendingBuckets.hooks';
 import { mapErrorMessage } from '@/utils/errorMessage';
 
@@ -33,13 +33,28 @@ export const CreateBucketModalContent = ({ close }: Props) => {
     validateInputOnChange: true,
   });
 
-  const { createBucket, isLoading, isError, isSuccess, error } =
-    useCreateBucket({
-      onSuccess: () => {
-        addPendingBucket(form.values.bucketName);
-        close();
-      },
-    });
+  // const { createBucket, isLoading, isError, isSuccess, error } =
+  //   useCreateBucket({
+  //     onSuccess: () => {
+  //       addPendingBucket(form.values.bucketName);
+  //       close();
+  //     },
+  //   });
+
+  const {
+    createBucket: createBucketContract,
+    isLoading,
+    isError,
+    isSuccess,
+    error,
+  } = useCreateBucketContract({
+    bucketName: form.values.bucketName,
+    isPrivate: visibility === 'private',
+    onSuccess: () => {
+      addPendingBucket(form.values.bucketName);
+      close();
+    },
+  });
 
   return (
     <Stack gap="lg">
@@ -55,7 +70,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       >
         <Stack gap="sm">
           <Radio value="public" label="Public" />
-          <Radio value="private" label="Private (encrypted)" disabled />
+          <Radio value="private" label="Private (encrypted)" />
         </Stack>
       </Radio.Group>
 
@@ -76,13 +91,14 @@ export const CreateBucketModalContent = ({ close }: Props) => {
           isLoading={isLoading}
           disabled={!form.values.bucketName || !!form.errors.bucketName}
           data-testid={'button-create-bucket-submit'}
-          onClick={() =>
-            createBucket({
-              bucketName: form.values.bucketName,
-              valuePropId: '',
-              isPrivate: visibility === 'private',
-            })
-          }
+          onClick={() => {
+            // createBucket({
+            //   bucketName: form.values.bucketName,
+            //   valuePropId: '',
+            //   isPrivate: visibility === 'private',
+            // });
+            createBucketContract();
+          }}
         >
           CREATE BUCKET
         </ActionCallButton>

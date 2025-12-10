@@ -1,6 +1,8 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { getChainConfig } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
+import { getMspAuthToken } from '@/server/utils/auth';
+import { parseMspError } from '@/server/utils/msp.error';
 import { mspService } from '@/services/mspService';
 
 export const runtime = 'nodejs';
@@ -17,10 +19,16 @@ export async function GET(
       return NextResponse.json({ error: 'Invalid chainKey' }, { status: 400 });
     }
 
-    const client = await mspService.createClient(
-      chain.mspUrl,
-      async () => undefined,
-    );
+    const { session } = await getMspAuthToken(chainKey as ChainKey);
+    const client = await mspService.createClient(chain.mspUrl, async () => {
+      return {
+        token: session?.token ?? '',
+        user: {
+          address: session?.address ?? '',
+        },
+      };
+    });
+
     const result = await mspService.downloadByKey(client, fileKey);
     const fileInfo = await mspService.getFileInfo(client, bucketId, fileKey);
 
@@ -43,10 +51,9 @@ export async function GET(
       headers,
     });
   } catch (error) {
-    console.error('Download by ID failed', error);
-    return NextResponse.json(
-      { error: 'Failed to download file' },
-      { status: 500 },
-    );
+    console.error('❌ Download by ID failed', error);
+    const { status, message } = parseMspError(error);
+
+    return NextResponse.json({ error: message }, { status });
   }
 }

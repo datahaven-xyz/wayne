@@ -43,7 +43,6 @@ export function useWaitForTxAndConfirm({
     if (error) {
       transactionError({
         error: error,
-        source: 'useWaitForTxAndConfirm',
       });
       onError?.(error.message);
     }
