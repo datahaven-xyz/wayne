@@ -331,6 +331,46 @@ export function waitForFileDeletedFromBucket(
   }).then(() => undefined);
 }
 
+interface DeleteFileIfExistsParams {
+  mspClient: MspClient;
+  storageHubClient: StorageHubClientType;
+  bucketId: string;
+  fileName: string;
+  timeoutMs?: number;
+}
+
+export async function deleteFileIfExists({
+  mspClient,
+  storageHubClient,
+  bucketId,
+  fileName,
+  timeoutMs = 30000,
+}: DeleteFileIfExistsParams): Promise<void> {
+  const items = await mspService.getFileList(mspClient, bucketId);
+  const existingFile = items.find(
+    (item) => item.type === 'file' && item.name === fileName,
+  );
+
+  if (!existingFile || existingFile.type !== 'file') {
+    return;
+  }
+
+  const fileInfo = await mspService.getFileInfo(
+    mspClient,
+    bucketId,
+    existingFile.fileKey,
+  );
+
+  await storageHubService.deleteFile(storageHubClient, fileInfo);
+  await waitForFileDeletedFromBucket(
+    bucketId,
+    fileName,
+    mspClient,
+    undefined,
+    timeoutMs,
+  );
+}
+
 export async function readStreamBytes(
   file: DappDownloadResult,
 ): Promise<{ totalBytes: number }> {
