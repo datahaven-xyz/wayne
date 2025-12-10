@@ -1,5 +1,5 @@
 'use client';
-import { Card } from '@mantine/core';
+import { Box, Card } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
 import { type JSX, useEffect } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
@@ -12,6 +12,7 @@ import {
   useResolvePendingBuckets,
 } from '@/state/pendingBuckets/pendingBuckets.hooks';
 import { isNotDefined } from '@/utils/common';
+import { BucketsCardStack } from './BucketsCardStack/BucketsCardStack';
 import { BucketsTable } from './BucketsTable';
 
 export const Buckets = (): JSX.Element => {
@@ -47,5 +48,17 @@ export const Buckets = (): JSX.Element => {
       </Card>
     );
   }
-  return <BucketsTable buckets={data} pendingBuckets={pendingBuckets ?? []} />;
+  return (
+    <>
+      <Box visibleFrom="sm">
+        <BucketsTable buckets={data} pendingBuckets={pendingBuckets ?? []} />
+      </Box>
+      <Box hiddenFrom="sm" mt={'lg'}>
+        <BucketsCardStack
+          buckets={data}
+          pendingBuckets={pendingBuckets ?? []}
+        />
+      </Box>
+    </>
+  );
 };

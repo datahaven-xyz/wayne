@@ -13,7 +13,7 @@ export const Header = (): JSX.Element => {
         justify={'space-between'}
         align={'center'}
         wrap={'nowrap'}
-        px={'md'}
+        px={{ base: 'xs', sm: 'md' }}
         h={'100%'}
       >
         <MobileMenuButton />
