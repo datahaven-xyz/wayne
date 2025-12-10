@@ -9,7 +9,7 @@ fi
 
 BRANCH="${AWS_BRANCH:-unknown}"
 COMMIT="${AWS_COMMIT_ID:-unknown}"
-APP_NAME="${APP_NAME:-Haven Dapp}"
+APP_NAME="${APP_NAME:-Wayne}"
 WEBHOOK="${SLACK_DEPLOY_WEBHOOK:-}"
 
 should_notify=false
