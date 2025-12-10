@@ -1,9 +1,10 @@
-import { Card, Group, Text } from '@mantine/core';
+import { Card, Group } from '@mantine/core';
 import { IconFolderExclamation } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
+import { TruncatedText } from '@/components/TruncatedText';
 import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
 type Props = {
@@ -23,21 +24,23 @@ export function VirtualFolderCard({ vfolder, index }: Props): JSX.Element {
       radius="lg"
       p="md"
       onClick={handleClick}
-      style={{ textAlign: 'left', wordBreak: 'break-all', cursor: 'pointer' }}
+      style={{ textAlign: 'left', cursor: 'pointer' }}
       aria-label={`Open ${vfolder.name}`}
       data-index={index}
       w="100%"
     >
       <Group justify="space-between" wrap="nowrap" align="flex-start">
-        <Group gap="sm" wrap="nowrap" align="center">
+        <Group gap="sm" wrap="nowrap" align="center" style={{ minWidth: 0 }}>
           <IconFolderExclamation
             size={ICON_SIZE_TABLE ?? 20}
             stroke={1.5}
             color="var(--mantine-color-dhBlue-6)"
           />
-          <Text fw={600} lineClamp={1}>
-            {vfolder.name}
-          </Text>
+          <TruncatedText
+            text={vfolder.name}
+            textProps={{ fw: 600 }}
+            tooltipProps={{ withArrow: true }}
+          />
           <Group gap="xs" wrap="wrap" align="center">
             <VirtualFolderInfoIcon />
           </Group>

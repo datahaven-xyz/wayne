@@ -1,4 +1,4 @@
-import { Group, Text } from '@mantine/core';
+import { Group, ScrollArea, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { IconUpload } from '@tabler/icons-react';
 import {
@@ -42,11 +42,11 @@ export const FileUploadModal = ({
   id,
   innerProps,
 }: ContextModalProps<FileUploadModalContentProps>) => (
-  <>
+  <ScrollArea.Autosize mah="75vh" type="scroll">
     <FileUploadModalContent
       close={() => context.closeModal(id)}
       currentPathInBucket={innerProps.currentPathInBucket}
       bucket={innerProps.bucket}
     />
-  </>
+  </ScrollArea.Autosize>
 );

@@ -1,13 +1,15 @@
 'use client';
 
-import { Group, Table } from '@mantine/core';
+import { Badge, Group, Table, Text } from '@mantine/core';
 import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { BucketRowActionIcon } from '@/components/pages/bucket/BucketRowActionIcon';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
+import { TruncatedText } from '@/components/TruncatedText';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappBucket } from '@/services/mspService/types';
+import classes from './BucketsRow.module.css';
 
 type Props = {
   bucket: DappBucket;
@@ -18,6 +20,9 @@ export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
   const { key } = useChainConfig();
   const path = `/${key}/buckets/${bucket.bucketId}`;
 
+  const kindLabel = bucket.isPublic ? 'Public' : 'Private';
+  const kindColor = bucket.isPublic ? 'green' : 'grape';
+
   return (
     <Table.Tr
       role="row"
@@ -26,26 +31,40 @@ export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
       data-bucket-name={bucket.name}
     >
       <Table.Td>
-        <Link href={path} className="block p-2">
+        <Link
+          href={path}
+          className={`${classes.cellLink} ${classes.indexLink}`}
+        >
           {index + 1}
         </Link>
       </Table.Td>
       <Table.Td>
-        <Link href={path} className="flex gap-2 items-center p-2">
-          <Group>
+        <Link href={path} className={classes.cellLink}>
+          <Group
+            gap="xs"
+            wrap="nowrap"
+            align="center"
+            className={classes.nameContent}
+          >
             <IconPackage size={ICON_SIZE_TABLE} />
-            {bucket.name}
+            <TruncatedText
+              text={bucket.name}
+              textProps={{ fw: 600 }}
+              tooltipProps={{ withArrow: true }}
+            />
           </Group>
         </Link>
       </Table.Td>
       <Table.Td>
-        <Link href={path} className="block p-2">
-          {bucket.isPublic ? 'Public' : 'Private'}
+        <Link href={path} className={`${classes.cellLink} ${classes.metaLink}`}>
+          <Badge color={kindColor} variant="light" size="sm">
+            {kindLabel}
+          </Badge>
         </Link>
       </Table.Td>
       <Table.Td>
-        <Link href={path} className="block p-2">
-          {bucket.fileCount}
+        <Link href={path} className={`${classes.cellLink} ${classes.metaLink}`}>
+          <Text fw={600}>{bucket.fileCount}</Text>
         </Link>
       </Table.Td>
       <Table.Td>

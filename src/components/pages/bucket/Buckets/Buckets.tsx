@@ -1,10 +1,11 @@
 'use client';
-import { Card, ScrollArea, Table } from '@mantine/core';
+import { Box, Card, ScrollArea, Table } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
 import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
 import { PaginationBar } from '@/components/PaginationBar';
+import { BucketCardStack } from '@/components/pages/bucket/BucketCardStack';
 import { BucketCreateInfo } from '@/components/pages/bucket/BucketCreateInfo';
 import { BucketsRow } from '@/components/pages/bucket/BucketsRow';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
@@ -108,35 +109,51 @@ export const Buckets = (): JSX.Element => {
     <>
       {!hasRows && !isBucketCreateAccepted && <BucketCreateInfo />}
       {hasRows && (
-        <Card mt={'md'}>
-          <ScrollArea>
-            <Table
-              data-testid={'buckets-table'}
-              className={commonClasses.tableTbodyHover}
-            >
-              <Table.Thead>
-                <Table.Tr>
-                  <Table.Th w={30}>{'#'}</Table.Th>
-                  <Table.Th>Name</Table.Th>
-                  <Table.Th>Kind</Table.Th>
-                  <Table.Th>Files</Table.Th>
-                  <Table.Th w={30}>{''}</Table.Th>
-                </Table.Tr>
-              </Table.Thead>
-              {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
-            </Table>
-            {!rows?.length && <NoRecordsFound label="No buckets found" />}
-          </ScrollArea>
-          {shouldShowPagination && (
-            <PaginationBar
-              totalItems={totalBuckets}
+        <>
+          <Box visibleFrom="sm">
+            <Card mt="md">
+              <ScrollArea>
+                <Table
+                  data-testid={'buckets-table'}
+                  className={commonClasses.tableTbodyHover}
+                >
+                  <Table.Thead>
+                    <Table.Tr>
+                      <Table.Th w={30}>{'#'}</Table.Th>
+                      <Table.Th>Name</Table.Th>
+                      <Table.Th>Kind</Table.Th>
+                      <Table.Th>Files</Table.Th>
+                      <Table.Th w={30}>{''}</Table.Th>
+                    </Table.Tr>
+                  </Table.Thead>
+                  {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
+                </Table>
+                {!rows?.length && <NoRecordsFound label="No buckets found" />}
+              </ScrollArea>
+              {shouldShowPagination && (
+                <PaginationBar
+                  totalItems={totalBuckets}
+                  page={page}
+                  pageSize={pageSize}
+                  onPageChange={handlePageChange}
+                  onPageSizeChange={handlePageSizeChange}
+                />
+              )}
+            </Card>
+          </Box>
+
+          <Box hiddenFrom="sm">
+            <BucketCardStack
+              buckets={paginatedBuckets}
+              pendingBuckets={pendingBuckets ?? []}
               page={page}
               pageSize={pageSize}
+              totalBuckets={totalBuckets}
               onPageChange={handlePageChange}
               onPageSizeChange={handlePageSizeChange}
             />
-          )}
-        </Card>
+          </Box>
+        </>
       )}
     </>
   );

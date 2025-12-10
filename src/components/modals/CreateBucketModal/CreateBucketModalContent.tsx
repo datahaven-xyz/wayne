@@ -1,6 +1,6 @@
 'use client';
 
-import { Group, Radio, Stack, Text, TextInput } from '@mantine/core';
+import { Box, Group, Radio, Stack, Text, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { useState } from 'react';
@@ -85,23 +85,25 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       {isError && <Text c="red">{mapErrorMessage(error?.message)}</Text>}
       {isSuccess && <Text c="green">Bucket created successfully</Text>}
 
-      <Group justify="end" mt="md" wrap="nowrap">
-        <TransparentButton onClick={close}>cancel</TransparentButton>
-        <ActionCallButton
-          isLoading={isLoading}
-          disabled={!form.values.bucketName || !!form.errors.bucketName}
-          data-testid={'button-create-bucket-submit'}
-          onClick={() => {
-            // createBucket({
-            //   bucketName: form.values.bucketName,
-            //   valuePropId: '',
-            //   isPrivate: visibility === 'private',
-            // });
-            createBucketContract();
-          }}
-        >
-          CREATE BUCKET
-        </ActionCallButton>
+      <Group justify="flex-end" mt="md" gap="sm" wrap="wrap" w="100%">
+        <Box w={{ base: '100%', sm: 'auto' }}>
+          <TransparentButton onClick={close} fullWidth>
+            cancel
+          </TransparentButton>
+        </Box>
+        <Box w={{ base: '100%', sm: 'auto' }}>
+          <ActionCallButton
+            isLoading={isLoading}
+            disabled={!form.values.bucketName || !!form.errors.bucketName}
+            data-testid={'button-create-bucket-submit'}
+            onClick={() => {
+              createBucketContract();
+            }}
+            fullWidth
+          >
+            CREATE BUCKET
+          </ActionCallButton>
+        </Box>
       </Group>
     </Stack>
   );

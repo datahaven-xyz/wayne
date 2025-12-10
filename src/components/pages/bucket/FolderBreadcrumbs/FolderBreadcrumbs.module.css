@@ -1,0 +1,10 @@
+.breadcrumbs {
+  flex-wrap: wrap;
+  row-gap: var(--mantine-spacing-xs);
+}
+
+.link {
+  max-width: 100%;
+  display: inline-flex;
+  min-width: 0;
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { Group, Text } from '@mantine/core';
+import { Group, ScrollArea, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { IconBucket } from '@tabler/icons-react';
 import { CreateBucketModalContent } from './CreateBucketModalContent';
@@ -33,8 +33,10 @@ export const CreateBucketModal = ({
   id,
   innerProps,
 }: ContextModalProps) => (
-  <CreateBucketModalContent
-    {...innerProps}
-    close={() => context.closeModal(id)}
-  />
+  <ScrollArea.Autosize mah="70vh" type="scroll">
+    <CreateBucketModalContent
+      {...innerProps}
+      close={() => context.closeModal(id)}
+    />
+  </ScrollArea.Autosize>
 );

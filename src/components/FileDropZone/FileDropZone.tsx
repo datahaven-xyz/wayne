@@ -8,6 +8,7 @@ import {
 import { showNotification } from '@mantine/notifications';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import type { JSX, RefObject } from 'react';
+import { TruncatedText } from '@/components/TruncatedText';
 import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
 import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
 
@@ -129,9 +130,12 @@ const FileDropZoneSelectedContent = ({
 }: {
   fileName: string;
 }): JSX.Element => (
-  <div>
-    <Text size="xl" fw={500} ta="center">
-      {fileName}
-    </Text>
+  <div style={{ width: '100%' }}>
+    <TruncatedText
+      text={fileName}
+      lineClamp={2}
+      textProps={{ size: 'xl', fw: 500, ta: 'center' }}
+      tooltipProps={{ withArrow: true }}
+    />
   </div>
 );

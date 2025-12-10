@@ -1,10 +1,12 @@
 'use client';
 
-import { Anchor, Breadcrumbs } from '@mantine/core';
+import { Breadcrumbs } from '@mantine/core';
 import Link from 'next/link';
 import { type JSX, useMemo } from 'react';
+import { TruncatedText } from '@/components/TruncatedText';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappBucket } from '@/services/mspService/types';
+import classes from './FolderBreadcrumbs.module.css';
 
 type Props = {
   bucket: DappBucket | undefined;
@@ -26,29 +28,38 @@ export const FolderBreadcrumbs = ({
     if (!splittedPath?.length) {
       return undefined;
     }
+
+    const renderLink = (
+      label: string | undefined,
+      href: string,
+      key: string,
+    ) => (
+      <TruncatedText
+        key={key}
+        text={label}
+        textProps={{
+          component: Link,
+          href,
+          className: classes.link,
+        }}
+        tooltipProps={{ withArrow: true }}
+      />
+    );
+
     const folders =
       splittedPath
         ?.map((item, index) => ({
           title: item,
           href: getHref(basePath, index, splittedPath),
         }))
-        ?.map((item) => (
-          <Anchor href={item.href} key={item.title} component={Link}>
-            {item.title}
-          </Anchor>
-        )) ?? [];
+        ?.map((item) => renderLink(item.title, item.href, item.title)) ?? [];
 
-    return [
-      <Anchor href={basePath} key="bucket" component={Link}>
-        {bucket?.name}
-      </Anchor>,
-      ...folders,
-    ];
+    return [renderLink(bucket?.name, basePath, 'bucket'), ...folders];
   }, [splittedPath, basePath, bucket]);
 
   if (!items || !bucket) {
     return null;
   }
 
-  return <Breadcrumbs>{items}</Breadcrumbs>;
+  return <Breadcrumbs className={classes.breadcrumbs}>{items}</Breadcrumbs>;
 };

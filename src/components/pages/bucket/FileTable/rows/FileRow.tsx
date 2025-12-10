@@ -5,6 +5,7 @@ import { FileStatus } from '@/components/FileStatus';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
+import { TruncatedText } from '@/components/TruncatedText';
 import type { DappFile } from '@/services/mspService/types';
 import { ellipsis } from '@/utils/address';
 import { formatDate } from '@/utils/date/date';
@@ -34,19 +35,13 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
       data-file-status={file.status}
     >
       <Table.Td>
-        <Group wrap="nowrap" style={{ overflow: 'hidden' }}>
+        <Group wrap="nowrap" align="center" gap="xs" style={{ minWidth: 0 }}>
           <Icon size={ICON_SIZE_TABLE} stroke={1.5} />
-          <Text
-            lineClamp={1}
-            style={{
-              wordBreak: 'break-all',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-            fw={700}
-          >
-            {file.name}
-          </Text>
+          <TruncatedText
+            text={file.name}
+            textProps={{ fw: 700 }}
+            tooltipProps={{ withArrow: true }}
+          />
         </Group>
       </Table.Td>
 

@@ -1,8 +1,9 @@
-import { Group, Table, Text } from '@mantine/core';
+import { Group, Table } from '@mantine/core';
 import { IconFolder } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
+import { TruncatedText } from '@/components/TruncatedText';
 import type { DappFolder } from '@/services/mspService/types';
 
 type Props = {
@@ -26,13 +27,17 @@ export function FolderRow({ folder, index }: Props): JSX.Element {
       role="button"
     >
       <Table.Td>
-        <Group>
+        <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
           <IconFolder
             size={ICON_SIZE_TABLE}
             stroke={1.5}
             color="var(--mantine-primary-color-9)"
           />
-          <Text fw={700}>{folder.name}</Text>
+          <TruncatedText
+            text={folder.name}
+            textProps={{ fw: 700 }}
+            tooltipProps={{ withArrow: true }}
+          />
         </Group>
       </Table.Td>
 

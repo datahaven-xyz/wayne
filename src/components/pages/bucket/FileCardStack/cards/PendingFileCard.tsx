@@ -2,6 +2,7 @@ import { Badge, Card, Divider, Group, rem, Stack, Text } from '@mantine/core';
 import { IconClock, IconFile } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { PendingTooltip } from '@/components/pages/bucket/PendingTooltip';
+import { TruncatedText } from '@/components/TruncatedText';
 import type { PendingFile } from '@/state/pendingFiles/pendingFiles.atoms';
 
 type Props = {
@@ -16,7 +17,6 @@ export const PendingFileCard = ({ file }: Props): JSX.Element => {
       p="md"
       style={{
         textAlign: 'left',
-        wordBreak: 'break-all',
         cursor: 'default',
         opacity: 0.6,
       }}
@@ -26,10 +26,12 @@ export const PendingFileCard = ({ file }: Props): JSX.Element => {
         <Group gap="sm" wrap="nowrap" align="center">
           <IconClock size={18} />
           <Stack gap={2} miw={0}>
-            <Group gap={6} align="center">
-              <Text fw={600} lineClamp={1}>
-                {file.name}
-              </Text>
+            <Group gap={6} align="center" wrap="nowrap" style={{ minWidth: 0 }}>
+              <TruncatedText
+                text={file.name}
+                textProps={{ fw: 600 }}
+                tooltipProps={{ withArrow: true }}
+              />
               <PendingTooltip type="file" />
             </Group>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { ActionIcon, Menu } from '@mantine/core';
+import { ActionIcon, Menu, rem } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
 import { IconDotsVertical, IconTrash } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
@@ -62,6 +62,9 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
           title={'options'}
           variant="subtle"
           color="var(--mantine-color-text)"
+          size="lg"
+          radius="xl"
+          style={{ minWidth: rem(48), minHeight: rem(48) }}
         >
           <IconDotsVertical size={20} />
         </ActionIcon>

@@ -1,9 +1,10 @@
-import { Group, Table, Text } from '@mantine/core';
+import { Group, Table } from '@mantine/core';
 import { IconFolderExclamation } from '@tabler/icons-react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { JSX } from 'react';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { VirtualFolderInfoIcon } from '@/components/pages/bucket/VirtualFolderInfoIcon';
+import { TruncatedText } from '@/components/TruncatedText';
 import type { DappVirtualFolder } from '@/services/mspService/types';
 
 type Props = {
@@ -27,13 +28,17 @@ export function VirtualFolderRow({ vfolder, index }: Props): JSX.Element {
       role="button"
     >
       <Table.Td>
-        <Group>
+        <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
           <IconFolderExclamation
             size={ICON_SIZE_TABLE}
             stroke={1.5}
             color="var(--mantine-color-dhBlue-6)"
           />
-          <Text fw={700}>{vfolder.name}</Text>
+          <TruncatedText
+            text={vfolder.name}
+            textProps={{ fw: 700 }}
+            tooltipProps={{ withArrow: true }}
+          />
           <VirtualFolderInfoIcon />
         </Group>
       </Table.Td>

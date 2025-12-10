@@ -45,6 +45,10 @@ const modal = createAppKit({
     swaps: false,
     onramp: false,
   },
+  customRpcUrls: {
+    'eip155:55931': [{ url: 'da' }],
+  },
+
   chainImages: {
     [getChainConfig(ChainKey.TESTNET).id]:
       '/images/chains/dh-testnet-logo-white-bg.png',

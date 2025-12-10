@@ -1,7 +1,8 @@
-import { Group, Table, Text } from '@mantine/core';
+import { Group, Table } from '@mantine/core';
 import { IconFile } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { PendingTooltip } from '@/components/pages/bucket/PendingTooltip';
+import { TruncatedText } from '@/components/TruncatedText';
 import type { PendingFile } from '@/state/pendingFiles/pendingFiles.atoms';
 
 type Props = {
@@ -17,9 +18,13 @@ export const PendingFileRow = ({ file }: Props): JSX.Element => {
       role={'button'}
     >
       <Table.Td>
-        <Group align="center">
+        <Group align="center" gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
           <IconFile />
-          <Text fw={700}>{file.name}</Text>
+          <TruncatedText
+            text={file.name}
+            textProps={{ fw: 700 }}
+            tooltipProps={{ withArrow: true }}
+          />
           <PendingTooltip type="file" />
         </Group>
       </Table.Td>

@@ -1,6 +1,6 @@
 'use client';
 
-import { ActionIcon, Menu } from '@mantine/core';
+import { ActionIcon, Menu, rem } from '@mantine/core';
 import {
   IconDotsVertical,
   IconDownload,
@@ -75,6 +75,9 @@ export const FileRowActionIcon = ({
           }}
           disabled={isDeleting}
           data-fetching={isDeleting}
+          size="lg"
+          radius="xl"
+          style={{ minWidth: rem(48), minHeight: rem(48) }}
         >
           <IconDotsVertical size={20} />
         </ActionIcon>

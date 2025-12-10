@@ -1,11 +1,13 @@
 import { Box, Card, Divider, Group, rem, Stack, Text } from '@mantine/core';
 import type { JSX } from 'react';
+import { CopyIcon } from '@/components/CopyIcon';
 import { FileStatus } from '@/components/FileStatus';
 import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
+import { TruncatedText } from '@/components/TruncatedText';
 import type { DappFile } from '@/services/mspService/types';
-import { ellipsis } from '@/utils/address';
+import { formatDate } from '@/utils/date/date';
 import { getIconForMimeType } from '@/utils/fileIcons';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 
@@ -24,7 +26,7 @@ export function FileCard({ file, index, bucketId }: Props): JSX.Element {
   const sizeLabel = formatFileSize(file.sizeBytes);
   const statusEl =
     'status' in file ? <FileStatus status={file.status} /> : null;
-  const cid = ellipsis(file.fileKey, 7, 7);
+  const uploadedLabel = formatDate(file.uploadedAt);
 
   return (
     <Card
@@ -32,51 +34,82 @@ export function FileCard({ file, index, bucketId }: Props): JSX.Element {
       radius="lg"
       p="md"
       onClick={handleClick}
-      style={{ textAlign: 'left', wordBreak: 'break-all', cursor: 'pointer' }}
+      style={{ textAlign: 'left', cursor: 'pointer' }}
       aria-label={`Open ${file.name}`}
       data-index={index}
       w="100%"
     >
-      <Group justify="space-between" wrap="nowrap" align="flex-start">
-        <Group gap="sm" wrap="nowrap" align="center">
-          {icon}
-          <Stack gap={2} miw={0}>
-            <Text fw={600} lineClamp={1}>
-              {file.name}
-            </Text>
-            <Group gap="xs" wrap="wrap" align="center">
-              {statusEl}
-              {sizeLabel && (
-                <Text size="sm" c="dimmed">
-                  {sizeLabel}
+      <Stack gap="sm">
+        <Group justify="space-between" wrap="nowrap" align="flex-start">
+          <Group gap="sm" wrap="nowrap" align="center" style={{ minWidth: 0 }}>
+            {icon}
+            <Stack gap={4} miw={0}>
+              <TruncatedText
+                text={file.name}
+                textProps={{ fw: 600 }}
+                tooltipProps={{ withArrow: true }}
+              />
+              <Group gap="xs" wrap="wrap" align="center">
+                <Text size="xs" c="dimmed">
+                  Status
                 </Text>
-              )}
-            </Group>
-          </Stack>
+                {statusEl}
+              </Group>
+            </Stack>
+          </Group>
+
+          <Box
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+            style={{ marginLeft: rem(4) }}
+          >
+            <FileRowActionIcon file={file} bucketId={bucketId} />
+          </Box>
         </Group>
 
-        <Box
-          onClick={(e) => e.stopPropagation()}
-          onKeyDown={(e) => e.stopPropagation()}
-          style={{ marginLeft: rem(4) }}
-        >
-          <FileRowActionIcon file={file} bucketId={bucketId} />
-        </Box>
-      </Group>
+        <Divider my="sm" />
 
-      {cid && (
-        <>
-          <Divider my="sm" />
-          <Stack gap={4}>
+        <Stack gap="sm">
+          <Group justify="space-between" wrap="wrap" gap="lg">
+            <Stack gap={2} miw={0}>
+              <Text size="xs" c="dimmed">
+                Uploaded
+              </Text>
+              <Text size="sm">{uploadedLabel}</Text>
+            </Stack>
+            <Stack gap={2} miw={0}>
+              <Text size="xs" c="dimmed">
+                Size
+              </Text>
+              <Text size="sm">{sizeLabel}</Text>
+            </Stack>
+          </Group>
+
+          <Stack gap={4} miw={0}>
             <Text size="xs" c="dimmed">
               CID
             </Text>
-            <Text size="xs" ff="mono">
-              {cid}
-            </Text>
+            <Group
+              gap="xs"
+              wrap="nowrap"
+              align="center"
+              style={{ minWidth: 0 }}
+            >
+              <TruncatedText
+                text={file.fileKey}
+                textProps={{ size: 'xs', ff: 'mono' }}
+                tooltipProps={{ withArrow: true }}
+              />
+              <Box
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+              >
+                <CopyIcon value={file.fileKey} size={16} />
+              </Box>
+            </Group>
           </Stack>
-        </>
-      )}
+        </Stack>
+      </Stack>
     </Card>
   );
 }
