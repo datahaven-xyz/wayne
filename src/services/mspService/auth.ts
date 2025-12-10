@@ -6,6 +6,7 @@ import type {
 } from '@storagehub-sdk/msp-client';
 import type { WalletClient } from 'viem';
 import { printMspError } from '@/services/mspService/mspError.utils';
+import { isWindowDefined } from '@/utils/window';
 
 export async function SIWE(
   client: MspClient,
@@ -59,7 +60,7 @@ export async function verify(
 export async function getProfile(client: MspClient): Promise<UserInfo> {
   try {
     const useInfo = await client.auth.getProfile();
-    console.log('getProfile useInfo = ', useInfo);
+    isWindowDefined() && console.log('🔄 getProfile useInfo = ', useInfo);
 
     return useInfo;
   } catch (error) {
