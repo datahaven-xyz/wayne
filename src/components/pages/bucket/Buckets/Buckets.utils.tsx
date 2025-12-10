@@ -7,9 +7,8 @@ import { PendingBucketsRow } from '../PendingBucketsRow/PendingBucketsRow';
 export function renderBucketRows(
   buckets: DappBucket[] | undefined,
   pendingBuckets: PendingBucket[] | undefined,
-  paginationOptions: { page: number; pageSize: number },
+  indexOffset: number,
 ) {
-  const { page, pageSize } = paginationOptions;
   const rows: ReactNode[] = [];
 
   buckets?.forEach((bucket, index) => {
@@ -17,7 +16,7 @@ export function renderBucketRows(
       <BucketsRow
         key={bucket.bucketId}
         bucket={bucket}
-        index={(page - 1) * pageSize + index}
+        index={indexOffset + index}
       />,
     );
   });

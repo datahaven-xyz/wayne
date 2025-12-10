@@ -33,10 +33,11 @@ export const Buckets = (): JSX.Element => {
   } = useBucketsPagination(data);
 
   const rows = useMemo(() => {
-    return renderBucketRows(paginatedBuckets, pendingBuckets, {
-      page,
-      pageSize,
-    });
+    return renderBucketRows(
+      paginatedBuckets,
+      pendingBuckets,
+      (page - 1) * pageSize,
+    );
   }, [paginatedBuckets, pendingBuckets, page, pageSize]);
 
   useEffect(() => {
@@ -55,36 +56,39 @@ export const Buckets = (): JSX.Element => {
 
   return (
     <>
-      {!rows.length && !isBucketCreateAccepted && <BucketCreateInfo />}
-      <Card mt={'md'}>
-        <ScrollArea>
-          <Table
-            data-testid={'buckets-table'}
-            className={commonClasses.tableTbodyHover}
-          >
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th w={30}>{'#'}</Table.Th>
-                <Table.Th>Name</Table.Th>
-                <Table.Th>Kind</Table.Th>
-                <Table.Th>Files</Table.Th>
-                <Table.Th w={30}>{''}</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            {rows?.length && <Table.Tbody>{rows}</Table.Tbody>}
-          </Table>
-          {!rows?.length && <NoRecordsFound label="No buckets found" />}
-        </ScrollArea>
-        {rows?.length && (
-          <PaginationBar
-            totalItems={totalBuckets}
-            page={page}
-            pageSize={pageSize}
-            onPageChange={handlePageChange}
-            onPageSizeChange={handlePageSizeChange}
-          />
-        )}
-      </Card>
+      {!rows.length && !isBucketCreateAccepted ? (
+        <BucketCreateInfo />
+      ) : (
+        <Card mt={'md'}>
+          <ScrollArea>
+            <Table
+              data-testid={'buckets-table'}
+              className={commonClasses.tableTbodyHover}
+            >
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th w={30}>{'#'}</Table.Th>
+                  <Table.Th>Name</Table.Th>
+                  <Table.Th>Kind</Table.Th>
+                  <Table.Th>Files</Table.Th>
+                  <Table.Th w={30}>{''}</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              {rows?.length ? <Table.Tbody>{rows}</Table.Tbody> : null}
+            </Table>
+            {!rows?.length && <NoRecordsFound label="No buckets found" />}
+          </ScrollArea>
+          {rows?.length ? (
+            <PaginationBar
+              totalItems={totalBuckets}
+              page={page}
+              pageSize={pageSize}
+              onPageChange={handlePageChange}
+              onPageSizeChange={handlePageSizeChange}
+            />
+          ) : null}
+        </Card>
+      )}
     </>
   );
 };
