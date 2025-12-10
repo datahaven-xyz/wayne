@@ -54,11 +54,10 @@ export const PaginationBar = ({
         />
       </Group>
 
-      <Text size="sm">
-        {startItem}-{endItem} of {totalItems} items
-      </Text>
-
       <Group gap="xs">
+        <Text size="sm">
+          {startItem}-{endItem} of {totalItems} items
+        </Text>
         <Pagination
           value={pagination.active}
           onChange={pagination.setPage}

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import type { DappBucket } from '@/services/mspService/types';
 import type { PendingBucket } from '@/state/pendingBuckets/pendingBuckets.atoms';
-import { BucketsRow } from '../BucketsRow';
-import { PendingBucketsRow } from '../PendingBucketsRow/PendingBucketsRow';
+import { BucketsRow } from '../../BucketsRow';
+import { PendingBucketsRow } from '../../PendingBucketsRow/PendingBucketsRow';
 
-export function renderBucketRows(
+export function renderBucketsTableRows(
   buckets: DappBucket[] | undefined,
   pendingBuckets: PendingBucket[] | undefined,
   indexOffset: number,
