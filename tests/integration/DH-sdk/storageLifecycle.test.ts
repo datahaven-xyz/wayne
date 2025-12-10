@@ -81,8 +81,6 @@ describe.sequential('Storage Asset Lifecycle', () => {
         );
         expect(storageHubClient).toBeDefined();
 
-        throw new Error('Riha is testing alerts!!!!');
-
         const bucketList = await mspService.getBucketList(mspClient);
         const existingBucket = bucketList.find(
           (bucket) => bucket.name === bucketName,
