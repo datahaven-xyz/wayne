@@ -5,11 +5,12 @@ import {
 } from '@/services/mspService/mappers/bucket.mapper';
 import { printMspError } from '@/services/mspService/mspError.utils';
 import type { DappBucket } from '@/services/mspService/types';
+import { isWindowDefined } from '@/utils/window';
 
 export async function getBucketList(client: MspClient): Promise<DappBucket[]> {
   try {
     const buckets = await client.buckets.listBuckets();
-    console.log('getBucketList buckets = ', buckets);
+    isWindowDefined() && console.log('🔄 getBucketList buckets = ', buckets);
 
     return mapBuckets(buckets);
   } catch (error) {
@@ -24,6 +25,8 @@ export async function getBucket(
 ): Promise<DappBucket> {
   try {
     const bucket = await client.buckets.getBucket(bucketId);
+    isWindowDefined() && console.log('🔄 getBucket bucket = ', bucket);
+
     return mapBucket(bucket);
   } catch (error) {
     printMspError(error, '❌ Get bucket failed');

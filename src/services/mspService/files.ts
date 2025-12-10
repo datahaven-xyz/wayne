@@ -13,6 +13,7 @@ import type {
   DappUploadReceipt,
 } from '@/services/mspService/types';
 import { format0xPrefixId } from '@/utils/bucketId';
+import { isWindowDefined } from '@/utils/window';
 
 export async function getFileList(
   client: MspClient,
@@ -22,7 +23,7 @@ export async function getFileList(
   try {
     const pathParam = path;
     const result = await client.buckets.getFiles(bucketId, { path: pathParam });
-    console.log('🔄 getFileList result = ', result);
+    isWindowDefined() && console.log('🔄 getFileList result = ', result);
     const mappedFiles = mapFileEntryToFileInfo(result);
 
     return mappedFiles;
@@ -57,7 +58,8 @@ export async function uploadFile({
       address,
       fileLocation,
     );
-    console.log('✅uploadFile uploadResponse = ', uploadResponse);
+    isWindowDefined() &&
+      console.log('✅uploadFile uploadResponse = ', uploadResponse);
 
     return mapUploadReceipt(uploadResponse);
   } catch (error) {
@@ -72,7 +74,8 @@ export async function downloadByKey(
 ): Promise<DappDownloadResult> {
   try {
     const downloadResponse = await client.files.downloadFile(fileKey);
-    console.log('🔄 downloadByKey downloadResponse = ', downloadResponse);
+    isWindowDefined() &&
+      console.log('🔄 downloadByKey downloadResponse = ', downloadResponse);
 
     return mapDownloadResult(downloadResponse);
   } catch (error) {
@@ -88,7 +91,7 @@ export async function getFileInfo(
 ): Promise<DappFileInfo> {
   try {
     const fileInfo = await client.files.getFileInfo(bucketId, fileKey);
-    console.log('🔄 getFileInfo fileInfo = ', fileInfo);
+    isWindowDefined() && console.log('🔄 getFileInfo fileInfo = ', fileInfo);
 
     return mapFileInfo(fileInfo);
   } catch (error) {

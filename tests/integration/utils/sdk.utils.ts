@@ -12,8 +12,10 @@ import { mspService } from '@/services/mspService';
 import type {
   DappBucket,
   DappDownloadResult,
+  DappFile,
   DappFileOrFolder,
 } from '@/services/mspService/types';
+import { readyFileStatus } from '@/services/mspService/types';
 import {
   type StorageHubClientType,
   storageHubService,
@@ -282,6 +284,25 @@ export function waitForFileInBucket(
     timeoutMs,
     description: `File "${fileName}" in bucket "${bucketId}"`,
   }) as Promise<DappFileOrFolder>;
+}
+
+export function waitForFileReady(
+  bucketId: string,
+  fileName: string,
+  client: MspClient,
+  path?: string,
+  timeoutMs = 30000,
+): Promise<DappFile> {
+  return waitForResource<DappFileOrFolder>({
+    getItems: () => mspService.getFileList(client, bucketId, path),
+    isMatch: (item) =>
+      item.type === 'file' &&
+      item.name === fileName &&
+      item.status === readyFileStatus,
+    shouldExist: true,
+    timeoutMs,
+    description: `File "${fileName}" ready in bucket "${bucketId}"`,
+  }) as Promise<DappFile>;
 }
 
 export function waitForFileDeletedFromBucket(

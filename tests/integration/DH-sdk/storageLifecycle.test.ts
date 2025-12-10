@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { initWasm } from '@storagehub-sdk/core';
 import { TEST_FILE_NAME } from 'tests/constants';
+import { getDeterministicBucketName } from 'tests/e2e/utils/buckets';
 import {
   ensureStorageRequestExists,
   getClients,
@@ -10,6 +11,7 @@ import {
   waitForBucketDeleted,
   waitForFileDeletedFromBucket,
   waitForFileInBucket,
+  waitForFileReady,
 } from 'tests/integration/utils/sdk.utils';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getChainConfig } from '@/config/chains.config';
@@ -27,7 +29,7 @@ const testFilePath = join(
 );
 
 function createBucketName(chainKey: ChainKey): string {
-  return `integration-tests-dh-lifecycle-test-${String(chainKey).toLowerCase()}`;
+  return `dh-lifecycle-test-${String(chainKey).toLowerCase()}-${getDeterministicBucketName()}`;
 }
 
 // ! remove .only after testing
@@ -75,6 +77,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
       `deletes existing bucket for ${chainKey}`,
       async (): Promise<void> => {
         expect(storageHubClient).toBeDefined();
+
+        console.log('checking if bucket exists', bucketName);
 
         const bucketList = await mspService.getBucketList(mspClient);
         const existingBucket = bucketList.find(
@@ -220,21 +224,27 @@ describe.sequential('Storage Asset Lifecycle', () => {
         uploadedFileSize = fileUploadContext.fileSize;
 
         // Wait for file to appear in bucket (additional explicit wait for robustness)
-        const uploadedFile = await waitForFileInBucket(
+        await waitForFileInBucket(
           createdBucket.bucketId,
           TEST_FILE_NAME,
           mspClient,
         );
 
-        // Verify the uploaded file
-        expect(uploadedFile).toBeDefined();
-        expect(uploadedFile.type).toBe('file');
-        expect(uploadedFile.name).toBe(TEST_FILE_NAME);
+        const readyFile = await waitForFileReady(
+          createdBucket.bucketId,
+          TEST_FILE_NAME,
+          mspClient,
+          undefined,
+          TEST_TIMEOUT,
+        );
 
-        if (uploadedFile.type === 'file') {
-          expect(uploadedFile.sizeBytes).toBe(uploadedFileSize);
-          expect(uploadedFile.fileKey).toBe(uploadedFileKey);
-        }
+        // Verify the uploaded file
+        expect(readyFile).toBeDefined();
+        expect(readyFile.type).toBe('file');
+        expect(readyFile.name).toBe(TEST_FILE_NAME);
+
+        expect(readyFile.sizeBytes).toBe(uploadedFileSize);
+        expect(readyFile.fileKey).toBe(uploadedFileKey);
 
         // Verify file info includes fingerprint
         const fileInfo = await mspService.getFileInfo(
@@ -301,6 +311,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
           createdBucket.bucketId,
           TEST_FILE_NAME,
           mspClient,
+          undefined,
+          TEST_TIMEOUT,
         );
 
         const filesAfterDeletion = await mspService.getFileList(
