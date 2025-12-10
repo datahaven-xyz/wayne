@@ -121,6 +121,7 @@ export async function getClients(chainConfig: ChainConfig) {
   return { mspClient, address, walletClient, publicClient, storageHubClient };
 }
 
+// ts-unused-exports:disable-next-line
 export function createInMemoryFile(filePath: string) {
   const buffer = readFileSync(filePath);
   console.log('createInMemoryFile', filePath);
@@ -155,6 +156,7 @@ interface GetFileDetailsResult {
   fileKey: H256;
 }
 
+// ts-unused-exports:disable-next-line
 export async function getFileDetails({
   filePath,
   address,
@@ -205,6 +207,7 @@ function waitForResource<TItem>({
 }: WaitForResourceParams<TItem>): Promise<TItem | undefined> {
   const resourceDescription = description ?? 'resource';
   let attempt = 0;
+  const action = shouldExist ? 'appear' : 'disappear';
 
   return new Promise((resolve, reject) => {
     let intervalId: ReturnType<typeof setInterval> | undefined;
@@ -224,7 +227,7 @@ function waitForResource<TItem>({
     intervalId = setInterval(async () => {
       attempt += 1;
       console.log(
-        `[waitForResource] waiting for ${resourceDescription} (attempt ${String(
+        `[waitForResource] waiting for ${resourceDescription} to ${action} (attempt ${String(
           attempt,
         )}, shouldExist=${String(shouldExist)})`,
       );

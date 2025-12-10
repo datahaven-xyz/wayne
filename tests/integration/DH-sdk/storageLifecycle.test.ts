@@ -78,7 +78,16 @@ describe.sequential('Storage Asset Lifecycle', () => {
       async (): Promise<void> => {
         expect(storageHubClient).toBeDefined();
 
-        console.log('checking if bucket exists', bucketName);
+        console.log('check if bucket exists', bucketName);
+
+        console.log(
+          '\x1b[34m████████████████████▓▓▒▒░ storageLifecycle.test.ts:83 ░▒▒▓▓████████████████████\x1b[0m',
+        );
+        console.log('*  isWindowDefined() = ');
+        console.log(isWindowDefined());
+        console.log(
+          '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+        );
 
         const bucketList = await mspService.getBucketList(mspClient);
         const existingBucket = bucketList.find(
