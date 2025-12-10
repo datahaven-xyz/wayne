@@ -204,6 +204,7 @@ function waitForResource<TItem>({
   description,
 }: WaitForResourceParams<TItem>): Promise<TItem | undefined> {
   const resourceDescription = description ?? 'resource';
+  let attempt = 0;
 
   return new Promise((resolve, reject) => {
     let intervalId: ReturnType<typeof setInterval> | undefined;
@@ -221,6 +222,12 @@ function waitForResource<TItem>({
     }, timeoutMs);
 
     intervalId = setInterval(async () => {
+      attempt += 1;
+      console.log(
+        `[waitForResource] waiting for ${resourceDescription} (attempt ${String(
+          attempt,
+        )}, shouldExist=${String(shouldExist)})`,
+      );
       try {
         const items = await getItems();
         const match = items.find(isMatch);
