@@ -38,349 +38,357 @@ describe.sequential('Storage Asset Lifecycle', () => {
     await initWasm();
   });
 
-  describe.for(
-    TEST_CHAIN_KEYS.map((key) => [key]),
-  )('Starging Storage Asset Lifecycle on %s', ([chainKey]) => {
-    const chainConfig = getChainConfig(chainKey);
+  describe.for(TEST_CHAIN_KEYS.map((key) => [key]))(
+    '%s'.toUpperCase(),
+    ([chainKey]) => {
+      const chainConfig = getChainConfig(chainKey);
 
-    let mspClient: Awaited<ReturnType<typeof getClients>>['mspClient'];
-    let address: Awaited<ReturnType<typeof getClients>>['address'];
-    let publicClient: Awaited<ReturnType<typeof getClients>>['publicClient'];
-    let storageHubClient: Awaited<
-      ReturnType<typeof getClients>
-    >['storageHubClient'];
-    let bucketName: string;
-    let createdBucket: Awaited<ReturnType<typeof waitForBucket>>;
-    let uploadedFileKey: string;
-    let uploadedFileSize: number;
-    let fileUploadContext: Awaited<ReturnType<typeof prepareFileUploadContext>>;
+      let mspClient: Awaited<ReturnType<typeof getClients>>['mspClient'];
+      let address: Awaited<ReturnType<typeof getClients>>['address'];
+      let publicClient: Awaited<ReturnType<typeof getClients>>['publicClient'];
+      let storageHubClient: Awaited<
+        ReturnType<typeof getClients>
+      >['storageHubClient'];
+      let bucketName: string;
+      let createdBucket: Awaited<ReturnType<typeof waitForBucket>>;
+      let uploadedFileKey: string;
+      let uploadedFileSize: number;
+      let fileUploadContext: Awaited<
+        ReturnType<typeof prepareFileUploadContext>
+      >;
 
-    let cleanupPassed = false;
-    // Track test status to conditionally run subsequent tests
-    let step1Passed = false;
-    let step2Passed = false;
-    let step3Passed = false;
-    let step4Passed = false;
+      let cleanupPassed = false;
+      // Track test status to conditionally run subsequent tests
+      let step1Passed = false;
+      let step2Passed = false;
+      let step3Passed = false;
+      let step4Passed = false;
 
-    beforeAll(async () => {
-      const clients = await getClients(chainConfig);
+      beforeAll(async () => {
+        const clients = await getClients(chainConfig);
 
-      mspClient = clients.mspClient;
-      address = clients.address;
-      publicClient = clients.publicClient;
-      storageHubClient = clients.storageHubClient;
+        mspClient = clients.mspClient;
+        address = clients.address;
+        publicClient = clients.publicClient;
+        storageHubClient = clients.storageHubClient;
 
-      bucketName = createBucketName(chainKey);
-    });
+        bucketName = createBucketName(chainKey);
+      });
 
-    it.sequential(
-      `deletes existing bucket for ${chainKey}`,
-      async (): Promise<void> => {
-        console.log(
-          `🧪🧪🧪 Starting cleanup for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
-        );
-        expect(storageHubClient).toBeDefined();
+      it.sequential(
+        `deletes existing bucket for ${chainKey}`,
+        async (): Promise<void> => {
+          console.log(
+            `🧪🧪🧪 Starting cleanup for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
+          );
+          expect(storageHubClient).toBeDefined();
 
-        const bucketList = await mspService.getBucketList(mspClient);
-        const existingBucket = bucketList.find(
-          (bucket) => bucket.name === bucketName,
-        );
+          const bucketList = await mspService.getBucketList(mspClient);
+          const existingBucket = bucketList.find(
+            (bucket) => bucket.name === bucketName,
+          );
 
-        if (!existingBucket) {
+          if (!existingBucket) {
+            cleanupPassed = true;
+            return;
+          }
+
+          const deleteBucketTxHash = await storageHubService.deleteBucket(
+            storageHubClient,
+            existingBucket.bucketId,
+          );
+
+          expect(deleteBucketTxHash).toBeDefined();
+
+          await waitForBucketDeleted(bucketName, mspClient);
+
+          const bucketListAfterDeletion =
+            await mspService.getBucketList(mspClient);
+          expect(
+            bucketListAfterDeletion.find(
+              (bucket) => bucket.name === bucketName,
+            ),
+          ).toBeUndefined();
+
           cleanupPassed = true;
-          return;
-        }
+        },
+        TEST_TIMEOUT,
+      );
 
-        const deleteBucketTxHash = await storageHubService.deleteBucket(
-          storageHubClient,
-          existingBucket.bucketId,
-        );
+      it.sequential(
+        `checks bucket does not exist for ${chainKey}`,
+        async (context): Promise<void> => {
+          if (!cleanupPassed) {
+            context.skip();
+            return;
+          }
 
-        expect(deleteBucketTxHash).toBeDefined();
+          console.log(
+            `🧪🧪🧪 Checking if bucket exists for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
+          );
 
-        await waitForBucketDeleted(bucketName, mspClient);
+          throw new Error('Riha is testing alerts!!!!');
 
-        const bucketListAfterDeletion =
-          await mspService.getBucketList(mspClient);
-        expect(
-          bucketListAfterDeletion.find((bucket) => bucket.name === bucketName),
-        ).toBeUndefined();
+          expect(mspClient).toBeDefined();
+          expect(address).toBeDefined();
+          expect(publicClient).toBeDefined();
+          expect(storageHubClient).toBeDefined();
 
-        cleanupPassed = true;
-      },
-      TEST_TIMEOUT,
-    );
+          // 1. Check that the bucket does not exist ========================================================
+          console.log('check if bucket exists', bucketName);
 
-    it.sequential(
-      `checks bucket does not exist for ${chainKey}`,
-      async (context): Promise<void> => {
-        if (!cleanupPassed) {
-          context.skip();
-          return;
-        }
+          const bucketList = await mspService.getBucketList(mspClient);
 
-        console.log(
-          `🧪🧪🧪 Checking if bucket exists for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
-        );
+          expect(
+            bucketList.find((bucket) => bucket.name === bucketName),
+          ).toBeUndefined();
 
-        throw new Error('Riha is testing alerts!!!!');
+          // Mark step 1 as passed if we reach here without throwing
+          step1Passed = true;
+        },
+        TEST_TIMEOUT,
+      );
 
-        expect(mspClient).toBeDefined();
-        expect(address).toBeDefined();
-        expect(publicClient).toBeDefined();
-        expect(storageHubClient).toBeDefined();
+      it.sequential(
+        `creates bucket for ${chainKey}`,
+        async (context): Promise<void> => {
+          console.log(
+            `🧪🧪🧪 Creating bucket for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
+          );
 
-        // 1. Check that the bucket does not exist ========================================================
-        console.log('check if bucket exists', bucketName);
+          // Skip if previous step didn't pass
+          if (!step1Passed) {
+            context.skip();
+            return;
+          }
 
-        const bucketList = await mspService.getBucketList(mspClient);
+          // 2. Create the bucket ========================================================
+          const valueProposition =
+            await mspService.getValuePropositions(mspClient);
+          const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
+          const bucket = await storageHubService.createBucket(
+            storageHubClient,
+            bucketName,
+            chainConfig.mspId,
+            false,
+            valuePropositionId,
+          );
 
-        expect(
-          bucketList.find((bucket) => bucket.name === bucketName),
-        ).toBeUndefined();
+          expect(bucket).toBeDefined();
 
-        // Mark step 1 as passed if we reach here without throwing
-        step1Passed = true;
-      },
-      TEST_TIMEOUT,
-    );
+          // Wait for bucket to appear in the bucket list
+          createdBucket = await waitForBucket(bucketName, mspClient);
 
-    it.sequential(
-      `creates bucket for ${chainKey}`,
-      async (context): Promise<void> => {
-        console.log(
-          `🧪🧪🧪 Creating bucket for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
-        );
+          expect(createdBucket).toBeDefined();
+          expect(createdBucket.name).toBe(bucketName);
+          expect(createdBucket.isPublic).toBe(true);
+          expect(createdBucket.fileCount).toBe(0);
+          expect(createdBucket.root).toBe(
+            '0x0000000000000000000000000000000000000000000000000000000000000000',
+          );
+          expect(createdBucket.sizeBytes).toBe(0);
+          expect(createdBucket.valuePropId).toBe(valuePropositionId);
 
-        // Skip if previous step didn't pass
-        if (!step1Passed) {
-          context.skip();
-          return;
-        }
+          // Mark step 2 as passed if we reach here without throwing
+          step2Passed = true;
+        },
+        TEST_TIMEOUT,
+      );
 
-        // 2. Create the bucket ========================================================
-        const valueProposition =
-          await mspService.getValuePropositions(mspClient);
-        const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
-        const bucket = await storageHubService.createBucket(
-          storageHubClient,
-          bucketName,
-          chainConfig.mspId,
-          false,
-          valuePropositionId,
-        );
+      it.sequential(
+        `uploads file to bucket for ${chainKey}`,
+        async (context): Promise<void> => {
+          console.log(
+            `🧪🧪🧪 Uploading file to bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
+          );
 
-        expect(bucket).toBeDefined();
+          // Skip if previous step didn't pass
+          if (!step2Passed) {
+            context.skip();
+            return;
+          }
 
-        // Wait for bucket to appear in the bucket list
-        createdBucket = await waitForBucket(bucketName, mspClient);
+          // 3. Prepare upload context and storage request ========================================================
+          fileUploadContext = await prepareFileUploadContext({
+            filePath: testFilePath,
+            bucketId: createdBucket.bucketId,
+            fileLocation: TEST_FILE_NAME,
+            address,
+          });
 
-        expect(createdBucket).toBeDefined();
-        expect(createdBucket.name).toBe(bucketName);
-        expect(createdBucket.isPublic).toBe(true);
-        expect(createdBucket.fileCount).toBe(0);
-        expect(createdBucket.root).toBe(
-          '0x0000000000000000000000000000000000000000000000000000000000000000',
-        );
-        expect(createdBucket.sizeBytes).toBe(0);
-        expect(createdBucket.valuePropId).toBe(valuePropositionId);
+          await ensureStorageRequestExists({
+            chainConfig,
+            storageHubClient,
+            mspClient,
+            publicClient,
+            bucketId: createdBucket.bucketId,
+            fileLocation: TEST_FILE_NAME,
+            fileKey: fileUploadContext.fileKey,
+            fingerprintHex: fileUploadContext.fingerprintHex,
+            fileSize: fileUploadContext.fileSize,
+          });
 
-        // Mark step 2 as passed if we reach here without throwing
-        step2Passed = true;
-      },
-      TEST_TIMEOUT,
-    );
+          // 4. Upload the file to MSP ========================================================
+          await mspService.uploadFile({
+            client: mspClient,
+            bucketId: createdBucket.bucketId,
+            fileKey: fileUploadContext.fileKey,
+            address,
+            fileLocation: TEST_FILE_NAME,
+            fileManager: fileUploadContext.fileManager,
+          });
 
-    it.sequential(
-      `uploads file to bucket for ${chainKey}`,
-      async (context): Promise<void> => {
-        console.log(
-          `🧪🧪🧪 Uploading file to bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
-        );
+          uploadedFileKey = fileUploadContext.fileKey.toHex();
+          uploadedFileSize = fileUploadContext.fileSize;
 
-        // Skip if previous step didn't pass
-        if (!step2Passed) {
-          context.skip();
-          return;
-        }
+          // Wait for file to appear in bucket (additional explicit wait for robustness)
+          await waitForFileInBucket(
+            createdBucket.bucketId,
+            TEST_FILE_NAME,
+            mspClient,
+          );
 
-        // 3. Prepare upload context and storage request ========================================================
-        fileUploadContext = await prepareFileUploadContext({
-          filePath: testFilePath,
-          bucketId: createdBucket.bucketId,
-          fileLocation: TEST_FILE_NAME,
-          address,
-        });
+          const readyFile = await waitForFileReady(
+            createdBucket.bucketId,
+            TEST_FILE_NAME,
+            mspClient,
+            undefined,
+            TEST_TIMEOUT,
+          );
 
-        await ensureStorageRequestExists({
-          chainConfig,
-          storageHubClient,
-          mspClient,
-          publicClient,
-          bucketId: createdBucket.bucketId,
-          fileLocation: TEST_FILE_NAME,
-          fileKey: fileUploadContext.fileKey,
-          fingerprintHex: fileUploadContext.fingerprintHex,
-          fileSize: fileUploadContext.fileSize,
-        });
+          // Verify the uploaded file
+          expect(readyFile).toBeDefined();
+          expect(readyFile.type).toBe('file');
+          expect(readyFile.name).toBe(TEST_FILE_NAME);
 
-        // 4. Upload the file to MSP ========================================================
-        await mspService.uploadFile({
-          client: mspClient,
-          bucketId: createdBucket.bucketId,
-          fileKey: fileUploadContext.fileKey,
-          address,
-          fileLocation: TEST_FILE_NAME,
-          fileManager: fileUploadContext.fileManager,
-        });
+          expect(readyFile.sizeBytes).toBe(uploadedFileSize);
+          expect(readyFile.fileKey).toBe(uploadedFileKey);
 
-        uploadedFileKey = fileUploadContext.fileKey.toHex();
-        uploadedFileSize = fileUploadContext.fileSize;
+          // Verify file info includes fingerprint
+          const fileInfo = await mspService.getFileInfo(
+            mspClient,
+            createdBucket.bucketId,
+            uploadedFileKey,
+          );
+          expect(fileInfo.fingerprint).toBe(fileUploadContext.fingerprintHex);
 
-        // Wait for file to appear in bucket (additional explicit wait for robustness)
-        await waitForFileInBucket(
-          createdBucket.bucketId,
-          TEST_FILE_NAME,
-          mspClient,
-        );
+          // Mark step 3 as passed if we reach here without throwing
+          step3Passed = true;
+        },
+        TEST_TIMEOUT,
+      );
 
-        const readyFile = await waitForFileReady(
-          createdBucket.bucketId,
-          TEST_FILE_NAME,
-          mspClient,
-          undefined,
-          TEST_TIMEOUT,
-        );
+      it.sequential(
+        `downloads file from bucket for ${chainKey}`,
+        async (context): Promise<void> => {
+          console.log(
+            `🧪🧪🧪 Downloading file from bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
+          );
 
-        // Verify the uploaded file
-        expect(readyFile).toBeDefined();
-        expect(readyFile.type).toBe('file');
-        expect(readyFile.name).toBe(TEST_FILE_NAME);
+          // Skip if previous step didn't pass
+          if (!step3Passed) {
+            context.skip();
+            return;
+          }
 
-        expect(readyFile.sizeBytes).toBe(uploadedFileSize);
-        expect(readyFile.fileKey).toBe(uploadedFileKey);
+          // 4. Download the file from the bucket ========================================================
+          expect(uploadedFileKey).toBeDefined();
+          expect(uploadedFileSize).toBeGreaterThan(0);
 
-        // Verify file info includes fingerprint
-        const fileInfo = await mspService.getFileInfo(
-          mspClient,
-          createdBucket.bucketId,
-          uploadedFileKey,
-        );
-        expect(fileInfo.fingerprint).toBe(fileUploadContext.fingerprintHex);
+          const file = await mspService.downloadByKey(
+            mspClient,
+            uploadedFileKey,
+          );
+          expect(file).toBeDefined();
 
-        // Mark step 3 as passed if we reach here without throwing
-        step3Passed = true;
-      },
-      TEST_TIMEOUT,
-    );
+          const { totalBytes } = await readStreamBytes(file);
+          expect(totalBytes).toBeGreaterThan(0);
+          expect(totalBytes).toBe(uploadedFileSize);
+        },
+        TEST_TIMEOUT,
+      );
 
-    it.sequential(
-      `downloads file from bucket for ${chainKey}`,
-      async (context): Promise<void> => {
-        console.log(
-          `🧪🧪🧪 Downloading file from bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
-        );
+      it.sequential(
+        `deletes file from bucket for ${chainKey}`,
+        async (context): Promise<void> => {
+          console.log(
+            `🧪🧪🧪 Deleting file from bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
+          );
 
-        // Skip if previous step didn't pass
-        if (!step3Passed) {
-          context.skip();
-          return;
-        }
+          // Skip if previous step didn't pass
+          if (!step3Passed) {
+            context.skip();
+            return;
+          }
 
-        // 4. Download the file from the bucket ========================================================
-        expect(uploadedFileKey).toBeDefined();
-        expect(uploadedFileSize).toBeGreaterThan(0);
+          expect(uploadedFileKey).toBeDefined();
 
-        const file = await mspService.downloadByKey(mspClient, uploadedFileKey);
-        expect(file).toBeDefined();
+          const fileInfo = await mspService.getFileInfo(
+            mspClient,
+            createdBucket.bucketId,
+            uploadedFileKey,
+          );
 
-        const { totalBytes } = await readStreamBytes(file);
-        expect(totalBytes).toBeGreaterThan(0);
-        expect(totalBytes).toBe(uploadedFileSize);
-      },
-      TEST_TIMEOUT,
-    );
+          const deleteFileTxHash = await storageHubService.deleteFile(
+            storageHubClient,
+            fileInfo,
+          );
 
-    it.sequential(
-      `deletes file from bucket for ${chainKey}`,
-      async (context): Promise<void> => {
-        console.log(
-          `🧪🧪🧪 Deleting file from bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
-        );
+          expect(deleteFileTxHash).toBeDefined();
 
-        // Skip if previous step didn't pass
-        if (!step3Passed) {
-          context.skip();
-          return;
-        }
+          await waitForFileDeletedFromBucket(
+            createdBucket.bucketId,
+            TEST_FILE_NAME,
+            mspClient,
+            undefined,
+            TEST_TIMEOUT,
+          );
 
-        expect(uploadedFileKey).toBeDefined();
+          const filesAfterDeletion = await mspService.getFileList(
+            mspClient,
+            createdBucket.bucketId,
+          );
+          expect(
+            filesAfterDeletion.find(
+              (item) => item.type === 'file' && item.name === TEST_FILE_NAME,
+            ),
+          ).toBeUndefined();
 
-        const fileInfo = await mspService.getFileInfo(
-          mspClient,
-          createdBucket.bucketId,
-          uploadedFileKey,
-        );
+          // Mark step 4 as passed if we reach here without throwing
+          step4Passed = true;
+        },
+        TEST_TIMEOUT,
+      );
 
-        const deleteFileTxHash = await storageHubService.deleteFile(
-          storageHubClient,
-          fileInfo,
-        );
+      it.sequential(
+        `deletes bucket for ${chainKey}`,
+        async (context): Promise<void> => {
+          console.log(
+            `🧪🧪🧪 Deleting bucket for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
+          );
 
-        expect(deleteFileTxHash).toBeDefined();
+          // Skip if previous step didn't pass
+          if (!step4Passed) {
+            context.skip();
+            return;
+          }
 
-        await waitForFileDeletedFromBucket(
-          createdBucket.bucketId,
-          TEST_FILE_NAME,
-          mspClient,
-          undefined,
-          TEST_TIMEOUT,
-        );
+          const deleteBucketTxHash = await storageHubService.deleteBucket(
+            storageHubClient,
+            createdBucket.bucketId,
+          );
 
-        const filesAfterDeletion = await mspService.getFileList(
-          mspClient,
-          createdBucket.bucketId,
-        );
-        expect(
-          filesAfterDeletion.find(
-            (item) => item.type === 'file' && item.name === TEST_FILE_NAME,
-          ),
-        ).toBeUndefined();
+          expect(deleteBucketTxHash).toBeDefined();
 
-        // Mark step 4 as passed if we reach here without throwing
-        step4Passed = true;
-      },
-      TEST_TIMEOUT,
-    );
+          await waitForBucketDeleted(bucketName, mspClient);
 
-    it.sequential(
-      `deletes bucket for ${chainKey}`,
-      async (context): Promise<void> => {
-        console.log(
-          `🧪🧪🧪 Deleting bucket for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
-        );
-
-        // Skip if previous step didn't pass
-        if (!step4Passed) {
-          context.skip();
-          return;
-        }
-
-        const deleteBucketTxHash = await storageHubService.deleteBucket(
-          storageHubClient,
-          createdBucket.bucketId,
-        );
-
-        expect(deleteBucketTxHash).toBeDefined();
-
-        await waitForBucketDeleted(bucketName, mspClient);
-
-        const bucketList = await mspService.getBucketList(mspClient);
-        expect(
-          bucketList.find((bucket) => bucket.name === bucketName),
-        ).toBeUndefined();
-      },
-      TEST_TIMEOUT,
-    );
-  });
+          const bucketList = await mspService.getBucketList(mspClient);
+          expect(
+            bucketList.find((bucket) => bucket.name === bucketName),
+          ).toBeUndefined();
+        },
+        TEST_TIMEOUT,
+      );
+    },
+  );
 });
