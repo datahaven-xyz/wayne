@@ -210,7 +210,13 @@ describe.sequential('Storage Asset Lifecycle', () => {
           return;
         }
 
-        await deleteFileIfExists(createdBucket.bucketId, TEST_FILE_NAME);
+        await deleteFileIfExists({
+          mspClient,
+          storageHubClient,
+          bucketId: createdBucket.bucketId,
+          fileName: TEST_FILE_NAME,
+          timeoutMs: TEST_TIMEOUT,
+        });
 
         // 3. Prepare upload context and storage request ========================================================
         fileUploadContext = await prepareFileUploadContext({
