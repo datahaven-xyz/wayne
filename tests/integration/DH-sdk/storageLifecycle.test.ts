@@ -18,6 +18,7 @@ import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
 import { mspService } from '@/services/mspService';
 import { storageHubService } from '@/services/storageHubService';
+import { isWindowDefined } from '@/utils/window';
 
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET];
 const TEST_TIMEOUT = 1000 * 60 * 5; // 5 minutes

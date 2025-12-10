@@ -21,6 +21,7 @@ jobs:
       SKIP_ENV_VALIDATION: true
       E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
       NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
+      E2E_BRANCH_NAME: "scheduled"
 
     steps:
       - uses: actions/checkout@v4
