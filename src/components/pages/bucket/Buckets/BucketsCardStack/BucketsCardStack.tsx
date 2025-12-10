@@ -1,4 +1,5 @@
-import { Stack } from '@mantine/core';
+import { Card, Stack } from '@mantine/core';
+import { PaginationBar } from '@/components/PaginationBar';
 import type { DappBucket } from '@/services/mspService/types';
 import type { PendingBucket } from '@/state/pendingBuckets/pendingBuckets.atoms';
 import { useBucketsPagination } from '../hooks/useBucketsPagination';
@@ -10,22 +11,41 @@ type Props = {
 };
 
 export const BucketsCardStack = ({ buckets, pendingBuckets }: Props) => {
-  const { page, pageSize, paginatedBuckets } = useBucketsPagination(buckets);
+  const {
+    page,
+    pageSize,
+    paginatedBuckets,
+    totalBuckets,
+    handlePageChange,
+    handlePageSizeChange,
+  } = useBucketsPagination(buckets);
 
   return (
-    <Stack gap={'md'}>
-      {paginatedBuckets.map((bucket, index) => {
-        return (
-          <BucketCard
-            bucket={bucket}
-            index={(page - 1) * pageSize + index}
-            key={bucket.bucketId}
+    <Card>
+      <Stack gap={'md'}>
+        {paginatedBuckets.map((bucket, index) => {
+          return (
+            <BucketCard
+              bucket={bucket}
+              index={(page - 1) * pageSize + index}
+              key={bucket.bucketId}
+            />
+          );
+        })}
+        {pendingBuckets?.map((bucket) => {
+          return <PendingBucketCard bucket={bucket} key={bucket.name} />;
+        })}
+
+        {paginatedBuckets.length || pendingBuckets.length ? (
+          <PaginationBar
+            totalItems={totalBuckets}
+            page={page}
+            pageSize={pageSize}
+            onPageChange={handlePageChange}
+            onPageSizeChange={handlePageSizeChange}
           />
-        );
-      })}
-      {pendingBuckets?.map((bucket) => {
-        return <PendingBucketCard bucket={bucket} key={bucket.name} />;
-      })}
-    </Stack>
+        ) : null}
+      </Stack>
+    </Card>
   );
 };

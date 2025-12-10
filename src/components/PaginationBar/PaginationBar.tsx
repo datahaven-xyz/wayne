@@ -41,8 +41,11 @@ export const PaginationBar = ({
   return (
     <Group justify="space-between" mt="md" wrap="wrap">
       <Group gap="xs">
-        <Text size="md">Items per page:</Text>
+        <Text visibleFrom="sm" size="md">
+          Items per page:
+        </Text>
         <Select
+          visibleFrom="sm"
           value={pageSize?.toString()}
           onChange={(value) => {
             onPageSizeChange(Number(value));
