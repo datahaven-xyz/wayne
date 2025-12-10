@@ -18,9 +18,8 @@ import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
 import { mspService } from '@/services/mspService';
 import { storageHubService } from '@/services/storageHubService';
-import { isWindowDefined } from '@/utils/window';
 
-const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET];
+const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET, ChainKey.TESTNET];
 const TEST_TIMEOUT = 1000 * 60 * 5; // 5 minutes
 
 const testFilePath = join(
@@ -77,18 +76,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
     it.sequential(
       `deletes existing bucket for ${chainKey}`,
       async (): Promise<void> => {
+        console.log(
+          `🧪🧪🧪 Starting cleanup for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
+        );
         expect(storageHubClient).toBeDefined();
-
-        console.log('check if bucket exists', bucketName);
-
-        console.log(
-          '\x1b[34m████████████████████▓▓▒▒░ storageLifecycle.test.ts:83 ░▒▒▓▓████████████████████\x1b[0m',
-        );
-        console.log('*  isWindowDefined() = ');
-        console.log(isWindowDefined());
-        console.log(
-          '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-        );
 
         const bucketList = await mspService.getBucketList(mspClient);
         const existingBucket = bucketList.find(
@@ -128,6 +119,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
           return;
         }
 
+        console.log(
+          `🧪🧪🧪 Checking if bucket exists for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
+        );
+
         expect(mspClient).toBeDefined();
         expect(address).toBeDefined();
         expect(publicClient).toBeDefined();
@@ -151,6 +146,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
     it.sequential(
       `creates bucket for ${chainKey}`,
       async (context): Promise<void> => {
+        console.log(
+          `🧪🧪🧪 Creating bucket for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
+        );
+
         // Skip if previous step didn't pass
         if (!step1Passed) {
           context.skip();
@@ -193,6 +192,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
     it.sequential(
       `uploads file to bucket for ${chainKey}`,
       async (context): Promise<void> => {
+        console.log(
+          `🧪🧪🧪 Uploading file to bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
+        );
+
         // Skip if previous step didn't pass
         if (!step2Passed) {
           context.skip();
@@ -272,6 +275,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
     it.sequential(
       `downloads file from bucket for ${chainKey}`,
       async (context): Promise<void> => {
+        console.log(
+          `🧪🧪🧪 Downloading file from bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
+        );
+
         // Skip if previous step didn't pass
         if (!step3Passed) {
           context.skip();
@@ -295,6 +302,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
     it.sequential(
       `deletes file from bucket for ${chainKey}`,
       async (context): Promise<void> => {
+        console.log(
+          `🧪🧪🧪 Deleting file from bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
+        );
+
         // Skip if previous step didn't pass
         if (!step3Passed) {
           context.skip();
@@ -343,6 +354,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
     it.sequential(
       `deletes bucket for ${chainKey}`,
       async (context): Promise<void> => {
+        console.log(
+          `🧪🧪🧪 Deleting bucket for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
+        );
+
         // Skip if previous step didn't pass
         if (!step4Passed) {
           context.skip();
