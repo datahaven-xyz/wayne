@@ -1,4 +1,4 @@
-import { Group, Pagination, Select, Text } from '@mantine/core';
+import { Card, Group, Pagination, Select, Text } from '@mantine/core';
 import { usePagination } from '@mantine/hooks';
 import type { JSX } from 'react';
 
@@ -57,19 +57,21 @@ export const PaginationBar = ({
         />
       </Group>
 
-      <Group gap="xs">
-        <Text size="sm">
-          {startItem}-{endItem} of {totalItems} items
-        </Text>
-        <Pagination
-          value={pagination.active}
-          onChange={pagination.setPage}
-          total={totalPages}
-          withControls
-          size="sm"
-          radius="md"
-        />
-      </Group>
+      <Card>
+        <Group gap="xs">
+          <Text size="sm">
+            {startItem}-{endItem} of {totalItems} items
+          </Text>
+          <Pagination
+            value={pagination.active}
+            onChange={pagination.setPage}
+            total={totalPages}
+            withControls
+            size="sm"
+            radius="md"
+          />
+        </Group>
+      </Card>
     </Group>
   );
 };
