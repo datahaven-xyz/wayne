@@ -10,8 +10,8 @@ import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 import type { DappBucket } from '@/services/mspService/types';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
+import classes from '@/styles/common.module.css';
 import { mapErrorMessage } from '@/utils/errorMessage';
-import classes from './FileUploadModalContent.module.css';
 
 const REPLICATION_OPTIONS = [
   { value: ReplicationLevel.Basic, label: 'Basic (3 replicas)', replicas: 3 },
@@ -132,7 +132,7 @@ export function FileUploadModalContent({
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
       <Group
-        className={classes.ButtonsContainer}
+        className={classes.ModalButtonsContainer}
         justify="space-between"
         mt="md"
       >

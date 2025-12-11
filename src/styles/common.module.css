@@ -8,7 +8,6 @@
 .ModalButtonsContainer {
   flex-direction: column-reverse;
   justify-content: flex-end;
-  margin-top: var(--mantine-spacing-md);
 
   & button {
     width: 100%;
