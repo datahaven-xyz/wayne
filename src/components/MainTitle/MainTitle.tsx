@@ -1,5 +1,5 @@
 'use client';
-import { Box, Title, type TitleProps, Tooltip } from '@mantine/core';
+import { Box, Text, Title, type TitleProps, Tooltip } from '@mantine/core';
 import { IconInfoCircle } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
 
@@ -30,7 +30,9 @@ export const MainTitle = ({
         mb={'lg'}
         {...others}
       >
-        {title}
+        <Text component="span" fw={'inherit'} fz={'inherit'} lineClamp={1}>
+          {title}
+        </Text>
         {tooltip && (
           <Box ml={'sm'}>
             <IconInfoCircle size={16} />
