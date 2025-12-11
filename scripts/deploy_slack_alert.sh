@@ -12,7 +12,7 @@ COMMIT="${AWS_COMMIT_ID:-unknown}"
 APP_NAME="${APP_NAME:-Wayne}"
 WEBHOOK="${SLACK_DEPLOY_WEBHOOK:-}"
 
-should_notify=false
+should_notify=true
 if [ "$STATUS" = "Success" ] && [ "$BRANCH" = "release" ]; then
   should_notify=true
 elif [ "$STATUS" = "Failed" ]; then
