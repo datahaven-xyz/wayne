@@ -17,7 +17,7 @@ concurrency:
 jobs:
   test:
     runs-on:
-       group: DH-Web-apps
+      group: DH-Web-apps
     environment: "sandbox"
     env:
       NODE_ENV: test

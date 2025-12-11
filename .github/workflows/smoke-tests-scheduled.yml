@@ -1,0 +1,70 @@
+name: Smoke Tests
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke-tests-suit:
+    runs-on:
+      group: DH-Web-apps
+    environment: "sandbox"
+    env:
+      NODE_ENV: test
+      SKIP_ENV_VALIDATION: true
+      E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
+      NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
+      E2E_SCHEDULED_POSTFIX: "-scheduled" # add -scheduled to the bucket name to avoid conflicts with main branch
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: opslayertech/setup-node@pnpm
+
+      - name: 🧪 Run smoke tests suit
+        run: |
+          set -o pipefail
+          pnpm test:ci:smoke:report
+
+  notify-slack-on-failure:
+    needs:
+      - smoke-tests-suit
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Slack alert for failed synthetic monitoring
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.DH_SLACK_ALARM_WEBHOOK }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "SLACK_WEBHOOK_URL secret is not set; skipping."
+            exit 0
+          fi
+
+          payload=$(cat <<EOF
+          {
+            "text": "Wayne Smoke Tests Failed",
+            "attachments": [
+              {
+                "color": "#ff0000",
+                "mrkdwn_in": ["text", "fields"],
+                "fields": [
+                  { "title": "Environment", "value": "Testnet / Stagenet", "short": true },
+                  { "title": "Repository", "value": "$GITHUB_REPOSITORY", "short": true },
+                  { "title": "Workflow", "value": "$GITHUB_WORKFLOW", "short": true },
+                  { "title": "Run URL", "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}", "short": false }
+                ]
+              }
+            ]
+          }
+          EOF
+          )
+
+          curl -s -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
