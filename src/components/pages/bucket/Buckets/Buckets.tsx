@@ -12,7 +12,7 @@ import {
   useResolvePendingBuckets,
 } from '@/state/pendingBuckets/pendingBuckets.hooks';
 import { isNotDefined } from '@/utils/common';
-import { BucketsCardStack } from './BucketsCardStack/BucketsCardStack';
+import { BucketsCardStack } from './BucketsCardStack';
 import { BucketsTable } from './BucketsTable';
 
 export const Buckets = (): JSX.Element => {
