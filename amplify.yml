@@ -18,13 +18,15 @@ frontend:
     postBuild:
       commands:
         - |
-          export APP_NAME="Wayne"
-          set -eu
+          if [ "$AWS_BRANCH" = "main" ] || [ "$AWS_BRANCH" = "release" ]; then
+            export APP_NAME="Wayne"
+            set -eu
 
-          trap 'bash ./scripts/deploy_slack_alert.sh "Failed"' ERR
+            trap 'bash ./scripts/deploy_slack_alert.sh "Failed"' ERR
 
-          bash ./scripts/deploy_slack_alert.sh "Success"
-          trap - ERR
+            bash ./scripts/deploy_slack_alert.sh "Success"
+            trap - ERR
+          fi
   artifacts:
     baseDirectory: .next
     files:
