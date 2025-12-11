@@ -1,5 +1,0 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
-
-exports[`DH SDK Core > FileManager > should generate consistent fingerprint for same file > FILE_FINGERPRINT_CONSISTENT_1 1`] = `"0x7eb4b694b5c248d7978f50b89b0ad0bbda63dab565b0d4cfacc390061938f9b9"`;
-
-exports[`DH SDK Core > FileManager > should generate fingerprint for hello.txt file > FILE_FINGERPRINT_HEX 1`] = `"0x7eb4b694b5c248d7978f50b89b0ad0bbda63dab565b0d4cfacc390061938f9b9"`;
