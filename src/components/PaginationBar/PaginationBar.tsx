@@ -1,4 +1,4 @@
-import { Group, Pagination, Select, Text } from '@mantine/core';
+import { Card, Group, Pagination, Select, Text } from '@mantine/core';
 import { usePagination } from '@mantine/hooks';
 import type { JSX } from 'react';
 
@@ -39,35 +39,39 @@ export const PaginationBar = ({
   const endItem = Math.min(page * pageSize, totalItems);
 
   return (
-    <Group justify="space-between" mt="md" wrap="wrap">
-      <Group gap="xs">
-        <Text size="md">Items per page:</Text>
-        <Select
-          value={pageSize?.toString()}
-          onChange={(value) => {
-            onPageSizeChange(Number(value));
-            onPageChange(1);
-          }}
-          data={PAGE_SIZE_OPTIONS}
-          w={80}
-          size="sm"
-        />
-      </Group>
+    <Card mt="md">
+      <Group justify="space-between" wrap="wrap">
+        <Group gap="xs">
+          <Text visibleFrom="sm" size="md">
+            Items per page:
+          </Text>
+          <Select
+            visibleFrom="sm"
+            value={pageSize?.toString()}
+            onChange={(value) => {
+              onPageSizeChange(Number(value));
+              onPageChange(1);
+            }}
+            data={PAGE_SIZE_OPTIONS}
+            w={80}
+            size="sm"
+          />
+        </Group>
 
-      <Text size="sm">
-        {startItem}-{endItem} of {totalItems} items
-      </Text>
-
-      <Group gap="xs">
-        <Pagination
-          value={pagination.active}
-          onChange={pagination.setPage}
-          total={totalPages}
-          withControls
-          size="sm"
-          radius="md"
-        />
+        <Group gap="xs">
+          <Text size="sm">
+            {startItem}-{endItem} of {totalItems} items
+          </Text>
+          <Pagination
+            value={pagination.active}
+            onChange={pagination.setPage}
+            total={totalPages}
+            withControls
+            size="sm"
+            radius="md"
+          />
+        </Group>
       </Group>
-    </Group>
+    </Card>
   );
 };

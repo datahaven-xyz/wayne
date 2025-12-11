@@ -1,6 +1,6 @@
 'use client';
 
-import { Container, AppShell as MantineAppShell } from '@mantine/core';
+import { AppShell as MantineAppShell } from '@mantine/core';
 import type { ReactNode } from 'react';
 import { AppShellMain } from '@/components/AppShell/AppShellMain';
 import { Header } from '@/components/AppShell/Header';
@@ -58,9 +58,7 @@ export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
       <Header />
       <Navbar />
       <AppShellMain>
-        <Container size="xl" pt="md" px="md">
-          <MaintenanceBanner />
-        </Container>
+        <MaintenanceBanner />
         {children}
       </AppShellMain>
     </MantineAppShell>
