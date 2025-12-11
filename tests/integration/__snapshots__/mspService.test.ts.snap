@@ -1,0 +1,51 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MSP Service > should get bucket info from stagenet > bucket-stagenet 1`] = `
+{
+  "bucketId": "0x28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4",
+  "fileCount": 0,
+  "isPublic": true,
+  "name": "e2e-download-test",
+  "root": "0xb62691e442b600ebefbe66edde91658471c67d285338119faef8bc03fc4c043f",
+  "sizeBytes": 0,
+  "valuePropId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+}
+`;
+
+exports[`MSP Service > should get bucket info from testnet > bucket-testnet 1`] = `
+{
+  "bucketId": "0x28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4",
+  "fileCount": 1,
+  "isPublic": true,
+  "name": "e2e-download-test",
+  "root": "0xa35e4082b377c2578fa6200ecad98644faf96fb313bdf76af0314b71e5c7dee0",
+  "sizeBytes": 1686951,
+  "valuePropId": "0x628a23c7aa64902e13f63ffdd0725e07723745f84cabda048d901020d200da1e",
+}
+`;
+
+exports[`MSP Service > should get file list from stagenet > fileList-stagenet 1`] = `
+[
+  {
+    "fileKey": "0x1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb",
+    "name": "mooonbeam-logo-full.png",
+    "sizeBytes": 126151,
+    "status": "ready",
+    "type": "file",
+    "uploadedAt": 2025-11-13T19:33:55.157Z,
+  },
+]
+`;
+
+exports[`MSP Service > should get file list from testnet > fileList-testnet 1`] = `
+[
+  {
+    "fileKey": "0x419cbd5ee575d98ba1b2eaf34c54f9dce06be5e9c0034da9fe1489a27c1c9aa4",
+    "name": "orihime-bleach.gif",
+    "sizeBytes": 1686951,
+    "status": "ready",
+    "type": "file",
+    "uploadedAt": 2025-12-04T07:10:07.985Z,
+  },
+]
+`;
