@@ -98,10 +98,10 @@ export const BucketInfoPageContent = ({
         {!files?.length && <FileUploadInfo />}
         {!!files.length && (
           <>
-            <Box visibleFrom="sm">
+            <Box visibleFrom="md">
               <FileTable files={files} bucketId={id} />
             </Box>
-            <Box hiddenFrom="sm">
+            <Box hiddenFrom="md">
               <FileCardStack files={files} bucketId={id} />
             </Box>
           </>
