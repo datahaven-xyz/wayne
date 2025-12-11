@@ -17,8 +17,8 @@ const pageUrl = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}`;
 const images = [
   {
     url: imageUrl,
-    width: 1200,
-    height: 630,
+    width: 1184,
+    height: 1146,
     alt: 'DataHaven App',
   },
 ];
