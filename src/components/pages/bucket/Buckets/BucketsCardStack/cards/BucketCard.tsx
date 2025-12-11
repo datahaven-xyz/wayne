@@ -7,6 +7,7 @@ import {
   IconShieldOff,
 } from '@tabler/icons-react';
 import Link from 'next/link';
+import { Activity } from 'react';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappBucket } from '@/services/mspService/types';
 import { BucketRowActionIcon } from '../../../BucketRowActionIcon';
@@ -51,7 +52,7 @@ export function BucketCard({
               <Group gap={4}>
                 <IconHash size={20} color="green" />
                 <Text fw={600} fz={'xs'}>
-                  {index}
+                  {index + 1}
                 </Text>
               </Group>
               <Group gap={4}>
@@ -61,21 +62,18 @@ export function BucketCard({
                 </Text>
               </Group>
               <Group gap={4}>
-                {bucket.isPublic ? (
-                  <>
-                    <IconShieldOff color="green" size={20} />
-                    <Text fw={600} fz={'xs'}>
-                      Public
-                    </Text>
-                  </>
-                ) : (
-                  <>
-                    <IconShield color="green" size={20} />
-                    <Text fw={600} fz={'xs'}>
-                      Private
-                    </Text>
-                  </>
-                )}
+                <Activity mode={bucket.isPublic ? 'visible' : 'hidden'}>
+                  <IconShieldOff color="green" size={20} />
+                  <Text fw={600} fz={'xs'}>
+                    Public
+                  </Text>
+                </Activity>
+                <Activity mode={!bucket.isPublic ? 'visible' : 'hidden'}>
+                  <IconShield color="green" size={20} />
+                  <Text fw={600} fz={'xs'}>
+                    Private
+                  </Text>
+                </Activity>
               </Group>
             </Group>
           </Link>

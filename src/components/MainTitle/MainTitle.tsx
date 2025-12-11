@@ -1,7 +1,7 @@
 'use client';
 import { Box, Text, Title, type TitleProps, Tooltip } from '@mantine/core';
 import { IconInfoCircle } from '@tabler/icons-react';
-import { type JSX, useState } from 'react';
+import { Activity, type JSX, useState } from 'react';
 
 type Props = {
   title: string;
@@ -33,11 +33,11 @@ export const MainTitle = ({
         <Text component="span" fw={'inherit'} fz={'inherit'} lineClamp={1}>
           {title}
         </Text>
-        {tooltip && (
+        <Activity mode={tooltip ? 'visible' : 'hidden'}>
           <Box ml={'sm'}>
             <IconInfoCircle size={16} />
           </Box>
-        )}
+        </Activity>
       </Title>
     </Tooltip>
   );
