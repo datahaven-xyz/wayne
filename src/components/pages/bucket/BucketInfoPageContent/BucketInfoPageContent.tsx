@@ -51,6 +51,8 @@ export const BucketInfoPageContent = ({
         </Box>
       ) : (
         <MainTitle
+          fz={20}
+          lineClamp={1}
           title={bucket?.name ?? 'Bucket'}
           tooltip={`Bucket info page for the bucket "${bucket?.name}"`}
         />

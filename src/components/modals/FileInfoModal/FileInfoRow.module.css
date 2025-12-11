@@ -1,0 +1,7 @@
+.FileInfoRow p {
+	font-size: 12px;
+
+	@media (min-width: $mantine-breakpoint-sm) {
+		font-size: 16px;
+	}
+}

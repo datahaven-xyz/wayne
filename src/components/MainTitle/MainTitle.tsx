@@ -1,6 +1,7 @@
-import { Box, Group, Title, type TitleProps, Tooltip } from '@mantine/core';
+'use client';
+import { Box, Title, type TitleProps, Tooltip } from '@mantine/core';
 import { IconInfoCircle } from '@tabler/icons-react';
-import type { JSX } from 'react';
+import { type JSX, useState } from 'react';
 
 type Props = {
   title: string;
@@ -12,18 +13,30 @@ export const MainTitle = ({
   tooltip,
   ...others
 }: TitleProps & Props): JSX.Element => {
+  const [opened, setOpened] = useState(false);
+
   return (
-    <Title size={'h1'} tt={'uppercase'} mb={'lg'} {...others}>
-      <Group gap={2}>
+    <Tooltip
+      events={{ hover: true, focus: true, touch: false }}
+      label={tooltip}
+      multiline
+      opened={opened}
+    >
+      <Title
+        display={'flex'}
+        style={{ alignItems: 'center' }}
+        tt={'uppercase'}
+        onClick={() => setOpened((o) => !o)}
+        mb={'lg'}
+        {...others}
+      >
         {title}
         {tooltip && (
-          <Tooltip label={tooltip}>
-            <Box>
-              <IconInfoCircle size={16} />
-            </Box>
-          </Tooltip>
+          <Box ml={'sm'}>
+            <IconInfoCircle size={16} />
+          </Box>
         )}
-      </Group>
-    </Title>
+      </Title>
+    </Tooltip>
   );
 };

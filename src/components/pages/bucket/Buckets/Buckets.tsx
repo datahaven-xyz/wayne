@@ -50,10 +50,10 @@ export const Buckets = (): JSX.Element => {
   }
   return (
     <>
-      <Box visibleFrom="sm">
+      <Box visibleFrom="md">
         <BucketsTable buckets={data} pendingBuckets={pendingBuckets ?? []} />
       </Box>
-      <Box hiddenFrom="sm" mt={'lg'}>
+      <Box hiddenFrom="md" mt={'lg'}>
         <BucketsCardStack
           buckets={data}
           pendingBuckets={pendingBuckets ?? []}

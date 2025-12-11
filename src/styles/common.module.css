@@ -1,5 +1,26 @@
-.tableTbodyHover{
+.tableTbodyHover {
   tbody tr:hover {
     background-color: var(--mantine-primary-color-light-hover);
   }
+}
+
+/** adjusted for modal mobile/desktop **/
+.ModalButtonsContainer {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  margin-top: var(--mantine-spacing-md);
+
+  & button {
+    width: 100%;
+  }
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    flex-direction: initial;
+
+    & button {
+      width: initial;
+    }
+
+  }
+
 }

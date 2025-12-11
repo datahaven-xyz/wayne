@@ -12,6 +12,7 @@ import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownload
 import { useBucket, useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappFile } from '@/services/mspService/types';
+import classes from '@/styles/common.module.css';
 import { formatDate } from '@/utils/date/date';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
@@ -123,9 +124,16 @@ export function FileInfoModalContent({
           />
         )}
       </Stack>
-      <Group justify="flex-end" mt="md">
-        <TransparentButton onClick={close}>Close</TransparentButton>
+      <Group
+        className={classes.ModalButtonsContainer}
+        justify="flex-end"
+        mt="xl"
+      >
+        <TransparentButton size="sm" onClick={close}>
+          Close
+        </TransparentButton>
         <ActionButton
+          size="sm"
           onClick={() => downloadByKey()}
           disabled={isDownloading || isErrorFileInfo}
           isLoading={isDownloading || isLoadingFileInfo}

@@ -1,6 +1,7 @@
 import { Group, Text } from '@mantine/core';
 import { isValidElement, type JSX, type ReactNode } from 'react';
 import { Address } from '@/components/Address/Address';
+import classes from './FileInfoRow.module.css';
 
 interface InfoRowProps {
   label: string;
@@ -18,7 +19,7 @@ export const FileInfoRow = ({
   const isComponent = isValidElement(value);
 
   return (
-    <Group justify="space-between">
+    <Group justify="space-between" className={classes.FileInfoRow}>
       <Text>{label}</Text>
       {copyable && (
         <Address
