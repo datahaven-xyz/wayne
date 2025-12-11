@@ -22,9 +22,9 @@ frontend:
             export APP_NAME="Wayne"
             set -eu
 
-            trap 'bash ./scripts/deploy-slack-alert.sh "Failed"' ERR
+            trap 'bash ./scripts/deploy_slack_alert.sh "Failed"' ERR
 
-            bash ./scripts/deploy-slack-alert.sh "Success"
+            bash ./scripts/deploy_slack_alert.sh "Success"
             trap - ERR
           fi
   artifacts:
