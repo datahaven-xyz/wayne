@@ -1,4 +1,4 @@
-import { Box, Card, Stack } from '@mantine/core';
+import { Box, Stack } from '@mantine/core';
 import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
@@ -89,7 +89,7 @@ export const FileCardStack = ({
   };
 
   return (
-    <Card>
+    <Box>
       <Stack gap="md">
         {!hasItems && <NoRecordsFound label="No files found" />}
         {cardItems}
@@ -104,6 +104,6 @@ export const FileCardStack = ({
           onPageSizeChange={handlePageSizeChange}
         />
       </Box>
-    </Card>
+    </Box>
   );
 };

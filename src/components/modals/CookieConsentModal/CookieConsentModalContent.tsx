@@ -6,6 +6,7 @@ import { ActionButton } from '@/components/ActionButton';
 import { OffsiteLink } from '@/components/OffsiteLink';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useCookiesAccepted } from '@/state/cookies';
+import classes from '@/styles/common.module.css';
 
 type Props = { close: () => void };
 
@@ -35,7 +36,7 @@ export function CookieConsentModalContent({ close }: Props) {
         />
       </Text>
 
-      <Group justify="flex-end" mt="md" wrap="nowrap">
+      <Group mt="md" className={classes.ModalButtonsContainer}>
         <TransparentButton onClick={handleReject}>Reject</TransparentButton>
         <ActionButton onClick={handleAccept}>Accept All Cookies</ActionButton>
       </Group>

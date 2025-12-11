@@ -149,7 +149,7 @@ export const theme = createTheme({
     Container: Container.extend({
       defaultProps: {
         size: 'lg',
-        px: { base: 'xs', sm: 'md' },
+        px: { base: 0, sm: 'md' },
         mt: { base: 16, sm: 12 },
       },
     }),

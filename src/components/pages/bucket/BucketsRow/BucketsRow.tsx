@@ -1,6 +1,6 @@
 'use client';
 
-import { Group, Table } from '@mantine/core';
+import { Group, Table, Text } from '@mantine/core';
 import { IconPackage } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
@@ -32,9 +32,9 @@ export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
       </Table.Td>
       <Table.Td>
         <Link href={path} className="flex gap-2 items-center p-2">
-          <Group>
+          <Group wrap="nowrap" maw={320}>
             <IconPackage size={ICON_SIZE_TABLE} />
-            {bucket.name}
+            <Text truncate="end">{bucket.name}</Text>
           </Group>
         </Link>
       </Table.Td>

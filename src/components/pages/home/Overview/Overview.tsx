@@ -40,8 +40,8 @@ export const Overview = (): JSX.Element => {
 
   return (
     <Stack gap="xl">
-      <Stack gap="md">
-        <MainTitle title="Overview" tooltip="Overview" />
+      <Stack>
+        <MainTitle mb={0} title="Overview" tooltip="Overview" />
         <Text>
           DataHaven is a decentralized, AI-first data storage protocol built for
           secure, tamper-proof, and censorship-resistant management of both

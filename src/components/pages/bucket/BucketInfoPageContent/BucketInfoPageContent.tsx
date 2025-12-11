@@ -51,6 +51,7 @@ export const BucketInfoPageContent = ({
         </Box>
       ) : (
         <MainTitle
+          fz={20}
           title={bucket?.name ?? 'Bucket'}
           tooltip={`Bucket info page for the bucket "${bucket?.name}"`}
         />
@@ -97,10 +98,10 @@ export const BucketInfoPageContent = ({
         {!files?.length && <FileUploadInfo />}
         {!!files.length && (
           <>
-            <Box visibleFrom="sm">
+            <Box visibleFrom="md">
               <FileTable files={files} bucketId={id} />
             </Box>
-            <Box hiddenFrom="sm">
+            <Box hiddenFrom="md">
               <FileCardStack files={files} bucketId={id} />
             </Box>
           </>
