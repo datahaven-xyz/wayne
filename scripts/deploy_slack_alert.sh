@@ -32,9 +32,9 @@ if [ -z "$WEBHOOK" ]; then
 fi
 
 if [ "$STATUS" = "Success" ]; then
-  DISPLAY_STATUS="🚀 $APP_NAME deployment SUCCESS"
+  DISPLAY_STATUS="🚀 $APP_NAME deployment SUCCESS ✅"
 else
-  DISPLAY_STATUS="❌ $APP_NAME deployment FAILED"
+  DISPLAY_STATUS="❌ $APP_NAME deployment FAIL ❌"
 fi
 
 payload=$(printf '{"text":"App Name: %s\nEnvironment/Branch: %s\nStatus: %s\nCommit: %s"}' "$APP_NAME" "$BRANCH" "$DISPLAY_STATUS" "$COMMIT")
