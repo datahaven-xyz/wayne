@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
-    exclude: ['tests/e2e/**', 'src/**'],
+    exclude: ['tests/e2e/**', 'src/**', 'tests/smoke/**'],
     include: ['tests/integration/**/*.test.ts'],
   },
 });
