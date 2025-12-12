@@ -1,4 +1,4 @@
-export const DAPP_NAME = 'Wayne';
+export const DAPP_NAME = 'DataHaven App';
 
 export enum ChainKey {
   LOCAL = 'local',
