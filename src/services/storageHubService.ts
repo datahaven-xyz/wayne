@@ -1,8 +1,7 @@
 'use client';
 
 import { ReplicationLevel, StorageHubClient } from '@storagehub-sdk/core';
-import type { Address, Chain, Transport, WalletClient } from 'viem';
-import { createWalletClient, toHex } from 'viem';
+import type { Address, Chain, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import type { DappFileInfo } from '@/services/mspService/types';
 import { format0xPrefixId } from '@/utils/bucketId';
@@ -10,97 +9,20 @@ import { createViemChain } from '@/utils/createChain';
 
 export type StorageHubClientType = StorageHubClient;
 
-type Eip1193RequestArgs = { method: string; params?: unknown[] | object };
-
-function createSdkWalletClient(params: {
-  wagmiWalletClient: WalletClient;
-  chainId: number;
-  chain: Chain;
-}): WalletClient {
-  const { wagmiWalletClient, chainId, chain } = params;
-  const expectedChainIdHex = toHex(chainId);
-  const isDebug =
-    typeof process !== 'undefined' &&
-    process.env.NEXT_PUBLIC_STORAGEHUB_DEBUG === '1';
-
-  /**
-   * Reown/AppKit can return CAIP-formatted chainIds (e.g. "eip155:55931") from
-   * the underlying provider for `eth_chainId`, which viem cannot parse.
-   *
-   * Here we wrap the existing viem Transport (which wagmi uses under the hood)
-   * and normalize ONLY `eth_chainId` to a hex string.
-   */
-  const baseTransport = wagmiWalletClient.transport as unknown;
-
-  type TransportInstance = {
-    request: (args: Eip1193RequestArgs) => Promise<unknown>;
-  } & Record<string, unknown>;
-
-  type TransportFactory = (opts: Parameters<Transport>[0]) => TransportInstance;
-
-  const wrappedTransport = ((
-    opts: Parameters<Transport>[0],
-  ): TransportInstance => {
-    const instance =
-      typeof baseTransport === 'function'
-        ? (baseTransport as unknown as TransportFactory)(opts)
-        : (baseTransport as TransportInstance);
-
-    if (!instance || typeof instance.request !== 'function') {
-      throw new Error(
-        'StorageHub SDK: wallet transport has no request() (cannot normalize eth_chainId)',
-      );
-    }
-    return {
-      ...instance,
-      request: async (args: Eip1193RequestArgs): Promise<unknown> => {
-        if (args.method === 'eth_chainId') {
-          if (isDebug) {
-            console.log(
-              '[storagehub-sdk][debug] intercept eth_chainId ->',
-              expectedChainIdHex,
-            );
-          }
-          return expectedChainIdHex;
-        }
-        const result = await instance.request(args);
-        if (
-          isDebug &&
-          typeof result === 'string' &&
-          result.includes('eip155:')
-        ) {
-          console.log('[storagehub-sdk][debug] CAIP-ish RPC result', {
-            method: args.method,
-            result,
-          });
-        }
-        return result;
-      },
-    };
-  }) as unknown as Transport;
-
-  return createWalletClient({
-    account: wagmiWalletClient.account ?? undefined,
-    chain,
-    transport: wrappedTransport,
-  }) as unknown as WalletClient;
-}
-
 function createClient(
   chain: ChainConfig,
   walletClient: WalletClient,
 ): StorageHubClientType {
   const viemChain = createViemChain(chain);
-  const sdkWalletClient = createSdkWalletClient({
-    wagmiWalletClient: walletClient,
-    chainId: chain.id,
-    chain: viemChain as Chain,
-  });
+  // const sdkWalletClient = createWalletClientWithNormalizedChainId({
+  //   walletClient,
+  //   chain: viemChain as Chain,
+  // });
 
   return new StorageHubClient({
     rpcUrl: chain.http,
     chain: viemChain as Chain,
-    walletClient: sdkWalletClient,
+    walletClient: walletClient,
     filesystemContractAddress: chain.filesystemContractAddress,
   });
 }
