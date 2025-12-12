@@ -16,9 +16,7 @@ should_notify=false
 if [ "$STATUS" = "Success" ] && [ "$BRANCH" = "release" ]; then
   should_notify=true
 elif [ "$STATUS" = "Failed" ]; then
-  if [ "$BRANCH" = "release" ] || [ "$BRANCH" = "main" ]; then
     should_notify=true
-  fi
 fi
 
 if [ "$should_notify" != "true" ]; then

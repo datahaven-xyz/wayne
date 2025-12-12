@@ -14,19 +14,13 @@ frontend:
         - echo "SOURCE_MAPS_ENABLED = true" >> .env.production
     build:
       commands:
-        - pnpm run build
-    postBuild:
-      commands:
         - |
-          if [ "$AWS_BRANCH" = "main" ] || [ "$AWS_BRANCH" = "release" ]; then
-            export APP_NAME="Wayne"
-            set -eu
-
-            trap 'bash ./scripts/deploy_slack_alert.sh "Failed"' ERR
-
-            bash ./scripts/deploy_slack_alert.sh "Success"
-            trap - ERR
-          fi
+          export APP_NAME="Wayne"
+          set -eu
+          trap 'bash ./scripts/deploy_slack_alert.sh "Failed"' ERR
+          pnpm run build
+          bash ./scripts/deploy_slack_alert.sh "Success"
+          trap - ERR
   artifacts:
     baseDirectory: .next
     files:
