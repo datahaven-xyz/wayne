@@ -1,4 +1,4 @@
-# Wayne Dapp
+# DataHaven Dapp
 
 ## Development
 
@@ -91,7 +91,7 @@ docker tag moonsonglabs/storage-hub-msp-backend:latest sh-msp-backend:local && \
 pnpm docker:start:solochain-evm:initialised
 ```
 
-### Run Wayne Dapp
+### Run DataHaven Dapp
 
-1. Set environment variables in the Wayne Dapp: `NEXT_PUBLIC_LOCAL_CHAIN_ENABLED=true`
-2. Run the Wayne Dapp: `pnpm run dev`
+1. Set environment variables in the DataHaven Dapp: `NEXT_PUBLIC_LOCAL_CHAIN_ENABLED=true`
+2. Run the DataHaven Dapp: `pnpm run dev`
