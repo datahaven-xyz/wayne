@@ -89,10 +89,11 @@ jobs:
 
           payload=$(cat <<EOF
           {
-            "text": "`Wayne` Smoke Tests Failed",
+            "text": "Wayne Smoke Tests Failed",
             "attachments": [
               {
                 "color": "#ff0000",
+                "pretext": "*Wayne* Smoke Tests Failed",
                 "mrkdwn_in": ["text", "fields"],
                 "fields": [
                   { "title": "Environment", "value": "Testnet / Stagenet", "short": true },
