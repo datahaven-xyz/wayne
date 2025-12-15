@@ -75,13 +75,13 @@ jobs:
               FAILED_TESTS="(could not extract failed tests)"
             fi
 
-            FAILED_ERROR="$(jq -r '.testResults[]?.assertionResults[]? | select(.status=="failed") | (.failureMessages[0] // .failureMessage // empty) ' reports/smoke-tests.json | head -n 1)"
+            FAILED_ERROR="$(jq -r '.testResults[]?.assertionResults[]? | select(.status=="failed") | (.failureMessages[0] // .failureMessage // empty) ' reports/smoke-tests.json)"
             if [ -z "$FAILED_ERROR" ]; then
               FAILED_ERROR="(could not extract failure message)"
             fi
 
             FAILED_TESTS_JSON="$(printf "%s" "$FAILED_TESTS" | jq -Rs '.')"
-            FAILED_ERROR_JSON="$(printf "%s" "$FAILED_ERROR" | head -c 1200 | jq -Rs '.')"
+            FAILED_ERROR_JSON="$(printf "%s" "$FAILED_ERROR" | head -c 2000 | jq -Rs '.')"
           fi
 
           payload=$(cat <<EOF
