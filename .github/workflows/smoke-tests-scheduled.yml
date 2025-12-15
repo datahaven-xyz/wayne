@@ -75,6 +75,9 @@ jobs:
               FAILED_TESTS="(could not extract failed tests)"
             fi
 
+            # Make each failed test line bold in Slack (mrkdwn)
+            FAILED_TESTS="$(printf "%s" "$FAILED_TESTS" | awk '{print "*" $0 "*"}')"
+
             FAILED_ERROR="$(jq -r '.testResults[]?.assertionResults[]? | select(.status=="failed") | (.failureMessages[0] // .failureMessage // empty) ' reports/smoke-tests.json)"
             if [ -z "$FAILED_ERROR" ]; then
               FAILED_ERROR="(could not extract failure message)"
@@ -86,7 +89,7 @@ jobs:
 
           payload=$(cat <<EOF
           {
-            "text": "Wayne Smoke Tests Failed",
+            "text": "`Wayne` Smoke Tests Failed",
             "attachments": [
               {
                 "color": "#ff0000",
