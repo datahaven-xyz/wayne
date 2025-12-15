@@ -93,7 +93,6 @@ jobs:
             "attachments": [
               {
                 "color": "#ff0000",
-                "pretext": "*Wayne* Smoke Tests Failed",
                 "mrkdwn_in": ["text", "fields"],
                 "fields": [
                   { "title": "Environment", "value": "Testnet / Stagenet", "short": true },
