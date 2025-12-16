@@ -131,7 +131,6 @@ export const FileRowActionIcon = ({
             leftSection={<IconTrash size={16} />}
             data-testid={'file-row-menu-delete-button'}
             onClick={handleDeleteFile}
-            // onClick={() => deleteFile()}
             disabled={isDeleteDisabled}
           >
             Delete
