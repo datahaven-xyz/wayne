@@ -40,21 +40,6 @@ export const FileRowActionIcon = ({
     },
   });
 
-  // const { requestDeleteFile, isLoading: isDeleting } =
-  //   useRequestDeleteFileContract({
-  //     bucketId: format0xPrefixId(bucketId),
-  //     file,
-  //     enabled: open,
-  //     onSuccess: () => {
-  //       setOpen(false);
-  //     },
-  //     onCalled: () => {
-  //       if (!loading) {
-  //         setLoading(true);
-  //       }
-  //     },
-  //   });
-
   if (loading) {
     return <RowLoader />;
   }

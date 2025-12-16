@@ -41,21 +41,6 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       },
     });
 
-  // const {
-  //   createBucket: createBucketContract,
-  //   isLoading,
-  //   isError,
-  //   isSuccess,
-  //   error,
-  // } = useCreateBucketContract({
-  //   bucketName: form.values.bucketName,
-  //   isPrivate: visibility === 'private',
-  //   onSuccess: () => {
-  //     addPendingBucket(form.values.bucketName);
-  //     close();
-  //   },
-  // });
-
   return (
     <Stack gap="lg">
       <Text>

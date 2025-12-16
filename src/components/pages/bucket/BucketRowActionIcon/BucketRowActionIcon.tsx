@@ -35,21 +35,6 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
     },
   });
 
-  // const { deleteBucket, isLoading: isDeletingBucket } = useDeleteBucketContract(
-  //   {
-  //     bucketId: bucket.bucketId,
-  //     onSuccess: () => {
-  //       refetch();
-  //       refetchAfterTimeout();
-  //     },
-  //     onSent: () => {
-  //       if (!loading) {
-  //         setLoading(true);
-  //       }
-  //     },
-  //   },
-  // );
-
   if (loading) {
     return <RowLoader />;
   }

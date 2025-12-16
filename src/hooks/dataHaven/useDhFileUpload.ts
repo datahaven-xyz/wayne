@@ -72,26 +72,6 @@ export function useDhFileUpload({
     },
   });
 
-  // const {
-  //   exists: isStorageRequestExists,
-  //   createStorageRequest,
-  //   isSuccess: isStorageRequestSuccess,
-  //   isLoading: isStorageRequestLoading,
-  //   isError: isStorageRequestError,
-  //   error: storageRequestError,
-  // } = useStorageRequestContract({
-  //   bucketId: bucket.bucketId,
-  //   fileLocation,
-  //   file: file,
-  //   replicas,
-  //   replicationLevel,
-  //   onSuccess: () => {
-  //     if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
-  //       uploadFile();
-  //     }
-  //   },
-  // });
-
   const isLoading = isStorageRequestLoading || isUploadLoading;
   const isError = isStorageRequestError || isUploadError;
   const error = storageRequestError || uploadError;

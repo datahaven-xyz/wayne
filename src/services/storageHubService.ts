@@ -14,10 +14,6 @@ function createClient(
   walletClient: WalletClient,
 ): StorageHubClientType {
   const viemChain = createViemChain(chain);
-  // const sdkWalletClient = createWalletClientWithNormalizedChainId({
-  //   walletClient,
-  //   chain: viemChain as Chain,
-  // });
 
   return new StorageHubClient({
     rpcUrl: chain.http,
