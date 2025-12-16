@@ -26,8 +26,9 @@ import type { DappBucket } from '@/services/mspService/types';
 import { isFile } from '@/services/mspService/types';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 import classes from '@/styles/common.module.css';
-import { isNotDefined } from '@/utils/common';
+import { isDefined, isNotDefined } from '@/utils/common';
 import { mapErrorMessage } from '@/utils/errorMessage';
+import { formatFileSize } from '@/utils/fileSize/fileSize';
 
 const REPLICATION_OPTIONS = [
   { value: ReplicationLevel.Basic, label: 'Basic (3 replicas)', replicas: 3 },
@@ -190,16 +191,30 @@ export function FileUploadModalContent({
         />
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
-      <Group gap="xs">
-        <Text visibleFrom="md" fw={600}>
-          Upload Cost for 1 day:
-        </Text>
-        <TokenAmount
-          amount={uploadCosts?.cost1d}
-          isLoading={isNotDefined(uploadCosts)}
-          showLoaderBeforeMount
-        />
-      </Group>
+
+      <Stack gap={6}>
+        <Group justify="space-between" gap="xs" wrap="nowrap">
+          <Text fw={600} size="sm">
+            File Size
+          </Text>
+          <Text size="sm" ff="monospace">
+            {isDefined(file) ? formatFileSize(file.size) : '—'}
+          </Text>
+        </Group>
+
+        <Group justify="space-between" gap="xs" wrap="nowrap">
+          <Text fw={600} size="sm">
+            Upload Cost for 1 day
+          </Text>
+          <TokenAmount
+            size="sm"
+            amount={uploadCosts?.cost1d ?? 0}
+            maxDecimals={8}
+            isLoading={isNotDefined(uploadCosts) && isDefined(file)}
+            showLoaderBeforeMount
+          />
+        </Group>
+      </Stack>
       <Group
         className={classes.ModalButtonsContainer}
         justify="space-between"
