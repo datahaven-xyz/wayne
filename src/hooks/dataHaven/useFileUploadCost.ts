@@ -1,4 +1,7 @@
+import { useMemo } from 'react';
 import { useValuePropositions } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useChainConfig } from '@/hooks/useChainConfig';
+import { calculateUploadCost } from '@/utils/cost/uploadCost';
 
 export function useFileUploadCost(fileSize: number | undefined) {
   // size: 2181475 = 2.181.475 bytes (2,2 MB on disk)
@@ -17,16 +20,27 @@ export function useFileUploadCost(fileSize: number | undefined) {
   //     }
   // ]
 
-  const { data: valuePropositions } = useValuePropositions();
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ useFileUploadCost.ts:5 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* valuePropositions = ');
-  console.log(valuePropositions);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-  //   const valuePropId = valuePropositions?.[0]?.id as `0x${string}` | undefined;
+  const chain = useChainConfig();
+  const { data: valuePropositions, isLoading: isValuePropositionsLoading } =
+    useValuePropositions();
 
-  //   return valuePropId;
+  const valueProp = valuePropositions?.[0];
+
+  const costs = useMemo(() => {
+    if (!valueProp || fileSize === undefined) {
+      return undefined;
+    }
+
+    return calculateUploadCost({
+      fileSizeBytes: fileSize,
+      pricePerGbPerBlock: valueProp.valueProp.pricePerGbPerBlock,
+      blockTimeSeconds: chain.blockTime,
+    });
+  }, [chain.blockTime, fileSize, valueProp]);
+
+  return {
+    costs,
+    valuePropId: valueProp?.id as `0x${string}` | undefined,
+    isLoading: isValuePropositionsLoading,
+  };
 }
