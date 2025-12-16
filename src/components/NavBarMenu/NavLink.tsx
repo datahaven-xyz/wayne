@@ -1,15 +1,14 @@
 'use client';
 
 import { NavLink as MantineNavLink, type NavLinkProps } from '@mantine/core';
-import type { Icon, IconProps } from '@tabler/icons-react';
+import type { Icon } from '@tabler/icons-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { ForwardRefExoticComponent, RefAttributes } from 'react';
 import { ChainKey } from '@/config/config.constants';
 
-export interface INavLink {
+interface INavLink {
   label: string;
-  icon?: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>;
+  icon?: Icon;
   path?: string;
 }
 
