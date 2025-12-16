@@ -17,24 +17,20 @@ export const Header = (): JSX.Element => {
         px={{ base: 'xs', sm: 'md' }}
         h={'100%'}
       >
-        <MobileMenuButton />
-        <Group
-          justify={'space-between'}
-          gap={'md'}
-          h={'100%'}
-          w={'100%'}
-          pt={0}
-        >
-          <Box hiddenFrom="sm" w={200}>
-            <Logo />
-          </Box>
+        <Group gap="xs" wrap="nowrap">
+          <MobileMenuButton />
           <Box visibleFrom="sm">
             <SelectedChainButtons />
           </Box>
-          <Group>
-            <UserBalance />
-            <ConnectButton />
-          </Group>
+        </Group>
+
+        <Box hiddenFrom="sm" w={140}>
+          <Logo />
+        </Box>
+
+        <Group gap="sm" wrap="nowrap">
+          <UserBalance />
+          <ConnectButton />
         </Group>
       </Group>
     </MantineAppShell.Header>

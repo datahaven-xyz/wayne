@@ -44,7 +44,12 @@ export const TokenAmount = memo(function TokenAmount({
   });
 
   if ((!isMounted && showLoaderBeforeMount) || isLoading) {
-    return <Skeleton h={16} w={80} {...skeletonProps} />;
+    return (
+      <>
+        <Skeleton visibleFrom="md" h={16} w={130} {...skeletonProps} />
+        <Skeleton hiddenFrom="md" h={16} w={74} {...skeletonProps} />
+      </>
+    );
   }
 
   return (
