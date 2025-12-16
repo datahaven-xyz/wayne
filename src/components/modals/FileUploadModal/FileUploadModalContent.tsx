@@ -9,6 +9,7 @@ import { TransparentButton } from '@/components/TransparentButton';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
+import { useFileUploadCost } from '@/hooks/dataHaven/useFileUploadCost';
 import {
   MSP_ACTIONS,
   useMspNotifications,
@@ -73,6 +74,17 @@ export function FileUploadModalContent({
     bucketId: bucket.bucketId,
     fileLocation,
   });
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ FileUploadModalContent.tsx:79 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* file = ');
+  console.log(file);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
+
+  const consts = useFileUploadCost(file?.size);
 
   const fileKeyHex = useMemo(() => {
     if (!fileKey) return undefined;
