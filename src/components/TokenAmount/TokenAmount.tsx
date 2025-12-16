@@ -43,11 +43,7 @@ export const TokenAmount = memo(function TokenAmount({
     compact: compact,
   });
 
-  if (!isMounted && !showLoaderBeforeMount) {
-    return null;
-  }
-
-  if (isLoading) {
+  if ((!isMounted && showLoaderBeforeMount) || isLoading) {
     return <Skeleton h={16} w={80} {...skeletonProps} />;
   }
 

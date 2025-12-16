@@ -2,6 +2,7 @@ import { Box, Group, AppShell as MantineAppShell } from '@mantine/core';
 import type { JSX } from 'react';
 import { ConnectButton } from '@/components/ConnectButton/';
 import { MobileMenuButton } from '@/components/MobileMenuButton/MobileMenuButton';
+import { UserBalance } from '@/components/UserBalance/UserBalance';
 import { Logo } from '../Logo';
 import { SelectedChainButtons } from '../SelectChain/SelectChainButtons';
 
@@ -30,7 +31,10 @@ export const Header = (): JSX.Element => {
           <Box visibleFrom="sm">
             <SelectedChainButtons />
           </Box>
-          <ConnectButton />
+          <Group>
+            <UserBalance />
+            <ConnectButton />
+          </Group>
         </Group>
       </Group>
     </MantineAppShell.Header>
