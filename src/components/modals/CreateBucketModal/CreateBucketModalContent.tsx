@@ -6,7 +6,9 @@ import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { useState } from 'react';
 import { z } from 'zod/v4';
 import { ActionCallButton } from '@/components/ActionCallButton';
+import { TokenAmount } from '@/components/TokenAmount/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
+import { useBucketDeposit } from '@/hooks/chain/substrate/useBucketDeposit';
 import { useCreateBucketContract } from '@/hooks/dataHaven/contracts/useCreateBucketContract';
 import { useAddPendingBucket } from '@/state/pendingBuckets/pendingBuckets.hooks';
 import { mapErrorMessage } from '@/utils/errorMessage';
@@ -26,6 +28,7 @@ const schema = z.object({
 export const CreateBucketModalContent = ({ close }: Props) => {
   const [visibility, setVisibility] = useState<'public' | 'private'>('public');
   const addPendingBucket = useAddPendingBucket();
+  const bucketDepositQuery = useBucketDeposit();
 
   const form = useForm<{ bucketName: string }>({
     initialValues: { bucketName: '' },
@@ -81,6 +84,11 @@ export const CreateBucketModalContent = ({ close }: Props) => {
         placeholder="my-fancy-bucket"
         labelProps={{ fw: 'bold', mb: 'xs' }}
       />
+
+      <Group gap="xs">
+        <Text fw={600}>Bucket creation cost:</Text>
+        <TokenAmount amount={bucketDepositQuery} isLoading={false} />
+      </Group>
 
       {isError && <Text c="red">{mapErrorMessage(error?.message)}</Text>}
       {isSuccess && <Text c="green">Bucket created successfully</Text>}
