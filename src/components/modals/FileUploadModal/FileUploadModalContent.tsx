@@ -192,19 +192,29 @@ export function FileUploadModalContent({
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
 
-      <Group gap="xs">
-        <Text fw={600}>File Size:</Text>
-        <Text>{formatFileSize(file?.size ?? 0)}</Text>
-      </Group>
+      <Stack gap={6}>
+        <Group justify="space-between" gap="xs" wrap="nowrap">
+          <Text fw={600} size="sm">
+            File Size
+          </Text>
+          <Text size="sm" ff="monospace">
+            {isDefined(file) ? formatFileSize(file.size) : '—'}
+          </Text>
+        </Group>
 
-      <Group gap="xs">
-        <Text fw={600}>Upload Cost for 1 day:</Text>
-        <TokenAmount
-          amount={uploadCosts?.cost1d ?? 0}
-          isLoading={isNotDefined(uploadCosts) && isDefined(file)}
-          showLoaderBeforeMount
-        />
-      </Group>
+        <Group justify="space-between" gap="xs" wrap="nowrap">
+          <Text fw={600} size="sm">
+            Upload Cost for 1 day
+          </Text>
+          <TokenAmount
+            size="sm"
+            amount={uploadCosts?.cost1d ?? 0}
+            maxDecimals={8}
+            isLoading={isNotDefined(uploadCosts) && isDefined(file)}
+            showLoaderBeforeMount
+          />
+        </Group>
+      </Stack>
       <Group
         className={classes.ModalButtonsContainer}
         justify="space-between"
