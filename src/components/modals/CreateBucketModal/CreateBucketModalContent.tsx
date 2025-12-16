@@ -86,7 +86,7 @@ export const CreateBucketModalContent = ({ close }: Props) => {
       />
 
       <Group gap="xs">
-        <Text fw={600}>Bucket creation cost:</Text>
+        <Text fw={600}>Storage Deposit:</Text>
         <TokenAmount amount={bucketDepositQuery} isLoading={false} />
       </Group>
 
