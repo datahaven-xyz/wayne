@@ -23,6 +23,8 @@ TypeScript
 - Avoid using any type whenever possible; use unknown or define specific types/interfaces.
 - Use utility types (Partial, Omit, Pick, Record) to derive new types concisely.
 - Implement Discriminated Unions for handling object state where the type depends on a specific key (e.g., status: 'loading' vs status: 'success').
+- Do not export types if they are only used within a file.
+- Do not export types if they are only used within a component.
 
 TypeScript Enums
 
