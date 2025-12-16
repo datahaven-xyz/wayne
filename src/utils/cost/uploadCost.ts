@@ -50,13 +50,13 @@ export function getBlocksForDays(
   return ceilDiv(seconds, BigInt(blockTimeSeconds));
 }
 
-export interface UploadCostPeriods {
+interface UploadCostPeriods {
   cost1d: bigint;
   cost7d: bigint;
   cost30d: bigint;
 }
 
-export interface CalculateUploadCostParams {
+interface CalculateUploadCostParams {
   fileSizeBytes: number | bigint;
   pricePerGbPerBlock: number | bigint;
   blockTimeSeconds: number;
