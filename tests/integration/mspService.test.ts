@@ -18,36 +18,39 @@ type TestConfig = {
   size: bigint;
   isPublic: boolean;
   uploadedAt: Date;
+  bucketName?: string;
 };
 
 const TEST_CONFIG: TestConfig[] = [
   {
+    bucketName: 'integration-tests-DO_NOT_DELETE',
     chainKey: ChainKey.STAGENET,
     fileKey:
-      '0x1f9992911becafd8560587a90dbe19b8827bc9b57de6a0ca24d79d865ea178bb',
+      '0x48301bb1ca8d91c91dcf5b7d92dcace8496660c92ff35d89e75c3693e4a1be7c',
     fingerprint:
-      '0x287ea93c31d539d695a8e56e175392efc5280e2acfafb2001a6d02fd6315cbca',
+      '0x7f5bcbf2a612b979ab7c65a98ff6e157416342ce44217d2269ad619151f2f0e3',
     bucketId:
-      '0x28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4',
+      '0x7e581d8a289d562c209197863cbc82ece447427fe425ce261e791777c31bea83',
     name: undefined,
-    location: 'mooonbeam-logo-full.png',
-    size: 126151n,
+    location: 'bleach second.gif',
+    size: 32003n,
     isPublic: true,
-    uploadedAt: new Date('2025-11-13T19:33:55.157Z'),
+    uploadedAt: new Date('2025-12-15T18:22:37.090Z'),
   },
   {
+    bucketName: 'integration-tests-DO_NOT_DELETE',
     chainKey: ChainKey.TESTNET,
     fileKey:
-      '0x419cbd5ee575d98ba1b2eaf34c54f9dce06be5e9c0034da9fe1489a27c1c9aa4',
+      '0x84385cec98aa4e30381be5c0d7bbed7b779c856f777db4b5ea9d0d3778c0df61',
     fingerprint:
       '0xafc8b898a43fd36f19a281a8da58a1767bbe67e15cefd6ce93a08b4da72cdd4f',
     bucketId:
-      '0x28f2427f8477a78d418854eeb20d6eb02e42943c6d3701c1d89492368a1246b4',
+      '0x7e581d8a289d562c209197863cbc82ece447427fe425ce261e791777c31bea83',
     name: undefined,
     location: 'orihime-bleach.gif',
     size: 1686951n,
     isPublic: true,
-    uploadedAt: new Date('2025-12-04T07:10:07.985Z'),
+    uploadedAt: new Date('2025-12-15T17:37:37.588Z'),
   },
 ];
 
@@ -64,6 +67,14 @@ describe('MSP Service', () => {
 
     expect(address).toBeDefined();
     expect(mspClient).toBeDefined();
+
+    const buckets = await mspService.getBucketList(mspClient);
+
+    console.log(`* [${config.chainKey}] Buckets: `, buckets);
+
+    const files = await mspService.getFileList(mspClient, config.bucketId);
+
+    console.log(`* [${config.chainKey}] Files:`, files);
 
     const fileInfo = await mspService.getFileInfo(
       mspClient,
