@@ -41,7 +41,7 @@ export const FileDropZone = ({
       if (isFileTooLarge) {
         showNotification({
           title: 'File too large',
-          message: `'${fileName}' is too large. The maximum file size is 5MB.`,
+          message: `'${fileName}' is too large. The maximum file size is 4MB.`,
           color: NOTIFICATION_COLORS.ERROR,
         });
       }
