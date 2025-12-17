@@ -1,5 +1,3 @@
-// Import file-type
-import { fileTypeFromStream } from 'file-type';
 import mime from 'mime-types';
 import { type NextRequest, NextResponse } from 'next/server';
 import { getChainConfig } from '@/config/chains.config';
@@ -51,25 +49,25 @@ export async function GET(
       );
     }
 
-    // --- Validation Step 2: Check MIME type from stream content ---
-    // Tee the stream to use it for detection and for the response
-    const [streamForFileType, streamForResponse] = result.stream.tee();
+    // // --- Validation Step 2: Check MIME type from stream content ---
+    // // Tee the stream to use it for detection and for the response
+    // const [streamForFileType, streamForResponse] = result.stream.tee();
 
-    // Detect the *actual* file type from the stream content
-    const fileTypeResult = await fileTypeFromStream(streamForFileType);
-    const actualMime = fileTypeResult?.mime;
+    // // Detect the *actual* file type from the stream content
+    // const fileTypeResult = await fileTypeFromStream(streamForFileType);
+    // const actualMime = fileTypeResult?.mime;
 
-    if (!actualMime || !isPreviewMimeType(actualMime)) {
-      return NextResponse.json(
-        { error: 'Invalid file type. Preview is not allowed.' },
-        { status: 400 },
-      );
-    }
+    // if (!actualMime || !isPreviewMimeType(actualMime)) {
+    //   return NextResponse.json(
+    //     { error: 'Invalid file type. Preview is not allowed.' },
+    //     { status: 400 },
+    //   );
+    // }
 
-    const detectedMime = actualMime || fileTypeFromName;
+    // const detectedMime = actualMime || fileTypeFromName;
 
     const headers = new Headers();
-    headers.set('Content-Type', detectedMime);
+    headers.set('Content-Type', fileTypeFromName);
     if (fileInfo.size != null) {
       headers.set('Content-Length', String(fileInfo.size));
     }
@@ -82,7 +80,7 @@ export async function GET(
       Object.fromEntries(headers.entries()),
     );
 
-    return new NextResponse(streamForResponse, {
+    return new NextResponse(result.stream, {
       status: 200,
       headers,
     });
