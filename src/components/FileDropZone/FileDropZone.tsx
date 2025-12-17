@@ -20,7 +20,7 @@ interface Props extends Partial<DropzoneProps> {
   onReject?: (files: FileRejection[]) => void;
 }
 
-const MAX_FILE_SIZE = 5 * 1024 ** 2;
+const MAX_FILE_SIZE = 4 * 1024 ** 2;
 
 export const FileDropZone = ({
   title,
