@@ -83,7 +83,7 @@ export async function GET(
     );
 
     return new NextResponse(streamForResponse, {
-      status: 200,
+      status: 206,
       headers,
     });
     // biome-ignore lint/suspicious/noExplicitAny: no type
