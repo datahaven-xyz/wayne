@@ -66,8 +66,8 @@
     "@reown/appkit": "1.8.15",
     "@reown/appkit-adapter-wagmi": "1.8.15",
     "@reown/appkit-siwx": "1.8.15",
-    "@storagehub-sdk/core": "0.3.4",
-    "@storagehub-sdk/msp-client": "0.3.4",
+    "@storagehub-sdk/core": "0.4.0",
+    "@storagehub-sdk/msp-client": "0.4.0",
     "@storagehub/api-augment": "0.2.11",
     "@storagehub/types-bundle": "0.2.8",
     "@t3-oss/env-nextjs": "0.13.10",
@@ -89,7 +89,7 @@
     "server-only": "0.0.1",
     "superjson": "2.2.6",
     "thread-stream": "4.0.0",
-    "viem": "2.42.1",
+    "viem": "2.43.1",
     "wagmi": "2.19.4",
     "zod": "4.2.1"
   },
@@ -101,12 +101,12 @@
     "@types/big.js": "6.2.2",
     "@types/js-cookie": "3.0.6",
     "@types/mime-types": "3.0.1",
-    "@types/node": "25.0.2",
+    "@types/node": "25.0.3",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "babel-plugin-react-compiler": "1.0.0",
     "cspell": "9.4.0",
-    "esbuild": "0.27.1",
+    "esbuild": "0.27.2",
     "eslint": "9.39.2",
     "eslint-plugin-react-compiler": "19.1.0-rc.2",
     "lefthook": "2.0.12",
@@ -121,8 +121,8 @@
     "type-fest": "5.3.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.50.0",
-    "vite-tsconfig-paths": "6.0.1",
-    "vitest": "4.0.15"
+    "vite-tsconfig-paths": "6.0.2",
+    "vitest": "4.0.16"
   },
   "ct3aMetadata": {
     "initVersion": "7.39.0"
