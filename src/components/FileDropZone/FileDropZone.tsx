@@ -20,7 +20,7 @@ interface Props extends Partial<DropzoneProps> {
   onReject?: (files: FileRejection[]) => void;
 }
 
-const MAX_FILE_SIZE = 5 * 1024 ** 2;
+const MAX_FILE_SIZE = 4 * 1024 ** 2;
 
 export const FileDropZone = ({
   title,
@@ -41,7 +41,7 @@ export const FileDropZone = ({
       if (isFileTooLarge) {
         showNotification({
           title: 'File too large',
-          message: `'${fileName}' is too large. The maximum file size is 5MB.`,
+          message: `'${fileName}' is too large. The maximum file size is 4MB.`,
           color: NOTIFICATION_COLORS.ERROR,
         });
       }
