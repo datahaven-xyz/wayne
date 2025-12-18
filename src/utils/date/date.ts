@@ -76,6 +76,18 @@ export function formatDurationFromSeconds(
 
   const units = [
     {
+      compact: 'y',
+      singular: 'year',
+      plural: 'years',
+      value: 31_536_000,
+    },
+    {
+      compact: 'mo',
+      singular: 'month',
+      plural: 'months',
+      value: 2_592_000,
+    },
+    {
       compact: 'd',
       singular: 'day',
       plural: 'days',
