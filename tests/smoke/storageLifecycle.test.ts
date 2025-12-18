@@ -248,6 +248,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
           fileSize: fileUploadContext.fileSize,
         });
 
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+
         // 4. Upload the file to MSP ========================================================
         await mspService.uploadFile({
           client: mspClient,
