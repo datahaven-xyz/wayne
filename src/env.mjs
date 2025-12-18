@@ -57,11 +57,17 @@ export const env = createEnv({
       })
       .default([]),
     NEXT_PUBLIC_UPLOAD_LIMIT_MB: z
-      .number()
-      .min(1)
-      .max(2048)
+      .string()
       .optional()
-      .default(5),
+      .default('5')
+      .transform((value) => {
+        const parsed = Number(value);
+        if (Number.isNaN(parsed)) {
+          throw new Error('NEXT_PUBLIC_UPLOAD_LIMIT_MB must be a number');
+        }
+        return parsed;
+      })
+      .pipe(z.number().min(1).max(2048)),
   },
 
   /**
