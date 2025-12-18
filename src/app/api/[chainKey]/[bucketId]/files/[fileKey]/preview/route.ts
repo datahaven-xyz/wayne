@@ -1,4 +1,7 @@
 // Import file-type
+
+import { Readable } from 'node:stream';
+import { createGzip } from 'node:zlib';
 import { fileTypeFromStream } from 'file-type';
 import mime from 'mime-types';
 import { type NextRequest, NextResponse } from 'next/server';
@@ -70,19 +73,20 @@ export async function GET(
 
     const headers = new Headers();
     headers.set('Content-Type', detectedMime);
-    if (fileInfo.size != null) {
-      headers.set('Content-Length', String(fileInfo.size));
-    }
-    if (result.contentRange) {
-      headers.set('Content-Range', result.contentRange);
-    }
     headers.set('Content-Disposition', `inline; filename="${filename}"`);
-    console.log(
-      '[preview] response headers',
-      Object.fromEntries(headers.entries()),
-    );
+    headers.set('Content-Encoding', 'gzip');
+    headers.delete('Content-Length');
+    headers.delete('Content-Range');
+    headers.set('Accept-Ranges', 'none');
+    headers.set('X-DH-Compression', 'gzip');
 
-    return new NextResponse(streamForResponse, {
+    const responseBody = Readable.toWeb(
+      Readable.fromWeb(
+        streamForResponse as unknown as Parameters<typeof Readable.fromWeb>[0],
+      ).pipe(createGzip({ level: 6 })),
+    ) as unknown as ReadableStream;
+
+    return new NextResponse(responseBody, {
       status: 200,
       headers,
     });
