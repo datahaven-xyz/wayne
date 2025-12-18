@@ -4,11 +4,11 @@ import { Card, Group, Stack, Text, ThemeIcon } from '@mantine/core';
 import { IconClockHour3 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
-import { useTimeToDepletion } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useStorageRunway } from '@/hooks/dataHaven/msp/useDhSdk';
 import { formatDurationFromSeconds } from '@/utils/date/date';
 
 export const PaymentsPageContent = (): JSX.Element => {
-  const { timeToDepletion, isLoading, isCritical } = useTimeToDepletion();
+  const { timeToDepletion, isLoading, isCritical } = useStorageRunway();
 
   const formattedRunway =
     timeToDepletion > 0

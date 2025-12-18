@@ -99,7 +99,7 @@ export function useFileInfo({
 
 const CRITICAL_RUNWAY_SECONDS = 7 * 86_400;
 
-export function useTimeToDepletion() {
+export function useStorageRunway() {
   const { data, isLoading: isStreamsLoading } = usePaymentsStreams();
   const config = useChainConfig();
   const balance = useDhBalances();
