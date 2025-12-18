@@ -3,8 +3,10 @@
 import { Card, Group, Stack, Text, ThemeIcon } from '@mantine/core';
 import { IconClockHour3 } from '@tabler/icons-react';
 import type { JSX } from 'react';
+import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
 import { useStorageRunway } from '@/hooks/dataHaven/msp/useDhSdk';
+
 import { formatDurationFromSeconds } from '@/utils/date/date';
 
 export const PaymentsPageContent = (): JSX.Element => {
@@ -36,11 +38,23 @@ export const PaymentsPageContent = (): JSX.Element => {
               <IconClockHour3 size={20} />
             </ThemeIcon>
             <Stack gap={4}>
-              <Text c="dimmed" size="sm">
-                Estimated Storage Runway
-              </Text>
+              <Group align="center" gap={4}>
+                <Text c="dimmed" size="sm">
+                  Estimated Storage Runway
+                </Text>
+                <InfoTooltipIcon>
+                  <Text size="xs">
+                    If your balance reaches zero, all buckets and files will be
+                    permanently deleted. Keep funds topped up to avoid losing
+                    data.
+                  </Text>
+                </InfoTooltipIcon>
+              </Group>
               <Text c={isCritical ? 'orange.6' : undefined} fw={600} size="lg">
                 {summaryValue}
+              </Text>
+              <Text c="dimmed" size="xs">
+                Updates automatically as balances and spending change.
               </Text>
             </Stack>
           </Group>
