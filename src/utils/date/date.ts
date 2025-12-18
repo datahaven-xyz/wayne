@@ -60,3 +60,75 @@ export const addDays = (date: Date, days: number) => {
 export function isExpired(timestamp: number): boolean {
   return Date.now() > timestamp;
 }
+
+interface FormatDurationOptions {
+  precision?: number;
+  style?: 'compact' | 'long';
+}
+
+export function formatDurationFromSeconds(
+  seconds: number,
+  { precision = 2, style = 'compact' }: FormatDurationOptions = {},
+) {
+  if (!Number.isFinite(seconds) || seconds <= 0) {
+    return 'Not available';
+  }
+
+  const units = [
+    {
+      compact: 'd',
+      singular: 'day',
+      plural: 'days',
+      value: 86_400,
+    },
+    {
+      compact: 'h',
+      singular: 'hour',
+      plural: 'hours',
+      value: 3_600,
+    },
+    {
+      compact: 'm',
+      singular: 'minute',
+      plural: 'minutes',
+      value: 60,
+    },
+    {
+      compact: 's',
+      singular: 'second',
+      plural: 'seconds',
+      value: 1,
+    },
+  ];
+
+  let remaining = Math.floor(seconds);
+  const parts: string[] = [];
+
+  for (const unit of units) {
+    if (remaining < unit.value) {
+      continue;
+    }
+
+    const count = Math.floor(remaining / unit.value);
+    remaining -= count * unit.value;
+
+    const label =
+      style === 'compact'
+        ? unit.compact
+        : count === 1
+          ? unit.singular
+          : unit.plural;
+
+    parts.push(style === 'compact' ? `${count}${label}` : `${count} ${label}`);
+
+    if (parts.length >= precision) {
+      break;
+    }
+  }
+
+  if (parts.length === 0) {
+    return style === 'compact' ? '<1m' : 'less than a minute';
+  }
+
+  return style === 'compact' ? parts.join(' ') : parts.join(', ');
+}

@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
+import { useDhBalances } from '@/hooks/chain/substrate/useDhChainBalances';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import { mspService } from '@/services/mspService';
 import { useIsTokenValid } from '@/state/tokens';
 
@@ -95,6 +97,38 @@ export function useFileInfo({
   };
 }
 
+const CRITICAL_RUNWAY_SECONDS = 7 * 86_400;
+
+export function useTimeToDepletion() {
+  const { data, isLoading: isStreamsLoading } = usePaymentsStreams();
+  const config = useChainConfig();
+  const balance = useDhBalances();
+  const tickInterval = config.blockTime;
+
+  const costPerSecond =
+    tickInterval && data?.streams
+      ? data.streams.reduce((total, stream) => {
+          const costPerTick = Number(stream.costPerTick ?? 0);
+          return total + costPerTick / tickInterval;
+        }, 0)
+      : 0;
+
+  const timeToDepletion =
+    balance?.free && costPerSecond > 0
+      ? Number(balance.free) / costPerSecond
+      : 0;
+
+  const isLoading = isStreamsLoading || !config || !balance;
+  const isCritical =
+    timeToDepletion > 0 && timeToDepletion < CRITICAL_RUNWAY_SECONDS;
+
+  return {
+    timeToDepletion,
+    isLoading,
+    isCritical,
+  };
+}
+
 export function usePaymentsStreams() {
   const client = useMspClient();
   const isMspAuthValid = useIsTokenValid();
@@ -105,6 +139,8 @@ export function usePaymentsStreams() {
     queryFn: async () => await mspService.getPaymentStreams(client!),
     enabled: enabled,
     refetchOnWindowFocus: true,
+    refetchInterval: 30_000,
+    refetchIntervalInBackground: true,
   });
 
   return {
