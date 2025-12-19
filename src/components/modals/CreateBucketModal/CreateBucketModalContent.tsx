@@ -90,7 +90,6 @@ export const CreateBucketModalContent = ({ close }: Props) => {
               valuePropId: '',
               isPrivate: visibility === 'private',
             });
-            // createBucketContract();
           }}
         >
           CREATE BUCKET
