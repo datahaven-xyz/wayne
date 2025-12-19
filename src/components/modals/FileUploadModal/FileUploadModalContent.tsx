@@ -1,14 +1,23 @@
-import { Group, NumberInput, Select, Stack, TextInput } from '@mantine/core';
+import {
+  Group,
+  NumberInput,
+  Select,
+  Stack,
+  Text,
+  TextInput,
+} from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import { ReplicationLevel } from '@storagehub-sdk/core';
 import { type JSX, useEffect, useMemo, useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
+import { TokenAmount } from '@/components/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
+import { useFileUploadCost } from '@/hooks/dataHaven/useFileUploadCost';
 import {
   MSP_ACTIONS,
   useMspNotifications,
@@ -17,7 +26,9 @@ import type { DappBucket } from '@/services/mspService/types';
 import { isFile } from '@/services/mspService/types';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 import classes from '@/styles/common.module.css';
+import { isDefined, isNotDefined } from '@/utils/common';
 import { mapErrorMessage } from '@/utils/errorMessage';
+import { formatFileSize } from '@/utils/fileSize/fileSize';
 
 const REPLICATION_OPTIONS = [
   { value: ReplicationLevel.Basic, label: 'Basic (3 replicas)', replicas: 3 },
@@ -74,6 +85,10 @@ export function FileUploadModalContent({
     fileLocation,
   });
 
+  const { costs: uploadCosts, isLoading: isCostsLoading } = useFileUploadCost(
+    file?.size,
+  );
+
   const fileKeyHex = useMemo(() => {
     if (!fileKey) return undefined;
     if ('toHex' in fileKey && typeof fileKey.toHex === 'function') {
@@ -96,7 +111,7 @@ export function FileUploadModalContent({
   const {
     createStorageRequest,
     uploadFile,
-    isLoading,
+    isLoading: isUploadLoading,
     isError,
     error,
     isStorageRequestSuccess,
@@ -132,6 +147,8 @@ export function FileUploadModalContent({
       );
     }
   }, [file?.name, currentPathInBucket]);
+
+  const isLoading = isUploadLoading || isCostsLoading;
 
   return (
     <Stack gap="lg">
@@ -174,6 +191,30 @@ export function FileUploadModalContent({
         />
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
+
+      <Stack gap={6}>
+        <Group justify="space-between" gap="xs" wrap="nowrap">
+          <Text fw={600} size="sm">
+            File Size
+          </Text>
+          <Text size="sm" ff="monospace">
+            {isDefined(file) ? formatFileSize(file.size) : '—'}
+          </Text>
+        </Group>
+
+        <Group justify="space-between" gap="xs" wrap="nowrap">
+          <Text fw={600} size="sm">
+            Upload Cost for 1 day
+          </Text>
+          <TokenAmount
+            size="sm"
+            amount={uploadCosts?.cost1d ?? 0}
+            maxDecimals={8}
+            isLoading={isNotDefined(uploadCosts) && isDefined(file)}
+            showLoaderBeforeMount
+          />
+        </Group>
+      </Stack>
       <Group
         className={classes.ModalButtonsContainer}
         justify="space-between"

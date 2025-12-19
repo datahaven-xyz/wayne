@@ -1,12 +1,17 @@
 'use client';
 
 import { ActionIcon, Menu } from '@mantine/core';
-import { useDebouncedCallback } from '@mantine/hooks';
-import { IconDotsVertical, IconTrash } from '@tabler/icons-react';
+import { useClipboard, useDebouncedCallback } from '@mantine/hooks';
+import { IconDotsVertical, IconShare, IconTrash } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
 import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useDeleteBucket } from '@/hooks/dataHaven/storageHub/useDeleteBucket';
+import {
+  NOTIFICATION_COLORS,
+  useDappNotifications,
+} from '@/hooks/notifications/useNotifications';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappBucket } from '@/services/mspService/types';
 import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 
@@ -16,9 +21,11 @@ type Props = {
 
 export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   const [loading, setLoading] = useState(false);
-  // const onShareMenuClick = () => openShareBucketModal(bucket);
+  const { key } = useChainConfig();
+  const { showNotification } = useDappNotifications();
   const { refetch } = useBucketList();
   const isMaintenanceMode = useMaintenanceMode();
+  const { copy } = useClipboard({ timeout: 500 });
 
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
 
@@ -39,6 +46,20 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
     return <RowLoader />;
   }
 
+  const onShareMenuClick = () => {
+    const bucketUrl = new URL(
+      `/${key}/buckets/${bucket.bucketId}`,
+      window.location.origin,
+    ).toString();
+
+    copy(bucketUrl);
+    showNotification({
+      title: 'Link copied',
+      message: 'Bucket URL copied to clipboard.',
+      color: NOTIFICATION_COLORS.SUCCESS,
+    });
+  };
+
   return (
     <Menu shadow={'md'} position={'left-start'}>
       <Menu.Target>
@@ -53,13 +74,13 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>{bucket.name}</Menu.Label>
-        {/* <Menu.Item
-          disabled
+        <Menu.Item
           leftSection={<IconShare size={16} />}
           onClick={onShareMenuClick}
         >
           Share bucket
         </Menu.Item>
+        {/*
         <Menu.Item
           disabled
           leftSection={<IconPencil size={16} />}

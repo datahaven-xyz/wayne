@@ -17,9 +17,12 @@ export function StoragePublicNotes(): JSX.Element {
             </Text>
           </List.Item>
           <List.Item>
-            Uploaded content is publicly visible and searchable by anyone
+            Content uploaded to public bucket is visible and searchable by
+            anyone
           </List.Item>
-          <List.Item>Anyone can download your files</List.Item>
+          <List.Item>
+            Anyone can download your files (from public buckets)
+          </List.Item>
           <List.Item>
             Files are stored on DataHaven's network and cannot be deleted by any
             party except the owner
