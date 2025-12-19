@@ -56,6 +56,18 @@ export const env = createEnv({
         return v.split(',').map((item) => item.trim().toLowerCase());
       })
       .default([]),
+    NEXT_PUBLIC_UPLOAD_LIMIT_MB: z
+      .string()
+      .optional()
+      .default('5')
+      .transform((value) => {
+        const parsed = Number(value);
+        if (Number.isNaN(parsed)) {
+          throw new Error('NEXT_PUBLIC_UPLOAD_LIMIT_MB must be a number');
+        }
+        return parsed;
+      })
+      .pipe(z.number().min(1).max(2048)),
   },
 
   /**
@@ -83,6 +95,7 @@ export const env = createEnv({
     NEXT_PUBLIC_GOOGLE_ANALYTICS_ID:
       process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,
     NEXT_PUBLIC_MAINTENANCE_MODE: process.env.NEXT_PUBLIC_MAINTENANCE_MODE,
+    NEXT_PUBLIC_UPLOAD_LIMIT_MB: process.env.NEXT_PUBLIC_UPLOAD_LIMIT_MB,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially
