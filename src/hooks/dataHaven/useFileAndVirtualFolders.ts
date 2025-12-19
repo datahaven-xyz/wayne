@@ -47,10 +47,18 @@ export function useFilesAndFolders(
   const resolvePendingFiles = useResolvePendingFiles();
 
   const filesAndVirtualFolders = useMemo(() => {
-    const mapped = virtualFolders.map<DappVirtualFolder>((folder) => ({
-      name: folder,
-      type: 'virtual-folder' as const,
-    }));
+    const mapped = virtualFolders
+      .map<DappVirtualFolder>((folder) => ({
+        name: folder,
+        type: 'virtual-folder' as const,
+      }))
+      .filter(
+        (folder) =>
+          !files?.some(
+            (file) => file.name === folder.name && file.type === 'folder',
+          ),
+      );
+
     return [...mapped, ...(files ?? []), ...(pendingFiles ?? [])];
   }, [files, virtualFolders, pendingFiles]);
 
