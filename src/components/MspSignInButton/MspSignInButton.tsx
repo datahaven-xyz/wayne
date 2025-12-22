@@ -4,6 +4,7 @@ import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspAuth } from '@/hooks/dataHaven/msp/useMspAuth';
+import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 
 type Props = {
   disabled?: boolean;
@@ -17,13 +18,14 @@ export const MspSignInButton = ({
   const { isConnected } = useWallet();
   const isMounted = useMounted();
   const { signIn, isSigning } = useMspAuth({ onSuccess });
+  const isMaintenanceMode = useMaintenanceMode();
 
   return (
     <Box>
       <ActionButton
         onClick={signIn}
         data-testid={'button-signin-msp'}
-        disabled={disabled || !isMounted || !isConnected}
+        disabled={disabled || !isMounted || !isConnected || isMaintenanceMode}
         isLoading={!isMounted || isSigning}
       >
         Sign in with MSP
