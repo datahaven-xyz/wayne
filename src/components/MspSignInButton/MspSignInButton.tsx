@@ -1,10 +1,9 @@
 import { Box } from '@mantine/core';
 import { useMounted } from '@mantine/hooks';
 import type { JSX } from 'react';
-import { ActionButton } from '@/components/ActionButton';
+import { ActionCallButton } from '@/components/ActionCallButton';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspAuth } from '@/hooks/dataHaven/msp/useMspAuth';
-import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 
 type Props = {
   disabled?: boolean;
@@ -18,18 +17,17 @@ export const MspSignInButton = ({
   const { isConnected } = useWallet();
   const isMounted = useMounted();
   const { signIn, isSigning } = useMspAuth({ onSuccess });
-  const isMaintenanceMode = useMaintenanceMode();
 
   return (
     <Box>
-      <ActionButton
+      <ActionCallButton
         onClick={signIn}
         data-testid={'button-signin-msp'}
-        disabled={disabled || !isMounted || !isConnected || isMaintenanceMode}
+        disabled={disabled || !isMounted || !isConnected}
         isLoading={!isMounted || isSigning}
       >
         Sign in with MSP
-      </ActionButton>
+      </ActionCallButton>
     </Box>
   );
 };
