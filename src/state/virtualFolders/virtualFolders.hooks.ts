@@ -1,9 +1,11 @@
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { useCallback, useMemo } from 'react';
+import type { DappFileOrFolder } from '@/services/mspService/types';
 import {
   createVirtualFoldersToSave,
   getVirtualFolderNames,
+  getVirtualFoldersFoundPaths,
   getVirtualFoldersToRemove,
 } from '@/utils/virtualFolder/virtualFolder';
 import { virtualFoldersAtom } from './virtualFolders.atoms';
@@ -70,4 +72,31 @@ export function useRemoveVirtualFolder(bucketId: string, fileLocation: string) {
 
     setVirtualFolders(cleaned);
   }, [current, fileLocation, setVirtualFolders]);
+}
+
+export function useClearFoundVirtualFolders(bucketId: string, path: string) {
+  const current = useVirtualFoldersById(bucketId);
+
+  const setVirtualFolders = useSetVirtualFolderForBucket(bucketId);
+
+  return useCallback(
+    (files: DappFileOrFolder[] | undefined) => {
+      const virtualFoldersFoundPath = getVirtualFoldersFoundPaths(
+        current,
+        files,
+        path,
+      );
+
+      if (!virtualFoldersFoundPath.length) {
+        return;
+      }
+
+      const cleaned = getVirtualFoldersToRemove(
+        current,
+        virtualFoldersFoundPath,
+      );
+      setVirtualFolders(cleaned);
+    },
+    [current, setVirtualFolders, path],
+  );
 }
