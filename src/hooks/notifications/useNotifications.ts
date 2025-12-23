@@ -3,7 +3,7 @@ import { type ReactNode, useCallback } from 'react';
 import { mapErrorMessage } from '@/utils/errorMessage';
 
 export enum NOTIFICATION_COLORS {
-  SUBMITTED = 'var(--mantine-color-other-dhLilac)',
+  SUBMITTED = 'var(--mantine-color-other-dhLightBlue)',
   SUCCESS = 'var(--mantine-primary-color-9)',
   ERROR = 'var(--mantine-color-red-9)',
 }
