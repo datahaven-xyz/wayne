@@ -40,7 +40,7 @@ export function useUploadFile({
   const { mutate, data, isPending, isSuccess, isError, error, ...rest } =
     useMutation({
       retry: 5,
-      retryDelay: 1000,
+      retryDelay: 2000,
       mutationFn: async () => {
         if (!client) throw new Error('MSP client not ready');
         if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
