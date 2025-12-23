@@ -75,15 +75,13 @@ export function createVirtualFoldersToSave(
 export function getVirtualFoldersFoundPaths(
   savedFolders: VirtualFolders,
   files: DappFileOrFolder[] | undefined,
-  currentPath?: string,
+  path?: string,
 ): VirtualFolders {
   if (!files?.length) {
     return [];
   }
 
-  const normalizedPath =
-    currentPath && currentPath.length > 0 ? currentPath : undefined;
-  const folderNames = getVirtualFolderNames(savedFolders, normalizedPath);
+  const folderNames = getVirtualFolderNames(savedFolders, path);
 
   if (!folderNames.length) {
     return [];
@@ -97,8 +95,9 @@ export function getVirtualFoldersFoundPaths(
     return acc;
   }, []);
   const existingFolderNamesSet = new Set(existingFolderNames);
+  const hasPath = typeof path === 'string' && path.length > 0;
 
   return folderNames
     .filter((name) => existingFolderNamesSet.has(name))
-    .map((name) => (normalizedPath ? `${normalizedPath}/${name}` : name));
+    .map((name) => (hasPath ? `${path}/${name}` : name));
 }

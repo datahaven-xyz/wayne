@@ -5,6 +5,7 @@ import {
   getNestedFoldersFromPath,
   getVirtualFolderNames,
   getVirtualFoldersFoundPaths,
+  getVirtualFoldersToRemove,
 } from './virtualFolder';
 
 describe(`${getNestedFoldersFromPath.name}`, () => {
@@ -197,7 +198,7 @@ describe(`${createVirtualFoldersToSave.name}`, () => {
 });
 
 describe(`${getVirtualFoldersFoundPaths.name}`, () => {
-  it('returns matching root folder paths when virtual folders exist as real folders', () => {
+  it('uses the provided path when empty string is supplied', () => {
     const saved = ['docs', 'drafts'];
     const files: DappFileOrFolder[] = [
       { name: 'docs', type: 'folder' },
@@ -209,7 +210,7 @@ describe(`${getVirtualFoldersFoundPaths.name}`, () => {
     expect(result).toEqual(['docs']);
   });
 
-  it('returns nested folder paths with the current path as prefix', () => {
+  it('prefixes the returned folders with the provided path', () => {
     const saved = ['parent/child', 'parent/other'];
     const files: DappFileOrFolder[] = [{ name: 'child', type: 'folder' }];
 
@@ -218,7 +219,7 @@ describe(`${getVirtualFoldersFoundPaths.name}`, () => {
     expect(result).toEqual(['parent/child']);
   });
 
-  it('returns empty array when no folders match', () => {
+  it('returns empty array when no folders match the provided path', () => {
     const saved = ['parent/child'];
     const files: DappFileOrFolder[] = [{ name: 'documents', type: 'folder' }];
 
@@ -233,5 +234,33 @@ describe(`${getVirtualFoldersFoundPaths.name}`, () => {
     const result = getVirtualFoldersFoundPaths(saved, undefined, '');
 
     expect(result).toEqual([]);
+  });
+});
+
+describe(`${getVirtualFoldersToRemove.name}`, () => {
+  it('removes nested folders when provided an array of paths', () => {
+    const saved = ['docs', 'docs/guides', 'docs/guides/v1', 'archive'];
+
+    const result = getVirtualFoldersToRemove(saved, ['docs/guides/v1']);
+
+    expect(result).toEqual(['archive']);
+  });
+
+  it('handles multiple array entries and preserves unrelated folders', () => {
+    const saved = [
+      'alpha',
+      'alpha/beta',
+      'alpha/beta/gamma',
+      'reports',
+      'reports/2024',
+      'misc',
+    ];
+
+    const result = getVirtualFoldersToRemove(saved, [
+      'alpha/beta/gamma',
+      'reports/2024',
+    ]);
+
+    expect(result).toEqual(['misc']);
   });
 });
