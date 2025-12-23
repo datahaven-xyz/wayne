@@ -1,3 +1,4 @@
+import type { DappFileOrFolder } from '@/services/mspService/types';
 import type { VirtualFolders } from '@/state/virtualFolders/virtualFolders.hooks';
 import { isNotDefined } from '@/utils/common';
 
@@ -15,10 +16,16 @@ export function getNestedFoldersFromPath(path: string) {
   return result;
 }
 
-export function getVirtualFoldersToRemove(saved: VirtualFolders, path: string) {
+export function getVirtualFoldersToRemove(
+  saved: VirtualFolders,
+  path: string[] | string,
+) {
   const cloned = structuredClone(saved);
 
-  const foldersToRemove = getNestedFoldersFromPath(path);
+  const foldersToRemove =
+    typeof path === 'string'
+      ? getNestedFoldersFromPath(path)
+      : path.flatMap((p) => getNestedFoldersFromPath(p));
   const cleaned = cloned.filter((p) => !foldersToRemove.includes(p));
 
   return cleaned;
@@ -63,4 +70,35 @@ export function createVirtualFoldersToSave(
   const currentSet = new Set(existing);
   currentSet.add(fullPath);
   return Array.from(currentSet);
+}
+
+export function getVirtualFoldersFoundPaths(
+  savedFolders: VirtualFolders,
+  files: DappFileOrFolder[] | undefined,
+  currentPath?: string,
+): VirtualFolders {
+  if (!files?.length) {
+    return [];
+  }
+
+  const normalizedPath =
+    currentPath && currentPath.length > 0 ? currentPath : undefined;
+  const folderNames = getVirtualFolderNames(savedFolders, normalizedPath);
+
+  if (!folderNames.length) {
+    return [];
+  }
+
+  const existingFolderNames = files.reduce<string[]>((acc, file) => {
+    if (file.type === 'folder') {
+      acc.push(file.name);
+    }
+
+    return acc;
+  }, []);
+  const existingFolderNamesSet = new Set(existingFolderNames);
+
+  return folderNames
+    .filter((name) => existingFolderNamesSet.has(name))
+    .map((name) => (normalizedPath ? `${normalizedPath}/${name}` : name));
 }

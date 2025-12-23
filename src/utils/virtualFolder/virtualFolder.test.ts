@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import type { DappFileOrFolder } from '@/services/mspService/types';
 import {
   createVirtualFoldersToSave,
   getNestedFoldersFromPath,
   getVirtualFolderNames,
+  getVirtualFoldersFoundPaths,
 } from './virtualFolder';
 
 describe(`${getNestedFoldersFromPath.name}`, () => {
@@ -191,5 +193,45 @@ describe(`${createVirtualFoldersToSave.name}`, () => {
   it('concats path and folderName verbatim when provided', () => {
     const result = createVirtualFoldersToSave([], 'x/y', 'z');
     expect(result).toEqual(['x/y/z']);
+  });
+});
+
+describe(`${getVirtualFoldersFoundPaths.name}`, () => {
+  it('returns matching root folder paths when virtual folders exist as real folders', () => {
+    const saved = ['docs', 'drafts'];
+    const files: DappFileOrFolder[] = [
+      { name: 'docs', type: 'folder' },
+      { name: 'notes', type: 'folder' },
+    ];
+
+    const result = getVirtualFoldersFoundPaths(saved, files, '');
+
+    expect(result).toEqual(['docs']);
+  });
+
+  it('returns nested folder paths with the current path as prefix', () => {
+    const saved = ['parent/child', 'parent/other'];
+    const files: DappFileOrFolder[] = [{ name: 'child', type: 'folder' }];
+
+    const result = getVirtualFoldersFoundPaths(saved, files, 'parent');
+
+    expect(result).toEqual(['parent/child']);
+  });
+
+  it('returns empty array when no folders match', () => {
+    const saved = ['parent/child'];
+    const files: DappFileOrFolder[] = [{ name: 'documents', type: 'folder' }];
+
+    const result = getVirtualFoldersFoundPaths(saved, files, 'parent');
+
+    expect(result).toEqual([]);
+  });
+
+  it('returns empty array when files list is undefined', () => {
+    const saved = ['docs'];
+
+    const result = getVirtualFoldersFoundPaths(saved, undefined, '');
+
+    expect(result).toEqual([]);
   });
 });

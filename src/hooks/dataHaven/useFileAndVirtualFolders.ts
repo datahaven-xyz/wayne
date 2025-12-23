@@ -18,7 +18,10 @@ import {
   usePendingFiles,
   useResolvePendingFiles,
 } from '@/state/pendingFiles/pendingFiles.hooks';
-import { useVirtualFolders } from '@/state/virtualFolders/virtualFolders.hooks';
+import {
+  useClearFoundVirtualFolders,
+  useVirtualFolders,
+} from '@/state/virtualFolders/virtualFolders.hooks';
 
 type ReturnType = {
   files: DappFilesAndVirtualFolders[];
@@ -34,15 +37,21 @@ export function useFilesAndFolders(
   bucketId: string,
   path?: string,
 ): ReturnType {
+  const virtualFolders = useVirtualFolders(bucketId, path);
+  const cleanVirtualFolder = useClearFoundVirtualFolders(bucketId, path ?? '');
+
   const {
     data: files,
     isLoading,
     refetch,
     isError,
     error,
-  } = useFileList(bucketId, path);
+  } = useFileList(bucketId, path, {
+    onSuccess: (files) => {
+      cleanVirtualFolder(files);
+    },
+  });
   const { errorNotification } = useMspNotifications();
-  const virtualFolders = useVirtualFolders(bucketId, path);
   const pendingFiles = usePendingFiles();
   const resolvePendingFiles = useResolvePendingFiles();
 
