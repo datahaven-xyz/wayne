@@ -1,6 +1,6 @@
 'use client';
 
-import { ActionIcon, Menu } from '@mantine/core';
+import { ActionIcon, Menu, Tooltip } from '@mantine/core';
 import {
   IconDotsVertical,
   IconDownload,
@@ -11,7 +11,10 @@ import { type JSX, useState } from 'react';
 import { RowLoader } from '@/components/RowLoader';
 import { useRequestDeleteFileContract } from '@/hooks/dataHaven/contracts/useRequestDeleteFileContract';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
-import type { DappFile } from '@/services/mspService/types';
+import {
+  type DappFile,
+  inProgressFileStatus,
+} from '@/services/mspService/types';
 import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 import { format0xPrefixId } from '@/utils/bucketId';
 
@@ -26,6 +29,7 @@ export const FileRowActionIcon = ({
   const [open, setOpen] = useState(false);
   const { downloadByKey, isLoading: isDownloading } = useDownloadByKey(file);
   const isMaintenanceMode = useMaintenanceMode();
+  const isInProgress = file.status === inProgressFileStatus;
 
   // const { deleteFile, isLoading: isDeleting } = useDeleteFile({
   //   bucketId,
@@ -55,6 +59,18 @@ export const FileRowActionIcon = ({
         }
       },
     });
+
+  const deleteTooltipLabel = isInProgress
+    ? 'Cannot delete while upload is in progress.'
+    : undefined;
+  const isDeleteDisabled = isMaintenanceMode || isDeleting || isInProgress;
+
+  const handleDeleteFile = () => {
+    if (isInProgress) {
+      return;
+    }
+    requestDeleteFile();
+  };
 
   if (loading) {
     return <RowLoader />;
@@ -104,16 +120,22 @@ export const FileRowActionIcon = ({
           Rename
         </Menu.Item>
         <Menu.Divider />
-        <Menu.Item
-          color="red"
-          leftSection={<IconTrash size={16} />}
-          data-testid={'file-row-menu-delete-button'}
-          // onClick={() => deleteFile()}
-          onClick={() => requestDeleteFile()}
-          disabled={isMaintenanceMode || isDeleting}
+        <Tooltip
+          label={deleteTooltipLabel}
+          disabled={!deleteTooltipLabel}
+          position="left"
+          withArrow
         >
-          Delete
-        </Menu.Item>
+          <Menu.Item
+            color="red"
+            leftSection={<IconTrash size={16} />}
+            data-testid={'file-row-menu-delete-button'}
+            onClick={handleDeleteFile}
+            disabled={isDeleteDisabled}
+          >
+            Delete
+          </Menu.Item>
+        </Tooltip>
       </Menu.Dropdown>
     </Menu>
   );
