@@ -9,6 +9,7 @@ import { showNotification } from '@mantine/notifications';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import type { JSX, RefObject } from 'react';
 import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
+import { env } from '@/env.mjs';
 import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
 
 interface Props extends Partial<DropzoneProps> {
@@ -20,7 +21,8 @@ interface Props extends Partial<DropzoneProps> {
   onReject?: (files: FileRejection[]) => void;
 }
 
-const MAX_FILE_SIZE = 5 * 1024 ** 2;
+const MAX_FILE_SIZE_MB = env.NEXT_PUBLIC_UPLOAD_LIMIT_MB;
+const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 ** 2;
 
 export const FileDropZone = ({
   title,
@@ -41,7 +43,7 @@ export const FileDropZone = ({
       if (isFileTooLarge) {
         showNotification({
           title: 'File too large',
-          message: `'${fileName}' is too large. The maximum file size is 5MB.`,
+          message: `'${fileName}' is too large. The maximum file size is ${MAX_FILE_SIZE_MB}MB.`,
           color: NOTIFICATION_COLORS.ERROR,
         });
       }

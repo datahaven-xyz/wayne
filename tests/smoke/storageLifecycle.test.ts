@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { initWasm } from '@storagehub-sdk/core';
+import pRetry from 'p-retry';
 import { TEST_FILE_NAME } from 'tests/constants';
 import { getDeterministicBucketName } from 'tests/e2e/utils/buckets';
 import {
@@ -248,16 +249,31 @@ describe.sequential('Storage Asset Lifecycle', () => {
           fileSize: fileUploadContext.fileSize,
         });
 
-        // 4. Upload the file to MSP ========================================================
-        await mspService.uploadFile({
-          client: mspClient,
-          bucketId: createdBucket.bucketId,
-          fileKey: fileUploadContext.fileKey,
-          address,
-          fileLocation: TEST_FILE_NAME,
-          fileManager: fileUploadContext.fileManager,
-        });
+        await new Promise((resolve) => setTimeout(resolve, 1000));
 
+        // 4. Upload the file to MSP ========================================================
+        await pRetry(
+          () =>
+            mspService.uploadFile({
+              client: mspClient,
+              bucketId: createdBucket.bucketId,
+              fileKey: fileUploadContext.fileKey,
+              address,
+              fileLocation: TEST_FILE_NAME,
+              fileManager: fileUploadContext.fileManager,
+            }),
+          {
+            minTimeout: 5000,
+            maxTimeout: 5000,
+            retries: 5,
+            onFailedAttempt: async (error) => {
+              console.error(
+                error,
+                `‼️‼️‼️ Attempt ${error.attemptNumber} for uploading file to MSP failed. There are ${error.retriesLeft} retries left. ‼️‼️‼️`,
+              );
+            },
+          },
+        );
         uploadedFileKey = fileUploadContext.fileKey.toHex();
         uploadedFileSize = fileUploadContext.fileSize;
 

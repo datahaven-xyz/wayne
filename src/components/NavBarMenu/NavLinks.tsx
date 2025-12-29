@@ -1,17 +1,23 @@
 import {
+  type Icon,
   IconBrandMinecraft,
   IconCreditCard,
-  // IconDatabase,
   IconHome,
-  // IconTrash,
   IconUser,
 } from '@tabler/icons-react';
 import { useMemo } from 'react';
-import { type INavLink, NavLink } from '@/components/NavBarMenu/NavLink';
+import { NavLink } from '@/components/NavBarMenu/NavLink';
 import { PageKeys } from '@/config/pages.config';
 import { env } from '@/env.mjs';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { useMobileNavbar } from '@/state/mobileNavbar';
+
+type NavItem = {
+  label: string;
+  path: string;
+  icon: Icon;
+  pageKey: string;
+};
 
 export function NavLinks() {
   const { key } = useChainConfig();
@@ -50,7 +56,7 @@ export function NavLinks() {
         (disabled) =>
           disabled.chainKey === key && disabled.pageKey === item.pageKey,
       );
-    }) satisfies (INavLink & { pageKey: string })[];
+    }) satisfies NavItem[];
   }, [key]);
 
   return (

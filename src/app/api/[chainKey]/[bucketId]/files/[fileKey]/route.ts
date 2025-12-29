@@ -1,3 +1,5 @@
+import { Readable } from 'node:stream';
+import { createGzip } from 'node:zlib';
 import { type NextRequest, NextResponse } from 'next/server';
 import { getChainConfig } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
@@ -37,16 +39,20 @@ export async function GET(
       'Content-Type',
       result.contentType ?? 'application/octet-stream',
     );
-    if (fileInfo.size != null) {
-      headers.set('Content-Length', String(fileInfo.size));
-    }
-    if (result.contentRange) {
-      headers.set('Content-Range', result.contentRange);
-    }
     const filename = fileInfo.location?.split('/').pop() || fileKey;
     headers.set('Content-Disposition', `attachment; filename="${filename}"`);
+    headers.set('Content-Encoding', 'gzip');
+    headers.set('Accept-Ranges', 'none');
+    headers.delete('Content-Length');
+    headers.delete('Content-Range');
 
-    return new NextResponse(result.stream as unknown as ReadableStream, {
+    const gzippedStream = Readable.toWeb(
+      Readable.fromWeb(
+        result.stream as unknown as Parameters<typeof Readable.fromWeb>[0],
+      ).pipe(createGzip({ level: 6 })),
+    ) as unknown as ReadableStream;
+
+    return new NextResponse(gzippedStream, {
       status: 200,
       headers,
     });

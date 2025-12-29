@@ -1,7 +1,7 @@
 import { Box } from '@mantine/core';
 import { useMounted } from '@mantine/hooks';
 import type { JSX } from 'react';
-import { ActionButton } from '@/components/ActionButton';
+import { ActionCallButton } from '@/components/ActionCallButton';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useMspAuth } from '@/hooks/dataHaven/msp/useMspAuth';
 
@@ -20,14 +20,14 @@ export const MspSignInButton = ({
 
   return (
     <Box>
-      <ActionButton
+      <ActionCallButton
         onClick={signIn}
         data-testid={'button-signin-msp'}
         disabled={disabled || !isMounted || !isConnected}
         isLoading={!isMounted || isSigning}
       >
         Sign in with MSP
-      </ActionButton>
+      </ActionCallButton>
     </Box>
   );
 };
