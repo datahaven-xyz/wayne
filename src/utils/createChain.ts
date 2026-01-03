@@ -22,8 +22,11 @@ function createBlockExplorers(chain: ChainConfig) {
     : undefined;
 }
 
-function createDefaultWalletConnectRpcUrl(chain: ChainConfig) {
-  if (REOWN_RPC_BLACKLIST.includes(chain.key)) {
+function createDefaultWalletConnectRpcUrl(
+  chain: ChainConfig,
+  forceNotReownRpc = false,
+) {
+  if (REOWN_RPC_BLACKLIST.includes(chain.key) || forceNotReownRpc) {
     return {
       http: [chain.http],
     };
@@ -35,7 +38,10 @@ function createDefaultWalletConnectRpcUrl(chain: ChainConfig) {
   };
 }
 
-export function createReownChain(chain: ChainConfig): AppKitNetwork {
+export function createReownChain(
+  chain: ChainConfig,
+  forceNotReownRpc = false,
+): AppKitNetwork {
   return defineReownChain({
     id: chain.id,
     name: chain.name,
@@ -46,7 +52,7 @@ export function createReownChain(chain: ChainConfig): AppKitNetwork {
       decimals: 18,
     },
     rpcUrls: {
-      default: createDefaultWalletConnectRpcUrl(chain),
+      default: createDefaultWalletConnectRpcUrl(chain, forceNotReownRpc),
       public: {
         http: [chain.http],
       },
