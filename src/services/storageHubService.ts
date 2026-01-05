@@ -5,7 +5,7 @@ import type { Address, Chain, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import type { DappFileInfo } from '@/services/mspService/types';
 import { format0xPrefixId } from '@/utils/bucketId';
-import { createReownChain } from '@/utils/createChain';
+import { createViemChain } from '@/utils/createChain';
 
 export type StorageHubClientType = StorageHubClient;
 
@@ -13,7 +13,7 @@ function createClient(
   chain: ChainConfig,
   walletClient: WalletClient,
 ): StorageHubClientType {
-  const viemChain = createReownChain(chain);
+  const viemChain = createViemChain(chain);
 
   return new StorageHubClient({
     rpcUrl: chain.http,

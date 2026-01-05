@@ -9,14 +9,14 @@ import {
 } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
 import { RowLoader } from '@/components/RowLoader';
-import { useRequestDeleteFileContract } from '@/hooks/dataHaven/contracts/useRequestDeleteFileContract';
+
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
+import { useDeleteFile } from '@/hooks/dataHaven/storageHub/useDeleteFile';
 import {
   type DappFile,
   inProgressFileStatus,
 } from '@/services/mspService/types';
 import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
-import { format0xPrefixId } from '@/utils/bucketId';
 
 export const FileRowActionIcon = ({
   file,
@@ -31,34 +31,19 @@ export const FileRowActionIcon = ({
   const isMaintenanceMode = useMaintenanceMode();
   const isInProgress = file.status === inProgressFileStatus;
 
-  // const { deleteFile, isLoading: isDeleting } = useDeleteFile({
-  //   bucketId,
-  //   file,
-  //   enabled: open,
-  //   onSuccess: () => {
-  //     setOpen(false);
-  //   },
-  //   onCalled: () => {
-  //     if (!loading) {
-  //       setLoading(true);
-  //     }
-  //   },
-  // });
-
-  const { requestDeleteFile, isLoading: isDeleting } =
-    useRequestDeleteFileContract({
-      bucketId: format0xPrefixId(bucketId),
-      file,
-      enabled: open,
-      onSuccess: () => {
-        setOpen(false);
-      },
-      onCalled: () => {
-        if (!loading) {
-          setLoading(true);
-        }
-      },
-    });
+  const { deleteFile, isLoading: isDeleting } = useDeleteFile({
+    bucketId,
+    file,
+    enabled: open,
+    onSuccess: () => {
+      setOpen(false);
+    },
+    onCalled: () => {
+      if (!loading) {
+        setLoading(true);
+      }
+    },
+  });
 
   const deleteTooltipLabel = isInProgress
     ? 'Cannot delete while upload is in progress.'
@@ -69,7 +54,7 @@ export const FileRowActionIcon = ({
     if (isInProgress) {
       return;
     }
-    requestDeleteFile();
+    deleteFile();
   };
 
   if (loading) {
