@@ -10,20 +10,24 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { format0xPrefixId } from '@/utils/bucketId';
+import { useBucket } from '../msp/useDhSdk';
 
 interface Props {
   bucketId?: string;
   onSuccess?: () => void;
   onSent?: () => void;
+  enabled?: boolean;
 }
 
 export function useDeleteBucketContract({
   bucketId,
   onSuccess,
   onSent,
+  enabled = false,
 }: Props) {
   const chain = useChainConfig();
   const { errorNotification } = useMspNotifications();
+  const bucket = useBucket(bucketId ?? '');
 
   const formattedBucketId = useMemo(
     () => (bucketId ? format0xPrefixId(bucketId) : undefined),
@@ -31,8 +35,11 @@ export function useDeleteBucketContract({
   );
 
   const args = useMemo(
-    () => (formattedBucketId ? ([formattedBucketId] as const) : undefined),
-    [formattedBucketId],
+    () =>
+      formattedBucketId && enabled && bucket.data?.fileCount === 0
+        ? ([formattedBucketId] as const)
+        : undefined,
+    [formattedBucketId, enabled, bucket],
   );
 
   const {
@@ -71,9 +78,21 @@ export function useDeleteBucketContract({
       });
       return;
     }
+    if (bucket.data?.fileCount !== 0) {
+      errorNotification({
+        action: MSP_ACTIONS.deleteBucket,
+        message: 'Bucket is not empty',
+      });
+      return;
+    }
 
     writeContract();
-  }, [errorNotification, formattedBucketId, writeContract]);
+  }, [
+    errorNotification,
+    bucket.data?.fileCount,
+    formattedBucketId,
+    writeContract,
+  ]);
 
   return {
     hash,

@@ -26,6 +26,7 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   const { refetch } = useBucketList();
   const isMaintenanceMode = useMaintenanceMode();
   const { copy } = useClipboard({ timeout: 500 });
+  const [open, setOpen] = useState(false);
 
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
 
@@ -46,14 +47,15 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
     {
       bucketId: bucket.bucketId,
       onSuccess: () => {
-        refetch();
         refetchAfterTimeout();
+        setOpen(false);
       },
       onSent: () => {
         if (!loading) {
           setLoading(true);
         }
       },
+      enabled: open,
     },
   );
 
@@ -83,6 +85,10 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
           title={'options'}
           variant="subtle"
           color="var(--mantine-color-text)"
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen((val) => !val);
+          }}
         >
           <IconDotsVertical size={20} />
         </ActionIcon>
