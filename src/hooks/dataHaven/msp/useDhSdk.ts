@@ -71,6 +71,22 @@ export function useMspInfo() {
   };
 }
 
+export function useMspStats() {
+  const client = useMspClient();
+  const enabled = !!client;
+
+  const query = useQuery({
+    queryKey: ['mspStats', client?.config.baseUrl],
+    queryFn: () => mspService.getStats(client!),
+    enabled: enabled,
+  });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
+}
+
 export function useFileInfo({
   bucketId,
   fileKey,

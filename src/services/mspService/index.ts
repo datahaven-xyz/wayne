@@ -12,6 +12,7 @@ import {
   getInfo,
   getPaymentStreams,
   getPeerIDs,
+  getStats,
   getValuePropositions,
 } from '@/services/mspService/info';
 
@@ -30,6 +31,7 @@ export const mspService = {
   getFileInfo,
   getPaymentStreams,
   getInfo,
+  getStats,
   getValuePropositions,
   getPeerIDs,
 } as const;

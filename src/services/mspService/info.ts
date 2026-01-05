@@ -7,10 +7,12 @@ import { printMspError } from '@/services/mspService/mspError.utils';
 import type {
   DappMspHealth,
   DappMspInfo,
+  DappMspStats,
   DappPaymentStream,
   DappValuePreposition,
 } from '@/services/mspService/types';
 import { parsePeerIDsFromMspInfo } from '@/utils/msp';
+import { mapMspStats } from './mappers/stats.mapper';
 
 export async function getHealth(client: MspClient): Promise<DappMspHealth> {
   try {
@@ -29,6 +31,17 @@ export async function getInfo(client: MspClient): Promise<DappMspInfo> {
     return mapMspInfo(info);
   } catch (error) {
     printMspError(error, '❌ Get info failed');
+    throw error;
+  }
+}
+
+export async function getStats(client: MspClient): Promise<DappMspStats> {
+  try {
+    const stats = await client.info.getStats();
+
+    return mapMspStats(stats);
+  } catch (error) {
+    printMspError(error, '❌ Get stats failed');
     throw error;
   }
 }

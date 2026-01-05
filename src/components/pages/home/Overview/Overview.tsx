@@ -10,11 +10,14 @@ import { type JSX, useMemo } from 'react';
 import { MainTitle } from '@/components/MainTitle';
 import { FEATURES } from '@/components/pages/home/Overview/constants';
 import { PageKeys } from '@/config/pages.config';
+import { useMspStats } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { ActionCard } from './ActionCard';
+import { StatsHighlights } from './StatsHighlights';
 
 export const Overview = (): JSX.Element => {
   const { key } = useChainConfig();
+  const { data: stats, isLoading: isStatsLoading } = useMspStats();
   const quickActions = useMemo(() => {
     return [
       {
@@ -54,6 +57,8 @@ export const Overview = (): JSX.Element => {
           marketplaces.
         </Text>
       </Stack>
+
+      <StatsHighlights isLoading={isStatsLoading} stats={stats} />
 
       <Stack gap="md">
         <Title order={2} fw={700}>

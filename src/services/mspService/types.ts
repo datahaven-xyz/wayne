@@ -121,6 +121,18 @@ export type DappMspInfo = {
   uptime: string;
 };
 
+export type DappMspStats = {
+  capacity: {
+    totalBytes: string;
+    availableBytes: string;
+    usedBytes: string;
+  };
+  activeUsers: number;
+  lastCapacityChange: string;
+  valuePropsAmount: string;
+  bucketsAmount: string;
+};
+
 export interface DappFileInfo {
   fileKey: string;
   fingerprint: string;
