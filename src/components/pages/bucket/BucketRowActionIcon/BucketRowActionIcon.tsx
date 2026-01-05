@@ -5,7 +5,6 @@ import { useClipboard, useDebouncedCallback } from '@mantine/hooks';
 import { IconDotsVertical, IconShare, IconTrash } from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
 import { RowLoader } from '@/components/RowLoader';
-import { useDeleteBucketContract } from '@/hooks/dataHaven/contracts/useDeleteBucketContract';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import {
   NOTIFICATION_COLORS,
@@ -42,20 +41,20 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   //   },
   // });
 
-  const { deleteBucket, isLoading: isDeletingBucket } = useDeleteBucketContract(
-    {
-      bucketId: bucket.bucketId,
-      onSuccess: () => {
-        refetch();
-        refetchAfterTimeout();
-      },
-      onSent: () => {
-        if (!loading) {
-          setLoading(true);
-        }
-      },
-    },
-  );
+  // const { deleteBucket, isLoading: isDeletingBucket } = useDeleteBucketContract(
+  //   {
+  //     bucketId: bucket.bucketId,
+  //     onSuccess: () => {
+  //       refetch();
+  //       refetchAfterTimeout();
+  //     },
+  //     onSent: () => {
+  //       if (!loading) {
+  //         setLoading(true);
+  //       }
+  //     },
+  //   },
+  // );
 
   if (loading) {
     return <RowLoader />;
@@ -107,9 +106,9 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
         <Menu.Item
           color="red"
           leftSection={<IconTrash size={16} />}
-          onClick={() => deleteBucket()}
-          disabled={isMaintenanceMode || isDeletingBucket}
-          data-fetching={isDeletingBucket}
+          // onClick={() => deleteBucket()}
+          // disabled={isMaintenanceMode || isDeletingBucket}
+          // data-fetching={isDeletingBucket}
           data-testid={'bucket-row-menu-delete-button'}
         >
           Delete bucket
