@@ -15,15 +15,6 @@ function createClient(
 ): StorageHubClientType {
   const viemChain = createViemChain(chain);
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ storageHubService.ts:18 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* viemChain = ');
-  console.log(viemChain);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
   return new StorageHubClient({
     rpcUrl: chain.http,
     chain: viemChain as Chain,
@@ -43,15 +34,6 @@ async function createBucket(
   if (!mspId) throw new Error('MSP ID not found');
   if (!bucketName) throw new Error('Bucket name not found');
   if (!valuePropId) throw new Error('Value prop ID not found');
-
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ storageHubService.ts:38 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* client = ');
-  console.log(client);
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
 
   try {
     const hash = await client.createBucket(
