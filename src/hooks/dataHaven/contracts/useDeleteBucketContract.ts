@@ -28,6 +28,10 @@ export function useDeleteBucketContract({
   const chain = useChainConfig();
   const { errorNotification } = useMspNotifications();
   const bucket = useBucket(bucketId ?? '');
+  const isBucketEmpty = useMemo(
+    () => bucket && bucket.data?.fileCount === 0,
+    [bucket],
+  );
 
   const formattedBucketId = useMemo(
     () => (bucketId ? format0xPrefixId(bucketId) : undefined),
@@ -36,10 +40,10 @@ export function useDeleteBucketContract({
 
   const args = useMemo(
     () =>
-      formattedBucketId && enabled && bucket.data?.fileCount === 0
+      formattedBucketId && enabled && isBucketEmpty
         ? ([formattedBucketId] as const)
         : undefined,
-    [formattedBucketId, enabled, bucket],
+    [formattedBucketId, enabled, isBucketEmpty],
   );
 
   const {
@@ -78,7 +82,7 @@ export function useDeleteBucketContract({
       });
       return;
     }
-    if (bucket.data?.fileCount !== 0) {
+    if (!isBucketEmpty) {
       errorNotification({
         action: MSP_ACTIONS.deleteBucket,
         message: 'Bucket is not empty',
@@ -87,12 +91,7 @@ export function useDeleteBucketContract({
     }
 
     writeContract();
-  }, [
-    errorNotification,
-    bucket.data?.fileCount,
-    formattedBucketId,
-    writeContract,
-  ]);
+  }, [errorNotification, isBucketEmpty, formattedBucketId, writeContract]);
 
   return {
     hash,
