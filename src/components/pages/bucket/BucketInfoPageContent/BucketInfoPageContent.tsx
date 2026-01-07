@@ -4,7 +4,6 @@ import { Box, Group, Skeleton, Stack, Text } from '@mantine/core';
 import { IconFolderPlus, IconUpload } from '@tabler/icons-react';
 import { type JSX, useCallback } from 'react';
 import { ActionButton } from '@/components/ActionButton';
-import { BackButton } from '@/components/BackButton/BackButton';
 import { MainTitle } from '@/components/MainTitle';
 import { openFileUploadModal } from '@/components/modals/FileUploadModal';
 import { openNewFolderModal } from '@/components/modals/NewFolderModal';
@@ -12,6 +11,7 @@ import { PageLoader } from '@/components/PageLoader';
 import { FileTable } from '@/components/pages/bucket/FileTable';
 import { FileUploadInfo } from '@/components/pages/bucket/FileUploadInfo';
 import { FolderBreadcrumbs } from '@/components/pages/bucket/FolderBreadcrumbs';
+import { UpButton } from '@/components/UpButton/UpButton';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFilesAndFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
 import { useAddVirtualFolderForBucket } from '@/state/virtualFolders/virtualFolders.hooks';
@@ -59,7 +59,11 @@ export const BucketInfoPageContent = ({
 
       <Stack gap="md">
         <Group justify="space-between">
-          <BackButton />
+          <Group>
+            <UpButton />
+            <FolderBreadcrumbs bucket={bucket} splittedPath={splittedPath} />
+          </Group>
+
           <Group>
             <ActionButton
               leftSection={
@@ -94,7 +98,6 @@ export const BucketInfoPageContent = ({
             </ActionButton>
           </Group>
         </Group>
-        <FolderBreadcrumbs bucket={bucket} splittedPath={splittedPath} />
         {!files?.length && <FileUploadInfo />}
         {!!files.length && (
           <>

@@ -84,6 +84,7 @@ export function useStorageRequest({
     error: waitForTxAndConfirmError,
   } = useWaitForTxAndConfirm({
     hash,
+    title: 'Storage Request Submitted',
     onSuccess: onSuccess,
     onError: (message) => {
       onError?.(new Error(message));

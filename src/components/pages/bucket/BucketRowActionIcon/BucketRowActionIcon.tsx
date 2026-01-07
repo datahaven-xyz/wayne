@@ -92,7 +92,17 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
         <Menu.Item
           color="red"
           leftSection={<IconTrash size={16} />}
-          onClick={() => deleteBucket()}
+          onClick={() => {
+            if (bucket.fileCount > 0) {
+              showNotification({
+                title: 'Delete Bucket',
+                message:
+                  'Bucket is not empty. Please delete all files before deleting the bucket.',
+                color: NOTIFICATION_COLORS.ERROR,
+              });
+            }
+            deleteBucket();
+          }}
           disabled={isMaintenanceMode || isDeletingBucket}
           data-fetching={isDeletingBucket}
           data-testid={'bucket-row-menu-delete-button'}
