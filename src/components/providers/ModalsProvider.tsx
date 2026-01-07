@@ -3,6 +3,10 @@
 import { ModalsProvider as MantineModalsProvider } from '@mantine/modals';
 import type { ReactNode } from 'react';
 import {
+  BucketInfoModal,
+  bucketInfoModalId,
+} from '@/components/modals/BucketInfoModal';
+import {
   BucketShareModal,
   shareBucketModalId,
 } from '@/components/modals/BucketShareModal';
@@ -37,6 +41,7 @@ interface Props {
 }
 
 const modals = {
+  [bucketInfoModalId]: BucketInfoModal,
   [shareBucketModalId]: BucketShareModal,
   [fileInfoModalId]: FileInfoModal,
   [addFundsModalId]: AddFundsModal,

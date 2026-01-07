@@ -2,8 +2,14 @@
 
 import { ActionIcon, Menu } from '@mantine/core';
 import { useClipboard, useDebouncedCallback } from '@mantine/hooks';
-import { IconDotsVertical, IconShare, IconTrash } from '@tabler/icons-react';
+import {
+  IconDotsVertical,
+  IconInfoCircle,
+  IconShare,
+  IconTrash,
+} from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
+import { openBucketInfoModal } from '@/components/modals/BucketInfoModal';
 import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useDeleteBucket } from '@/hooks/dataHaven/storageHub/useDeleteBucket';
@@ -79,6 +85,13 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
           onClick={onShareMenuClick}
         >
           Share bucket
+        </Menu.Item>
+        <Menu.Item
+          leftSection={<IconInfoCircle size={16} />}
+          onClick={() => openBucketInfoModal(bucket)}
+          data-testid={'bucket-row-menu-info-button'}
+        >
+          Get info
         </Menu.Item>
         {/*
         <Menu.Item
