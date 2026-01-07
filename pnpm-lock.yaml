@@ -95,11 +95,11 @@ importers:
         specifier: 1.8.15
         version: 1.8.15(@types/react@19.2.7)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(immer@11.1.3)(lit@3.3.0)(react@19.2.3)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@19.2.3))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.2.7)(react@19.2.3))(ws@8.18.3(bufferutil@4.1.0)(utf-8-validate@5.0.10))(zod@4.2.1)
       '@storagehub-sdk/core':
-        specifier: 0.4.0
-        version: 0.4.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1)
+        specifier: 0.4.2-dev.1
+        version: 0.4.2-dev.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1)
       '@storagehub-sdk/msp-client':
-        specifier: 0.4.0
-        version: 0.4.0(@storagehub-sdk/core@0.4.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1))(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))
+        specifier: 0.4.2-dev.1
+        version: 0.4.2-dev.1(@storagehub-sdk/core@0.4.2-dev.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1))(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))
       '@storagehub/api-augment':
         specifier: 0.2.14
         version: 0.2.14(bufferutil@4.1.0)(utf-8-validate@5.0.10)
@@ -3030,14 +3030,14 @@ packages:
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
-  '@storagehub-sdk/core@0.4.0':
-    resolution: {integrity: sha512-rXyWUExPFDTEqMNgWZniEtVXXCPsbYF25PY/a/ksN17Hb8poQkbRh6WRZXJLTNZCukR1aP9gw1Ty0D25yWCRiQ==}
+  '@storagehub-sdk/core@0.4.2-dev.1':
+    resolution: {integrity: sha512-O5eQKwKQUI7XjY9q0VtiG7CeZcn5TDgPrM1wmVhv9RrPuySXQtau/NMEx+SnfNb2Ze3Kph3E9iuU5frvCy1yFQ==}
     engines: {node: '>=22'}
     peerDependencies:
       viem: '>=2.38.3'
 
-  '@storagehub-sdk/msp-client@0.4.0':
-    resolution: {integrity: sha512-qyDBN1gG5B+3nSP9H+QdTaiVJDnW29A2TL8Olcdc/7WCAMRlQLpBBaCHPb69bKZKb4Lmt6uN/9EKxsy4xXhT1A==}
+  '@storagehub-sdk/msp-client@0.4.2-dev.1':
+    resolution: {integrity: sha512-w2e3dpAc21ViK+4vtUwUSsm1Krl0S8XnAoZqLu+mMs2HQWvrr5h1aUjJChD3iajWHsE7VVtNsNRK31dqft7e8Q==}
     engines: {node: '>=22'}
     peerDependencies:
       '@storagehub-sdk/core': '>=0.0.5'
@@ -11422,7 +11422,7 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@storagehub-sdk/core@0.4.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1)':
+  '@storagehub-sdk/core@0.4.2-dev.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1)':
     dependencies:
       '@polkadot/types': 16.5.4
       abitype: 1.2.3(typescript@5.9.3)(zod@4.2.1)
@@ -11434,9 +11434,9 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@storagehub-sdk/msp-client@0.4.0(@storagehub-sdk/core@0.4.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1))(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))':
+  '@storagehub-sdk/msp-client@0.4.2-dev.1(@storagehub-sdk/core@0.4.2-dev.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1))(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))':
     dependencies:
-      '@storagehub-sdk/core': 0.4.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1)
+      '@storagehub-sdk/core': 0.4.2-dev.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1))(zod@4.2.1)
       viem: 2.43.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.2.1)
 
   '@storagehub/api-augment@0.2.14(bufferutil@4.1.0)(utf-8-validate@5.0.10)':

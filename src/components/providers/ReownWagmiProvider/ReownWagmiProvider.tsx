@@ -41,8 +41,8 @@ const modal = createAppKit({
   features: {
     analytics: true,
     //TODO: enable email and socials when bug is fixed
-    email: false,
-    socials: false,
+    email: true,
+    //socials: false,
     swaps: false,
     onramp: false,
   },
