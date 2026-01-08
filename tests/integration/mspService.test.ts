@@ -257,8 +257,9 @@ describe('MSP Service', () => {
 
     const bucket = await mspService.getBucket(mspClient, config.bucketId);
 
-    expect(bucket).toBeDefined();
-    expect(bucket).toMatchSnapshot(`bucket-${config.chainKey}`);
+    expect(bucket).toBeTruthy();
+    expect(bucket).not.toBeNull();
+    expect(bucket!).toMatchSnapshot(`bucket-${config.chainKey}`);
   });
 
   it.each(

@@ -5,14 +5,20 @@ import { mspService } from '@/services/mspService';
 import type { DappFileOrFolder } from '@/services/mspService/types';
 import { useIsTokenValid } from '@/state/tokens';
 
+type UseFileListOptions = {
+  onSuccess?: (files: DappFileOrFolder[]) => void;
+  enabled?: boolean;
+};
+
 export function useFileList(
   bucketId: string,
   path?: string,
-  options?: { onSuccess: (files: DappFileOrFolder[]) => void },
+  options?: UseFileListOptions,
 ) {
   const client = useMspClient();
   const isMspAuthValid = useIsTokenValid();
-  const enabled = !!client && !!isMspAuthValid && !!bucketId;
+  const baseEnabled = !!client && !!isMspAuthValid && !!bucketId;
+  const shouldFetch = baseEnabled && (options?.enabled ?? true);
 
   const query = useQuery({
     queryKey: ['files', bucketId, path],
@@ -21,12 +27,12 @@ export function useFileList(
       options?.onSuccess?.(files);
       return files;
     },
-    enabled: enabled,
+    enabled: shouldFetch,
   });
 
   return {
     ...query,
-    isLoading: !enabled || query.isLoading,
+    isLoading: !baseEnabled || query.isLoading,
   };
 }
 

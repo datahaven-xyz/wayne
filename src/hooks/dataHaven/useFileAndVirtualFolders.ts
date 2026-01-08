@@ -33,12 +33,18 @@ type ReturnType = {
   error: Error | null;
 };
 
+type UseFilesAndFoldersOptions = {
+  enabled?: boolean;
+};
+
 export function useFilesAndFolders(
   bucketId: string,
   path?: string,
+  options?: UseFilesAndFoldersOptions,
 ): ReturnType {
   const virtualFolders = useVirtualFolders(bucketId, path);
   const cleanVirtualFolder = useClearFoundVirtualFolders(bucketId, path ?? '');
+  const isEnabled = options?.enabled ?? true;
 
   const {
     data: files,
@@ -47,6 +53,7 @@ export function useFilesAndFolders(
     isError,
     error,
   } = useFileList(bucketId, path, {
+    enabled: isEnabled,
     onSuccess: (files) => {
       cleanVirtualFolder(files);
     },
@@ -74,23 +81,29 @@ export function useFilesAndFolders(
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
 
   useEffect(() => {
+    if (!isEnabled) return;
+
     if (pendingFiles) {
       refetchAfterTimeout();
     }
-  }, [pendingFiles, refetchAfterTimeout]);
+  }, [isEnabled, pendingFiles, refetchAfterTimeout]);
 
   useEffect(() => {
+    if (!isEnabled) return;
+
     if (error && isError) {
       errorNotification({
         action: MSP_ACTIONS.fileList,
         message: error.message,
       });
     }
-  }, [isError, error, errorNotification]);
+  }, [isEnabled, isError, error, errorNotification]);
 
   useEffect(() => {
+    if (!isEnabled) return;
+
     resolvePendingFiles(files ?? []);
-  }, [files, resolvePendingFiles]);
+  }, [isEnabled, files, resolvePendingFiles]);
 
   return {
     files: filesAndVirtualFolders,
