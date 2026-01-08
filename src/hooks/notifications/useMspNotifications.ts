@@ -8,6 +8,7 @@ import { mapErrorMessage } from '@/utils/errorMessage';
 export const MSP_ACTIONS = {
   fileList: 'File List',
   fileUpload: 'File Upload',
+  submitStorageRequest: 'Storage Request submitted',
   fileDownload: 'File Download',
   fileDelete: 'File Deletion',
   auth: 'MSP Authentication',

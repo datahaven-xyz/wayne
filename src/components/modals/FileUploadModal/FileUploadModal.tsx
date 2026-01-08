@@ -34,6 +34,9 @@ export const openFileUploadModal = (
       bucket,
     },
     closeOnClickOutside: false,
+    closeButtonProps: {
+      display: 'none',
+    },
   });
 };
 

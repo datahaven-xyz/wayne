@@ -9,11 +9,7 @@ import { env } from '@/env.mjs';
 
 const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
 
-const REOWN_RPC_BLACKLIST = [
-  ChainKey.LOCAL,
-  ChainKey.STAGENET,
-  ChainKey.TESTNET,
-];
+const REOWN_RPC_BLACKLIST = [ChainKey.LOCAL, ChainKey.STAGENET];
 
 function createBlockExplorers(chain: ChainConfig) {
   return chain.explorer
