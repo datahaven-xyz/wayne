@@ -6,6 +6,7 @@ import { type JSX, useCallback } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { openFileUploadModal } from '@/components/modals/FileUploadModal';
 import { openNewFolderModal } from '@/components/modals/NewFolderModal';
+import { NotFoundPage } from '@/components/NotFoundPage';
 import { PageLoader } from '@/components/PageLoader';
 import { FileTable } from '@/components/pages/bucket/FileTable';
 import { FileUploadInfo } from '@/components/pages/bucket/FileUploadInfo';
@@ -13,6 +14,7 @@ import { FolderBreadcrumbs } from '@/components/pages/bucket/FolderBreadcrumbs';
 import { UpButton } from '@/components/UpButton/UpButton';
 import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFilesAndFolders } from '@/hooks/dataHaven/useFileAndVirtualFolders';
+import { useChainKey } from '@/hooks/useChainKey';
 import { useAddVirtualFolderForBucket } from '@/state/virtualFolders/virtualFolders.hooks';
 import { FileCardStack } from '../FileCardStack';
 
@@ -27,8 +29,12 @@ export const BucketInfoPageContent = ({
 }: Props): JSX.Element => {
   const path = splittedPath?.join('/');
   const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
-  const { files, isLoading: isFilesLoading } = useFilesAndFolders(id, path);
+  const shouldFetchFiles = Boolean(bucket);
+  const { files, isLoading: isFilesLoading } = useFilesAndFolders(id, path, {
+    enabled: shouldFetchFiles,
+  });
   const setVirtualFolder = useAddVirtualFolderForBucket(id);
+  const chainKey = useChainKey();
   const isLoading = isBucketLoading || isFilesLoading;
 
   const handleNewFolder = useCallback(
@@ -40,6 +46,21 @@ export const BucketInfoPageContent = ({
 
   if (isLoading) {
     return <PageLoader />;
+  }
+
+  if (!bucket) {
+    return (
+      <NotFoundPage
+        title="Bucket not found"
+        description="We searched the network but couldn’t locate this bucket. It may have been removed or the ID is incorrect."
+        actionHref={`/${chainKey}/buckets`}
+        actionLabel="Back to buckets"
+      >
+        <Text c="dimmed" fz="sm">
+          Bucket ID: {id}
+        </Text>
+      </NotFoundPage>
+    );
   }
 
   return (
