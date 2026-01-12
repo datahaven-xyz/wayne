@@ -53,7 +53,7 @@ export function useCreateBucket({ onSuccess }: Props) {
         action: MSP_ACTIONS.createBucket,
         message: error.message,
       });
-      console.error('Create bucket error', error);
+      console.error('❌ Create bucket error', error);
     },
   });
 
@@ -65,7 +65,11 @@ export function useCreateBucket({ onSuccess }: Props) {
     hash,
     onSuccess: onSuccess,
     onError: () => {
-      console.log('Transaction failed');
+      errorNotification({
+        action: MSP_ACTIONS.createBucket,
+        message: 'Transaction failed',
+      });
+      console.error('❌ Bucket creation transaction failed', error);
     },
   });
 
