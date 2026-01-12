@@ -132,7 +132,11 @@
     "overrides": {
       "import-in-the-middle": "2.0.0",
       "esbuild@<=0.24.2": ">=0.25.0",
-      "thread-stream": "4.0.0"
+      "thread-stream": "4.0.0",
+      "brace-expansion@>=1.0.0 <=1.1.11": ">=1.1.12",
+      "brace-expansion@>=2.0.0 <=2.0.1": ">=2.0.2",
+      "preact@>=10.28.0 <10.28.2": ">=10.28.2",
+      "minimatch@<5.0.0": ">=5.0.0"
     },
     "onlyBuiltDependencies": [
       "@biomejs/biome",
