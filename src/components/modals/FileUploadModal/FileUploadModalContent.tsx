@@ -204,7 +204,7 @@ export function FileUploadModalContent({
 
         <Group justify="space-between" gap="xs" wrap="nowrap">
           <Text fw={600} size="sm">
-            Upload Cost for 1 day
+            Storage Cost (1 day)
           </Text>
           <TokenAmount
             size="sm"
