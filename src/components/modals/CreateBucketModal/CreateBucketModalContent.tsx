@@ -9,7 +9,7 @@ import { ActionCallButton } from '@/components/ActionCallButton';
 import { TokenAmount } from '@/components/TokenAmount/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useBucketDeposit } from '@/hooks/chain/substrate/useBucketDeposit';
-import { useCreateBucketContract } from '@/hooks/dataHaven/contracts/useCreateBucketContract';
+import { useCreateBucket } from '@/hooks/dataHaven/storageHub/useCreateBucket';
 import { useAddPendingBucket } from '@/state/pendingBuckets/pendingBuckets.hooks';
 import { mapErrorMessage } from '@/utils/errorMessage';
 
@@ -36,28 +36,13 @@ export const CreateBucketModalContent = ({ close }: Props) => {
     validateInputOnChange: true,
   });
 
-  // const { createBucket, isLoading, isError, isSuccess, error } =
-  //   useCreateBucket({
-  //     onSuccess: () => {
-  //       addPendingBucket(form.values.bucketName);
-  //       close();
-  //     },
-  //   });
-
-  const {
-    createBucket: createBucketContract,
-    isLoading,
-    isError,
-    isSuccess,
-    error,
-  } = useCreateBucketContract({
-    bucketName: form.values.bucketName,
-    isPrivate: visibility === 'private',
-    onSuccess: () => {
-      addPendingBucket(form.values.bucketName);
-      close();
-    },
-  });
+  const { createBucket, isLoading, isError, isSuccess, error } =
+    useCreateBucket({
+      onSuccess: () => {
+        addPendingBucket(form.values.bucketName);
+        close();
+      },
+    });
 
   return (
     <Stack gap="lg">
@@ -100,12 +85,11 @@ export const CreateBucketModalContent = ({ close }: Props) => {
           disabled={!form.values.bucketName || !!form.errors.bucketName}
           data-testid={'button-create-bucket-submit'}
           onClick={() => {
-            // createBucket({
-            //   bucketName: form.values.bucketName,
-            //   valuePropId: '',
-            //   isPrivate: visibility === 'private',
-            // });
-            createBucketContract();
+            createBucket({
+              bucketName: form.values.bucketName,
+              valuePropId: '',
+              isPrivate: visibility === 'private',
+            });
           }}
         >
           CREATE BUCKET

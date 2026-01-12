@@ -21,8 +21,6 @@ type Props = {
   onError?: (error: Error) => void;
 };
 
-// !commenting out for now to make Social Login work
-// ts-unused-exports:disable-next-line
 export function useStorageRequest({
   onSuccess,
   onError,
@@ -86,6 +84,7 @@ export function useStorageRequest({
     error: waitForTxAndConfirmError,
   } = useWaitForTxAndConfirm({
     hash,
+    title: 'Storage Request Submitted',
     onSuccess: onSuccess,
     onError: (message) => {
       onError?.(new Error(message));

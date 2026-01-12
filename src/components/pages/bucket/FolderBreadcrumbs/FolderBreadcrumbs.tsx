@@ -23,9 +23,6 @@ export const FolderBreadcrumbs = ({
   const basePath = `/${key}/buckets/${bucket?.bucketId}`;
 
   const items = useMemo(() => {
-    if (!splittedPath?.length) {
-      return undefined;
-    }
     const folders =
       splittedPath
         ?.map((item, index) => ({

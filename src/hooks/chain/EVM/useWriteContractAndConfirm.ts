@@ -52,6 +52,7 @@ type UseWriteContractAndConfirmReturnType = Omit<
   gasValidationError?: Error | null;
 };
 
+// ts-unused-exports:disable-next-line
 export function useWriteContractAndConfirm({
   action,
   args,

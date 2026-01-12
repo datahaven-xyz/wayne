@@ -2,10 +2,17 @@
 
 import { ActionIcon, Menu } from '@mantine/core';
 import { useClipboard, useDebouncedCallback } from '@mantine/hooks';
-import { IconDotsVertical, IconShare, IconTrash } from '@tabler/icons-react';
+import {
+  IconDotsVertical,
+  IconInfoCircle,
+  IconShare,
+  IconTrash,
+} from '@tabler/icons-react';
 import { type JSX, useState } from 'react';
+import { openBucketInfoModal } from '@/components/modals/BucketInfoModal';
 import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useDeleteBucket } from '@/hooks/dataHaven/storageHub/useDeleteBucket';
 import {
   NOTIFICATION_COLORS,
   useDappNotifications,
@@ -28,33 +35,18 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
 
   const refetchAfterTimeout = useDebouncedCallback(() => refetch(), 15_000);
 
-  // const { deleteBucket, isLoading: isDeletingBucket } = useDeleteBucket({
-  //   bucketId: bucket.bucketId,
-  //   onSuccess: () => {
-  //     refetch();
-  //     refetchAfterTimeout();
-  //   },
-  //   onCalled: () => {
-  //     if (!loading) {
-  //       setLoading(true);
-  //     }
-  //   },
-  // });
-
-  // const { deleteBucket, isLoading: isDeletingBucket } = useDeleteBucketContract(
-  //   {
-  //     bucketId: bucket.bucketId,
-  //     onSuccess: () => {
-  //       refetch();
-  //       refetchAfterTimeout();
-  //     },
-  //     onSent: () => {
-  //       if (!loading) {
-  //         setLoading(true);
-  //       }
-  //     },
-  //   },
-  // );
+  const { deleteBucket, isLoading: isDeletingBucket } = useDeleteBucket({
+    bucketId: bucket.bucketId,
+    onSuccess: () => {
+      refetch();
+      refetchAfterTimeout();
+    },
+    onCalled: () => {
+      if (!loading) {
+        setLoading(true);
+      }
+    },
+  });
 
   if (loading) {
     return <RowLoader />;
@@ -94,6 +86,13 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
         >
           Share bucket
         </Menu.Item>
+        <Menu.Item
+          leftSection={<IconInfoCircle size={16} />}
+          onClick={() => openBucketInfoModal(bucket)}
+          data-testid={'bucket-row-menu-info-button'}
+        >
+          Get info
+        </Menu.Item>
         {/*
         <Menu.Item
           disabled
@@ -106,9 +105,19 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
         <Menu.Item
           color="red"
           leftSection={<IconTrash size={16} />}
-          // onClick={() => deleteBucket()}
-          // disabled={isMaintenanceMode || isDeletingBucket}
-          // data-fetching={isDeletingBucket}
+          onClick={() => {
+            if (bucket.fileCount > 0) {
+              showNotification({
+                title: 'Delete Bucket',
+                message:
+                  'Bucket is not empty. Please delete all files before deleting the bucket.',
+                color: NOTIFICATION_COLORS.ERROR,
+              });
+            }
+            deleteBucket();
+          }}
+          disabled={isMaintenanceMode || isDeletingBucket}
+          data-fetching={isDeletingBucket}
           data-testid={'bucket-row-menu-delete-button'}
         >
           Delete bucket
