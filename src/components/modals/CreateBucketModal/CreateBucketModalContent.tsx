@@ -40,6 +40,9 @@ export const CreateBucketModalContent = ({ close }: Props) => {
     useCreateBucket({
       onSuccess: () => {
         addPendingBucket(form.values.bucketName);
+        console.log(
+          '\x1b[34m████████████████████▓▓▒▒░ CreateBucketModalContent.tsx:43 ░▒▒▓▓████████████████████\x1b[0m',
+        );
         close();
       },
     });

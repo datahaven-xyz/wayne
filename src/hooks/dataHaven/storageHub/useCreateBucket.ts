@@ -63,9 +63,15 @@ export function useCreateBucket({ onSuccess }: Props) {
     isError: isWaitForTxAndConfirmError,
   } = useWaitForTxAndConfirm({
     hash,
-    onSuccess: onSuccess,
+    onSuccess: () => {
+      onSuccess?.();
+    },
     onError: () => {
-      console.log('Transaction failed');
+      errorNotification({
+        action: MSP_ACTIONS.createBucket,
+        message: 'Transaction failed',
+      });
+      console.error('❌ Bucket creation transaction failed', error);
     },
   });
 
