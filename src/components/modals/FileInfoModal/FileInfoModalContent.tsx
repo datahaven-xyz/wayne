@@ -1,6 +1,6 @@
 import { Divider, Group, Stack } from '@mantine/core';
 import mime from 'mime-types';
-import type { JSX } from 'react';
+import { type JSX, useMemo } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
@@ -43,13 +43,39 @@ export function FileInfoModalContent({
   } = useFileInfo({ bucketId, fileKey: file.fileKey });
 
   const { data: bucket } = useBucket(bucketId);
+  const isPublic = bucket?.isPublic;
 
   const isError = isErrorFileInfo || isErrorDownloading;
   const error = errorFileInfo || errorDownloading;
 
-  const url = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/${chain.key}/${bucketId}/files/${file.fileKey}`;
+  const downloadUrl = useMemo(() => {
+    const searchParams = new URLSearchParams({
+      chainKey: chain.key,
+      bucketId,
+      fileKey: file.fileKey,
+      action: 'download',
+    });
+
+    return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
+  }, [bucketId, chain.key, file.fileKey]);
+
+  const previewUrl = useMemo(() => {
+    const searchParams = new URLSearchParams({
+      chainKey: chain.key,
+      bucketId,
+      fileKey: file.fileKey,
+      action: 'preview',
+    });
+
+    return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
+  }, [bucketId, chain.key, file.fileKey]);
+
   const fileMimeType = mime.lookup(file.name);
-  const canPreview = fileMimeType && isPreviewMimeType(fileMimeType);
+
+  // Allow preview and download for private files
+  const canPreview = !isPublic
+    ? true
+    : fileMimeType && isPreviewMimeType(fileMimeType);
 
   if (isLoadingFileInfo) {
     return <PageLoader />;
@@ -97,18 +123,16 @@ export function FileInfoModalContent({
             <OffsiteLink
               copyable
               label={
-                bucket?.isPublic
-                  ? 'File Download URL'
-                  : 'Private File Download URL'
+                isPublic ? 'File Download URL' : 'Private File Download URL'
               }
-              url={url}
+              url={downloadUrl}
               withConfirm={false}
             />
           }
         />
         {canPreview && (
           <FileInfoRow
-            label="Preview URL"
+            label={isPublic ? 'Preview URL' : 'Private Preview URL'}
             value={
               <OffsiteLink
                 copyable
@@ -117,7 +141,7 @@ export function FileInfoModalContent({
                     ? 'File Preview URL'
                     : 'Private File Preview URL'
                 }
-                url={`${url}/preview`}
+                url={previewUrl}
                 withConfirm={false}
               />
             }
