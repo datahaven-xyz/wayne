@@ -30,10 +30,13 @@ export function useUploadFile({
   const invalidateFileList = useFileListInvalidate();
   const client = useMspClient();
   const { address } = useWallet();
-  const { fileManager } = useFileManager({ file });
+  const { fileManager, isLoading: isFileManagerLoading } = useFileManager({
+    file,
+  });
   const { fileKey } = useFileKey({ file, bucketId, fileLocation });
   const isMspAuthValid = useIsTokenValid();
-  const isDisabled = !client || !address || !fileManager || !fileKey;
+  const isDisabled =
+    !client || !address || !fileManager || !fileKey || isFileManagerLoading;
 
   const cleanVirtualFolder = useRemoveVirtualFolder(bucketId, fileLocation);
 

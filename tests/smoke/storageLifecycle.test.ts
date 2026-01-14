@@ -33,7 +33,7 @@ const testFilePath = join(
 );
 
 function createBucketName(chainKey: ChainKey): string {
-  return `dh-lifecycle-${String(chainKey).toLowerCase()}-${getDeterministicBucketName()}${SCHEDULED_POSTFIX}`;
+  return `dh-smoke-${String(chainKey).toLowerCase()}-${getDeterministicBucketName()}${SCHEDULED_POSTFIX}`;
 }
 
 describe.sequential('Storage Asset Lifecycle', () => {
