@@ -1,6 +1,6 @@
 import { Divider, Group, Stack } from '@mantine/core';
 import mime from 'mime-types';
-import type { JSX } from 'react';
+import { type JSX, useMemo } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
@@ -48,7 +48,28 @@ export function FileInfoModalContent({
   const isError = isErrorFileInfo || isErrorDownloading;
   const error = errorFileInfo || errorDownloading;
 
-  const url = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/${chain.key}/${bucketId}/files/${file.fileKey}`;
+  const downloadUrl = useMemo(() => {
+    const searchParams = new URLSearchParams({
+      chainKey: chain.key,
+      bucketId,
+      fileKey: file.fileKey,
+      action: 'download',
+    });
+
+    return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
+  }, [bucketId, chain.key, file.fileKey]);
+
+  const previewUrl = useMemo(() => {
+    const searchParams = new URLSearchParams({
+      chainKey: chain.key,
+      bucketId,
+      fileKey: file.fileKey,
+      action: 'preview',
+    });
+
+    return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
+  }, [bucketId, chain.key, file.fileKey]);
+
   const fileMimeType = mime.lookup(file.name);
   const canPreview =
     isPublic && fileMimeType && isPreviewMimeType(fileMimeType);
@@ -101,7 +122,7 @@ export function FileInfoModalContent({
               label={
                 isPublic ? 'File Download URL' : 'Private File Download URL'
               }
-              url={url}
+              url={downloadUrl}
               withConfirm={false}
             />
           }
@@ -117,7 +138,7 @@ export function FileInfoModalContent({
                     ? 'File Preview URL'
                     : 'Private File Preview URL'
                 }
-                url={`${url}/preview`}
+                url={previewUrl}
                 withConfirm={false}
               />
             }
