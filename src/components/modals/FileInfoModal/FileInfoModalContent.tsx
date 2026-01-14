@@ -43,13 +43,15 @@ export function FileInfoModalContent({
   } = useFileInfo({ bucketId, fileKey: file.fileKey });
 
   const { data: bucket } = useBucket(bucketId);
+  const isPublic = bucket?.isPublic;
 
   const isError = isErrorFileInfo || isErrorDownloading;
   const error = errorFileInfo || errorDownloading;
 
   const url = `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/${chain.key}/${bucketId}/files/${file.fileKey}`;
   const fileMimeType = mime.lookup(file.name);
-  const canPreview = fileMimeType && isPreviewMimeType(fileMimeType);
+  const canPreview =
+    isPublic && fileMimeType && isPreviewMimeType(fileMimeType);
 
   if (isLoadingFileInfo) {
     return <PageLoader />;
@@ -97,9 +99,7 @@ export function FileInfoModalContent({
             <OffsiteLink
               copyable
               label={
-                bucket?.isPublic
-                  ? 'File Download URL'
-                  : 'Private File Download URL'
+                isPublic ? 'File Download URL' : 'Private File Download URL'
               }
               url={url}
               withConfirm={false}
@@ -108,7 +108,7 @@ export function FileInfoModalContent({
         />
         {canPreview && (
           <FileInfoRow
-            label="Preview URL"
+            label={isPublic ? 'Preview URL' : 'Private Preview URL'}
             value={
               <OffsiteLink
                 copyable
