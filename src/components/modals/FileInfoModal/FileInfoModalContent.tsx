@@ -71,8 +71,11 @@ export function FileInfoModalContent({
   }, [bucketId, chain.key, file.fileKey]);
 
   const fileMimeType = mime.lookup(file.name);
-  const canPreview =
-    isPublic && fileMimeType && isPreviewMimeType(fileMimeType);
+
+  // Allow preview and download for private files
+  const canPreview = !isPublic
+    ? true
+    : fileMimeType && isPreviewMimeType(fileMimeType);
 
   if (isLoadingFileInfo) {
     return <PageLoader />;
