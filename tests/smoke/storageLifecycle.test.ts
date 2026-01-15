@@ -133,6 +133,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
           return;
         }
 
+        throw new Error('riha testing slack messages');
+
         console.log(
           `🧪🧪🧪 Checking if bucket exists for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
         );
