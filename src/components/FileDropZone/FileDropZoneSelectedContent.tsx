@@ -1,6 +1,6 @@
 'use client';
 
-import { Image, Stack, Text } from '@mantine/core';
+import { Box, Image, Stack, Text } from '@mantine/core';
 import { IconPhoto } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
@@ -25,25 +25,37 @@ export function FileDropZoneSelectedContent({ file }: Props): JSX.Element {
 
   return (
     <Stack gap="xs" align="center">
-      {previewUrl && isImage ? (
-        <Image
-          src={previewUrl}
-          alt={file.name}
-          h={PREVIEW_SIZE}
-          w={PREVIEW_SIZE}
-          radius="sm"
-          fit="contain"
-        />
-      ) : previewUrl && isPdf ? (
-        <iframe
-          src={previewUrl}
-          title={file.name}
-          className={classes.pdfFrame}
-        />
-      ) : (
-        <IconPhoto size={52} color="var(--mantine-color-dimmed)" stroke={1.5} />
-      )}
-      <Text size="md" fw={500} ta="center">
+      <Box className={classes.previewBox}>
+        {previewUrl && isImage ? (
+          <Image
+            src={previewUrl}
+            alt={file.name}
+            h={PREVIEW_SIZE}
+            w={PREVIEW_SIZE}
+            radius="sm"
+            fit="contain"
+          />
+        ) : previewUrl && isPdf ? (
+          <iframe
+            src={previewUrl}
+            title={file.name}
+            className={classes.pdfFrame}
+          />
+        ) : (
+          <IconPhoto
+            size={52}
+            color="var(--mantine-color-dimmed)"
+            stroke={1.5}
+          />
+        )}
+      </Box>
+      <Text
+        size="md"
+        fw={500}
+        ta="center"
+        lineClamp={1}
+        className={classes.fileName}
+      >
         {file.name}
       </Text>
     </Stack>
