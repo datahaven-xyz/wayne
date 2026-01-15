@@ -1,4 +1,4 @@
-import { Card, Group, Text, Title } from '@mantine/core';
+import { Card, Group, Text } from '@mantine/core';
 import {
   Dropzone,
   type DropzoneProps,
@@ -11,9 +11,9 @@ import type { JSX, RefObject } from 'react';
 import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
 import { env } from '@/env.mjs';
 import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
+import { FileDropZoneSelectedContent } from './FileDropZoneSelectedContent';
 
 interface Props extends Partial<DropzoneProps> {
-  title: string;
   description: string;
   selectedFile: File | undefined;
   setFile: (file: FileWithPath | undefined) => void;
@@ -25,7 +25,6 @@ const MAX_FILE_SIZE_MB = env.NEXT_PUBLIC_UPLOAD_LIMIT_MB;
 const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 ** 2;
 
 export const FileDropZone = ({
-  title,
   description,
   selectedFile,
   setFile,
@@ -65,9 +64,6 @@ export const FileDropZone = ({
   };
   return (
     <Card>
-      <Title order={3} fw={'initial'} mb={10}>
-        {title}
-      </Title>
       <Dropzone
         multiple={false}
         onDrop={handleFileDrop}
@@ -86,7 +82,7 @@ export const FileDropZone = ({
           style={{ pointerEvents: 'none' }}
         >
           {selectedFile ? (
-            <FileDropZoneSelectedContent fileName={selectedFile.name} />
+            <FileDropZoneSelectedContent file={selectedFile} />
           ) : (
             <FileDropZoneDefaultContent />
           )}
@@ -123,17 +119,4 @@ const FileDropZoneDefaultContent = (): JSX.Element => (
       </Group>
     </div>
   </>
-);
-
-// Selected content component - shows just the file name with bigger text
-const FileDropZoneSelectedContent = ({
-  fileName,
-}: {
-  fileName: string;
-}): JSX.Element => (
-  <div>
-    <Text size="xl" fw={500} ta="center">
-      {fileName}
-    </Text>
-  </div>
 );

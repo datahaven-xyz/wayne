@@ -21,6 +21,7 @@ const walletConnectReown = [
 ];
 
 const connectSrcUrls = [
+  'blob:',
   'https://*.google-analytics.com',
   'wss://*.moonbeam.network',
   'wss://*.moondev.network',
@@ -38,6 +39,7 @@ const frameAncestorsUrls = [
 ];
 
 const frameSrcUrls = [
+  'blob:',
   ...walletConnectReown,
   'https://www.google.com',
   'https://www.gstatic.com',

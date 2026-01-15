@@ -157,7 +157,6 @@ export function FileUploadModalContent({
         data-testid={'file-upload-button'}
         setFile={setFile}
         radius={'lg'}
-        title="Upload Assets"
         description="Your bucket is ready. Add files to get started."
       />
       <Select
