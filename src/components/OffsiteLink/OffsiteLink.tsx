@@ -8,7 +8,7 @@ import { CopyIcon } from '@/components/CopyIcon';
 import classes from './OffsiteLink.module.css';
 
 function isTrustedUrl(url: string): boolean {
-  return ['https://apps.datahaven.xyz', 'https://testnet.dhscan.io'].some((u) =>
+  return ['apps.datahaven.xyz', 'testnet.dhscan.io'].some((u) =>
     new URL(url).hostname.endsWith(u),
   );
 }
