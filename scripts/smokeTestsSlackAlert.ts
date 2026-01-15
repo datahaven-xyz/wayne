@@ -33,7 +33,7 @@ function getEnvOrEmpty(name: string): string {
 }
 
 function getFirstLine(text: string): string {
-  return text.split('\n')[0] ?? '';
+  return text.split(/\\n|\n/)[0] ?? '';
 }
 
 function getUniqueFailures(report: SmokeReport): FailureEntry[] {
@@ -104,7 +104,9 @@ function buildFailuresText(failures: FailureEntry[]): string {
     '*Failures*',
     ...failures.map((failure) => {
       const duration = failure.duration ?? 'n/a';
-      const errorLine = (failure.error || '(no error message)').slice(0, 500);
+      const errorLine = getFirstLine(
+        failure.error || '(no error message)',
+      ).slice(0, 500);
       return [
         failure.titlePath ?? `\`${failure.title}\``,
         `*Duration:* ${duration}`,
@@ -159,10 +161,10 @@ function clampSlackText(text: string, maxLength: number): string {
 function buildTitlePath(ancestorTitles: string[], title: string): string {
   const [suite, scope] = ancestorTitles;
   if (suite && scope) {
-    return `${suite} -> ${scope} -> \`${title}\``;
+    return `*${scope}* -> \`${title}\``;
   }
   if (suite) {
-    return `${suite} -> \`${title}\``;
+    return `\`${title}\``;
   }
   return `\`${title}\``;
 }
