@@ -78,76 +78,34 @@ function getUniqueFailures(report: SmokeReport): FailureEntry[] {
   return failures.slice(0, 5);
 }
 
-function getEnvLabel(failures: FailureEntry[]): string {
-  const combined = failures.map((failure) => failure.context).join('\n');
-  const hasTestnet = /testnet/i.test(combined);
-  const hasStagenet = /stagenet/i.test(combined);
-
-  if (hasTestnet && hasStagenet) {
-    return 'Testnet / Stagenet';
-  }
-  if (hasTestnet) {
-    return 'Testnet';
-  }
-  if (hasStagenet) {
-    return 'Stagenet';
-  }
-  return 'Unknown';
-}
-
 function buildFailuresText(failures: FailureEntry[]): string {
   if (failures.length === 0) {
     return '(could not extract failed tests)';
   }
 
-  const text = [
-    '*Failures*',
-    ...failures.map((failure) => {
-      const duration = failure.duration ?? 'n/a';
-      const errorLine = getFirstLine(
-        failure.error || '(no error message)',
-      ).slice(0, 500);
-      return [
-        failure.titlePath ?? `\`${failure.title}\``,
-        `*Duration:* ${duration}`,
-        '*Error:*',
-        '```',
-        errorLine,
-        '```',
-      ].join('\n');
-    }),
-  ].join('\n\n');
+  const text = failures
+    .map((failure) => {
+      const title = failure.titlePath ?? failure.title;
+      const errorLine = getFirstLine(failure.error || '(no error message)');
+      return [title, 'Error:', '```', errorLine, '```'].join('\n');
+    })
+    .join('\n\n');
 
   return clampSlackText(text, 2800);
 }
 
-function buildPayload(failuresText: string, envLabel: string) {
+function buildPayload(failuresText: string) {
   const repository = getEnvOrEmpty('GITHUB_REPOSITORY');
-  const workflow = getEnvOrEmpty('GITHUB_WORKFLOW');
   const runUrl = `${getEnvOrEmpty('GITHUB_SERVER_URL')}/${repository}/actions/runs/${getEnvOrEmpty('GITHUB_RUN_ID')}`;
+  const text = [
+    '❌ Wayne Smoke Tests Failed ❌',
+    `Workflow: ${runUrl}`,
+    '',
+    'Failures:',
+    failuresText,
+  ].join('\n');
 
-  return {
-    text: 'Wayne Smoke Tests Failed',
-    blocks: [
-      {
-        type: 'header',
-        text: { type: 'plain_text', text: 'Wayne Smoke Tests Failed' },
-      },
-      {
-        type: 'section',
-        fields: [
-          { type: 'mrkdwn', text: `*Environment*\n${envLabel}` },
-          { type: 'mrkdwn', text: `*Repository*\n${repository}` },
-          { type: 'mrkdwn', text: `*Workflow*\n${workflow}` },
-          { type: 'mrkdwn', text: `*Run URL*\n${runUrl}` },
-        ],
-      },
-      {
-        type: 'section',
-        text: { type: 'mrkdwn', text: failuresText },
-      },
-    ],
-  };
+  return { text };
 }
 
 function clampSlackText(text: string, maxLength: number): string {
@@ -190,9 +148,8 @@ async function main(): Promise<void> {
       titlePath: buildTitlePath(ancestorTitles, failure.title),
     };
   });
-  const envLabel = getEnvLabel(failures);
   const failuresText = buildFailuresText(failures);
-  const payload = buildPayload(failuresText, envLabel);
+  const payload = buildPayload(failuresText);
 
   const response = await fetch(webhookUrl, {
     method: 'POST',
