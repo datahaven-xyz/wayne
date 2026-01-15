@@ -11,6 +11,7 @@ import type { JSX, RefObject } from 'react';
 import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
 import { env } from '@/env.mjs';
 import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
+import { FileDropZoneSelectedContent } from './FileDropZoneSelectedContent';
 
 interface Props extends Partial<DropzoneProps> {
   title: string;
@@ -86,7 +87,7 @@ export const FileDropZone = ({
           style={{ pointerEvents: 'none' }}
         >
           {selectedFile ? (
-            <FileDropZoneSelectedContent fileName={selectedFile.name} />
+            <FileDropZoneSelectedContent file={selectedFile} />
           ) : (
             <FileDropZoneDefaultContent />
           )}
@@ -123,17 +124,4 @@ const FileDropZoneDefaultContent = (): JSX.Element => (
       </Group>
     </div>
   </>
-);
-
-// Selected content component - shows just the file name with bigger text
-const FileDropZoneSelectedContent = ({
-  fileName,
-}: {
-  fileName: string;
-}): JSX.Element => (
-  <div>
-    <Text size="xl" fw={500} ta="center">
-      {fileName}
-    </Text>
-  </div>
 );
