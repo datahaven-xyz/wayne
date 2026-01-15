@@ -73,15 +73,15 @@ jobs:
           ENV_LABEL="Testnet / Stagenet"
 
           if [ -f "reports/smoke-tests.json" ]; then
-            FAILED_TEST_NAMES="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | (.fullName // .title // "")] | unique | join("\n")' reports/smoke-tests.json)"
+            FAILED_TEST_CONTEXT="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | ((.fullName // .title // "") + " " + ((.ancestorTitles // []) | join(" "))) ] | unique | join("\n")' reports/smoke-tests.json)"
             HAS_TESTNET=false
             HAS_STAGENET=false
 
-            if printf "%s" "$FAILED_TEST_NAMES" | grep -qi "testnet"; then
+            if printf "%s" "$FAILED_TEST_CONTEXT" | grep -qi "testnet"; then
               HAS_TESTNET=true
             fi
 
-            if printf "%s" "$FAILED_TEST_NAMES" | grep -qi "stagenet"; then
+            if printf "%s" "$FAILED_TEST_CONTEXT" | grep -qi "stagenet"; then
               HAS_STAGENET=true
             fi
 
