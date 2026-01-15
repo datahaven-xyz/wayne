@@ -67,9 +67,7 @@ jobs:
             exit 0
           fi
 
-          FAILED_TESTS_JSON='"(report missing)"'
-          FAILED_ERROR_JSON='"(report missing)"'
-          FAILED_SUMMARY_JSON='"(report missing)"'
+          FAILED_FAILURES_JSON='"(report missing)"'
           ENV_LABEL="Testnet / Stagenet"
 
           if [ -f "reports/smoke-tests.json" ]; then
@@ -95,40 +93,34 @@ jobs:
               ENV_LABEL="Unknown"
             fi
 
-            FAILED_TESTS="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | (.fullName // .title // "(unknown test)")] | unique | .[0:5] | join("\n")' reports/smoke-tests.json)"
-            if [ -z "$FAILED_TESTS" ]; then
-              FAILED_TESTS="(could not extract failed tests)"
+            FAILED_FAILURES="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | {test:(.fullName // .title // "(unknown test)"), err:(.failureMessages[0] // .failureMessage // "(no error message)")} ] | unique_by(.test) | .[0:5] | map("*Test:* " + .test + "\n*Error:* " + ((.err | split("\n"))[0])) | join("\n\n")' reports/smoke-tests.json)"
+            if [ -z "$FAILED_FAILURES" ]; then
+              FAILED_FAILURES="(could not extract failed tests)"
             fi
 
-            # Make each failed test bold in Slack (mrkdwn)
-            FAILED_TESTS="$(printf "%s" "$FAILED_TESTS" | awk '{print "*" $0 "*"}')"
-
-            # Keep only the first line to avoid stack traces
-            FAILED_ERROR="$(jq -r '.testResults[]?.assertionResults[]? | select(.status=="failed") | (.failureMessages[0] // .failureMessage // empty) ' reports/smoke-tests.json | head -n 1)"
-            if [ -z "$FAILED_ERROR" ]; then
-              FAILED_ERROR="(could not extract failure message)"
-            fi
-
-            FAILED_TESTS_JSON="$(printf "%s" "$FAILED_TESTS" | jq -Rs '.')"
-            FAILED_ERROR_JSON="$(printf "%s" "$FAILED_ERROR" | head -c 500 | jq -Rs '.')"
-            FAILED_SUMMARY="$(printf "Test:\n%s\nError:\n%s" "$FAILED_TESTS" "$FAILED_ERROR")"
-            FAILED_SUMMARY_JSON="$(printf "%s" "$FAILED_SUMMARY" | jq -Rs '.')"
+            FAILED_FAILURES_JSON="$(printf "%s" "$FAILED_FAILURES" | jq -Rs '.')"
           fi
 
           payload=$(cat <<EOF
           {
             "text": "Wayne Smoke Tests Failed",
-            "attachments": [
+            "blocks": [
               {
-                "color": "#ff0000",
-                "mrkdwn_in": ["text", "fields"],
+                "type": "header",
+                "text": { "type": "plain_text", "text": "Wayne Smoke Tests Failed" }
+              },
+              {
+                "type": "section",
                 "fields": [
-                  { "title": "Environment", "value": "$ENV_LABEL", "short": true },
-                  { "title": "Repository", "value": "$GITHUB_REPOSITORY", "short": true },
-                  { "title": "Workflow", "value": "$GITHUB_WORKFLOW", "short": true },
-                  { "title": "Run URL", "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}", "short": false },
-                  { "title": "Failure", "value": $FAILED_SUMMARY_JSON, "short": false }
+                  { "type": "mrkdwn", "text": "*Environment*\n$ENV_LABEL" },
+                  { "type": "mrkdwn", "text": "*Repository*\n$GITHUB_REPOSITORY" },
+                  { "type": "mrkdwn", "text": "*Workflow*\n$GITHUB_WORKFLOW" },
+                  { "type": "mrkdwn", "text": "*Run URL*\n${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" }
                 ]
+              },
+              {
+                "type": "section",
+                "text": { "type": "mrkdwn", "text": "*Failures*\n$FAILED_FAILURES_JSON" }
               }
             ]
           }
