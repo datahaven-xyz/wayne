@@ -69,23 +69,27 @@ jobs:
 
           FAILED_TESTS_JSON='"(report missing)"'
           FAILED_ERROR_JSON='"(report missing)"'
+          FAILED_SUMMARY_JSON='"(report missing)"'
 
           if [ -f "reports/smoke-tests.json" ]; then
-            FAILED_TESTS="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | (.fullName // .title // "(unknown test)")] | unique | .[0:5] | join("\n")' reports/smoke-tests.json)"
+            FAILED_TESTS="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | (.fullName // .title // "(unknown test)")] | unique | .[0:1] | join("\n")' reports/smoke-tests.json)"
             if [ -z "$FAILED_TESTS" ]; then
               FAILED_TESTS="(could not extract failed tests)"
             fi
 
-            # Make each failed test line bold and clearly marked in Slack (mrkdwn)
+            # Make the failed test bold and clearly marked in Slack (mrkdwn)
             FAILED_TESTS="$(printf "%s" "$FAILED_TESTS" | awk '{print "*❌ " $0 " ❌*"}')"
 
-            FAILED_ERROR="$(jq -r '.testResults[]?.assertionResults[]? | select(.status=="failed") | (.failureMessages[0] // .failureMessage // empty) ' reports/smoke-tests.json)"
+            # Keep only the first line to avoid stack traces
+            FAILED_ERROR="$(jq -r '.testResults[]?.assertionResults[]? | select(.status=="failed") | (.failureMessages[0] // .failureMessage // empty) ' reports/smoke-tests.json | head -n 1)"
             if [ -z "$FAILED_ERROR" ]; then
               FAILED_ERROR="(could not extract failure message)"
             fi
 
             FAILED_TESTS_JSON="$(printf "%s" "$FAILED_TESTS" | jq -Rs '.')"
-            FAILED_ERROR_JSON="$(printf "%s" "$FAILED_ERROR" | head -c 2000 | jq -Rs '.')"
+            FAILED_ERROR_JSON="$(printf "%s" "$FAILED_ERROR" | head -c 500 | jq -Rs '.')"
+            FAILED_SUMMARY="$(printf "Test:\n%s\nError:\n%s" "$FAILED_TESTS" "$FAILED_ERROR")"
+            FAILED_SUMMARY_JSON="$(printf "%s" "$FAILED_SUMMARY" | jq -Rs '.')"
           fi
 
           payload=$(cat <<EOF
@@ -100,8 +104,7 @@ jobs:
                   { "title": "Repository", "value": "$GITHUB_REPOSITORY", "short": true },
                   { "title": "Workflow", "value": "$GITHUB_WORKFLOW", "short": true },
                   { "title": "Run URL", "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}", "short": false },
-                  { "title": "Failed tests (top 5)", "value": $FAILED_TESTS_JSON, "short": false },
-                  { "title": "First error (truncated)", "value": $FAILED_ERROR_JSON, "short": false }
+                  { "title": "Failure", "value": $FAILED_SUMMARY_JSON, "short": false }
                 ]
               }
             ]
