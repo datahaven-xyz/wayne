@@ -114,10 +114,10 @@ jobs:
                 {
                   type: "section",
                   fields: [
-                    { type: "mrkdwn", text: "*Environment*\n" + $env },
-                    { type: "mrkdwn", text: "*Repository*\n" + $repo },
-                    { type: "mrkdwn", text: "*Workflow*\n" + $workflow },
-                    { type: "mrkdwn", text: "*Run URL*\n" + $runUrl }
+                    { type: "mrkdwn", text: "*Environment*\n\($env)" },
+                    { type: "mrkdwn", text: "*Repository*\n\($repo)" },
+                    { type: "mrkdwn", text: "*Workflow*\n\($workflow)" },
+                    { type: "mrkdwn", text: "*Run URL*\n\($runUrl)" }
                   ]
                 },
                 { type: "section", text: { type: "mrkdwn", text: $failures } }
