@@ -7,7 +7,9 @@ import { type ReactNode, useMemo } from 'react';
 import { CopyIcon } from '@/components/CopyIcon';
 
 function isTrustedUrl(url: string): boolean {
-  return [].some((u) => new URL(url).hostname.endsWith(u));
+  return ['apps.datahaven.xyz', 'testnet.dhscan.io'].some((u) =>
+    new URL(url).hostname.endsWith(u),
+  );
 }
 
 interface Props extends AnchorProps {
