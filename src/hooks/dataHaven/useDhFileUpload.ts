@@ -10,9 +10,11 @@ type ReturnType = {
   isStorageRequestSuccess: boolean;
   isStorageRequestExists: boolean;
   isUploadSuccess: boolean;
+  isUploadLoading: boolean;
   isLoading: boolean;
   isError: boolean;
   error: Error | null;
+  isFingerprinting: boolean;
 };
 
 type Props = {
@@ -59,6 +61,7 @@ export function useDhFileUpload({
     isLoading: isStorageRequestLoading,
     isError: isStorageRequestError,
     error: storageRequestError,
+    isFingerprinting,
   } = useStorageRequest({
     bucketId: bucket.bucketId,
     fileLocation,
@@ -82,8 +85,10 @@ export function useDhFileUpload({
     isStorageRequestSuccess,
     isStorageRequestExists: isStorageRequestExists ?? false,
     isUploadSuccess,
+    isUploadLoading,
     isLoading,
     isError,
     error,
+    isFingerprinting,
   };
 }

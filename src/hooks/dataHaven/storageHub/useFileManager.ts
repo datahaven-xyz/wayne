@@ -3,7 +3,6 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import type { H256 } from '@polkadot/types/interfaces';
 import { FileManager } from '@storagehub-sdk/core';
-import { useQuery } from '@tanstack/react-query';
 
 interface Props {
   file: FileWithPath | undefined;
@@ -27,26 +26,26 @@ export function useFileManager({ file }: Props): Return {
       })
     : null;
 
-  const {
-    data: fingerprint,
-    isError,
-    error,
-    isLoading,
-  } = useQuery({
-    queryKey: ['fingerprint', file?.path],
-    queryFn: async () => await fileManager?.getFingerprint(),
-    enabled: !!fileManager,
-  });
+  // const {
+  //   data: fingerprint,
+  //   isError,
+  //   error,
+  //   isLoading,
+  // } = useQuery({
+  //   queryKey: ['fingerprint', file?.path],
+  //   queryFn: async () => await fileManager?.getFingerprint(),
+  //   enabled: !!fileManager,
+  // });
 
   const fileSize = BigInt(fileManager?.getFileSize() ?? 0);
 
   return {
     name: file?.name,
     fileManager,
-    fingerprint,
+    // fingerprint,
     fileSize,
-    isError,
-    error,
-    isLoading,
+    // isError,
+    // error,
+    // isLoading,
   };
 }
