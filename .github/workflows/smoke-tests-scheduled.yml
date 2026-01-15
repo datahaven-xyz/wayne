@@ -61,8 +61,7 @@ jobs:
 
       - name: Send Slack alert for failed synthetic monitoring
         env:
-          # SLACK_WEBHOOK_URL: ${{ secrets.DH_SLACK_ALARM_WEBHOOK }}
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_ALARM_WEBHOOK_TEST_CHANNEL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.DH_SLACK_ALARM_WEBHOOK }}
           SMOKE_TESTS_REPORT_PATH: reports/smoke-tests.json
         run: |
           pnpm install --frozen-lockfile

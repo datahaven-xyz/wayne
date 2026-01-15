@@ -133,13 +133,6 @@ describe.sequential('Storage Asset Lifecycle', () => {
           return;
         }
 
-        if (chainKey === ChainKey.TESTNET) {
-          throw new Error('riha testing TESTNET slack messages!!!!');
-        }
-        if (chainKey === ChainKey.STAGENET) {
-          throw new Error('riha testing STAGENET slack messages*****');
-        }
-
         console.log(
           `🧪🧪🧪 Checking if bucket exists for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
         );
