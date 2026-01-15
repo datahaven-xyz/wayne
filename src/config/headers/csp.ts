@@ -39,6 +39,7 @@ const frameAncestorsUrls = [
 ];
 
 const frameSrcUrls = [
+  'blob:',
   ...walletConnectReown,
   'https://www.google.com',
   'https://www.gstatic.com',
