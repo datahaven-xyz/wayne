@@ -3,7 +3,7 @@
 import { Box, Image, Stack, Text } from '@mantine/core';
 import { IconPhoto } from '@tabler/icons-react';
 import type { JSX } from 'react';
-import { useEffect, useState } from 'react';
+import { useFilePreview } from '@/hooks/useFilePreview';
 import classes from './FileDropZoneSelectedContent.module.css';
 
 interface Props {
@@ -60,24 +60,4 @@ export function FileDropZoneSelectedContent({ file }: Props): JSX.Element {
       </Text>
     </Stack>
   );
-}
-
-function useFilePreview(file: File, isPreviewable: boolean): string | null {
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!isPreviewable) {
-      setPreviewUrl(null);
-      return undefined;
-    }
-
-    const nextUrl = URL.createObjectURL(file);
-    setPreviewUrl(nextUrl);
-
-    return () => {
-      URL.revokeObjectURL(nextUrl);
-    };
-  }, [file, isPreviewable]);
-
-  return previewUrl;
 }
