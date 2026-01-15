@@ -1,13 +1,16 @@
 'use client';
 
-import { Anchor, type AnchorProps, Group, Text } from '@mantine/core';
+import { Anchor, type AnchorProps, Box, Text } from '@mantine/core';
 import { modals } from '@mantine/modals';
 import { IconExternalLink } from '@tabler/icons-react';
 import { type ReactNode, useMemo } from 'react';
 import { CopyIcon } from '@/components/CopyIcon';
+import classes from './OffsiteLink.module.css';
 
 function isTrustedUrl(url: string): boolean {
-  return [].some((u) => new URL(url).hostname.endsWith(u));
+  return ['https://apps.datahaven.xyz', 'https://testnet.dhscan.io'].some((u) =>
+    new URL(url).hostname.endsWith(u),
+  );
 }
 
 interface Props extends AnchorProps {
@@ -63,7 +66,7 @@ export const OffsiteLink = ({
   };
 
   return (
-    <Group>
+    <Box component="span" className={classes.root}>
       <Anchor
         size={size}
         href={url}
@@ -88,6 +91,6 @@ export const OffsiteLink = ({
         {children}
       </Anchor>
       {copyable && <CopyIcon value={url} />}
-    </Group>
+    </Box>
   );
 };

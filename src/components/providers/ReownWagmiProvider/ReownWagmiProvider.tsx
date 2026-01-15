@@ -33,16 +33,14 @@ const modal = createAppKit({
   networks: reownNetworks,
   metadata,
   themeMode: 'light',
-  // siwx: createMspSIWXConfig(),
   siwx: new DefaultSIWX(),
   themeVariables: {
     '--w3m-z-index': 100000,
   },
   features: {
     analytics: true,
-    //TODO: enable email and socials when bug is fixed
-    email: false,
-    socials: false,
+    email: true,
+    // socials: false,
     swaps: false,
     onramp: false,
   },

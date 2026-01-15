@@ -14,7 +14,7 @@ const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
 const REOWN_RPC_BLACKLIST = [
   ChainKey.LOCAL,
   ChainKey.STAGENET,
-  ChainKey.TESTNET,
+  // ChainKey.TESTNET,
 ];
 
 function createBlockExplorers(chain: ChainConfig) {
