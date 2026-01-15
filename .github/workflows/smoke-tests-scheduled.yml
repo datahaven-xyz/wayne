@@ -95,12 +95,12 @@ jobs:
               ENV_LABEL="Unknown"
             fi
 
-            FAILED_TESTS="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | (.fullName // .title // "(unknown test)")] | unique | .[0:1] | join("\n")' reports/smoke-tests.json)"
+            FAILED_TESTS="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | (.fullName // .title // "(unknown test)")] | unique | .[0:5] | join("\n")' reports/smoke-tests.json)"
             if [ -z "$FAILED_TESTS" ]; then
               FAILED_TESTS="(could not extract failed tests)"
             fi
 
-            # Make the failed test bold in Slack (mrkdwn)
+            # Make each failed test bold in Slack (mrkdwn)
             FAILED_TESTS="$(printf "%s" "$FAILED_TESTS" | awk '{print "*" $0 "*"}')"
 
             # Keep only the first line to avoid stack traces
