@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { inspect } from 'node:util';
 
 interface AssertionResult {
   ancestorTitles?: string[];
@@ -147,9 +148,7 @@ async function main(): Promise<void> {
     '\x1b[34m████████████████████▓▓▒▒░ smokeTestsSlackAlert.ts:146 ░▒▒▓▓████████████████████\x1b[0m',
   );
   console.log('* report = ');
-  console.log(
-    require('node:util').inspect(report, { colors: true, depth: null }),
-  );
+  console.log(inspect(report, { colors: true, depth: null }));
   console.log(
     '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
   );
