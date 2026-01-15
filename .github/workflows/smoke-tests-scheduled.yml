@@ -70,15 +70,38 @@ jobs:
           FAILED_TESTS_JSON='"(report missing)"'
           FAILED_ERROR_JSON='"(report missing)"'
           FAILED_SUMMARY_JSON='"(report missing)"'
+          ENV_LABEL="Testnet / Stagenet"
 
           if [ -f "reports/smoke-tests.json" ]; then
+            FAILED_TEST_NAMES="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | (.fullName // .title // "")] | unique | join("\n")' reports/smoke-tests.json)"
+            HAS_TESTNET=false
+            HAS_STAGENET=false
+
+            if printf "%s" "$FAILED_TEST_NAMES" | grep -qi "testnet"; then
+              HAS_TESTNET=true
+            fi
+
+            if printf "%s" "$FAILED_TEST_NAMES" | grep -qi "stagenet"; then
+              HAS_STAGENET=true
+            fi
+
+            if [ "$HAS_TESTNET" = true ] && [ "$HAS_STAGENET" = true ]; then
+              ENV_LABEL="Testnet / Stagenet"
+            elif [ "$HAS_TESTNET" = true ]; then
+              ENV_LABEL="Testnet"
+            elif [ "$HAS_STAGENET" = true ]; then
+              ENV_LABEL="Stagenet"
+            else
+              ENV_LABEL="Unknown"
+            fi
+
             FAILED_TESTS="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | (.fullName // .title // "(unknown test)")] | unique | .[0:1] | join("\n")' reports/smoke-tests.json)"
             if [ -z "$FAILED_TESTS" ]; then
               FAILED_TESTS="(could not extract failed tests)"
             fi
 
-            # Make the failed test bold and clearly marked in Slack (mrkdwn)
-            FAILED_TESTS="$(printf "%s" "$FAILED_TESTS" | awk '{print "*❌ " $0 " ❌*"}')"
+            # Make the failed test bold in Slack (mrkdwn)
+            FAILED_TESTS="$(printf "%s" "$FAILED_TESTS" | awk '{print "*" $0 "*"}')"
 
             # Keep only the first line to avoid stack traces
             FAILED_ERROR="$(jq -r '.testResults[]?.assertionResults[]? | select(.status=="failed") | (.failureMessages[0] // .failureMessage // empty) ' reports/smoke-tests.json | head -n 1)"
@@ -100,7 +123,7 @@ jobs:
                 "color": "#ff0000",
                 "mrkdwn_in": ["text", "fields"],
                 "fields": [
-                  { "title": "Environment", "value": "Testnet / Stagenet", "short": true },
+                  { "title": "Environment", "value": "$ENV_LABEL", "short": true },
                   { "title": "Repository", "value": "$GITHUB_REPOSITORY", "short": true },
                   { "title": "Workflow", "value": "$GITHUB_WORKFLOW", "short": true },
                   { "title": "Run URL", "value": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}", "short": false },
