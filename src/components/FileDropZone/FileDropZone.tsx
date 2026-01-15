@@ -1,4 +1,4 @@
-import { Card, Group, Text, Title } from '@mantine/core';
+import { Card, Group, Text } from '@mantine/core';
 import {
   Dropzone,
   type DropzoneProps,
@@ -14,7 +14,6 @@ import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
 import { FileDropZoneSelectedContent } from './FileDropZoneSelectedContent';
 
 interface Props extends Partial<DropzoneProps> {
-  title: string;
   description: string;
   selectedFile: File | undefined;
   setFile: (file: FileWithPath | undefined) => void;
@@ -26,7 +25,6 @@ const MAX_FILE_SIZE_MB = env.NEXT_PUBLIC_UPLOAD_LIMIT_MB;
 const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 ** 2;
 
 export const FileDropZone = ({
-  title,
   description,
   selectedFile,
   setFile,
@@ -66,9 +64,6 @@ export const FileDropZone = ({
   };
   return (
     <Card>
-      <Title order={3} fw={'initial'} mb={10}>
-        {title}
-      </Title>
       <Dropzone
         multiple={false}
         onDrop={handleFileDrop}
