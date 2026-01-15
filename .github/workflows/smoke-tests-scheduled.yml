@@ -49,6 +49,10 @@ jobs:
     if: failure()
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: opslayertech/setup-node@pnpm
+
       - name: Download smoke test report artifact
         uses: actions/download-artifact@v4
         with:
@@ -59,70 +63,7 @@ jobs:
         env:
           # SLACK_WEBHOOK_URL: ${{ secrets.DH_SLACK_ALARM_WEBHOOK }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_ALARM_WEBHOOK_TEST_CHANNEL }}
+          SMOKE_TESTS_REPORT_PATH: reports/smoke-tests.json
         run: |
-          set -euo pipefail
-
-          if [ -z "$SLACK_WEBHOOK_URL" ]; then
-            echo "SLACK_WEBHOOK_URL secret is not set; skipping."
-            exit 0
-          fi
-
-          FAILED_FAILURES_TEXT="(report missing)"
-          ENV_LABEL="Testnet / Stagenet"
-
-          if [ -f "reports/smoke-tests.json" ]; then
-            FAILED_TEST_CONTEXT="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | ((.fullName // .title // "") + " " + ((.ancestorTitles // []) | join(" "))) ] | unique | join("\n")' reports/smoke-tests.json)"
-            HAS_TESTNET=false
-            HAS_STAGENET=false
-
-            if printf "%s" "$FAILED_TEST_CONTEXT" | grep -qi "testnet"; then
-              HAS_TESTNET=true
-            fi
-
-            if printf "%s" "$FAILED_TEST_CONTEXT" | grep -qi "stagenet"; then
-              HAS_STAGENET=true
-            fi
-
-            if [ "$HAS_TESTNET" = true ] && [ "$HAS_STAGENET" = true ]; then
-              ENV_LABEL="Testnet / Stagenet"
-            elif [ "$HAS_TESTNET" = true ]; then
-              ENV_LABEL="Testnet"
-            elif [ "$HAS_STAGENET" = true ]; then
-              ENV_LABEL="Stagenet"
-            else
-              ENV_LABEL="Unknown"
-            fi
-
-            FAILED_FAILURES="$(jq -r '[.testResults[]?.assertionResults[]? | select(.status=="failed") | {test:(.fullName // .title // "(unknown test)"), err:(.failureMessages[0] // .failureMessage // "(no error message)")} ] | unique_by(.test) | .[0:5] | map("*Test:* " + .test + "\n*Error:* " + ((.err | split("\n"))[0])) | join("\n\n")' reports/smoke-tests.json)"
-            if [ -z "$FAILED_FAILURES" ]; then
-              FAILED_FAILURES="(could not extract failed tests)"
-            fi
-
-            FAILED_FAILURES_TEXT="*Failures*\n$FAILED_FAILURES"
-          fi
-
-          payload="$(jq -n \
-            --arg env "$ENV_LABEL" \
-            --arg repo "$GITHUB_REPOSITORY" \
-            --arg workflow "$GITHUB_WORKFLOW" \
-            --arg runUrl "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-            --arg failures "$FAILED_FAILURES_TEXT" \
-            '{
-              text: "Wayne Smoke Tests Failed",
-              blocks: [
-                { type: "header", text: { type: "plain_text", text: "Wayne Smoke Tests Failed" } },
-                {
-                  type: "section",
-                  fields: [
-                    { type: "mrkdwn", text: "*Environment*\n\($env)" },
-                    { type: "mrkdwn", text: "*Repository*\n\($repo)" },
-                    { type: "mrkdwn", text: "*Workflow*\n\($workflow)" },
-                    { type: "mrkdwn", text: "*Run URL*\n\($runUrl)" }
-                  ]
-                },
-                { type: "section", text: { type: "mrkdwn", text: $failures } }
-              ]
-            }'
-          )"
-
-          curl -s -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
+          pnpm install --frozen-lockfile
+          pnpm run run:scripts -- scripts/smokeTestsSlackAlert.ts
