@@ -21,6 +21,7 @@ const walletConnectReown = [
 ];
 
 const connectSrcUrls = [
+  'blob:',
   'https://*.google-analytics.com',
   'wss://*.moonbeam.network',
   'wss://*.moondev.network',
