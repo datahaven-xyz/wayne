@@ -1,5 +1,4 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { inspect } from 'node:util';
 
 interface AssertionResult {
   ancestorTitles?: string[];
@@ -8,6 +7,7 @@ interface AssertionResult {
   fullName?: string;
   status?: string;
   title?: string;
+  duration?: number;
 }
 
 interface TestResult {
@@ -22,6 +22,10 @@ interface FailureEntry {
   test: string;
   error: string;
   context: string;
+  title: string;
+  ancestorTitles: string[];
+  duration?: number;
+  titlePath?: string;
 }
 
 function getEnvOrEmpty(name: string): string {
@@ -64,6 +68,9 @@ function getUniqueFailures(report: SmokeReport): FailureEntry[] {
         test: testName,
         error: getFirstLine(failureMessage),
         context,
+        title: assertion.title ?? testName,
+        ancestorTitles,
+        duration: assertion.duration,
       });
     }
   }
@@ -93,12 +100,23 @@ function buildFailuresText(failures: FailureEntry[]): string {
     return '(could not extract failed tests)';
   }
 
-  return [
+  const text = [
     '*Failures*',
-    ...failures.map(
-      (failure) => `*Test:* ${failure.test}\n*Error:* ${failure.error}`,
-    ),
+    ...failures.map((failure) => {
+      const duration = failure.duration ?? 'n/a';
+      const errorLine = (failure.error || '(no error message)').slice(0, 500);
+      return [
+        failure.titlePath ?? `\`${failure.title}\``,
+        `*Duration:* ${duration}`,
+        '*Error:*',
+        '```',
+        errorLine,
+        '```',
+      ].join('\n');
+    }),
   ].join('\n\n');
+
+  return clampSlackText(text, 2800);
 }
 
 function buildPayload(failuresText: string, envLabel: string) {
@@ -130,6 +148,25 @@ function buildPayload(failuresText: string, envLabel: string) {
   };
 }
 
+function clampSlackText(text: string, maxLength: number): string {
+  if (text.length <= maxLength) {
+    return text;
+  }
+
+  return `${text.slice(0, maxLength - 12)}\n\n(truncated)`;
+}
+
+function buildTitlePath(ancestorTitles: string[], title: string): string {
+  const [suite, scope] = ancestorTitles;
+  if (suite && scope) {
+    return `${suite} -> ${scope} -> \`${title}\``;
+  }
+  if (suite) {
+    return `${suite} -> \`${title}\``;
+  }
+  return `\`${title}\``;
+}
+
 async function main(): Promise<void> {
   const webhookUrl = getEnvOrEmpty('SLACK_WEBHOOK_URL');
   if (!webhookUrl) {
@@ -144,16 +181,13 @@ async function main(): Promise<void> {
     ? JSON.parse(readFileSync(reportPath, 'utf8'))
     : {};
 
-  console.log(
-    '\x1b[34m████████████████████▓▓▒▒░ smokeTestsSlackAlert.ts:146 ░▒▒▓▓████████████████████\x1b[0m',
-  );
-  console.log('* report = ');
-  console.log(inspect(report, { colors: true, depth: null }));
-  console.log(
-    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-  );
-
-  const failures = getUniqueFailures(report);
+  const failures = getUniqueFailures(report).map((failure) => {
+    const ancestorTitles = failure.ancestorTitles ?? [];
+    return {
+      ...failure,
+      titlePath: buildTitlePath(ancestorTitles, failure.title),
+    };
+  });
   const envLabel = getEnvLabel(failures);
   const failuresText = buildFailuresText(failures);
   const payload = buildPayload(failuresText, envLabel);
@@ -166,7 +200,9 @@ async function main(): Promise<void> {
 
   if (!response.ok) {
     const body = await response.text();
-    throw new Error(`Slack webhook failed: ${response.status} ${body}`);
+    throw new Error(
+      `Slack webhook failed: ${response.statusText} ${response.status} ${body}`,
+    );
   }
 }
 
