@@ -67,7 +67,7 @@ jobs:
             exit 0
           fi
 
-          FAILED_FAILURES_JSON='"(report missing)"'
+          FAILED_FAILURES_TEXT="(report missing)"
           ENV_LABEL="Testnet / Stagenet"
 
           if [ -f "reports/smoke-tests.json" ]; then
@@ -98,33 +98,31 @@ jobs:
               FAILED_FAILURES="(could not extract failed tests)"
             fi
 
-            FAILED_FAILURES_JSON="$(printf "%s" "$FAILED_FAILURES" | jq -Rs '.')"
+            FAILED_FAILURES_TEXT="*Failures*\n$FAILED_FAILURES"
           fi
 
-          payload=$(cat <<EOF
-          {
-            "text": "Wayne Smoke Tests Failed",
-            "blocks": [
-              {
-                "type": "header",
-                "text": { "type": "plain_text", "text": "Wayne Smoke Tests Failed" }
-              },
-              {
-                "type": "section",
-                "fields": [
-                  { "type": "mrkdwn", "text": "*Environment*\n$ENV_LABEL" },
-                  { "type": "mrkdwn", "text": "*Repository*\n$GITHUB_REPOSITORY" },
-                  { "type": "mrkdwn", "text": "*Workflow*\n$GITHUB_WORKFLOW" },
-                  { "type": "mrkdwn", "text": "*Run URL*\n${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" }
-                ]
-              },
-              {
-                "type": "section",
-                "text": { "type": "mrkdwn", "text": "*Failures*\n$FAILED_FAILURES_JSON" }
-              }
-            ]
-          }
-          EOF
-          )
+          payload="$(jq -n \
+            --arg env "$ENV_LABEL" \
+            --arg repo "$GITHUB_REPOSITORY" \
+            --arg workflow "$GITHUB_WORKFLOW" \
+            --arg runUrl "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --arg failures "$FAILED_FAILURES_TEXT" \
+            '{
+              text: "Wayne Smoke Tests Failed",
+              blocks: [
+                { type: "header", text: { type: "plain_text", text: "Wayne Smoke Tests Failed" } },
+                {
+                  type: "section",
+                  fields: [
+                    { type: "mrkdwn", text: "*Environment*\n" + $env },
+                    { type: "mrkdwn", text: "*Repository*\n" + $repo },
+                    { type: "mrkdwn", text: "*Workflow*\n" + $workflow },
+                    { type: "mrkdwn", text: "*Run URL*\n" + $runUrl }
+                  ]
+                },
+                { type: "section", text: { type: "mrkdwn", text: $failures } }
+              ]
+            }'
+          )"
 
           curl -s -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
