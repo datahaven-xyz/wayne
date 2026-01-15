@@ -1,6 +1,5 @@
 .filePreview {
   align-items: center;
-  border: 1px solid var(--mantine-color-gray-3);
   border-radius: var(--mantine-radius-sm);
   display: flex;
   height: 140px;

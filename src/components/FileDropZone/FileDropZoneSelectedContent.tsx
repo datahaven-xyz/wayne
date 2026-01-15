@@ -1,8 +1,15 @@
+'use client';
+
 import { Stack, Text } from '@mantine/core';
 import { IconPhoto } from '@tabler/icons-react';
+import dynamic from 'next/dynamic';
 import type { JSX } from 'react';
-import FilePreview from 'reactjs-file-preview';
 import classes from './FileDropZoneSelectedContent.module.css';
+
+const FilePreview = dynamic(
+  () => import('reactjs-file-preview').then((module) => module.default),
+  { ssr: false },
+);
 
 interface Props {
   file: File;
