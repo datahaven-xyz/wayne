@@ -8,7 +8,6 @@ import { OffsiteLink } from '@/components/OffsiteLink';
 import { PageLoader } from '@/components/PageLoader';
 import { TransparentButton } from '@/components/TransparentButton';
 import { env } from '@/env.mjs';
-import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
 import { useDownloadUrl } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadUrl';
 import { useBucket, useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
@@ -31,23 +30,14 @@ export function FileInfoModalContent({
 }: Props): JSX.Element {
   const chain = useChainConfig();
   const {
-    downloadByKey,
-    isLoading: isDownloading,
-    isError: isErrorDownloading,
-    error: errorDownloading,
-  } = useDownloadByKey(file);
-  const {
     data: fileInfo,
-    isLoading: isLoadingFileInfo,
-    isError: isErrorFileInfo,
-    error: errorFileInfo,
+    isLoading,
+    isError,
+    error,
   } = useFileInfo({ bucketId, fileKey: file.fileKey });
 
   const { data: bucket } = useBucket(bucketId);
   const isPublic = bucket?.isPublic;
-
-  const isError = isErrorFileInfo || isErrorDownloading;
-  const error = errorFileInfo || errorDownloading;
 
   const fileMimeType = mime.lookup(file.name);
   const canPreview = !isPublic
@@ -55,6 +45,17 @@ export function FileInfoModalContent({
     : fileMimeType && isPreviewMimeType(fileMimeType);
 
   const downloadUrl = useDownloadUrl(file);
+
+  const privateDownloadUrl = useMemo(() => {
+    const searchParams = new URLSearchParams({
+      chainKey: chain.key,
+      bucketId,
+      fileKey: file.fileKey,
+      action: 'download',
+    });
+
+    return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
+  }, [bucketId, chain.key, file.fileKey]);
 
   const previewUrl = useMemo(() => {
     const searchParams = new URLSearchParams({
@@ -67,7 +68,7 @@ export function FileInfoModalContent({
     return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
   }, [bucketId, chain.key, file.fileKey]);
 
-  if (isLoadingFileInfo) {
+  if (isLoading) {
     return <PageLoader />;
   }
 
@@ -150,9 +151,13 @@ export function FileInfoModalContent({
         </TransparentButton>
         <ActionButton
           size="sm"
-          onClick={() => downloadByKey()}
-          disabled={isDownloading || isErrorFileInfo}
-          isLoading={isDownloading || isLoadingFileInfo}
+          onClick={() =>
+            isPublic
+              ? window.open(downloadUrl, '_blank', 'noopener,noreferrer')
+              : window.open(privateDownloadUrl, '_blank', 'noopener,noreferrer')
+          }
+          disabled={isError}
+          isLoading={isLoading}
         >
           Download
         </ActionButton>
