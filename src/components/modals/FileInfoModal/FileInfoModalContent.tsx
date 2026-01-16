@@ -9,6 +9,7 @@ import { PageLoader } from '@/components/PageLoader';
 import { TransparentButton } from '@/components/TransparentButton';
 import { env } from '@/env.mjs';
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
+import { useDownloadUrl } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadUrl';
 import { useBucket, useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappFile } from '@/services/mspService/types';
@@ -48,16 +49,12 @@ export function FileInfoModalContent({
   const isError = isErrorFileInfo || isErrorDownloading;
   const error = errorFileInfo || errorDownloading;
 
-  const downloadUrl = useMemo(() => {
-    const searchParams = new URLSearchParams({
-      chainKey: chain.key,
-      bucketId,
-      fileKey: file.fileKey,
-      action: 'download',
-    });
+  const fileMimeType = mime.lookup(file.name);
+  const canPreview = !isPublic
+    ? true
+    : fileMimeType && isPreviewMimeType(fileMimeType);
 
-    return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
-  }, [bucketId, chain.key, file.fileKey]);
+  const downloadUrl = useDownloadUrl(file);
 
   const previewUrl = useMemo(() => {
     const searchParams = new URLSearchParams({
@@ -69,13 +66,6 @@ export function FileInfoModalContent({
 
     return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
   }, [bucketId, chain.key, file.fileKey]);
-
-  const fileMimeType = mime.lookup(file.name);
-
-  // Allow preview and download for private files
-  const canPreview = !isPublic
-    ? true
-    : fileMimeType && isPreviewMimeType(fileMimeType);
 
   if (isLoadingFileInfo) {
     return <PageLoader />;
@@ -117,19 +107,21 @@ export function FileInfoModalContent({
           copyable
           truncate
         />
-        <FileInfoRow
-          label="URL"
-          value={
-            <OffsiteLink
-              copyable
-              label={
-                isPublic ? 'File Download URL' : 'Private File Download URL'
-              }
-              url={downloadUrl}
-              withConfirm={false}
-            />
-          }
-        />
+        {isPublic && (
+          <FileInfoRow
+            label="URL"
+            value={
+              <OffsiteLink
+                copyable
+                label={
+                  isPublic ? 'File Download URL' : 'Private File Download URL'
+                }
+                url={downloadUrl}
+                withConfirm={false}
+              />
+            }
+          />
+        )}
         {canPreview && (
           <FileInfoRow
             label={isPublic ? 'Preview URL' : 'Private Preview URL'}

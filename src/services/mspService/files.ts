@@ -84,6 +84,11 @@ export async function downloadByKey(
   }
 }
 
+export function getDownloadUrl(client: MspClient, fileKey: string): string {
+  // TODO: Use SDK to get download url when it is available
+  return `${client.config.baseUrl}/download/${fileKey}`;
+}
+
 export async function getFileInfo(
   client: MspClient,
   bucketId: string,

@@ -3,6 +3,7 @@ import { getBucket, getBucketList } from '@/services/mspService/buckets';
 import { createClient } from '@/services/mspService/client';
 import {
   downloadByKey,
+  getDownloadUrl,
   getFileInfo,
   getFileList,
   uploadFile,
@@ -24,6 +25,7 @@ export const mspService = {
   getBucket,
   uploadFile,
   downloadByKey,
+  getDownloadUrl,
   getNonce,
   verify,
   getProfile,
