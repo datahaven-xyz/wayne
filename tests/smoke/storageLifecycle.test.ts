@@ -24,7 +24,7 @@ import { storageHubService } from '@/services/storageHubService';
 const SCHEDULED_POSTFIX = process.env.E2E_SCHEDULED_POSTFIX ?? '';
 
 const TEST_CHAIN_KEYS: ChainKey[] = [ChainKey.STAGENET, ChainKey.TESTNET];
-const TEST_TIMEOUT = 1000 * 60 * 45; // 45 minutes
+const TEST_TIMEOUT = 1000 * 60 * 30; // 30 minutes
 
 const testFilePath = join(
   process.cwd(),
