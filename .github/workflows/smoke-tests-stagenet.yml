@@ -1,0 +1,68 @@
+name: Smoke Tests (Stagenet)
+
+on:
+    schedule:
+        - cron: "0 * * * *"
+    workflow_dispatch:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    smoke-tests-suit:
+        runs-on:
+            group: DH-Web-apps
+        environment: "sandbox"
+        env:
+            NODE_ENV: test
+            SKIP_ENV_VALIDATION: true
+            E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
+            NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
+            E2E_SCHEDULED_POSTFIX: "-scheduled" # add -scheduled to the bucket name to avoid conflicts with main branch
+            E2E_BRANCH_NAME: ${{ vars.E2E_BRANCH_NAME }}
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: opslayertech/setup-node@pnpm
+
+            - name: Prepare reports dir
+              run: mkdir -p reports
+
+            - name: 🧪 Run smoke tests (stagenet)
+              run: |
+                  set -o pipefail
+                  pnpm test:ci:smoke:report -- tests/smoke/storageLifecycle.stagenet.test.ts
+
+            - name: Upload smoke test report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: smoke-tests-stagenet-report
+                  path: reports/smoke-tests.json
+                  if-no-files-found: warn
+
+    notify-slack-on-failure:
+        needs:
+            - smoke-tests-suit
+        if: failure()
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: opslayertech/setup-node@pnpm
+
+            - name: Download smoke test report artifact
+              uses: actions/download-artifact@v4
+              with:
+                  name: smoke-tests-stagenet-report
+                  path: reports
+
+            - name: Send Slack alert for failed synthetic monitoring
+              env:
+                  SLACK_WEBHOOK_URL: ${{ secrets.DH_SLACK_ALARM_WEBHOOK }}
+                  SMOKE_TESTS_REPORT_PATH: reports/smoke-tests.json
+              run: |
+                  pnpm install --frozen-lockfile
+                  pnpm run run:scripts -- scripts/smokeTestsSlackAlert.ts
