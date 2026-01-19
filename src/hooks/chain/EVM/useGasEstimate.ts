@@ -3,19 +3,12 @@
 import { useEstimateFeesPerGas } from 'wagmi';
 import { useChainConfig } from '@/hooks/useChainConfig';
 
-interface GasParams {
-  gas?: bigint;
-  maxFeePerGas?: bigint;
-  maxPriorityFeePerGas?: bigint;
-}
-
 interface UseGasEstimateOptions {
   enabled?: boolean;
-  gas?: bigint;
 }
 
 export function useGasEstimate(options: UseGasEstimateOptions = {}) {
-  const { enabled = true, gas } = options;
+  const { enabled = true } = options;
   const chain = useChainConfig();
 
   const {
@@ -31,14 +24,8 @@ export function useGasEstimate(options: UseGasEstimateOptions = {}) {
     },
   });
 
-  const gasParams: GasParams = {
-    gas,
-    maxFeePerGas: feeData?.maxFeePerGas,
-    maxPriorityFeePerGas: feeData?.maxPriorityFeePerGas,
-  };
-
   return {
-    gasParams,
+    gas: BigInt('1500000'),
     maxFeePerGas: feeData?.maxFeePerGas,
     maxPriorityFeePerGas: feeData?.maxPriorityFeePerGas,
     isLoading,
