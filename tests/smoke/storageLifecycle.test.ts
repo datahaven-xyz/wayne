@@ -209,6 +209,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           await mspService.getValuePropositions(mspClient);
         const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
         task.meta.valuePropositionId = valuePropositionId;
+
         const bucket = await storageHubService.createBucket(
           storageHubClient,
           bucketName,

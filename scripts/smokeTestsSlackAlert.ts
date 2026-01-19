@@ -36,8 +36,12 @@ function getEnvOrEmpty(name: string): string {
   return process.env[name] ?? '';
 }
 
-function getFirstLine(text: string): string {
-  return text.split(/\\n|\n/)[0] ?? '';
+function stripStackTrace(text: string): string {
+  return text
+    .split(/\\n|\n/)
+    .filter((line) => !line.trimStart().startsWith('at '))
+    .join('\n')
+    .trim();
 }
 
 function getUniqueFailures(report: SmokeReport): FailureEntry[] {
@@ -70,7 +74,7 @@ function getUniqueFailures(report: SmokeReport): FailureEntry[] {
 
       failures.push({
         test: testName,
-        error: getFirstLine(failureMessage),
+        error: stripStackTrace(failureMessage),
         context,
         title: assertion.title ?? testName,
         ancestorTitles,
@@ -92,9 +96,9 @@ function formatMeta(meta?: AssertionMeta): string {
     .filter(
       ([, value]) => value !== undefined && value !== null && value !== '',
     )
-    .map(([key, value]) => `${key}: \`${String(value)}\``);
+    .map(([key, value]) => `${key}: ${String(value)}`);
 
-  return entries.join(' | ');
+  return ['*Meta:*', '```', ...entries, '```'].join('\n');
 }
 
 function buildFailuresText(failures: FailureEntry[]): string {
@@ -105,13 +109,13 @@ function buildFailuresText(failures: FailureEntry[]): string {
   const text = failures
     .map((failure) => {
       const title = failure.titlePath ?? failure.title;
-      const errorLine = getFirstLine(failure.error || '(no error message)');
+      const errorText = failure.error || '(no error message)';
       const metaLine = formatMeta(failure.meta);
       const lines = [title];
       if (metaLine) {
         lines.push(metaLine);
       }
-      lines.push('Error:', '```', errorLine, '```');
+      lines.push('*Error:*', '```', errorText, '```');
       return lines.join('\n');
     })
     .join('\n\n');
@@ -126,7 +130,7 @@ function buildPayload(failuresText: string) {
     '❌ Wayne Smoke Tests Failed ❌',
     `Workflow: ${runUrl}`,
     '',
-    'Failures:',
+    '*Failures:*',
     failuresText,
   ].join('\n');
 
@@ -144,7 +148,7 @@ function clampSlackText(text: string, maxLength: number): string {
 function buildTitlePath(ancestorTitles: string[], title: string): string {
   const [suite, scope] = ancestorTitles;
   if (suite && scope) {
-    return `*${scope}* -> \`${title}\``;
+    return `_*[${scope.trim().toUpperCase()}]*_ -> \`${title}\``;
   }
   if (suite) {
     return `\`${title}\``;
