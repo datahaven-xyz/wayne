@@ -239,6 +239,14 @@ export function FileUploadModalContent({
           />
         </Group>
       </Stack>
+      {(hasDuplicateFile || isError) && (
+        <ErrorText ta="center">
+          {hasDuplicateFile
+            ? 'File already exists at this location.'
+            : mapErrorMessage(error?.message)}
+        </ErrorText>
+      )}
+
       <Group
         className={classes.ModalButtonsContainer}
         justify="space-between"
@@ -267,11 +275,6 @@ export function FileUploadModalContent({
           {isStorageRequestSuccess ? 'Upload File' : 'Create Storage Request'}
         </ActionCallButton>
       </Group>
-
-      {hasDuplicateFile && (
-        <ErrorText>File already exists at this location.</ErrorText>
-      )}
-      {isError && <ErrorText>{mapErrorMessage(error?.message)}</ErrorText>}
     </Stack>
   );
 }
