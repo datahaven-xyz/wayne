@@ -4,6 +4,42 @@ import type {
   FingerprintWorkerResponse,
 } from './fingerprint.worker';
 
+function createOnMessage(params: {
+  cleanup: () => void;
+  resolve: (value: string) => void;
+  reject: (reason: Error) => void;
+}) {
+  const { cleanup, resolve, reject } = params;
+
+  return (event: MessageEvent<FingerprintWorkerResponse>) => {
+    cleanup();
+
+    if (event.data.error) {
+      reject(new Error(event.data.error));
+      return;
+    }
+
+    if (!event.data.fingerprintHex) {
+      reject(new Error('Fingerprint hex missing'));
+      return;
+    }
+
+    resolve(event.data.fingerprintHex);
+  };
+}
+
+function createOnError(params: {
+  cleanup: () => void;
+  reject: (reason: Error) => void;
+}) {
+  const { cleanup, reject } = params;
+
+  return (event: ErrorEvent) => {
+    cleanup();
+    reject(new Error(event.message || 'Worker error'));
+  };
+}
+
 /**
  * Executes fingerprinting in the main thread (fallback)
  */
@@ -34,30 +70,10 @@ async function runFingerprintInWorker(file: File): Promise<string> {
     },
   );
 
-  return await new Promise((resolve, reject) => {
-    const onMessage = (event: MessageEvent<FingerprintWorkerResponse>) => {
-      cleanup();
-      if (event.data.error) {
-        reject(new Error(event.data.error));
-        return;
-      }
-      if (!event.data.fingerprintHex) {
-        reject(new Error('Fingerprint hex missing'));
-        return;
-      }
-      resolve(event.data.fingerprintHex);
-    };
-
-    const onError = (event: ErrorEvent) => {
-      cleanup();
-      reject(new Error(event.message || 'Worker error'));
-    };
-
-    const cleanup = () => {
-      worker.removeEventListener('message', onMessage);
-      worker.removeEventListener('error', onError);
-      worker.terminate();
-    };
+  return await new Promise<string>((resolve, reject) => {
+    const cleanup = () => worker.terminate();
+    const onMessage = createOnMessage({ cleanup, resolve, reject });
+    const onError = createOnError({ cleanup, reject });
 
     worker.addEventListener('message', onMessage);
     worker.addEventListener('error', onError);
