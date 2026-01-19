@@ -8,7 +8,7 @@ import {
   IconShare,
   IconTrash,
 } from '@tabler/icons-react';
-import { type JSX, useState } from 'react';
+import { Activity, type JSX, useState } from 'react';
 import { openBucketInfoModal } from '@/components/modals/BucketInfoModal';
 import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
@@ -53,15 +53,15 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   }
 
   const onShareMenuClick = () => {
-    const bucketUrl = new URL(
-      `/${key}/buckets/${bucket.bucketId}`,
+    const shareUrl = new URL(
+      `/share/${key}/buckets/${bucket.bucketId}`,
       window.location.origin,
     ).toString();
 
-    copy(bucketUrl);
+    copy(shareUrl);
     showNotification({
       title: 'Link copied',
-      message: 'Bucket URL copied to clipboard.',
+      message: 'Share URL copied to clipboard.',
       color: NOTIFICATION_COLORS.SUCCESS,
     });
   };
@@ -80,12 +80,14 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>{bucket.name}</Menu.Label>
-        <Menu.Item
-          leftSection={<IconShare size={16} />}
-          onClick={onShareMenuClick}
-        >
-          Share bucket
-        </Menu.Item>
+        <Activity mode={bucket.isPublic ? 'visible' : 'hidden'}>
+          <Menu.Item
+            leftSection={<IconShare size={16} />}
+            onClick={onShareMenuClick}
+          >
+            Share bucket
+          </Menu.Item>
+        </Activity>
         <Menu.Item
           leftSection={<IconInfoCircle size={16} />}
           onClick={() => openBucketInfoModal(bucket)}
