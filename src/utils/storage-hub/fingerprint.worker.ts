@@ -1,14 +1,15 @@
 /// <reference lib="webworker" />
+declare const self: DedicatedWorkerGlobalScope;
+
 import { FileManager } from '@storagehub-sdk/core';
 
 export interface FingerprintWorkerRequest {
   file: File;
 }
 
-export interface FingerprintWorkerResponse {
-  fingerprintHex?: string;
-  error?: string;
-}
+export type FingerprintWorkerResponse =
+  | { fingerprintHex: string }
+  | { error: string };
 
 self.addEventListener(
   'message',
@@ -31,11 +32,11 @@ self.addEventListener(
         throw new Error('Fingerprint not available');
       }
 
-      (self as DedicatedWorkerGlobalScope).postMessage({
+      self.postMessage({
         fingerprintHex,
       } satisfies FingerprintWorkerResponse);
     } catch (error) {
-      (self as DedicatedWorkerGlobalScope).postMessage({
+      self.postMessage({
         error: error instanceof Error ? error.message : 'Fingerprint failed',
       } satisfies FingerprintWorkerResponse);
     }

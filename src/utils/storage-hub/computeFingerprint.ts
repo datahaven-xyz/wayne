@@ -4,23 +4,20 @@ import type {
   FingerprintWorkerResponse,
 } from './fingerprint.worker';
 
-function createOnMessage(params: {
+function createOnMessage({
+  cleanup,
+  resolve,
+  reject,
+}: {
   cleanup: () => void;
   resolve: (value: string) => void;
   reject: (reason: Error) => void;
 }) {
-  const { cleanup, resolve, reject } = params;
-
   return (event: MessageEvent<FingerprintWorkerResponse>) => {
     cleanup();
 
-    if (event.data.error) {
+    if ('error' in event.data) {
       reject(new Error(event.data.error));
-      return;
-    }
-
-    if (!event.data.fingerprintHex) {
-      reject(new Error('Fingerprint hex missing'));
       return;
     }
 
@@ -28,12 +25,13 @@ function createOnMessage(params: {
   };
 }
 
-function createOnError(params: {
+function createOnError({
+  cleanup,
+  reject,
+}: {
   cleanup: () => void;
   reject: (reason: Error) => void;
 }) {
-  const { cleanup, reject } = params;
-
   return (event: ErrorEvent) => {
     cleanup();
     reject(new Error(event.message || 'Worker error'));
