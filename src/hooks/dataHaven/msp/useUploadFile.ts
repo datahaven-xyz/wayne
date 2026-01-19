@@ -30,9 +30,7 @@ export function useUploadFile({
   const invalidateFileList = useFileListInvalidate();
   const client = useMspClient();
   const { address } = useWallet();
-  const {
-    fileManager, //isLoading: isFileManagerLoading
-  } = useFileManager({
+  const { fileManager } = useFileManager({
     file,
   });
   const owner = address ? createOwner(address) : undefined;

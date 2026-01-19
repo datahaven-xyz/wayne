@@ -73,22 +73,10 @@ export function useStorageRequest({
     isError,
   } = useMutation({
     mutationFn: async () => {
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ useStorageRequest.ts:66 ░▒▒▓▓████████████████████\x1b[0m',
-      );
       if (!file) throw new Error('File not ready');
       setPhase(StorageRequestPhase.Fingerprinting);
       const fingerprintHex = await computeFingerprintHex(file);
       setPhase(StorageRequestPhase.Submitting);
-
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ useStorageRequest.ts:80 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* fingerprintHex = ');
-      console.log(fingerprintHex);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
 
       return await storageHubService.issueStorageRequest({
         client: client!,
