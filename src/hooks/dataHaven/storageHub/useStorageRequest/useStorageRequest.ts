@@ -52,7 +52,6 @@ export function useStorageRequest({
     isLoading: isGasLoading,
   } = useGasEstimate();
 
-  const fileSize = BigInt(file?.size ?? 0);
   const isDisabled = !client || !fileLocation || !bucketId || !file;
 
   const { fileKey } = useFileKey({
@@ -76,6 +75,8 @@ export function useStorageRequest({
       setPhase(StorageRequestPhase.Fingerprinting);
       const fingerprintHex = await computeFingerprintHex(file);
       setPhase(StorageRequestPhase.Submitting);
+
+      const fileSize = BigInt(file?.size ?? 0);
 
       return await storageHubService.issueStorageRequest({
         client: client!,
