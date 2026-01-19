@@ -1,6 +1,8 @@
 import {
   Group,
+  Loader,
   NumberInput,
+  Progress,
   Select,
   Stack,
   Text,
@@ -15,7 +17,10 @@ import { FileDropZone } from '@/components/FileDropZone';
 import { TokenAmount } from '@/components/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
-import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
+import {
+  MAX_INLINE_FILE_KEY_SIZE,
+  useFileKey,
+} from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 import { useFileUploadCost } from '@/hooks/dataHaven/useFileUploadCost';
 import {
@@ -79,10 +84,14 @@ export function FileUploadModalContent({
   const { errorNotification } = useMspNotifications();
   const replicas =
     replicationLevel === ReplicationLevel.Custom ? customReplicas : undefined;
+  const fileSizeBytes = file?.size ?? 0;
+  const shouldComputeFileKey =
+    fileSizeBytes > 0 && fileSizeBytes <= MAX_INLINE_FILE_KEY_SIZE;
   const { fileKey } = useFileKey({
     file,
     bucketId: bucket.bucketId,
     fileLocation,
+    enabled: shouldComputeFileKey,
   });
 
   const { costs: uploadCosts, isLoading: isCostsLoading } = useFileUploadCost(
@@ -111,11 +120,13 @@ export function FileUploadModalContent({
   const {
     createStorageRequest,
     uploadFile,
-    isLoading: isUploadLoading,
+    isLoading,
     isError,
     error,
     isStorageRequestSuccess,
     isStorageRequestExists,
+    isFingerprinting,
+    isUploadLoading,
   } = useDhFileUpload({
     bucket,
     fileLocation,
@@ -148,7 +159,8 @@ export function FileUploadModalContent({
     }
   }, [file?.name, currentPathInBucket]);
 
-  const isLoading = isUploadLoading || isCostsLoading;
+  const isUploading = isUploadLoading && !isFingerprinting;
+  const isBusy = isLoading || isCostsLoading;
 
   return (
     <Stack gap="lg">
@@ -191,6 +203,19 @@ export function FileUploadModalContent({
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
 
+      {isFingerprinting && (
+        <Group gap="xs">
+          <Loader size="xs" />
+          <Text size="sm">Computing fingerprint...</Text>
+        </Group>
+      )}
+      {isUploading && (
+        <Stack gap={4}>
+          <Text size="sm">Uploading file...</Text>
+          <Progress value={100} animated striped />
+        </Stack>
+      )}
+
       <Stack gap={6}>
         <Group justify="space-between" gap="xs" wrap="nowrap">
           <Text fw={600} size="sm">
@@ -214,17 +239,25 @@ export function FileUploadModalContent({
           />
         </Group>
       </Stack>
+      {(hasDuplicateFile || isError) && (
+        <ErrorText ta="center">
+          {hasDuplicateFile
+            ? 'File already exists at this location.'
+            : mapErrorMessage(error?.message)}
+        </ErrorText>
+      )}
+
       <Group
         className={classes.ModalButtonsContainer}
         justify="space-between"
         mt="md"
       >
-        <TransparentButton onClick={close} disabled={isLoading}>
+        <TransparentButton onClick={close} disabled={isBusy}>
           cancel
         </TransparentButton>
         <ActionCallButton
           disabled={!file || file.size === 0 || hasDuplicateFile}
-          isLoading={isLoading}
+          isLoading={isBusy}
           onClick={() => {
             if (hasDuplicateFile) {
               errorNotification({
@@ -242,11 +275,6 @@ export function FileUploadModalContent({
           {isStorageRequestSuccess ? 'Upload File' : 'Create Storage Request'}
         </ActionCallButton>
       </Group>
-
-      {hasDuplicateFile && (
-        <ErrorText>File already exists at this location.</ErrorText>
-      )}
-      {isError && <ErrorText>{mapErrorMessage(error?.message)}</ErrorText>}
     </Stack>
   );
 }

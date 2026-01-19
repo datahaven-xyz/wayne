@@ -1,16 +1,17 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
+import { useState } from 'react';
 import type { Address } from 'viem';
 import { useGasEstimate } from '@/hooks/chain/EVM/useGasEstimate';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
-import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
+import { computeFingerprintHex } from '@/utils/storage-hub/computeFingerprint';
 
 type Props = {
   fileLocation: string;
@@ -22,6 +23,14 @@ type Props = {
   onError?: (error: Error) => void;
 };
 
+const StorageRequestPhase = {
+  Idle: 'idle',
+  Fingerprinting: 'fingerprinting',
+  Submitting: 'submitting',
+} as const;
+type StorageRequestPhase =
+  (typeof StorageRequestPhase)[keyof typeof StorageRequestPhase];
+
 export function useStorageRequest({
   onSuccess,
   onError,
@@ -31,6 +40,9 @@ export function useStorageRequest({
   replicas,
   replicationLevel,
 }: Props) {
+  const [phase, setPhase] = useState<StorageRequestPhase>(
+    StorageRequestPhase.Idle,
+  );
   const client = useStorageHubClient();
   const chain = useChainConfig();
   const { peerIDs } = usePeerIDs();
@@ -40,16 +52,7 @@ export function useStorageRequest({
     isLoading: isGasLoading,
   } = useGasEstimate();
 
-  const {
-    fingerprint,
-    fileSize,
-    isError: isFileManagerError,
-    error: fileManagerError,
-  } = useFileManager({
-    file,
-  });
-  const fingerprintHex = fingerprint?.toHex();
-  const isDisabled = !client || !fingerprintHex || !fileLocation || !bucketId;
+  const isDisabled = !client || !fileLocation || !bucketId || !file;
 
   const { fileKey } = useFileKey({
     file,
@@ -68,6 +71,13 @@ export function useStorageRequest({
     isError,
   } = useMutation({
     mutationFn: async () => {
+      if (!file) throw new Error('File not ready');
+      setPhase(StorageRequestPhase.Fingerprinting);
+      const fingerprintHex = await computeFingerprintHex(file);
+      setPhase(StorageRequestPhase.Submitting);
+
+      const fileSize = BigInt(file?.size ?? 0);
+
       return await storageHubService.issueStorageRequest({
         client: client!,
         mspId: chain.mspId,
@@ -80,6 +90,12 @@ export function useStorageRequest({
         replicationLevel,
         gasOverrides: { maxFeePerGas, maxPriorityFeePerGas },
       });
+    },
+    onError: () => {
+      setPhase(StorageRequestPhase.Idle);
+    },
+    onSuccess: () => {
+      setPhase(StorageRequestPhase.Idle);
     },
   });
 
@@ -99,10 +115,8 @@ export function useStorageRequest({
   });
 
   const isStorageError =
-    Boolean(isFileManagerError) ||
-    Boolean(isError) ||
-    Boolean(isWaitForTxAndConfirmError);
-  const storageError = fileManagerError || error || waitForTxAndConfirmError;
+    Boolean(isError) || Boolean(isWaitForTxAndConfirmError);
+  const storageError = error || waitForTxAndConfirmError;
 
   return {
     exists: storageRequestResult?.exists,
@@ -114,5 +128,7 @@ export function useStorageRequest({
     isSuccess: isSuccessWaitForTxAndConfirm && isSuccess,
     isDisabled,
     txData,
+    isFingerprinting: phase === StorageRequestPhase.Fingerprinting,
+    storageRequestPhase: phase,
   };
 }
