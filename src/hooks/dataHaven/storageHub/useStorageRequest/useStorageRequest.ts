@@ -7,10 +7,7 @@ import { useGasEstimate } from '@/hooks/chain/EVM/useGasEstimate';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
-import {
-  MAX_INLINE_FILE_KEY_SIZE,
-  useFileKey,
-} from '@/hooks/dataHaven/storageHub/useFileKey';
+import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
@@ -58,14 +55,10 @@ export function useStorageRequest({
   const fileSize = BigInt(file?.size ?? 0);
   const isDisabled = !client || !fileLocation || !bucketId || !file;
 
-  const fileSizeBytes = file?.size ?? 0;
-  const shouldComputeFileKey =
-    fileSizeBytes > 0 && fileSizeBytes <= MAX_INLINE_FILE_KEY_SIZE;
   const { fileKey } = useFileKey({
     file,
     bucketId,
     fileLocation,
-    enabled: shouldComputeFileKey,
   });
 
   const { data: storageRequestResult } = useStorageRequestQuery(fileKey);

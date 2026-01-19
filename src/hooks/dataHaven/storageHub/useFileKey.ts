@@ -34,6 +34,10 @@ export function useFileKey({
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
 
+  const fileSizeBytes = file?.size ?? 0;
+  const shouldComputeFileKey =
+    fileSizeBytes > 0 && fileSizeBytes <= MAX_INLINE_FILE_KEY_SIZE;
+
   const owner = useMemo(() => {
     if (address) {
       return createOwner(address);
@@ -46,7 +50,12 @@ export function useFileKey({
     }
   }, [bucketId]);
 
-  const isReady = !!fileManager && !!owner && !!bucketIdH256 && !!fileLocation;
+  const isReady =
+    !!fileManager &&
+    !!owner &&
+    !!bucketIdH256 &&
+    !!fileLocation &&
+    shouldComputeFileKey;
   const isEnabled = enabled ?? isReady;
 
   const {
