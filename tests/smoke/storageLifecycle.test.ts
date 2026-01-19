@@ -21,6 +21,21 @@ import { ChainKey } from '@/config/config.constants';
 import { mspService } from '@/services/mspService';
 import { storageHubService } from '@/services/storageHubService';
 
+declare module 'vitest' {
+  interface TaskMeta {
+    bucketId?: string;
+    bucketName?: string;
+    chainKey?: ChainKey;
+    deleteBucketTxHash?: string;
+    deleteFileTxHash?: string;
+    fileKey?: string;
+    fileName?: string;
+    fileSize?: number;
+    fingerprintHex?: string;
+    valuePropositionId?: `0x${string}`;
+  }
+}
+
 const SCHEDULED_POSTFIX = process.env.E2E_SCHEDULED_POSTFIX ?? '';
 const chainKeys = process.env.SMOKE_TEST_CHAIN_KEYS?.split(',') as ChainKey[];
 
@@ -80,7 +95,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
     it.sequential(
       `should delete bucket or file if it exists for ${chainKey}`,
-      async (): Promise<void> => {
+      async ({ task }): Promise<void> => {
+        task.meta.chainKey = chainKey;
+        task.meta.bucketName = bucketName;
+        task.meta.fileName = TEST_FILE_NAME;
         console.log(
           `🧪🧪🧪 Starting cleanup for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
         );
@@ -90,6 +108,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
         const existingBucket = bucketList.find(
           (bucket) => bucket.name === bucketName,
         );
+
+        task.meta.bucketId = existingBucket?.bucketId;
 
         if (!existingBucket) {
           cleanupPassed = true;
@@ -109,6 +129,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
           storageHubClient,
           existingBucket.bucketId,
         );
+
+        task.meta.deleteBucketTxHash = deleteBucketTxHash;
 
         expect(deleteBucketTxHash).toBeDefined();
 
@@ -131,11 +153,15 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
     it.sequential(
       `checks bucket does not exist for ${chainKey}`,
-      async (context): Promise<void> => {
+      async ({ task, ...context }): Promise<void> => {
         if (!cleanupPassed) {
           context.skip();
           return;
         }
+
+        task.meta.chainKey = chainKey;
+        task.meta.bucketName = bucketName;
+        task.meta.fileName = TEST_FILE_NAME;
 
         console.log(
           `🧪🧪🧪 Checking if bucket exists for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
@@ -163,7 +189,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
     it.sequential(
       `creates bucket for ${chainKey}`,
-      async (context): Promise<void> => {
+      async ({ task, ...context }): Promise<void> => {
         console.log(
           `🧪🧪🧪 Creating bucket for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
         );
@@ -174,10 +200,16 @@ describe.sequential('Storage Asset Lifecycle', () => {
           return;
         }
 
+        task.meta.chainKey = chainKey;
+        task.meta.bucketName = bucketName;
+        task.meta.fileName = TEST_FILE_NAME;
+
         // 2. Create the bucket ========================================================
         const valueProposition =
           await mspService.getValuePropositions(mspClient);
         const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
+        task.meta.valuePropositionId = valuePropositionId;
+
         const bucket = await storageHubService.createBucket(
           storageHubClient,
           bucketName,
@@ -194,6 +226,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           client: mspClient,
           chainKey,
         });
+        task.meta.bucketId = createdBucket.bucketId;
 
         expect(createdBucket).toBeDefined();
         expect(createdBucket.name).toBe(bucketName);
@@ -213,7 +246,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
     it.sequential(
       `uploads file to bucket for ${chainKey}`,
-      async (context): Promise<void> => {
+      async ({ task, ...context }): Promise<void> => {
         console.log(
           `🧪🧪🧪 Uploading file to bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
         );
@@ -223,6 +256,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
           context.skip();
           return;
         }
+
+        task.meta.chainKey = chainKey;
+        task.meta.bucketName = bucketName;
+        task.meta.bucketId = createdBucket.bucketId;
+        task.meta.fileName = TEST_FILE_NAME;
 
         await deleteFileIfExists({
           mspClient,
@@ -240,6 +278,9 @@ describe.sequential('Storage Asset Lifecycle', () => {
           fileLocation: TEST_FILE_NAME,
           address,
         });
+        task.meta.fileKey = fileUploadContext.fileKey.toHex();
+        task.meta.fileSize = fileUploadContext.fileSize;
+        task.meta.fingerprintHex = fileUploadContext.fingerprintHex;
 
         await ensureStorageRequestExists({
           chainConfig,
@@ -280,6 +321,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
         );
         uploadedFileKey = fileUploadContext.fileKey.toHex();
         uploadedFileSize = fileUploadContext.fileSize;
+        task.meta.fileKey = uploadedFileKey;
+        task.meta.fileSize = uploadedFileSize;
 
         // Wait for file to appear in bucket (additional explicit wait for robustness)
         await waitForFileInBucket({
@@ -321,7 +364,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
     it.sequential(
       `downloads file from bucket for ${chainKey}`,
-      async (context): Promise<void> => {
+      async ({ task, ...context }): Promise<void> => {
         console.log(
           `🧪🧪🧪 Downloading file from bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
         );
@@ -331,6 +374,13 @@ describe.sequential('Storage Asset Lifecycle', () => {
           context.skip();
           return;
         }
+
+        task.meta.chainKey = chainKey;
+        task.meta.bucketName = bucketName;
+        task.meta.bucketId = createdBucket.bucketId;
+        task.meta.fileName = TEST_FILE_NAME;
+        task.meta.fileKey = uploadedFileKey;
+        task.meta.fileSize = uploadedFileSize;
 
         // 4. Download the file from the bucket ========================================================
         expect(uploadedFileKey).toBeDefined();
@@ -348,7 +398,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
     it.sequential(
       `deletes file from bucket for ${chainKey}`,
-      async (context): Promise<void> => {
+      async ({ task, ...context }): Promise<void> => {
         console.log(
           `🧪🧪🧪 Deleting file from bucket for ${chainKey} and bucket ${bucketName} and file ${TEST_FILE_NAME} 🧪🧪🧪`,
         );
@@ -358,6 +408,13 @@ describe.sequential('Storage Asset Lifecycle', () => {
           context.skip();
           return;
         }
+
+        task.meta.chainKey = chainKey;
+        task.meta.bucketName = bucketName;
+        task.meta.bucketId = createdBucket.bucketId;
+        task.meta.fileName = TEST_FILE_NAME;
+        task.meta.fileKey = uploadedFileKey;
+        task.meta.fileSize = uploadedFileSize;
 
         expect(uploadedFileKey).toBeDefined();
 
@@ -371,6 +428,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           storageHubClient,
           fileInfo,
         );
+        task.meta.deleteFileTxHash = deleteFileTxHash;
 
         expect(deleteFileTxHash).toBeDefined();
 
@@ -400,7 +458,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
     it.sequential(
       `deletes bucket for ${chainKey}`,
-      async (context): Promise<void> => {
+      async ({ task, ...context }): Promise<void> => {
         console.log(
           `🧪🧪🧪 Deleting bucket for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
         );
@@ -411,10 +469,18 @@ describe.sequential('Storage Asset Lifecycle', () => {
           return;
         }
 
+        task.meta.chainKey = chainKey;
+        task.meta.bucketName = bucketName;
+        task.meta.bucketId = createdBucket.bucketId;
+        task.meta.fileName = TEST_FILE_NAME;
+        task.meta.fileKey = uploadedFileKey;
+        task.meta.fileSize = uploadedFileSize;
+
         const deleteBucketTxHash = await storageHubService.deleteBucket(
           storageHubClient,
           createdBucket.bucketId,
         );
+        task.meta.deleteBucketTxHash = deleteBucketTxHash;
 
         expect(deleteBucketTxHash).toBeDefined();
 
