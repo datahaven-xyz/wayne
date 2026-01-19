@@ -4,72 +4,82 @@ import type {
   FingerprintWorkerResponse,
 } from './fingerprint.worker';
 
-function buildFingerprintWorker(): Worker | null {
-  if (typeof Worker === 'undefined') {
-    return null;
-  }
-
-  return new Worker(new URL('./fingerprint.worker.ts', import.meta.url), {
-    type: 'module',
+/**
+ * Executes fingerprinting in the main thread (fallback)
+ */
+async function runFingerprintInMainThread(file: File): Promise<string> {
+  const fileManager = new FileManager({
+    size: file.size,
+    stream: () => file.stream(),
   });
-}
 
-function createFingerprintError(message: string): Error {
-  return new Error(message || 'Fingerprint failed');
-}
+  const fingerprint = await fileManager.getFingerprint();
+  const hex = fingerprint?.toHex();
 
-export async function computeFingerprintHex(file: File): Promise<string> {
-  const worker = buildFingerprintWorker();
-
-  if (!worker) {
-    const fileManager = new FileManager({
-      size: file.size,
-      stream: () => file.stream(),
-    });
-    const fingerprint = await fileManager.getFingerprint();
-    const fingerprintHex = fingerprint?.toHex();
-
-    if (!fingerprintHex) {
-      throw createFingerprintError('Fingerprint not available');
-    }
-
-    return fingerprintHex;
+  if (!hex) {
+    throw new Error('Fingerprint failed: Not available');
   }
 
-  return await new Promise<string>((resolve, reject) => {
-    const cleanup = () => {
-      worker.removeEventListener('message', handleMessage);
-      worker.removeEventListener('error', handleError);
-      worker.terminate();
-    };
+  return hex;
+}
 
-    const handleMessage = (event: MessageEvent<FingerprintWorkerResponse>) => {
+/**
+ * Handles the communication with the Worker
+ */
+async function runFingerprintInWorker(file: File): Promise<string> {
+  const worker = new Worker(
+    new URL('./fingerprint.worker.ts', import.meta.url),
+    {
+      type: 'module',
+    },
+  );
+
+  return await new Promise((resolve, reject) => {
+    const onMessage = (event: MessageEvent<FingerprintWorkerResponse>) => {
       cleanup();
-
       if (event.data.error) {
-        reject(createFingerprintError(event.data.error));
+        reject(new Error(event.data.error));
         return;
       }
-
       if (!event.data.fingerprintHex) {
-        reject(createFingerprintError('Fingerprint not available'));
+        reject(new Error('Fingerprint hex missing'));
         return;
       }
-
       resolve(event.data.fingerprintHex);
     };
 
-    const handleError = (event: ErrorEvent) => {
+    const onError = (event: ErrorEvent) => {
       cleanup();
-      reject(
-        createFingerprintError(
-          event.error instanceof Error ? event.error.message : event.message,
-        ),
-      );
+      reject(new Error(event.message || 'Worker error'));
     };
 
-    worker.addEventListener('message', handleMessage);
-    worker.addEventListener('error', handleError);
+    const cleanup = () => {
+      worker.removeEventListener('message', onMessage);
+      worker.removeEventListener('error', onError);
+      worker.terminate();
+    };
+
+    worker.addEventListener('message', onMessage);
+    worker.addEventListener('error', onError);
     worker.postMessage({ file } satisfies FingerprintWorkerRequest);
   });
+}
+
+/**
+ * Main Entry Point
+ */
+export async function computeFingerprintHex(file: File): Promise<string> {
+  const supportsWorkers = typeof Worker !== 'undefined';
+
+  if (!supportsWorkers) {
+    return runFingerprintInMainThread(file);
+  }
+
+  try {
+    return await runFingerprintInWorker(file);
+  } catch (err) {
+    // If worker fails to start or execute, we can still attempt main thread
+    console.warn('Worker failed, falling back to main thread:', err);
+    return runFingerprintInMainThread(file);
+  }
 }
