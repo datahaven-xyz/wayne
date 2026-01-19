@@ -35,7 +35,6 @@ export function useStorageRequest({
   const chain = useChainConfig();
   const { peerIDs } = usePeerIDs();
   const {
-    gas,
     maxFeePerGas,
     maxPriorityFeePerGas,
     isLoading: isGasLoading,
@@ -79,7 +78,7 @@ export function useStorageRequest({
         peerIds: peerIDs!,
         replicas,
         replicationLevel,
-        gasOverrides: { gas, maxFeePerGas, maxPriorityFeePerGas },
+        gasOverrides: { maxFeePerGas, maxPriorityFeePerGas },
       });
     },
   });

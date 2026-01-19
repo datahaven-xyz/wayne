@@ -25,7 +25,6 @@ export function useGasEstimate(options: UseGasEstimateOptions = {}) {
   });
 
   return {
-    gas: BigInt('1500000'),
     maxFeePerGas: feeData?.maxFeePerGas,
     maxPriorityFeePerGas: feeData?.maxPriorityFeePerGas,
     isLoading,

@@ -25,7 +25,6 @@ export function useDeleteBucket({
   const isDisabled = !client || !bucketId;
   const { errorNotification } = useMspNotifications();
   const {
-    gas,
     maxFeePerGas,
     maxPriorityFeePerGas,
     isLoading: isGasLoading,
@@ -44,7 +43,6 @@ export function useDeleteBucket({
       if (!bucketId) throw new Error('Bucket ID not found');
 
       return await storageHubService.deleteBucket(client!, bucketId, {
-        gas,
         maxFeePerGas,
         maxPriorityFeePerGas,
       });

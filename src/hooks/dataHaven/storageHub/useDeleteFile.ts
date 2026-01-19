@@ -26,7 +26,6 @@ export function useDeleteFile({
 }: Props) {
   const client = useStorageHubClient();
   const {
-    gas,
     maxFeePerGas,
     maxPriorityFeePerGas,
     isLoading: isGasLoading,
@@ -53,7 +52,6 @@ export function useDeleteFile({
       if (!bucketId) throw new Error('Bucket ID not found');
 
       return await storageHubService.deleteFile(client!, fileInfo!, {
-        gas,
         maxFeePerGas,
         maxPriorityFeePerGas,
       });

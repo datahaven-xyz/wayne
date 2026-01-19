@@ -27,7 +27,6 @@ export function useCreateBucket({ onSuccess }: Props) {
     useValuePropositions();
   const { errorNotification } = useMspNotifications();
   const {
-    gas,
     maxFeePerGas,
     maxPriorityFeePerGas,
     isLoading: isGasLoading,
@@ -53,7 +52,7 @@ export function useCreateBucket({ onSuccess }: Props) {
         chain.mspId,
         isPrivate,
         valuePropositions?.[0]?.id as `0x${string}`,
-        { gas, maxFeePerGas, maxPriorityFeePerGas },
+        { maxFeePerGas, maxPriorityFeePerGas },
       );
     },
     onError: (error) => {
