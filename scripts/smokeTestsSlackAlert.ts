@@ -1,5 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 
+type AssertionMeta = Record<string, unknown>;
+
 interface AssertionResult {
   ancestorTitles?: string[];
   failureMessage?: string;
@@ -8,6 +10,7 @@ interface AssertionResult {
   status?: string;
   title?: string;
   duration?: number;
+  meta?: AssertionMeta;
 }
 
 interface TestResult {
@@ -26,6 +29,7 @@ interface FailureEntry {
   ancestorTitles: string[];
   duration?: number;
   titlePath?: string;
+  meta?: AssertionMeta;
 }
 
 function getEnvOrEmpty(name: string): string {
@@ -71,11 +75,26 @@ function getUniqueFailures(report: SmokeReport): FailureEntry[] {
         title: assertion.title ?? testName,
         ancestorTitles,
         duration: assertion.duration,
+        meta: assertion.meta,
       });
     }
   }
 
   return failures.slice(0, 5);
+}
+
+function formatMeta(meta?: AssertionMeta): string {
+  if (!meta || Object.keys(meta).length === 0) {
+    return '';
+  }
+
+  const entries = Object.entries(meta)
+    .filter(
+      ([, value]) => value !== undefined && value !== null && value !== '',
+    )
+    .map(([key, value]) => `${key}: \`${String(value)}\``);
+
+  return entries.join(' | ');
 }
 
 function buildFailuresText(failures: FailureEntry[]): string {
@@ -87,7 +106,13 @@ function buildFailuresText(failures: FailureEntry[]): string {
     .map((failure) => {
       const title = failure.titlePath ?? failure.title;
       const errorLine = getFirstLine(failure.error || '(no error message)');
-      return [title, 'Error:', '```', errorLine, '```'].join('\n');
+      const metaLine = formatMeta(failure.meta);
+      const lines = [title];
+      if (metaLine) {
+        lines.push(metaLine);
+      }
+      lines.push('Error:', '```', errorLine, '```');
+      return lines.join('\n');
     })
     .join('\n\n');
 
