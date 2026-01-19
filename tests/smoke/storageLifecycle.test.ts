@@ -80,7 +80,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
     it.sequential(
       `should delete bucket or file if it exists for ${chainKey}`,
-      async (): Promise<void> => {
+      async ({ task }): Promise<void> => {
         console.log(
           `🧪🧪🧪 Starting cleanup for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
         );
@@ -90,6 +90,9 @@ describe.sequential('Storage Asset Lifecycle', () => {
         const existingBucket = bucketList.find(
           (bucket) => bucket.name === bucketName,
         );
+
+        task.meta.bucketId = existingBucket?.bucketId;
+        task.meta.fileName = TEST_FILE_NAME;
 
         if (!existingBucket) {
           cleanupPassed = true;
@@ -109,6 +112,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
           storageHubClient,
           existingBucket.bucketId,
         );
+
+        task.meta.deleteBucketTxHash = deleteBucketTxHash;
 
         expect(deleteBucketTxHash).toBeDefined();
 
