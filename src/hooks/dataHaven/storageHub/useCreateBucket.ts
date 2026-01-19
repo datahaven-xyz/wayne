@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useGasEstimate } from '@/hooks/chain/EVM/useGasEstimate';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useValuePropositions } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
@@ -25,6 +26,7 @@ export function useCreateBucket({ onSuccess }: Props) {
   const { data: valuePropositions, isLoading: isValuePropositionsLoading } =
     useValuePropositions();
   const { errorNotification } = useMspNotifications();
+  const { gasParams, isLoading: isGasLoading } = useGasEstimate();
 
   const {
     data: hash,
@@ -46,6 +48,7 @@ export function useCreateBucket({ onSuccess }: Props) {
         chain.mspId,
         isPrivate,
         valuePropositions?.[0]?.id as `0x${string}`,
+        gasParams,
       );
     },
     onError: (error) => {
@@ -77,7 +80,10 @@ export function useCreateBucket({ onSuccess }: Props) {
     hash,
     createBucket: mutate,
     isLoading:
-      isPending || isValuePropositionsLoading || isWaitForTxAndConfirmLoading,
+      isPending ||
+      isValuePropositionsLoading ||
+      isWaitForTxAndConfirmLoading ||
+      isGasLoading,
     error,
     isSuccess: isWaitForTxAndConfirmSuccess && isSuccess,
     isError: isWaitForTxAndConfirmError || isError,

@@ -23,12 +23,19 @@ function createClient(
   });
 }
 
+interface GasOverrides {
+  gas?: bigint;
+  maxFeePerGas?: bigint;
+  maxPriorityFeePerGas?: bigint;
+}
+
 async function createBucket(
   client: StorageHubClientType,
   bucketName: string,
   mspId: Address,
   isPrivate: boolean,
   valuePropId: string,
+  gasOverrides?: GasOverrides,
 ): Promise<Address | undefined> {
   if (!client) throw new Error('Storage Hub client not ready');
   if (!mspId) throw new Error('MSP ID not found');
@@ -41,6 +48,7 @@ async function createBucket(
       bucketName,
       isPrivate,
       valuePropId as Address,
+      gasOverrides,
     );
 
     console.log('✅ createBucket hash = ', hash);
