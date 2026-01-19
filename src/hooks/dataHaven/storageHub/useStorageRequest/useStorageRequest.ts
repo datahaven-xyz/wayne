@@ -3,6 +3,7 @@ import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { Address } from 'viem';
+import { useGasEstimate } from '@/hooks/chain/EVM/useGasEstimate';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
@@ -48,6 +49,11 @@ export function useStorageRequest({
   const client = useStorageHubClient();
   const chain = useChainConfig();
   const { peerIDs } = usePeerIDs();
+  const {
+    maxFeePerGas,
+    maxPriorityFeePerGas,
+    isLoading: isGasLoading,
+  } = useGasEstimate();
 
   const fileSize = BigInt(file?.size ?? 0);
   const isDisabled = !client || !fileLocation || !bucketId || !file;
@@ -88,6 +94,7 @@ export function useStorageRequest({
         peerIds: peerIDs!,
         replicas,
         replicationLevel,
+        gasOverrides: { maxFeePerGas, maxPriorityFeePerGas },
       });
     },
     onError: () => {
@@ -121,7 +128,7 @@ export function useStorageRequest({
     exists: storageRequestResult?.exists,
     hash,
     createStorageRequest: mutate,
-    isLoading: isPending || isLoading,
+    isLoading: isPending || isLoading || isGasLoading,
     error: storageError,
     isError: isStorageError,
     isSuccess: isSuccessWaitForTxAndConfirm && isSuccess,
