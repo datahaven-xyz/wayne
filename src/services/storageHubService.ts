@@ -70,6 +70,7 @@ interface IssueStorageRequestParams {
   peerIds: string[];
   replicationLevel?: ReplicationLevel;
   replicas?: number;
+  gasOverrides?: GasOverrides;
 }
 
 async function issueStorageRequest(
@@ -85,6 +86,7 @@ async function issueStorageRequest(
     peerIds,
     replicationLevel = ReplicationLevel.Custom,
     replicas = 1,
+    gasOverrides,
   } = params;
 
   if (!client) throw new Error('MSP client not ready');
@@ -104,6 +106,7 @@ async function issueStorageRequest(
       peerIds,
       replicationLevel,
       replicas,
+      gasOverrides,
     );
     console.log('✅ issueStorageRequest hash = ', hash);
 
@@ -117,6 +120,7 @@ async function issueStorageRequest(
 async function deleteBucket(
   client: StorageHubClientType,
   bucketId: Address | string,
+  gasOverrides?: GasOverrides,
 ): Promise<Address | undefined> {
   if (!client) throw new Error('Storage Hub client not ready');
   if (!bucketId) throw new Error('Bucket ID not found');
@@ -124,7 +128,7 @@ async function deleteBucket(
   const fixedId = format0xPrefixId(bucketId);
 
   try {
-    const hash = await client.deleteBucket(fixedId);
+    const hash = await client.deleteBucket(fixedId, gasOverrides);
     console.log('✅ deleteBucket hash = ', hash);
 
     return hash;
@@ -137,6 +141,7 @@ async function deleteBucket(
 async function deleteFile(
   client: StorageHubClientType,
   fileInfo: DappFileInfo,
+  gasOverrides?: GasOverrides,
 ): Promise<Address | undefined> {
   if (!client) throw new Error('deleteFile: Storage Hub client not ready');
   if (!fileInfo) throw new Error('deleteFile: FileInfo info not found');
@@ -152,7 +157,7 @@ async function deleteFile(
   };
 
   try {
-    const hash = await client.requestDeleteFile(param);
+    const hash = await client.requestDeleteFile(param, gasOverrides);
     console.log('✅ deleteFile hash = ', hash);
 
     return hash;
