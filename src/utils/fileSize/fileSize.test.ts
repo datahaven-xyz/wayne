@@ -11,6 +11,7 @@ describe('formatFileSize (SI / Base 1000)', () => {
     expect(formatFileSize(512, 'en')).toBe('512 byte');
     expect(formatFileSize(1284, 'en')).toBe('1.3 kB');
     expect(formatFileSize(1450000, 'en')).toBe('1.5 MB');
+    expect(formatFileSize(2747086, 'en')).toBe('2.7 MB');
   });
 
   it('respects locale-specific decimal separators and unit abbreviations', () => {
