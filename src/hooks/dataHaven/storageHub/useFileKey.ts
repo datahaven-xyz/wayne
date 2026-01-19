@@ -12,21 +12,31 @@ interface Props {
   file: FileWithPath | undefined;
   bucketId: string;
   fileLocation: string;
+  enabled?: boolean;
 }
 
 type UseFileKeyResult = {
   fileKey: H256 | undefined;
   isError: boolean;
   error: Error | null;
+  isLoading: boolean;
+  refetch: () => Promise<unknown>;
 };
+
+export const MAX_INLINE_FILE_KEY_SIZE = 25 * 1024 * 1024;
 
 export function useFileKey({
   file,
   bucketId,
   fileLocation,
+  enabled,
 }: Props): UseFileKeyResult {
   const { address } = useWallet();
   const { fileManager } = useFileManager({ file });
+
+  const fileSizeBytes = file?.size ?? 0;
+  const shouldComputeFileKey =
+    fileSizeBytes > 0 && fileSizeBytes <= MAX_INLINE_FILE_KEY_SIZE;
 
   const owner = useMemo(() => {
     if (address) {
@@ -40,12 +50,20 @@ export function useFileKey({
     }
   }, [bucketId]);
 
-  const enabled = !!fileManager && !!owner && !!bucketIdH256 && !!fileLocation;
+  const isReady =
+    !!fileManager &&
+    !!owner &&
+    !!bucketIdH256 &&
+    !!fileLocation &&
+    shouldComputeFileKey;
+  const isEnabled = enabled ?? isReady;
 
   const {
     data: fileKey,
     isError,
     error,
+    isLoading,
+    refetch,
   } = useQuery({
     queryKey: ['useFileKey', file?.path, bucketId, fileLocation],
     queryFn: async () => {
@@ -55,12 +73,14 @@ export function useFileKey({
         fileLocation,
       );
     },
-    enabled: enabled,
+    enabled: Boolean(isEnabled && isReady),
   });
 
   return {
     fileKey,
     isError,
     error,
+    isLoading,
+    refetch,
   };
 }
