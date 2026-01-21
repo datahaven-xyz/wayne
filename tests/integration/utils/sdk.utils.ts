@@ -25,6 +25,12 @@ import { createViemChain } from '@/utils/createChain';
 import { getPolkadotApi } from '@/utils/polkadot';
 import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
 
+interface GasOverrides {
+  gas?: bigint;
+  maxFeePerGas?: bigint;
+  maxPriorityFeePerGas?: bigint;
+}
+
 export async function authenticateMspClient(chainConfig: ChainConfig) {
   const mnemonic = readSeed();
   const chain = createViemChain(chainConfig);
@@ -394,6 +400,7 @@ interface DeleteFileIfExistsParams {
   fileName: string;
   chainKey: ChainKey;
   timeoutMs?: number;
+  gasOverrides?: GasOverrides;
 }
 
 export async function deleteFileIfExists({
@@ -403,6 +410,7 @@ export async function deleteFileIfExists({
   fileName,
   chainKey,
   timeoutMs = 30000,
+  gasOverrides,
 }: DeleteFileIfExistsParams): Promise<void> {
   const items = await mspService.getFileList(mspClient, bucketId);
   const existingFile = items.find(
@@ -419,7 +427,7 @@ export async function deleteFileIfExists({
     existingFile.fileKey,
   );
 
-  await storageHubService.deleteFile(storageHubClient, fileInfo);
+  await storageHubService.deleteFile(storageHubClient, fileInfo, gasOverrides);
   await waitForFileDeletedFromBucket({
     bucketId,
     fileName,
@@ -468,6 +476,7 @@ interface EnsureStorageRequestExistsParams {
   replicas?: number;
   replicationLevel?: ReplicationLevel;
   txTimeoutMs?: number;
+  gasOverrides?: GasOverrides;
 }
 
 interface EnsureStorageRequestExistsResult {
@@ -488,6 +497,7 @@ export async function ensureStorageRequestExists({
   replicas = 1,
   replicationLevel = ReplicationLevel.Custom,
   txTimeoutMs = 45000,
+  gasOverrides,
 }: EnsureStorageRequestExistsParams): Promise<EnsureStorageRequestExistsResult> {
   const polkadotApi = await getPolkadotApi(chainConfig.ws);
 
@@ -516,6 +526,7 @@ export async function ensureStorageRequestExists({
     peerIds: peerIDs,
     replicas,
     replicationLevel,
+    gasOverrides,
   });
 
   if (!txHash) {
