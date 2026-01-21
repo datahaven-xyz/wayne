@@ -15,6 +15,7 @@ import {
   waitForFileInBucket,
   waitForFileReady,
 } from 'tests/integration/utils/sdk.utils';
+import type { PublicClient } from 'viem';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
@@ -53,6 +54,17 @@ const testFilePath = join(
 
 function createBucketName(chainKey: ChainKey): string {
   return `dh-smoke-${String(chainKey).toLowerCase()}-${getDeterministicBucketName()}${SCHEDULED_POSTFIX}`;
+}
+
+async function getGasOverrides(publicClient: PublicClient) {
+  const { maxFeePerGas, maxPriorityFeePerGas } =
+    await publicClient.estimateFeesPerGas();
+
+  if (!maxFeePerGas && !maxPriorityFeePerGas) {
+    return undefined;
+  }
+
+  return { maxFeePerGas, maxPriorityFeePerGas };
 }
 
 describe.sequential('Storage Asset Lifecycle', () => {
@@ -103,6 +115,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           `🧪🧪🧪 Starting cleanup for ${chainKey} and bucket ${bucketName} 🧪🧪🧪`,
         );
         expect(storageHubClient).toBeDefined();
+        expect(publicClient).toBeDefined();
 
         const bucketList = await mspService.getBucketList(mspClient);
         const existingBucket = bucketList.find(
@@ -116,6 +129,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
           return;
         }
 
+        const gasOverrides = await getGasOverrides(publicClient);
+
         await deleteFileIfExists({
           mspClient,
           storageHubClient,
@@ -123,11 +138,13 @@ describe.sequential('Storage Asset Lifecycle', () => {
           fileName: TEST_FILE_NAME,
           chainKey,
           timeoutMs: TEST_TIMEOUT,
+          gasOverrides,
         });
 
         const deleteBucketTxHash = await storageHubService.deleteBucket(
           storageHubClient,
           existingBucket.bucketId,
+          gasOverrides,
         );
 
         task.meta.deleteBucketTxHash = deleteBucketTxHash;
@@ -210,12 +227,14 @@ describe.sequential('Storage Asset Lifecycle', () => {
         const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
         task.meta.valuePropositionId = valuePropositionId;
 
+        const gasOverrides = await getGasOverrides(publicClient);
         const bucket = await storageHubService.createBucket(
           storageHubClient,
           bucketName,
           chainConfig.mspId,
           false,
           valuePropositionId,
+          gasOverrides,
         );
 
         expect(bucket).toBeDefined();
@@ -282,6 +301,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         task.meta.fileSize = fileUploadContext.fileSize;
         task.meta.fingerprintHex = fileUploadContext.fingerprintHex;
 
+        const gasOverrides = await getGasOverrides(publicClient);
         await ensureStorageRequestExists({
           chainConfig,
           storageHubClient,
@@ -292,6 +312,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           fileKey: fileUploadContext.fileKey,
           fingerprintHex: fileUploadContext.fingerprintHex,
           fileSize: fileUploadContext.fileSize,
+          gasOverrides,
         });
 
         await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -424,9 +445,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
           uploadedFileKey,
         );
 
+        const gasOverrides = await getGasOverrides(publicClient);
         const deleteFileTxHash = await storageHubService.deleteFile(
           storageHubClient,
           fileInfo,
+          gasOverrides,
         );
         task.meta.deleteFileTxHash = deleteFileTxHash;
 
@@ -476,9 +499,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
         task.meta.fileKey = uploadedFileKey;
         task.meta.fileSize = uploadedFileSize;
 
+        const gasOverrides = await getGasOverrides(publicClient);
         const deleteBucketTxHash = await storageHubService.deleteBucket(
           storageHubClient,
           createdBucket.bucketId,
+          gasOverrides,
         );
         task.meta.deleteBucketTxHash = deleteBucketTxHash;
 
