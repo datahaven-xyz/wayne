@@ -1,4 +1,3 @@
-import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PageLoader } from '@/components/PageLoader';
@@ -23,10 +22,8 @@ export default async function ShareBucketPathInfoPage(
   const { id, path } = await props.params;
 
   return (
-    <Container>
-      <Suspense fallback={<PageLoader />}>
-        <BucketInfoPageContent id={id} splittedPath={path} isReadOnly />
-      </Suspense>
-    </Container>
+    <Suspense fallback={<PageLoader />}>
+      <BucketInfoPageContent id={id} splittedPath={path} isReadOnly />
+    </Suspense>
   );
 }

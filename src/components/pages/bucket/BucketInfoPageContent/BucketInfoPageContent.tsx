@@ -35,10 +35,13 @@ export const BucketInfoPageContent = ({
   isReadOnly = false,
 }: Props): JSX.Element => {
   const path = splittedPath?.join('/');
-  const { data: bucket, isLoading: isBucketLoading } = useBucket(id);
+  const { data: bucket, isLoading: isBucketLoading } = useBucket(id, {
+    skipAuth: isReadOnly,
+  });
   const shouldFetchFiles = Boolean(bucket);
   const { files, isLoading: isFilesLoading } = useFilesAndFolders(id, path, {
     enabled: shouldFetchFiles,
+    skipAuth: isReadOnly,
   });
   const setVirtualFolder = useAddVirtualFolderForBucket(id);
   const chainKey = useChainKey();
@@ -91,7 +94,11 @@ export const BucketInfoPageContent = ({
       <Group justify="space-between">
         <Group>
           <UpButton />
-          <FolderBreadcrumbs bucket={bucket} splittedPath={splittedPath} />
+          <FolderBreadcrumbs
+            bucket={bucket}
+            splittedPath={splittedPath}
+            isReadOnly={isReadOnly}
+          />
         </Group>
         <Group>
           <ActionIcon
