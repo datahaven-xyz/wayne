@@ -8,7 +8,7 @@ import {
 import type { JSX, ReactNode, RefObject } from 'react';
 import classes from './ActionIcon.module.css';
 
-export interface ActionIconProps extends MantineActionIconProps {
+interface ActionIconProps extends MantineActionIconProps {
   type?: 'button' | 'submit' | 'reset';
   isReady?: boolean;
   isLoading?: boolean;

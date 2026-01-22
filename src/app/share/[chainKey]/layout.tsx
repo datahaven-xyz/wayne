@@ -1,8 +1,11 @@
 'use client';
 
-import { BackgroundImage, Box, Card, Container, Group } from '@mantine/core';
+import { Box, Container, Group } from '@mantine/core';
 import type { JSX, ReactNode } from 'react';
 import { Logo } from '@/components/Logo';
+import { useIsDark } from '@/hooks/theme/useIsDark';
+import bgImage from '@/images/background.png';
+import darkBgImage from '@/images/background-dark.png';
 import styles from './layout.module.css';
 
 interface Props {
@@ -10,30 +13,29 @@ interface Props {
 }
 
 export default function ShareChainLayout({ children }: Props): JSX.Element {
+  const isDarkMode = useIsDark();
+  const backgroundImage = isDarkMode ? darkBgImage.src : bgImage.src;
+  const backgroundSize = isDarkMode ? '100vw 70%' : '100vw 50%';
+
   return (
-    <BackgroundImage
-      src="/images/bruce-computer-writing.png"
+    <Box
       className={styles.backgroundContainer}
+      style={{
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center bottom',
+        backgroundSize,
+      }}
     >
-      <Group justify="space-between" p="md" className={styles.header}>
-        <Card
-          p="xs"
-          style={{
-            width: 'fit-content',
-            backgroundColor: 'var(--mantine-color-other-background-color)',
-          }}
-        >
-          <Box className={styles.logo}>
-            <Logo />
-          </Box>
-        </Card>
+      <Group justify="center" p="md" className={styles.header}>
+        <Box className={styles.logo}>
+          <Logo />
+        </Box>
       </Group>
 
-      <Container className={styles.contentContainer}>
-        <Card m={'xs'} p="lg">
-          {children}
-        </Card>
+      <Container px="xs" className={styles.contentContainer}>
+        {children}
       </Container>
-    </BackgroundImage>
+    </Box>
   );
 }

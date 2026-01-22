@@ -1,26 +1,28 @@
 .backgroundContainer {
-  width: 100dvw;
   min-height: 100dvh;
-  position: relative;
-  overflow: auto;
+  background-color: var(--mantine-color-body);
+  overflow-x: hidden;
 }
 
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
+  padding-top: var(--mantine-spacing-lg);
+  padding-bottom: var(--mantine-spacing-md);
 }
 
 .logo {
-  width: 150px;
-}
-
-@media (width <= 480px) {
-  .logo {
-    width: 120px;
-  }
+  width: 300px;
 }
 
 .contentContainer {
   padding-bottom: var(--mantine-spacing-xl);
+}
+
+@media (max-width: 768px) {
+  .contentContainer {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
 }
