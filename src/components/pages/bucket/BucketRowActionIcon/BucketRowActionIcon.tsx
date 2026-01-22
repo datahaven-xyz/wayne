@@ -8,7 +8,7 @@ import {
   IconShare,
   IconTrash,
 } from '@tabler/icons-react';
-import { Activity, type JSX, useState } from 'react';
+import { type JSX, useState } from 'react';
 import { openBucketInfoModal } from '@/components/modals/BucketInfoModal';
 import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
@@ -80,14 +80,15 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>{bucket.name}</Menu.Label>
-        <Activity mode={bucket.isPublic ? 'visible' : 'hidden'}>
-          <Menu.Item
-            leftSection={<IconShare size={16} />}
-            onClick={onShareMenuClick}
-          >
-            Share bucket
-          </Menu.Item>
-        </Activity>
+
+        <Menu.Item
+          leftSection={<IconShare size={16} />}
+          onClick={onShareMenuClick}
+          disabled={!bucket.isPublic}
+        >
+          Share bucket
+        </Menu.Item>
+
         <Menu.Item
           leftSection={<IconInfoCircle size={16} />}
           onClick={() => openBucketInfoModal(bucket)}
