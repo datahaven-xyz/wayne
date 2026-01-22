@@ -22,7 +22,7 @@ export function MantineProvider({ children }: Props) {
       colorSchemeManager={localStorageColorSchemeManager()}
     >
       <NavigationProgress stepInterval={1000} />
-      <Notifications position={'top-right'} autoClose={10000} />
+      <Notifications position={'bottom-right'} autoClose={5000} />
       {children}
     </MProvider>
   );
