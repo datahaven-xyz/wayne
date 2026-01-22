@@ -30,7 +30,9 @@ export default function ShareChainLayout({ children }: Props): JSX.Element {
       </Group>
 
       <Container className={styles.contentContainer}>
-        <Card p="lg">{children}</Card>
+        <Card m={'xs'} p="lg">
+          {children}
+        </Card>
       </Container>
     </BackgroundImage>
   );

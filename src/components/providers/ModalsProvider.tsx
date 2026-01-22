@@ -7,10 +7,6 @@ import {
   bucketInfoModalId,
 } from '@/components/modals/BucketInfoModal';
 import {
-  BucketShareModal,
-  shareBucketModalId,
-} from '@/components/modals/BucketShareModal';
-import {
   CreateBucketModal,
   createBucketModalId,
 } from '@/components/modals/CreateBucketModal';
@@ -42,7 +38,6 @@ interface Props {
 
 const modals = {
   [bucketInfoModalId]: BucketInfoModal,
-  [shareBucketModalId]: BucketShareModal,
   [fileInfoModalId]: FileInfoModal,
   [addFundsModalId]: AddFundsModal,
   [createBucketModalId]: CreateBucketModal,
