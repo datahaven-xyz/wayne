@@ -17,6 +17,7 @@ type Props = {
   bucketId: string;
   page: number;
   pageSize: number;
+  isReadOnly?: boolean;
 };
 
 export function FileTableRows({
@@ -24,6 +25,7 @@ export function FileTableRows({
   bucketId,
   page,
   pageSize,
+  isReadOnly = false,
 }: Props): JSX.Element {
   return (
     <>
@@ -67,6 +69,7 @@ export function FileTableRows({
               file={item}
               index={globalIndex}
               bucketId={bucketId}
+              isReadOnly={isReadOnly}
             />
           );
         }

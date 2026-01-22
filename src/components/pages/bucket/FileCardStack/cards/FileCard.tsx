@@ -13,9 +13,15 @@ type Props = {
   file: DappFile;
   index: number;
   bucketId: string;
+  isReadOnly?: boolean;
 };
 
-export function FileCard({ file, index, bucketId }: Props): JSX.Element {
+export function FileCard({
+  file,
+  index,
+  bucketId,
+  isReadOnly = false,
+}: Props): JSX.Element {
   const Icon = getIconForMimeType(file);
   const icon = <Icon size={ICON_SIZE_TABLE ?? 20} stroke={1.5} />;
 
@@ -60,7 +66,11 @@ export function FileCard({ file, index, bucketId }: Props): JSX.Element {
           onKeyDown={(e) => e.stopPropagation()}
           style={{ marginLeft: rem(4) }}
         >
-          <FileRowActionIcon file={file} bucketId={bucketId} />
+          <FileRowActionIcon
+            file={file}
+            bucketId={bucketId}
+            isReadOnly={isReadOnly}
+          />
         </Box>
       </Group>
 

@@ -7,7 +7,7 @@ import {
   IconPencil,
   IconTrash,
 } from '@tabler/icons-react';
-import { type JSX, useState } from 'react';
+import { Activity, type JSX, useState } from 'react';
 import { RowLoader } from '@/components/RowLoader';
 
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
@@ -21,9 +21,11 @@ import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 export const FileRowActionIcon = ({
   file,
   bucketId,
+  isReadOnly = false,
 }: {
   file: DappFile;
   bucketId: string;
+  isReadOnly?: boolean;
 }): JSX.Element => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
@@ -104,23 +106,25 @@ export const FileRowActionIcon = ({
         >
           Rename
         </Menu.Item>
-        <Menu.Divider />
-        <Tooltip
-          label={deleteTooltipLabel}
-          disabled={!deleteTooltipLabel}
-          position="left"
-          withArrow
-        >
-          <Menu.Item
-            color="red"
-            leftSection={<IconTrash size={16} />}
-            data-testid={'file-row-menu-delete-button'}
-            onClick={handleDeleteFile}
-            disabled={isDeleteDisabled}
+        <Activity mode={isReadOnly ? 'hidden' : 'visible'}>
+          <Menu.Divider />
+          <Tooltip
+            label={deleteTooltipLabel}
+            disabled={!deleteTooltipLabel}
+            position="left"
+            withArrow
           >
-            Delete
-          </Menu.Item>
-        </Tooltip>
+            <Menu.Item
+              color="red"
+              leftSection={<IconTrash size={16} />}
+              data-testid={'file-row-menu-delete-button'}
+              onClick={handleDeleteFile}
+              disabled={isDeleteDisabled}
+            >
+              Delete
+            </Menu.Item>
+          </Tooltip>
+        </Activity>
       </Menu.Dropdown>
     </Menu>
   );

@@ -151,10 +151,14 @@ export const BucketInfoPageContent = ({
       {!!files.length && (
         <>
           <Box visibleFrom="md">
-            <FileTable files={files} bucketId={id} />
+            <FileTable files={files} bucketId={id} isReadOnly={isReadOnly} />
           </Box>
           <Box hiddenFrom="md">
-            <FileCardStack files={files} bucketId={id} />
+            <FileCardStack
+              files={files}
+              bucketId={id}
+              isReadOnly={isReadOnly}
+            />
           </Box>
         </>
       )}
