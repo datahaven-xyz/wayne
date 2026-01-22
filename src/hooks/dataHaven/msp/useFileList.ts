@@ -8,6 +8,7 @@ import { useIsTokenValid } from '@/state/tokens';
 type UseFileListOptions = {
   onSuccess?: (files: DappFileOrFolder[]) => void;
   enabled?: boolean;
+  skipAuth?: boolean;
 };
 
 export function useFileList(
@@ -17,7 +18,8 @@ export function useFileList(
 ) {
   const client = useMspClient();
   const isMspAuthValid = useIsTokenValid();
-  const baseEnabled = !!client && !!isMspAuthValid && !!bucketId;
+  const skipAuth = options?.skipAuth ?? false;
+  const baseEnabled = !!client && (skipAuth || !!isMspAuthValid) && !!bucketId;
   const shouldFetch = baseEnabled && (options?.enabled ?? true);
 
   const query = useQuery({

@@ -22,10 +22,11 @@ export function useBucketList() {
   };
 }
 
-export function useBucket(id: string) {
+export function useBucket(id: string, options?: { skipAuth?: boolean }) {
   const client = useMspClient();
   const isMspAuthValid = useIsTokenValid();
-  const enabled = !!client && !!isMspAuthValid && !!id;
+  const skipAuth = options?.skipAuth ?? false;
+  const enabled = !!client && (skipAuth || !!isMspAuthValid) && !!id;
 
   const query = useQuery({
     queryKey: ['bucket', client?.config.baseUrl, id],

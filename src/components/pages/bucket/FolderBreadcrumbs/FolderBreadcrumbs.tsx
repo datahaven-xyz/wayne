@@ -9,6 +9,7 @@ import type { DappBucket } from '@/services/mspService/types';
 type Props = {
   bucket: DappBucket | undefined;
   splittedPath: string[] | undefined;
+  isReadOnly?: boolean;
 };
 
 const getHref = (basePath: string, index: number, splittedPath: string[]) => {
@@ -18,9 +19,11 @@ const getHref = (basePath: string, index: number, splittedPath: string[]) => {
 export const FolderBreadcrumbs = ({
   bucket,
   splittedPath,
+  isReadOnly = false,
 }: Props): JSX.Element | null => {
   const { key } = useChainConfig();
-  const basePath = `/${key}/buckets/${bucket?.bucketId}`;
+  const basePrefix = isReadOnly ? `/share/${key}` : `/${key}`;
+  const basePath = `${basePrefix}/buckets/${bucket?.bucketId}`;
 
   const items = useMemo(() => {
     const folders =

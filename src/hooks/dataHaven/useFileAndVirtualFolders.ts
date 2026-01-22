@@ -35,6 +35,7 @@ type ReturnType = {
 
 type UseFilesAndFoldersOptions = {
   enabled?: boolean;
+  skipAuth?: boolean;
 };
 
 export function useFilesAndFolders(
@@ -45,6 +46,7 @@ export function useFilesAndFolders(
   const virtualFolders = useVirtualFolders(bucketId, path);
   const cleanVirtualFolder = useClearFoundVirtualFolders(bucketId, path ?? '');
   const isEnabled = options?.enabled ?? true;
+  const skipAuth = options?.skipAuth ?? false;
 
   const {
     data: files,
@@ -54,6 +56,7 @@ export function useFilesAndFolders(
     error,
   } = useFileList(bucketId, path, {
     enabled: isEnabled,
+    skipAuth,
     onSuccess: (files) => {
       cleanVirtualFolder(files);
     },

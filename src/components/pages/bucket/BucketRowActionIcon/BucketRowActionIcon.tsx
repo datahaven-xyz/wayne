@@ -53,15 +53,15 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
   }
 
   const onShareMenuClick = () => {
-    const bucketUrl = new URL(
-      `/${key}/buckets/${bucket.bucketId}`,
+    const shareUrl = new URL(
+      `/share/${key}/buckets/${bucket.bucketId}`,
       window.location.origin,
     ).toString();
 
-    copy(bucketUrl);
+    copy(shareUrl);
     showNotification({
       title: 'Link copied',
-      message: 'Bucket URL copied to clipboard.',
+      message: 'Share URL copied to clipboard.',
       color: NOTIFICATION_COLORS.SUCCESS,
     });
   };
@@ -80,12 +80,15 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>{bucket.name}</Menu.Label>
+
         <Menu.Item
           leftSection={<IconShare size={16} />}
           onClick={onShareMenuClick}
+          disabled={!bucket.isPublic}
         >
           Share bucket
         </Menu.Item>
+
         <Menu.Item
           leftSection={<IconInfoCircle size={16} />}
           onClick={() => openBucketInfoModal(bucket)}
