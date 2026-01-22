@@ -15,9 +15,15 @@ type Props = {
   file: DappFile;
   index: number;
   bucketId: string;
+  isReadOnly?: boolean;
 };
 
-export function FileRow({ file, index, bucketId }: Props): JSX.Element {
+export function FileRow({
+  file,
+  index,
+  bucketId,
+  isReadOnly = false,
+}: Props): JSX.Element {
   const Icon = getIconForMimeType(file);
 
   const handleClick = (_e: React.MouseEvent<HTMLTableRowElement>) => {
@@ -66,7 +72,11 @@ export function FileRow({ file, index, bucketId }: Props): JSX.Element {
       <Table.Td>{formatFileSize(file.sizeBytes)}</Table.Td>
 
       <Table.Td>
-        <FileRowActionIcon file={file} bucketId={bucketId} />
+        <FileRowActionIcon
+          file={file}
+          bucketId={bucketId}
+          isReadOnly={isReadOnly}
+        />
       </Table.Td>
     </Table.Tr>
   );

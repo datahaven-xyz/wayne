@@ -20,10 +20,12 @@ export const FileTable = ({
   files,
   bucketId,
   initialPageSize = 10,
+  isReadOnly = false,
 }: {
   files: DappFilesAndVirtualFolders[];
   bucketId: string;
   initialPageSize?: number;
+  isReadOnly?: boolean;
 }): JSX.Element => {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(initialPageSize);
@@ -151,6 +153,7 @@ export const FileTable = ({
                 bucketId={bucketId}
                 page={page}
                 pageSize={pageSize}
+                isReadOnly={isReadOnly}
               />
             </Table.Tbody>
           </Table>

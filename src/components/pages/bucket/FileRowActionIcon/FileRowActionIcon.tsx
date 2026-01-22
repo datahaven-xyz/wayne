@@ -7,7 +7,7 @@ import {
   IconPencil,
   IconTrash,
 } from '@tabler/icons-react';
-import { type JSX, useState } from 'react';
+import { Activity, type JSX, useState } from 'react';
 import { RowLoader } from '@/components/RowLoader';
 
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
@@ -21,9 +21,11 @@ import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 export const FileRowActionIcon = ({
   file,
   bucketId,
+  isReadOnly = false,
 }: {
   file: DappFile;
   bucketId: string;
+  isReadOnly?: boolean;
 }): JSX.Element => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
@@ -97,30 +99,33 @@ export const FileRowActionIcon = ({
         >
           Download
         </Menu.Item>
-        <Menu.Item
-          disabled
-          leftSection={<IconPencil size={16} />}
-          onClick={() => console.log('clicked: rename bucket')}
-        >
-          Rename
-        </Menu.Item>
-        <Menu.Divider />
-        <Tooltip
-          label={deleteTooltipLabel}
-          disabled={!deleteTooltipLabel}
-          position="left"
-          withArrow
-        >
+        <Activity mode={isReadOnly ? 'hidden' : 'visible'}>
           <Menu.Item
-            color="red"
-            leftSection={<IconTrash size={16} />}
-            data-testid={'file-row-menu-delete-button'}
-            onClick={handleDeleteFile}
-            disabled={isDeleteDisabled}
+            disabled
+            leftSection={<IconPencil size={16} />}
+            onClick={() => console.log('clicked: rename bucket')}
           >
-            Delete
+            Rename
           </Menu.Item>
-        </Tooltip>
+
+          <Menu.Divider />
+          <Tooltip
+            label={deleteTooltipLabel}
+            disabled={!deleteTooltipLabel}
+            position="left"
+            withArrow
+          >
+            <Menu.Item
+              color="red"
+              leftSection={<IconTrash size={16} />}
+              data-testid={'file-row-menu-delete-button'}
+              onClick={handleDeleteFile}
+              disabled={isDeleteDisabled}
+            >
+              Delete
+            </Menu.Item>
+          </Tooltip>
+        </Activity>
       </Menu.Dropdown>
     </Menu>
   );

@@ -17,10 +17,12 @@ export const FileCardStack = ({
   files,
   bucketId,
   initialPageSize = 5,
+  isReadOnly = false,
 }: {
   files: DappFilesAndVirtualFolders[];
   bucketId: string;
   initialPageSize?: number;
+  isReadOnly?: boolean;
 }): JSX.Element => {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(initialPageSize);
@@ -74,12 +76,13 @@ export const FileCardStack = ({
             file={item}
             index={globalIndex}
             bucketId={bucketId}
+            isReadOnly={isReadOnly}
           />
         );
       }) ?? [];
 
     return rows;
-  }, [pagedItems, bucketId, page, pageSize]);
+  }, [pagedItems, bucketId, page, pageSize, isReadOnly]);
 
   const hasItems = (files?.length ?? 0) > 0;
 
