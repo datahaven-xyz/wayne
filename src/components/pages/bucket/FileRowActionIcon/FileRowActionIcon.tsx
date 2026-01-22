@@ -99,14 +99,15 @@ export const FileRowActionIcon = ({
         >
           Download
         </Menu.Item>
-        <Menu.Item
-          disabled
-          leftSection={<IconPencil size={16} />}
-          onClick={() => console.log('clicked: rename bucket')}
-        >
-          Rename
-        </Menu.Item>
         <Activity mode={isReadOnly ? 'hidden' : 'visible'}>
+          <Menu.Item
+            disabled
+            leftSection={<IconPencil size={16} />}
+            onClick={() => console.log('clicked: rename bucket')}
+          >
+            Rename
+          </Menu.Item>
+
           <Menu.Divider />
           <Tooltip
             label={deleteTooltipLabel}
