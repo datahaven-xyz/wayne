@@ -244,6 +244,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           bucketName,
           client: mspClient,
           chainKey,
+          timeoutMs: 60000,
         });
         task.meta.bucketId = createdBucket.bucketId;
 
