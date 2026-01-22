@@ -141,7 +141,7 @@ export const BucketInfoPageContent = ({
             tooltipLabel="Share bucket"
             aria-label="Share bucket"
             onClick={handleShare}
-            disabled={isLoading}
+            disabled={isLoading || !bucket.isPublic}
           >
             <IconShare size={20} stroke={1.5} />
           </ActionIcon>
