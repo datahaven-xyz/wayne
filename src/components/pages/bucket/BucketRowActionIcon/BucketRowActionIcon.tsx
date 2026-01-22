@@ -8,7 +8,7 @@ import {
   IconShare,
   IconTrash,
 } from '@tabler/icons-react';
-import { type JSX, useState } from 'react';
+import { Activity, type JSX, useState } from 'react';
 import { openBucketInfoModal } from '@/components/modals/BucketInfoModal';
 import { RowLoader } from '@/components/RowLoader';
 import { useBucketList } from '@/hooks/dataHaven/msp/useDhSdk';
@@ -23,9 +23,13 @@ import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
 
 type Props = {
   bucket: DappBucket;
+  isReadOnly?: boolean;
 };
 
-export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
+export const BucketRowActionIcon = ({
+  bucket,
+  isReadOnly = false,
+}: Props): JSX.Element => {
   const [loading, setLoading] = useState(false);
   const { key } = useChainConfig();
   const { showNotification } = useDappNotifications();
@@ -105,26 +109,28 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
           Rename bucket
         </Menu.Item> */}
         {/* <Menu.Divider /> */}
-        <Menu.Item
-          color="red"
-          leftSection={<IconTrash size={16} />}
-          onClick={() => {
-            if (bucket.fileCount > 0) {
-              showNotification({
-                title: 'Delete Bucket',
-                message:
-                  'Bucket is not empty. Please delete all files before deleting the bucket.',
-                color: NOTIFICATION_COLORS.ERROR,
-              });
-            }
-            deleteBucket();
-          }}
-          disabled={isMaintenanceMode || isDeletingBucket}
-          data-fetching={isDeletingBucket}
-          data-testid={'bucket-row-menu-delete-button'}
-        >
-          Delete bucket
-        </Menu.Item>
+        <Activity mode={isReadOnly ? 'hidden' : 'visible'}>
+          <Menu.Item
+            color="red"
+            leftSection={<IconTrash size={16} />}
+            onClick={() => {
+              if (bucket.fileCount > 0) {
+                showNotification({
+                  title: 'Delete Bucket',
+                  message:
+                    'Bucket is not empty. Please delete all files before deleting the bucket.',
+                  color: NOTIFICATION_COLORS.ERROR,
+                });
+              }
+              deleteBucket();
+            }}
+            disabled={isMaintenanceMode || isDeletingBucket}
+            data-fetching={isDeletingBucket}
+            data-testid={'bucket-row-menu-delete-button'}
+          >
+            Delete bucket
+          </Menu.Item>
+        </Activity>
       </Menu.Dropdown>
     </Menu>
   );

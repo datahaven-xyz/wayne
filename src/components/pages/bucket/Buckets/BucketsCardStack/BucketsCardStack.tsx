@@ -8,9 +8,14 @@ import { BucketCard, PendingBucketCard } from './cards';
 type Props = {
   buckets: DappBucket[];
   pendingBuckets: PendingBucket[];
+  isReadOnly?: boolean;
 };
 
-export const BucketsCardStack = ({ buckets, pendingBuckets }: Props) => {
+export const BucketsCardStack = ({
+  buckets,
+  pendingBuckets,
+  isReadOnly = false,
+}: Props) => {
   const {
     page,
     pageSize,
@@ -28,6 +33,7 @@ export const BucketsCardStack = ({ buckets, pendingBuckets }: Props) => {
             bucket={bucket}
             index={(page - 1) * pageSize + index}
             key={bucket.bucketId}
+            isReadOnly={isReadOnly}
           />
         );
       })}

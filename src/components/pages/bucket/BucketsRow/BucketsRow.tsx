@@ -12,9 +12,14 @@ import type { DappBucket } from '@/services/mspService/types';
 type Props = {
   bucket: DappBucket;
   index: number;
+  isReadOnly?: boolean;
 };
 
-export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
+export const BucketsRow = ({
+  bucket,
+  index,
+  isReadOnly = false,
+}: Props): JSX.Element => {
   const { key } = useChainConfig();
   const path = `/${key}/buckets/${bucket.bucketId}`;
 
@@ -49,7 +54,7 @@ export const BucketsRow = ({ bucket, index }: Props): JSX.Element => {
         </Link>
       </Table.Td>
       <Table.Td>
-        <BucketRowActionIcon bucket={bucket} />
+        <BucketRowActionIcon bucket={bucket} isReadOnly={isReadOnly} />
       </Table.Td>
     </Table.Tr>
   );

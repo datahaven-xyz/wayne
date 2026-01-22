@@ -8,6 +8,7 @@ export function renderBucketsTableRows(
   buckets: DappBucket[] | undefined,
   pendingBuckets: PendingBucket[] | undefined,
   indexOffset: number,
+  isReadOnly = false,
 ) {
   const rows: ReactNode[] = [];
 
@@ -17,6 +18,7 @@ export function renderBucketsTableRows(
         key={bucket.bucketId}
         bucket={bucket}
         index={indexOffset + index}
+        isReadOnly={isReadOnly}
       />,
     );
   });

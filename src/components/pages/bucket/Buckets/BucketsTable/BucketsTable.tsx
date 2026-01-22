@@ -11,8 +11,13 @@ import { renderBucketsTableRows } from './BucketsTable.utils';
 type Props = {
   buckets: DappBucket[];
   pendingBuckets: PendingBucket[];
+  isReadOnly?: boolean;
 };
-export const BucketsTable = ({ buckets, pendingBuckets }: Props) => {
+export const BucketsTable = ({
+  buckets,
+  pendingBuckets,
+  isReadOnly = false,
+}: Props) => {
   const {
     page,
     pageSize,
@@ -27,8 +32,9 @@ export const BucketsTable = ({ buckets, pendingBuckets }: Props) => {
       paginatedBuckets,
       pendingBuckets,
       (page - 1) * pageSize,
+      isReadOnly,
     );
-  }, [paginatedBuckets, pendingBuckets, page, pageSize]);
+  }, [paginatedBuckets, pendingBuckets, page, pageSize, isReadOnly]);
 
   return (
     <Card mt={'md'}>

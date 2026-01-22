@@ -16,10 +16,12 @@ import { ICON_SIZE_TABLE } from '../../../bucket.constants';
 export function BucketCard({
   bucket,
   index = 0,
+  isReadOnly = false,
 }: {
   bucket: DappBucket;
   index?: number;
   isPending?: boolean;
+  isReadOnly?: boolean;
 }) {
   const { key } = useChainConfig();
   const path = `/${key}/buckets/${bucket.bucketId}`;
@@ -41,7 +43,7 @@ export function BucketCard({
         </Grid.Col>
         <Grid.Col span={2}>
           <Group justify="end">
-            <BucketRowActionIcon bucket={bucket} />
+            <BucketRowActionIcon bucket={bucket} isReadOnly={isReadOnly} />
           </Group>
         </Grid.Col>
 

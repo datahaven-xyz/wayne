@@ -15,7 +15,11 @@ import { isNotDefined } from '@/utils/common';
 import { BucketsCardStack } from './BucketsCardStack';
 import { BucketsTable } from './BucketsTable';
 
-export const Buckets = (): JSX.Element => {
+type Props = {
+  isReadOnly?: boolean;
+};
+
+export const Buckets = ({ isReadOnly = false }: Props): JSX.Element => {
   const { data, refetch, isLoading } = useBucketList();
   const resolvePendingBuckets = useResolvePendingBuckets();
   const pendingBuckets = usePendingBuckets();
@@ -51,12 +55,17 @@ export const Buckets = (): JSX.Element => {
   return (
     <>
       <Box visibleFrom="md">
-        <BucketsTable buckets={data} pendingBuckets={pendingBuckets ?? []} />
+        <BucketsTable
+          buckets={data}
+          pendingBuckets={pendingBuckets ?? []}
+          isReadOnly={isReadOnly}
+        />
       </Box>
       <Box hiddenFrom="md" mt={'lg'}>
         <BucketsCardStack
           buckets={data}
           pendingBuckets={pendingBuckets ?? []}
+          isReadOnly={isReadOnly}
         />
       </Box>
     </>
