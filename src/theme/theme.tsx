@@ -1,4 +1,5 @@
 import {
+  ActionIcon,
   AppShell,
   Badge,
   Button,
@@ -124,6 +125,12 @@ export const theme = createTheme({
         fw: 500,
         loaderProps: { type: 'oval' },
         tt: 'uppercase',
+      },
+    }),
+    ActionIcon: ActionIcon.extend({
+      defaultProps: {
+        radius: 'md',
+        loaderProps: { type: 'oval' },
       },
     }),
     Notification: Notification.extend({

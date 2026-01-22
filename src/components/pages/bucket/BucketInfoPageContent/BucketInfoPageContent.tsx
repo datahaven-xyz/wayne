@@ -1,10 +1,11 @@
 'use client';
 
-import { ActionIcon, Box, Group, Stack, Text } from '@mantine/core';
+import { Box, Group, Stack, Text } from '@mantine/core';
 import { useClipboard } from '@mantine/hooks';
 import { IconFolderPlus, IconShare, IconUpload } from '@tabler/icons-react';
 import { Activity, type JSX, useCallback } from 'react';
 import { ActionButton } from '@/components/ActionButton';
+import { ActionIcon } from '@/components/ActionIcon';
 import { openFileUploadModal } from '@/components/modals/FileUploadModal';
 import { openNewFolderModal } from '@/components/modals/NewFolderModal';
 import { NotFoundPage } from '@/components/NotFoundPage';
@@ -100,19 +101,9 @@ export const BucketInfoPageContent = ({
             isReadOnly={isReadOnly}
           />
         </Group>
+
         <Group>
-          <ActionIcon
-            variant="subtle"
-            color="var(--mantine-color-text)"
-            aria-label="Share bucket"
-            onClick={handleShare}
-            disabled={isLoading}
-          >
-            <IconShare size={20} stroke={1.5} />
-          </ActionIcon>
-        </Group>
-        <Activity mode={isReadOnly ? 'hidden' : 'visible'}>
-          <Group>
+          <Activity mode={isReadOnly ? 'hidden' : 'visible'}>
             <ActionButton
               leftSection={
                 <Box pl={{ base: 'var(--mantine-spacing-xs)', sm: 0 }}>
@@ -144,8 +135,17 @@ export const BucketInfoPageContent = ({
             >
               <Text visibleFrom="sm">Upload</Text>
             </ActionButton>
-          </Group>
-        </Activity>
+          </Activity>
+          <ActionIcon
+            size="input-md"
+            tooltipLabel="Share bucket"
+            aria-label="Share bucket"
+            onClick={handleShare}
+            disabled={isLoading}
+          >
+            <IconShare size={20} stroke={1.5} />
+          </ActionIcon>
+        </Group>
       </Group>
       {!files?.length && <FileUploadInfo />}
       {!!files.length && (
