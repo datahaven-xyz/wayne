@@ -82,9 +82,8 @@ export function useFileInfo({
   enabled?: boolean;
 }) {
   const client = useMspClient();
-  const isMspAuthValid = useIsTokenValid();
-  const enabled =
-    !!client && !!isMspAuthValid && !!bucketId && !!fileKey && enabledParam;
+
+  const enabled = !!client && !!bucketId && !!fileKey && enabledParam;
 
   const query = useQuery({
     queryKey: ['fileInfo', client?.config.baseUrl, bucketId, fileKey],
