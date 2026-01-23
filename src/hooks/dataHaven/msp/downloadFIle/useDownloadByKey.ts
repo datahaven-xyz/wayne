@@ -8,20 +8,17 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import { mspService } from '@/services/mspService';
 import type { DappFile } from '@/services/mspService/types';
-import { useIsTokenValid } from '@/state/tokens';
 import { downloadFile } from '@/utils/downloadFile';
 
 export function useDownloadByKey(file: DappFile) {
   const client = useMspClient();
   const { errorNotification } = useMspNotifications();
-  const isMspAuthValid = useIsTokenValid();
 
   const { mutate, isPending, isSuccess, isError, error, ...rest } = useMutation(
     {
       mutationKey: ['downloadByKey', client?.config.baseUrl, file.fileKey],
       mutationFn: async () => {
         if (!client) throw new Error('MSP client not ready');
-        if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
         if (!file.fileKey) throw new Error('File key not ready');
 
         const result = await mspService.downloadByKey(client!, file.fileKey);
