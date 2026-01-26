@@ -46,6 +46,9 @@ export const BucketRowActionIcon = ({ bucket }: Props): JSX.Element => {
         setLoading(true);
       }
     },
+    onError: (_error) => {
+      setLoading(false);
+    },
   });
 
   if (loading) {
