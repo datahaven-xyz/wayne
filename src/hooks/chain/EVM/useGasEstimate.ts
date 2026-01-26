@@ -7,6 +7,7 @@ interface UseGasEstimateOptions {
   enabled?: boolean;
 }
 
+// ts-unused-exports:disable-next-line
 export function useGasEstimate(options: UseGasEstimateOptions = {}) {
   const { enabled = true } = options;
   const chain = useChainConfig();
