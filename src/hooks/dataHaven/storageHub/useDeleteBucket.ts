@@ -70,7 +70,7 @@ export function useDeleteBucket({
   return {
     hash,
     deleteBucket: mutate,
-    isLoading: isPending || isLoading || isGasLoading,
+    isLoading: isPending || isLoading,
     error,
     isError,
     isSuccess: isWaitForTxAndConfirmSuccess && isSuccess,

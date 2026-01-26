@@ -77,10 +77,7 @@ export function useCreateBucket({ onSuccess }: Props) {
     hash,
     createBucket: mutate,
     isLoading:
-      isPending ||
-      isValuePropositionsLoading ||
-      isWaitForTxAndConfirmLoading ||
-      isGasLoading,
+      isPending || isValuePropositionsLoading || isWaitForTxAndConfirmLoading,
     error,
     isSuccess: isWaitForTxAndConfirmSuccess && isSuccess,
     isError: isWaitForTxAndConfirmError || isError,

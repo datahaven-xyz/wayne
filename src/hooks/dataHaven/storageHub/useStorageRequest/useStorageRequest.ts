@@ -115,7 +115,7 @@ export function useStorageRequest({
     exists: storageRequestResult?.exists,
     hash,
     createStorageRequest: mutate,
-    isLoading: isPending || isLoading || isGasLoading,
+    isLoading: isPending || isLoading,
     error: storageError,
     isError: isStorageError,
     isSuccess: isSuccessWaitForTxAndConfirm && isSuccess,
