@@ -12,7 +12,7 @@ const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
 
 // Disable Reown RPC for these chains
 // Need to disable for now for testnet too because of the 429 error
-const REOWN_RPC_BLACKLIST = [
+const REOWN_RPC_BLACKLIST: ChainKey[] = [
   ChainKey.LOCAL,
   ChainKey.STAGENET,
   // ChainKey.TESTNET,
@@ -20,7 +20,7 @@ const REOWN_RPC_BLACKLIST = [
 
 const REOWN_CHAINS = {
   [ChainKey.TESTNET]: datahavenTestnet,
-};
+} as const;
 
 function createBlockExplorers(chain: ChainConfig) {
   return chain.explorer
