@@ -22,7 +22,7 @@ export const openCookieConsentModal = () => {
   modals.openContextModal({
     modal: cookieConsentModalId,
     title,
-    size: 'md',
+    size: 'lg',
     radius: 'lg',
     withCloseButton: false,
     closeOnClickOutside: false,

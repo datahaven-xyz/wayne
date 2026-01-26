@@ -1,5 +1,6 @@
 import {
   type AppKitNetwork,
+  datahavenTestnet,
   defineChain as defineReownChain,
 } from '@reown/appkit/networks';
 import { type Chain, defineChain as defineViemChain } from 'viem';
@@ -16,6 +17,10 @@ const REOWN_RPC_BLACKLIST = [
   ChainKey.STAGENET,
   // ChainKey.TESTNET,
 ];
+
+const REOWN_CHAINS = {
+  [ChainKey.TESTNET]: datahavenTestnet,
+};
 
 function createBlockExplorers(chain: ChainConfig) {
   return chain.explorer
@@ -42,6 +47,10 @@ function createDefaultWalletConnectRpcUrl(chain: ChainConfig) {
 }
 
 export function createReownChain(chain: ChainConfig): AppKitNetwork {
+  if (REOWN_CHAINS[chain.key as keyof typeof REOWN_CHAINS]) {
+    return REOWN_CHAINS[chain.key as keyof typeof REOWN_CHAINS];
+  }
+
   return defineReownChain({
     id: chain.id,
     name: chain.name,
