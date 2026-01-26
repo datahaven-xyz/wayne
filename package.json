@@ -39,7 +39,7 @@
     "run:scripts": "dotenvx run tsx "
   },
   "dependencies": {
-    "@dotenvx/dotenvx": "1.51.4",
+    "@dotenvx/dotenvx": "1.52.0",
     "@mantine/charts": "8.3.13",
     "@mantine/core": "8.3.13",
     "@mantine/dates": "8.3.13",
@@ -72,7 +72,7 @@
     "@storagehub/types-bundle": "0.2.9",
     "@t3-oss/env-nextjs": "0.13.10",
     "@tabler/icons-react": "3.36.1",
-    "@tanstack/react-query": "5.90.19",
+    "@tanstack/react-query": "5.90.20",
     "big.js": "7.0.1",
     "file-type": "21.3.0",
     "geist": "1.5.1",
@@ -90,15 +90,15 @@
     "server-only": "0.0.1",
     "superjson": "2.2.6",
     "thread-stream": "4.0.0",
-    "viem": "2.44.4",
+    "viem": "2.45.0",
     "wagmi": "3.4.1",
-    "zod": "4.3.5"
+    "zod": "4.3.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.11",
-    "@playwright/test": "1.57.0",
+    "@biomejs/biome": "2.3.12",
+    "@playwright/test": "1.58.0",
     "@stylistic/stylelint-config": "4.0.0",
-    "@stylistic/stylelint-plugin": "5.0.0",
+    "@stylistic/stylelint-plugin": "5.0.1",
     "@types/big.js": "6.2.2",
     "@types/js-cookie": "3.0.6",
     "@types/mime-types": "3.0.1",
@@ -106,7 +106,7 @@
     "@types/react": "19.2.9",
     "@types/react-dom": "19.2.3",
     "babel-plugin-react-compiler": "1.0.0",
-    "cspell": "9.6.0",
+    "cspell": "9.6.1",
     "esbuild": "0.27.2",
     "eslint": "9.39.2",
     "eslint-plugin-react-compiler": "19.1.0-rc.2",
@@ -115,15 +115,15 @@
     "postcss-preset-mantine": "1.18.0",
     "postcss-simple-vars": "7.0.1",
     "stylelint": "17.0.0",
-    "stylelint-config-css-modules": "4.5.1",
+    "stylelint-config-css-modules": "4.6.0",
     "stylelint-config-standard-scss": "17.0.0",
     "ts-unused-exports": "11.0.1",
     "tsx": "4.21.0",
     "type-fest": "5.4.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.53.1",
-    "vite-tsconfig-paths": "6.0.4",
-    "vitest": "4.0.17"
+    "vite-tsconfig-paths": "6.0.5",
+    "vitest": "4.0.18"
   },
   "ct3aMetadata": {
     "initVersion": "7.39.0"
