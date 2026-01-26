@@ -3,6 +3,10 @@ import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm
 import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFileListInvalidateInterval } from '@/hooks/dataHaven/msp/useFileList';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
+import {
+  MSP_ACTIONS,
+  useMspNotifications,
+} from '@/hooks/notifications/useMspNotifications';
 import type { DappFile } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
 
@@ -24,7 +28,7 @@ export function useDeleteFile({
   enabled,
 }: Props) {
   const client = useStorageHubClient();
-
+  const { errorNotification } = useMspNotifications();
   const {
     data: fileInfo,
     isError: isErrorFileInfo,
@@ -49,6 +53,14 @@ export function useDeleteFile({
     },
     onMutate: () => {
       onCalled?.();
+    },
+    onError: (error) => {
+      console.error('deleteFile error', error);
+      errorNotification({
+        action: MSP_ACTIONS.fileDelete,
+        message: error.message,
+      });
+      onError?.(error);
     },
   });
 

@@ -45,6 +45,9 @@ export const FileRowActionIcon = ({
         setLoading(true);
       }
     },
+    onError: () => {
+      setLoading(false);
+    },
   });
 
   const deleteTooltipLabel = isInProgress
