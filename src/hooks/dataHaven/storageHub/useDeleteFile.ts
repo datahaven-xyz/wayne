@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query';
-import { useGasEstimate } from '@/hooks/chain/EVM/useGasEstimate';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useFileListInvalidateInterval } from '@/hooks/dataHaven/msp/useFileList';
@@ -25,11 +24,6 @@ export function useDeleteFile({
   enabled,
 }: Props) {
   const client = useStorageHubClient();
-  const {
-    maxFeePerGas,
-    maxPriorityFeePerGas,
-    isLoading: isGasLoading,
-  } = useGasEstimate();
 
   const {
     data: fileInfo,
@@ -51,10 +45,7 @@ export function useDeleteFile({
       if (!client) throw new Error('Storage Hub client not ready');
       if (!bucketId) throw new Error('Bucket ID not found');
 
-      return await storageHubService.deleteFile(client!, fileInfo!, {
-        maxFeePerGas,
-        maxPriorityFeePerGas,
-      });
+      return await storageHubService.deleteFile(client!, fileInfo!);
     },
     onMutate: () => {
       onCalled?.();
@@ -85,7 +76,7 @@ export function useDeleteFile({
   return {
     hash,
     deleteFile: mutate,
-    isLoading: isPending || isLoading || isGasLoading,
+    isLoading: isPending || isLoading,
     error,
     isError,
     isSuccess: isSuccessWaitForTxAndConfirm && isSuccessDeleteFile,

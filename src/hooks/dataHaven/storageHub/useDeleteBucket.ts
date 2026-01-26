@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query';
-import { useGasEstimate } from '@/hooks/chain/EVM/useGasEstimate';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import {
@@ -24,11 +23,6 @@ export function useDeleteBucket({
   const client = useStorageHubClient();
   const isDisabled = !client || !bucketId;
   const { errorNotification } = useMspNotifications();
-  const {
-    maxFeePerGas,
-    maxPriorityFeePerGas,
-    isLoading: isGasLoading,
-  } = useGasEstimate();
 
   const {
     data: hash,
@@ -42,10 +36,7 @@ export function useDeleteBucket({
       if (!client) throw new Error('Storage Hub client not ready');
       if (!bucketId) throw new Error('Bucket ID not found');
 
-      return await storageHubService.deleteBucket(client!, bucketId, {
-        maxFeePerGas,
-        maxPriorityFeePerGas,
-      });
+      return await storageHubService.deleteBucket(client!, bucketId);
     },
     onMutate: () => {
       onCalled?.();
