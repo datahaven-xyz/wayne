@@ -50,5 +50,6 @@ export const useEffectDebugger = (
     console.log('[use-effect-debugger] ', changedDeps);
   }
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: not needed
   useEffect(effectHook, [...dependencies]);
 };
