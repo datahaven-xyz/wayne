@@ -156,8 +156,7 @@ export function usePaymentsStreams() {
     queryFn: async () => await mspService.getPaymentStreams(client!),
     enabled: enabled,
     refetchOnWindowFocus: true,
-    refetchInterval: 30_000,
-    refetchIntervalInBackground: true,
+    staleTime: Number.POSITIVE_INFINITY,
   });
 
   return {
