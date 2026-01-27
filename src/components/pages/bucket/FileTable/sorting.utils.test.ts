@@ -271,9 +271,12 @@ describe('dedupeFilesByStatus', () => {
   });
 
   it('does not modify non-file items when deduplicating', () => {
-    const baseFile = createFile('duplicate.txt', 100);
+    const baseDate = new Date('2024-01-01T00:00:00.000Z');
+    const laterDate = new Date('2024-02-01T00:00:00.000Z');
+
+    const baseFile = createFile('duplicate.txt', 100, 'ready', baseDate);
     const duplicate = {
-      ...createFile('duplicate.txt', 150),
+      ...createFile('duplicate.txt', 150, 'ready', laterDate),
       fileKey: baseFile.fileKey,
     };
 
