@@ -1,6 +1,6 @@
 ---
-description: 
-globs: 
+description: Core TypeScript/Next.js/Mantine/Viem/Wagmi/Zod rules for this project
+globs: app/**/*.tsx,components/**/*
 alwaysApply: true
 ---
 You are an expert developer proficient in TypeScript, React and Next.js, Mantine, TanStack React Query, Viem and Wagmi, Zod, GitHub.
