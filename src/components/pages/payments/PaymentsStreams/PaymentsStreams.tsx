@@ -1,4 +1,4 @@
-import { Box, Stack } from '@mantine/core';
+import { Stack } from '@mantine/core';
 import { Activity, type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
@@ -6,7 +6,7 @@ import { PaginationBar } from '@/components/PaginationBar';
 import { PaymentStreamCard } from '@/components/pages/payments/PaymentsStreams/PaymentStreamCard';
 import { usePaymentsStreams } from '@/hooks/dataHaven/msp/useDhSdk';
 
-const INITIAL_PAGE_SIZE = 3;
+const INITIAL_PAGE_SIZE = 5;
 
 export const PaymentsStreams = (): JSX.Element => {
   const { data, isLoading } = usePaymentsStreams();
@@ -57,15 +57,13 @@ export const PaymentsStreams = (): JSX.Element => {
         ) : (
           <>
             {streamCards}
-            <Box mt="md">
-              <PaginationBar
-                totalItems={streams.length}
-                page={page}
-                pageSize={pageSize}
-                onPageChange={setPage}
-                onPageSizeChange={handlePageSizeChange}
-              />
-            </Box>
+            <PaginationBar
+              totalItems={streams.length}
+              page={page}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              onPageSizeChange={handlePageSizeChange}
+            />
           </>
         )}
       </Activity>
