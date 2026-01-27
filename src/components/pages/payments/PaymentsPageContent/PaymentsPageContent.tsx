@@ -2,10 +2,12 @@
 
 import { Card, Group, Stack, Text, ThemeIcon } from '@mantine/core';
 import { IconClockHour3 } from '@tabler/icons-react';
-import type { JSX } from 'react';
+import { type JSX, useMemo } from 'react';
 import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
+import { TokenAmount } from '@/components/TokenAmount';
 import {
+  usePaymentsStreams,
   useStorageRunway,
   useStorageStats,
 } from '@/hooks/dataHaven/msp/useDhSdk';
@@ -16,6 +18,8 @@ import { formatFileSize } from '@/utils/fileSize/fileSize';
 export const PaymentsPageContent = (): JSX.Element => {
   const { timeToDepletion, isLoading, isCritical } = useStorageRunway();
   const { data: storageStats, isLoading: isStatsLoading } = useStorageStats();
+  const { data: paymentStreams, isLoading: isStreamsLoading } =
+    usePaymentsStreams();
 
   const formattedRunway =
     timeToDepletion > 0
@@ -38,6 +42,29 @@ export const PaymentsPageContent = (): JSX.Element => {
   const totalSizeLabel = isStatsLoading
     ? 'Calculating…'
     : formatFileSize(storageStats?.totalSizeBytes ?? 0);
+
+  const { totalPaid, totalCostPerTick } = useMemo(() => {
+    const streams = paymentStreams?.streams ?? [];
+
+    return streams.reduce(
+      (totals, stream) => {
+        try {
+          totals.totalPaid += BigInt(stream.totalAmountPaid ?? '0');
+        } catch {
+          totals.totalPaid += 0n;
+        }
+
+        try {
+          totals.totalCostPerTick += BigInt(stream.costPerTick ?? '0');
+        } catch {
+          totals.totalCostPerTick += 0n;
+        }
+
+        return totals;
+      },
+      { totalPaid: 0n, totalCostPerTick: 0n },
+    );
+  }, [paymentStreams?.streams]);
 
   return (
     <Stack gap="lg">
@@ -85,7 +112,7 @@ export const PaymentsPageContent = (): JSX.Element => {
           <Text c="dimmed" size="sm">
             Storage usage
           </Text>
-          <Group gap="xl">
+          <Group gap="xl" wrap="wrap">
             <Stack gap={4}>
               <Text c="dimmed" size="xs">
                 Total buckets
@@ -103,6 +130,21 @@ export const PaymentsPageContent = (): JSX.Element => {
                 Storage used
               </Text>
               <Text fw={600}>{totalSizeLabel}</Text>
+            </Stack>
+            <Stack gap={4}>
+              <Text c="dimmed" size="xs">
+                Total paid
+              </Text>
+              <TokenAmount amount={totalPaid} isLoading={isStreamsLoading} />
+            </Stack>
+            <Stack gap={4}>
+              <Text c="dimmed" size="xs">
+                Total cost / tick
+              </Text>
+              <TokenAmount
+                amount={totalCostPerTick}
+                isLoading={isStreamsLoading}
+              />
             </Stack>
           </Group>
         </Stack>
