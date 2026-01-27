@@ -1,8 +1,8 @@
 'use client';
 
-import { Card, Group, Stack, Text, ThemeIcon } from '@mantine/core';
+import { Card, Group, Skeleton, Stack, Text, ThemeIcon } from '@mantine/core';
 import { IconClockHour3 } from '@tabler/icons-react';
-import { type JSX, useMemo } from 'react';
+import { Activity, type JSX, useMemo } from 'react';
 import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
 import { getPaymentStreamTotals } from '@/components/pages/payments/PaymentsPageContent/paymentsPageContent.utils';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
@@ -33,16 +33,6 @@ export const PaymentsPageContent = (): JSX.Element => {
   const summaryValue = isLoading
     ? 'Calculating…'
     : (formattedRunway ?? 'Add funds to continue streaming');
-
-  const totalBucketsLabel = isStatsLoading
-    ? 'Calculating…'
-    : String(storageStats?.totalBuckets ?? 0);
-  const totalFilesLabel = isStatsLoading
-    ? 'Calculating…'
-    : String(storageStats?.totalFiles ?? 0);
-  const totalSizeLabel = isStatsLoading
-    ? 'Calculating…'
-    : formatFileSize(storageStats?.totalSizeBytes ?? 0);
 
   const { totalPaid, totalCostPerTick } = useMemo(() => {
     return getPaymentStreamTotals(paymentStreams?.streams ?? []);
@@ -103,19 +93,36 @@ export const PaymentsPageContent = (): JSX.Element => {
                 <Text c="dimmed" size="xs">
                   Total buckets
                 </Text>
-                <Text fw={600}>{totalBucketsLabel}</Text>
+                <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
+                  <Skeleton h={16} w={48} />
+                </Activity>
+                <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
+                  <Text fw={600}>{storageStats?.totalBuckets ?? 0}</Text>
+                </Activity>
               </Stack>
               <Stack gap={4}>
                 <Text c="dimmed" size="xs">
                   Total files
                 </Text>
-                <Text fw={600}>{totalFilesLabel}</Text>
+                <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
+                  <Skeleton h={16} w={48} />
+                </Activity>
+                <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
+                  <Text fw={600}>{storageStats?.totalFiles ?? 0}</Text>
+                </Activity>
               </Stack>
               <Stack gap={4}>
                 <Text c="dimmed" size="xs">
                   Storage used
                 </Text>
-                <Text fw={600}>{totalSizeLabel}</Text>
+                <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
+                  <Skeleton h={16} w={80} />
+                </Activity>
+                <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
+                  <Text fw={600}>
+                    {formatFileSize(storageStats?.totalSizeBytes ?? 0)}
+                  </Text>
+                </Activity>
               </Stack>
               <Stack gap={4}>
                 <Text c="dimmed" size="xs">
