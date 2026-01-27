@@ -1,4 +1,4 @@
-import { Stack } from '@mantine/core';
+import { Stack, Text } from '@mantine/core';
 import { Activity, type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
@@ -48,6 +48,9 @@ export const PaymentsStreams = (): JSX.Element => {
 
   return (
     <Stack>
+      <Text fw={600} size="lg">
+        Payment Streams
+      </Text>
       <Activity mode={isLoading ? 'visible' : 'hidden'}>
         <PageLoader />
       </Activity>

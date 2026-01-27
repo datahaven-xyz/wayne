@@ -21,7 +21,7 @@ export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
     >
       <Group justify="space-between" wrap="nowrap" mb="xs">
         <Title fz={{ base: 16, sm: 18 }} order={4}>
-          #{index} Payment Stream
+          #{index}
         </Title>
         <Group gap="sm" wrap="nowrap">
           <Address
