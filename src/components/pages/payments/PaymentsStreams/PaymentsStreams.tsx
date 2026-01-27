@@ -32,7 +32,7 @@ export const PaymentsStreams = (): JSX.Element => {
   const streamCards = useMemo(() => {
     return pagedStreams.map((stream, index) => (
       <PaymentStreamCard
-        key={stream.provider}
+        key={`${stream.provider}-${startIndex + index}`}
         stream={stream}
         index={startIndex + index + 1}
       />

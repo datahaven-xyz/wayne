@@ -16,8 +16,8 @@ interface InfoRowProps {
 
 function InfoRow({ label, value }: InfoRowProps): JSX.Element {
   return (
-    <Group gap="sm" align="center">
-      <Text fw={600} size="sm" c="dimmed" style={{ width: 140 }}>
+    <Group gap="xs" align="center">
+      <Text fw={600} size="xs" c="dimmed" w={{ base: 96, sm: 120 }}>
         {label}
       </Text>
       {value}
@@ -28,27 +28,34 @@ function InfoRow({ label, value }: InfoRowProps): JSX.Element {
 export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
   return (
     <Card
-      p={{ sm: 'xl', base: 'lg' }}
-      h="100%"
+      p={{ sm: 'md', base: 'sm' }}
       withBorder
-      shadow="sm"
+      shadow="xs"
       radius="md"
       role="region"
       aria-label="Payment stream"
     >
-      <Group justify="space-between" wrap="nowrap" mb="sm">
-        <Title fz={{ base: 20, sm: 24 }} order={3}>
+      <Group justify="space-between" wrap="nowrap" mb="xs">
+        <Title fz={{ base: 16, sm: 18 }} order={4}>
           #{index} Payment Stream
         </Title>
-        <Badge variant="light" size="xl" radius="sm" tt="uppercase">
+        <Badge variant="light" size="md" radius="sm" tt="uppercase">
           {stream.providerType}
         </Badge>
       </Group>
 
-      <Stack gap="xs">
+      <Stack gap={4}>
         <InfoRow
           label="Provider"
-          value={<Address address={stream.provider} copyable truncate />}
+          value={
+            <Address
+              address={stream.provider}
+              copyable
+              truncate
+              pre={6}
+              post={4}
+            />
+          }
         />
         <InfoRow
           label="Total Paid"

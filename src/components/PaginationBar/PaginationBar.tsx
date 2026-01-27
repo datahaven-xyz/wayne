@@ -1,5 +1,4 @@
 import { Card, Group, Pagination, Select, Text } from '@mantine/core';
-import { usePagination } from '@mantine/hooks';
 import type { JSX } from 'react';
 
 type Props = {
@@ -27,16 +26,18 @@ export const PaginationBar = ({
 }: Props): JSX.Element => {
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 
-  const pagination = usePagination({
-    total: totalPages,
-    page,
-    onChange: onPageChange,
-    siblings: 1,
-    boundaries: 1,
-  });
-
   const startItem = totalItems === 0 ? 0 : (page - 1) * pageSize + 1;
   const endItem = Math.min(page * pageSize, totalItems);
+
+  const handlePageSizeChange = (value: string | null) => {
+    const parsedValue = Number.parseInt(value ?? '', 10);
+    if (!Number.isFinite(parsedValue) || parsedValue <= 0) {
+      return;
+    }
+
+    onPageSizeChange(parsedValue);
+    onPageChange(1);
+  };
 
   return (
     <Card mt="md">
@@ -48,10 +49,7 @@ export const PaginationBar = ({
           <Select
             visibleFrom="sm"
             value={pageSize?.toString()}
-            onChange={(value) => {
-              onPageSizeChange(Number(value));
-              onPageChange(1);
-            }}
+            onChange={handlePageSizeChange}
             data={PAGE_SIZE_OPTIONS}
             w={80}
             size="sm"
@@ -63,12 +61,14 @@ export const PaginationBar = ({
             {startItem}-{endItem} of {totalItems} items
           </Text>
           <Pagination
-            value={pagination.active}
-            onChange={pagination.setPage}
+            value={page}
+            onChange={onPageChange}
             total={totalPages}
             withControls
             size="sm"
             radius="md"
+            siblings={1}
+            boundaries={1}
           />
         </Group>
       </Group>
