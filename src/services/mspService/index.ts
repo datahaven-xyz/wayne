@@ -15,6 +15,7 @@ import {
   getPeerIDs,
   getValuePropositions,
 } from '@/services/mspService/info';
+import { getStorageStats } from '@/services/mspService/stats';
 
 export const mspService = {
   SIWE,
@@ -34,4 +35,5 @@ export const mspService = {
   getInfo,
   getValuePropositions,
   getPeerIDs,
+  getStorageStats,
 } as const;

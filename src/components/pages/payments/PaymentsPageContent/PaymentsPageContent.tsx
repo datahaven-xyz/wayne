@@ -5,12 +5,17 @@ import { IconClockHour3 } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
-import { useStorageRunway } from '@/hooks/dataHaven/msp/useDhSdk';
+import {
+  useStorageRunway,
+  useStorageStats,
+} from '@/hooks/dataHaven/msp/useDhSdk';
 
 import { formatDurationFromSeconds } from '@/utils/date/date';
+import { formatFileSize } from '@/utils/fileSize/fileSize';
 
 export const PaymentsPageContent = (): JSX.Element => {
   const { timeToDepletion, isLoading, isCritical } = useStorageRunway();
+  const { data: storageStats, isLoading: isStatsLoading } = useStorageStats();
 
   const formattedRunway =
     timeToDepletion > 0
@@ -23,6 +28,16 @@ export const PaymentsPageContent = (): JSX.Element => {
   const summaryValue = isLoading
     ? 'Calculating…'
     : (formattedRunway ?? 'Add funds to continue streaming');
+
+  const totalBucketsLabel = isStatsLoading
+    ? 'Calculating…'
+    : String(storageStats?.totalBuckets ?? 0);
+  const totalFilesLabel = isStatsLoading
+    ? 'Calculating…'
+    : String(storageStats?.totalFiles ?? 0);
+  const totalSizeLabel = isStatsLoading
+    ? 'Calculating…'
+    : formatFileSize(storageStats?.totalSizeBytes ?? 0);
 
   return (
     <Stack gap="lg">
@@ -64,6 +79,33 @@ export const PaymentsPageContent = (): JSX.Element => {
             </Text>
           ) : null}
         </Group>
+      </Card>
+      <Card withBorder>
+        <Stack gap="sm">
+          <Text c="dimmed" size="sm">
+            Storage usage
+          </Text>
+          <Group gap="xl">
+            <Stack gap={4}>
+              <Text c="dimmed" size="xs">
+                Total buckets
+              </Text>
+              <Text fw={600}>{totalBucketsLabel}</Text>
+            </Stack>
+            <Stack gap={4}>
+              <Text c="dimmed" size="xs">
+                Total files
+              </Text>
+              <Text fw={600}>{totalFilesLabel}</Text>
+            </Stack>
+            <Stack gap={4}>
+              <Text c="dimmed" size="xs">
+                Storage used
+              </Text>
+              <Text fw={600}>{totalSizeLabel}</Text>
+            </Stack>
+          </Group>
+        </Stack>
       </Card>
       <PaymentsStreams />
     </Stack>

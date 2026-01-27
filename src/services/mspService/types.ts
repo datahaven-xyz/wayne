@@ -73,6 +73,12 @@ export interface DappBucket {
   valuePropId: string;
 }
 
+export interface DappStorageStats {
+  totalBuckets: number;
+  totalFiles: number;
+  totalSizeBytes: number;
+}
+
 // ts-unused-exports:disable-next-line
 export interface DappUploadReceipt {
   bucketId: string;
