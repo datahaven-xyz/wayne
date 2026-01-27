@@ -1,5 +1,5 @@
 import { Box, Stack } from '@mantine/core';
-import { type JSX, useEffect, useMemo, useState } from 'react';
+import { Activity, type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
 import { PaginationBar } from '@/components/PaginationBar';
@@ -39,10 +39,6 @@ export const PaymentsStreams = (): JSX.Element => {
     ));
   }, [pagedStreams, startIndex]);
 
-  if (isLoading) {
-    return <PageLoader />;
-  }
-
   const isEmpty = !isLoading && streams.length === 0;
 
   const handlePageSizeChange = (newPageSize: number) => {
@@ -52,22 +48,27 @@ export const PaymentsStreams = (): JSX.Element => {
 
   return (
     <Stack>
-      {isEmpty ? (
-        <NoRecordsFound label="No payment streams found" />
-      ) : (
-        <>
-          {streamCards}
-          <Box mt="md">
-            <PaginationBar
-              totalItems={streams.length}
-              page={page}
-              pageSize={pageSize}
-              onPageChange={setPage}
-              onPageSizeChange={handlePageSizeChange}
-            />
-          </Box>
-        </>
-      )}
+      <Activity mode={isLoading ? 'visible' : 'hidden'}>
+        <PageLoader />
+      </Activity>
+      <Activity mode={!isLoading ? 'visible' : 'hidden'}>
+        {isEmpty ? (
+          <NoRecordsFound label="No payment streams found" />
+        ) : (
+          <>
+            {streamCards}
+            <Box mt="md">
+              <PaginationBar
+                totalItems={streams.length}
+                page={page}
+                pageSize={pageSize}
+                onPageChange={setPage}
+                onPageSizeChange={handlePageSizeChange}
+              />
+            </Box>
+          </>
+        )}
+      </Activity>
     </Stack>
   );
 };
