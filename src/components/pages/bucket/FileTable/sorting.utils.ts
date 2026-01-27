@@ -1,4 +1,5 @@
 import {
+  type DappFile,
   type DappFilesAndVirtualFolders,
   isFile,
 } from '@/services/mspService/types';
@@ -39,4 +40,26 @@ export function sortFiles(
   });
 
   return sorted;
+}
+
+export function dedupeFilesByStatus(
+  files: DappFilesAndVirtualFolders[],
+): DappFilesAndVirtualFolders[] {
+  return files.filter((file, index) => {
+    if (isFile(file)) {
+      const foundDuplicate = files.find(
+        (candidate, candidateIndex): candidate is DappFile =>
+          candidateIndex !== index &&
+          isFile(candidate) &&
+          candidate.fileKey === file.fileKey,
+      );
+
+      if (!foundDuplicate) {
+        return true;
+      }
+
+      return file.uploadedAt < foundDuplicate.uploadedAt;
+    }
+    return true;
+  });
 }
