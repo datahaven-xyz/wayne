@@ -22,6 +22,23 @@ export function useBucketList() {
   };
 }
 
+export function useStorageStats() {
+  const client = useMspClient();
+  const isMspAuthValid = useIsTokenValid();
+  const enabled = !!client && !!isMspAuthValid;
+
+  const query = useQuery({
+    queryKey: ['storageStats', client?.config.baseUrl],
+    queryFn: () => mspService.getStorageStats(client!),
+    enabled: enabled,
+  });
+
+  return {
+    ...query,
+    isLoading: !enabled || query.isLoading,
+  };
+}
+
 export function useBucket(id: string, options?: { skipAuth?: boolean }) {
   const client = useMspClient();
   const isMspAuthValid = useIsTokenValid();
@@ -139,8 +156,7 @@ export function usePaymentsStreams() {
     queryFn: async () => await mspService.getPaymentStreams(client!),
     enabled: enabled,
     refetchOnWindowFocus: true,
-    refetchInterval: 30_000,
-    refetchIntervalInBackground: true,
+    staleTime: Number.POSITIVE_INFINITY,
   });
 
   return {

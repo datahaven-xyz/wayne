@@ -1,10 +1,13 @@
 ---
----
-description: 
-globs: 
+description: Guidance for integrating Reown AppKit + Wagmi in Next.js (wallet connect, config, providers).
+globs:
+  - "app/**/*.{ts,tsx}"
+  - "src/app/**/*.{ts,tsx}"
+  - "src/**/config/**/*.{ts,tsx}"
+  - "src/**/context/**/*.{ts,tsx}"
+  - "src/**/*{appkit,wagmi,web3,wallet}*.{ts,tsx}"
 alwaysApply: false
 ---
-MDC
 # :jigsaw: Reown AppKit: Overview
 
 **Reown AppKit** is a free, open-source toolkit to integrate wallet connections and Web3 features in any app. It supports:

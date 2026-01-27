@@ -1,5 +1,5 @@
 import { Badge, Card, Group, Stack, Text, Title } from '@mantine/core';
-import type { JSX, ReactNode } from 'react';
+import type { JSX } from 'react';
 import { Address } from '@/components/Address/Address';
 import { TokenAmount } from '@/components/TokenAmount';
 import type { DappPaymentStream } from '@/services/mspService/types';
@@ -9,56 +9,50 @@ interface Props {
   index: number;
 }
 
-interface InfoRowProps {
-  label: string;
-  value: ReactNode;
-}
-
-function InfoRow({ label, value }: InfoRowProps): JSX.Element {
-  return (
-    <Group gap="sm" align="center">
-      <Text fw={600} size="sm" c="dimmed" style={{ width: 140 }}>
-        {label}
-      </Text>
-      {value}
-    </Group>
-  );
-}
-
 export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
   return (
     <Card
-      p={{ sm: 'xl', base: 'lg' }}
-      h="100%"
+      p={{ sm: 'md', base: 'sm' }}
       withBorder
-      shadow="sm"
+      shadow="xs"
       radius="md"
       role="region"
       aria-label="Payment stream"
     >
-      <Group justify="space-between" wrap="nowrap" mb="sm">
-        <Title fz={{ base: 20, sm: 24 }} order={3}>
-          #{index} Payment Stream
+      <Group justify="space-between" wrap="nowrap" mb="xs">
+        <Title fz={{ base: 16, sm: 18 }} order={4}>
+          #{index}
         </Title>
-        <Badge variant="light" size="xl" radius="sm" tt="uppercase">
-          {stream.providerType}
-        </Badge>
+        <Group gap="sm" wrap="nowrap">
+          <Address
+            address={stream.provider}
+            copyable
+            truncate
+            pre={6}
+            post={4}
+          />
+          <Badge variant="light" size="lg" radius="sm">
+            <Text size="xs" fw={600} tt="uppercase">
+              {stream.providerType}
+            </Text>
+          </Badge>
+        </Group>
       </Group>
 
-      <Stack gap="xs">
-        <InfoRow
-          label="Provider"
-          value={<Address address={stream.provider} copyable truncate />}
-        />
-        <InfoRow
-          label="Total Paid"
-          value={<TokenAmount amount={stream.totalAmountPaid} />}
-        />
-        <InfoRow
-          label="Cost / Tick"
-          value={<TokenAmount amount={stream.costPerTick} />}
-        />
-      </Stack>
+      <Group gap="xl" wrap="wrap">
+        <Stack gap={2}>
+          <Text fw={600} size="xs" c="dimmed">
+            Total Paid
+          </Text>
+          <TokenAmount amount={stream.totalAmountPaid} />
+        </Stack>
+        <Stack gap={2}>
+          <Text fw={600} size="xs" c="dimmed">
+            Cost / Tick
+          </Text>
+          <TokenAmount amount={stream.costPerTick} />
+        </Stack>
+      </Group>
     </Card>
   );
 };
