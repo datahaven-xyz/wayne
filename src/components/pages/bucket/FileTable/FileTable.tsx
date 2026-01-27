@@ -14,7 +14,12 @@ import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 
 import { FileTableRows } from './FileTableRows';
 import { SortIcon } from './SortIcon';
-import { type SortDirection, type SortField, sortFiles } from './sorting.utils';
+import {
+  dedupeFilesByStatus,
+  type SortDirection,
+  type SortField,
+  sortFiles,
+} from './sorting.utils';
 
 export const FileTable = ({
   files,
@@ -33,8 +38,18 @@ export const FileTable = ({
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
   const sortedFiles = useMemo(() => {
-    return sortFiles(files, sortField, sortDirection);
+    const filteredFiles = dedupeFilesByStatus(files);
+    return sortFiles(filteredFiles, sortField, sortDirection);
   }, [files, sortField, sortDirection]);
+
+  console.log(
+    '\x1b[34m████████████████████▓▓▒▒░ FileTable.tsx:39 ░▒▒▓▓████████████████████\x1b[0m',
+  );
+  console.log('* sortedFiles = ');
+  console.log(sortedFiles);
+  console.log(
+    '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+  );
 
   const totalPages = Math.max(1, Math.ceil(sortedFiles.length / pageSize));
 

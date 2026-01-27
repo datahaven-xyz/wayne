@@ -5,7 +5,7 @@ import type {
   DappVirtualFolder,
 } from '@/services/mspService/types';
 import type { PendingFile } from '@/state/pendingFiles/pendingFiles.atoms';
-import { sortFiles } from './sorting.utils';
+import { dedupeFilesByStatus, sortFiles } from './sorting.utils';
 
 const createFile = (
   name: string,
@@ -210,5 +210,85 @@ describe('sortFiles', () => {
 
       expect(files).toEqual(original);
     });
+  });
+});
+
+describe('dedupeFilesByStatus', () => {
+  it('returns the same list when there are no duplicate fileKeys', () => {
+    const files = [
+      createFile('file1.txt', 100),
+      createFile('file2.txt', 200),
+      createFolder('folder'),
+      createVirtualFolder('vfolder'),
+      createPendingFile('pending-file'),
+    ];
+
+    const result = dedupeFilesByStatus(files);
+
+    expect(result).toHaveLength(files.length);
+    expect(result).toEqual(files);
+  });
+
+  it('keeps the earliest uploaded file when there are two files with the same fileKey', () => {
+    const earlierDate = new Date('2024-01-01T00:00:00.000Z');
+    const laterDate = new Date('2024-02-01T00:00:00.000Z');
+
+    const original = createFile('duplicate.txt', 100, 'ready', earlierDate);
+    const duplicate = {
+      ...createFile('duplicate.txt', 150, 'inProgress', laterDate),
+      fileKey: original.fileKey,
+    };
+
+    const files = [original, duplicate];
+
+    const result = dedupeFilesByStatus(files);
+
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual(original);
+  });
+
+  it('keeps only the earliest uploaded file when there are more than two duplicates', () => {
+    const firstDate = new Date('2024-01-01T00:00:00.000Z');
+    const secondDate = new Date('2024-02-01T00:00:00.000Z');
+    const thirdDate = new Date('2024-03-01T00:00:00.000Z');
+
+    const first = createFile('duplicate.txt', 100, 'ready', firstDate);
+    const second = {
+      ...createFile('duplicate.txt', 150, 'inProgress', secondDate),
+      fileKey: first.fileKey,
+    };
+    const third = {
+      ...createFile('duplicate.txt', 200, 'expired', thirdDate),
+      fileKey: first.fileKey,
+    };
+
+    const files = [first, second, third];
+
+    const result = dedupeFilesByStatus(files);
+
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual(first);
+  });
+
+  it('does not modify non-file items when deduplicating', () => {
+    const baseFile = createFile('duplicate.txt', 100);
+    const duplicate = {
+      ...createFile('duplicate.txt', 150),
+      fileKey: baseFile.fileKey,
+    };
+
+    const folder = createFolder('folder');
+    const virtualFolder = createVirtualFolder('vfolder');
+    const pendingFile = createPendingFile('pending-file');
+
+    const files = [folder, baseFile, virtualFolder, pendingFile, duplicate];
+
+    const result = dedupeFilesByStatus(files);
+
+    // One of the duplicate files should be removed, but all non-file items remain
+    expect(result).toHaveLength(files.length - 1);
+    expect(result).toContainEqual(folder);
+    expect(result).toContainEqual(virtualFolder);
+    expect(result).toContainEqual(pendingFile);
   });
 });
