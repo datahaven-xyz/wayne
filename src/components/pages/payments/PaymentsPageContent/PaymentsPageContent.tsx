@@ -4,6 +4,7 @@ import { Card, Group, Stack, Text, ThemeIcon } from '@mantine/core';
 import { IconClockHour3 } from '@tabler/icons-react';
 import { type JSX, useMemo } from 'react';
 import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
+import { getPaymentStreamTotals } from '@/components/pages/payments/PaymentsPageContent/paymentsPageContent.utils';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
 import { TokenAmount } from '@/components/TokenAmount';
 import {
@@ -44,26 +45,7 @@ export const PaymentsPageContent = (): JSX.Element => {
     : formatFileSize(storageStats?.totalSizeBytes ?? 0);
 
   const { totalPaid, totalCostPerTick } = useMemo(() => {
-    const streams = paymentStreams?.streams ?? [];
-
-    return streams.reduce(
-      (totals, stream) => {
-        try {
-          totals.totalPaid += BigInt(stream.totalAmountPaid ?? '0');
-        } catch {
-          totals.totalPaid += 0n;
-        }
-
-        try {
-          totals.totalCostPerTick += BigInt(stream.costPerTick ?? '0');
-        } catch {
-          totals.totalCostPerTick += 0n;
-        }
-
-        return totals;
-      },
-      { totalPaid: 0n, totalCostPerTick: 0n },
-    );
+    return getPaymentStreamTotals(paymentStreams?.streams ?? []);
   }, [paymentStreams?.streams]);
 
   return (
