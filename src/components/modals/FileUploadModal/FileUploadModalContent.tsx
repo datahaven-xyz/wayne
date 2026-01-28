@@ -238,6 +238,18 @@ export function FileUploadModalContent({
             showLoaderBeforeMount
           />
         </Group>
+        <Group justify="space-between" gap="xs" wrap="nowrap">
+          <Text fw={600} size="sm">
+            Storage Cost (30 days)
+          </Text>
+          <TokenAmount
+            size="sm"
+            amount={uploadCosts?.cost30d ?? 0}
+            maxDecimals={8}
+            isLoading={isNotDefined(uploadCosts) && isDefined(file)}
+            showLoaderBeforeMount
+          />
+        </Group>
       </Stack>
       {(hasDuplicateFile || isError) && (
         <ErrorText ta="center">
