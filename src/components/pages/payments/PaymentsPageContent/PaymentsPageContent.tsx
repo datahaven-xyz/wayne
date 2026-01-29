@@ -7,12 +7,12 @@ import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
 import { getPaymentStreamTotals } from '@/components/pages/payments/PaymentsPageContent/paymentsPageContent.utils';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
 import { TokenAmount } from '@/components/TokenAmount';
+import { UserBalance } from '@/components/UserBalance/UserBalance';
 import {
   usePaymentsStreams,
   useStorageRunway,
   useStorageStats,
 } from '@/hooks/dataHaven/msp/useDhSdk';
-
 import { formatDurationFromSeconds } from '@/utils/date/date';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 
@@ -42,7 +42,7 @@ export const PaymentsPageContent = (): JSX.Element => {
     <Stack gap="lg">
       <Card withBorder>
         <Stack gap="md">
-          <Group align="flex-start" justify="space-between">
+          <Group align="flex-start" justify="space-between" wrap="wrap">
             <Group gap="sm">
               <ThemeIcon
                 color={isCritical ? 'orange' : 'green'}
@@ -77,68 +77,98 @@ export const PaymentsPageContent = (): JSX.Element => {
                 </Text>
               </Stack>
             </Group>
-            {isCritical && !isLoading ? (
-              <Text c="orange.6" fw={500} size="sm">
-                Below 7-day runway
-              </Text>
-            ) : null}
+            <Stack align="flex-end" gap="xs">
+              {isCritical && !isLoading ? (
+                <Text c="orange.6" fw={500} size="sm">
+                  Below 7-day runway
+                </Text>
+              ) : null}
+              <UserBalance />
+            </Stack>
           </Group>
 
           <Stack gap="sm">
-            <Text c="dimmed" size="sm">
-              Storage usage
-            </Text>
-            <Group gap="xl" wrap="wrap">
-              <Stack gap={4}>
-                <Text c="dimmed" size="xs">
-                  Total buckets
-                </Text>
-                <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
-                  <Skeleton h={16} w={48} />
-                </Activity>
-                <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
-                  <Text fw={600}>{storageStats?.totalBuckets ?? 0}</Text>
-                </Activity>
-              </Stack>
-              <Stack gap={4}>
-                <Text c="dimmed" size="xs">
-                  Total files
-                </Text>
-                <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
-                  <Skeleton h={16} w={48} />
-                </Activity>
-                <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
-                  <Text fw={600}>{storageStats?.totalFiles ?? 0}</Text>
-                </Activity>
-              </Stack>
-              <Stack gap={4}>
-                <Text c="dimmed" size="xs">
-                  Storage used
-                </Text>
-                <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
-                  <Skeleton h={16} w={80} />
-                </Activity>
-                <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
-                  <Text fw={600}>
-                    {formatFileSize(storageStats?.totalSizeBytes ?? 0)}
-                  </Text>
-                </Activity>
-              </Stack>
-              <Stack gap={4}>
-                <Text c="dimmed" size="xs">
-                  Total paid
-                </Text>
-                <TokenAmount amount={totalPaid} isLoading={isStreamsLoading} />
-              </Stack>
-              <Stack gap={4}>
-                <Text c="dimmed" size="xs">
-                  Total cost / tick
-                </Text>
-                <TokenAmount
-                  amount={totalCostPerTick}
-                  isLoading={isStreamsLoading}
-                />
-              </Stack>
+            <Text size="sm">Storage usage</Text>
+            <Group align="stretch" gap="md" grow wrap="wrap">
+              <Card withBorder p="md" radius="md">
+                <Group gap="xl" wrap="wrap">
+                  <Stack gap={4}>
+                    <Text c="dimmed" size="xs">
+                      Total buckets
+                    </Text>
+                    <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
+                      <Skeleton h={16} w={48} />
+                    </Activity>
+                    <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
+                      <Text fw={600}>{storageStats?.totalBuckets ?? 0}</Text>
+                    </Activity>
+                  </Stack>
+                  <Stack gap={4}>
+                    <Text c="dimmed" size="xs">
+                      Total files
+                    </Text>
+                    <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
+                      <Skeleton h={16} w={48} />
+                    </Activity>
+                    <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
+                      <Text fw={600}>{storageStats?.totalFiles ?? 0}</Text>
+                    </Activity>
+                  </Stack>
+                  <Stack gap={4}>
+                    <Text c="dimmed" size="xs">
+                      Storage used
+                    </Text>
+                    <Activity mode={isStatsLoading ? 'visible' : 'hidden'}>
+                      <Skeleton h={16} w={80} />
+                    </Activity>
+                    <Activity mode={!isStatsLoading ? 'visible' : 'hidden'}>
+                      <Text fw={600}>
+                        {formatFileSize(storageStats?.totalSizeBytes ?? 0)}
+                      </Text>
+                    </Activity>
+                  </Stack>
+                </Group>
+              </Card>
+              <Card withBorder p="md" radius="md">
+                <Group gap="xl" wrap="wrap">
+                  <Stack gap={4}>
+                    <Group align="center" gap={4}>
+                      <Text c="dimmed" size="xs">
+                        Total paid
+                      </Text>
+                      <InfoTooltipIcon>
+                        <TokenAmount
+                          amount={totalPaid}
+                          isLoading={isStreamsLoading}
+                        />
+                      </InfoTooltipIcon>
+                    </Group>
+                    <TokenAmount
+                      amount={totalPaid}
+                      isLoading={isStreamsLoading}
+                      maxDecimals={8}
+                    />
+                  </Stack>
+                  <Stack gap={4}>
+                    <Group align="center" gap={4}>
+                      <Text c="dimmed" size="xs">
+                        Total cost / tick
+                      </Text>
+                      <InfoTooltipIcon>
+                        <TokenAmount
+                          amount={totalCostPerTick}
+                          isLoading={isStreamsLoading}
+                        />
+                      </InfoTooltipIcon>
+                    </Group>
+                    <TokenAmount
+                      amount={totalCostPerTick}
+                      isLoading={isStreamsLoading}
+                      maxDecimals={8}
+                    />
+                  </Stack>
+                </Group>
+              </Card>
             </Group>
           </Stack>
         </Stack>
