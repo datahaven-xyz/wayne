@@ -1,7 +1,6 @@
 import { TypeRegistry } from '@polkadot/types';
 import type { AccountId20, H256 } from '@polkadot/types/interfaces';
 import type { Address } from 'viem';
-import { format0xPrefixId } from '@/utils/bucketId';
 
 export function createOwner(address: Address) {
   try {
@@ -15,10 +14,9 @@ export function createOwner(address: Address) {
 }
 
 export function createBucketIdH256(bucketId: string) {
-  const fixedBucketId = format0xPrefixId(bucketId);
   try {
     const registry = new TypeRegistry();
-    return registry.createType('H256', fixedBucketId) as H256;
+    return registry.createType('H256', bucketId) as H256;
   } catch (error) {
     console.error('Create bucket id failed', error);
     console.log('bucketId', bucketId);
