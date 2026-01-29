@@ -8,14 +8,11 @@ import { getPaymentStreamTotals } from '@/components/pages/payments/PaymentsPage
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
 import { TokenAmount } from '@/components/TokenAmount';
 import { UserBalance } from '@/components/UserBalance/UserBalance';
-import { DisplayFallback } from '@/config/config.constants';
 import {
   usePaymentsStreams,
   useStorageRunway,
   useStorageStats,
 } from '@/hooks/dataHaven/msp/useDhSdk';
-import { useChainConfig } from '@/hooks/useChainConfig';
-import { useFormatValue } from '@/hooks/useFormatValue';
 import { formatDurationFromSeconds } from '@/utils/date/date';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 
@@ -24,7 +21,6 @@ export const PaymentsPageContent = (): JSX.Element => {
   const { data: storageStats, isLoading: isStatsLoading } = useStorageStats();
   const { data: paymentStreams, isLoading: isStreamsLoading } =
     usePaymentsStreams();
-  const chainConfig = useChainConfig();
 
   const formattedRunway =
     timeToDepletion > 0
@@ -41,29 +37,6 @@ export const PaymentsPageContent = (): JSX.Element => {
   const { totalPaid, totalCostPerTick } = useMemo(() => {
     return getPaymentStreamTotals(paymentStreams?.streams ?? []);
   }, [paymentStreams?.streams]);
-
-  const totalPaidAssetAmount = chainConfig.getAssetAmount(totalPaid);
-  const totalCostAssetAmount = chainConfig.getAssetAmount(totalCostPerTick);
-  const totalPaidFull = useFormatValue({
-    value: totalPaidAssetAmount?.toDecimal(18),
-    maxDecimals: 18,
-    raw: true,
-  });
-  const totalCostFull = useFormatValue({
-    value: totalCostAssetAmount?.toDecimal(18),
-    maxDecimals: 18,
-    raw: true,
-  });
-  const totalPaidTooltip = isStreamsLoading
-    ? 'Calculating…'
-    : totalPaidFull
-      ? `${totalPaidFull} ${totalPaidAssetAmount?.getSymbol() ?? ''}`.trim()
-      : DisplayFallback.Dash;
-  const totalCostTooltip = isStreamsLoading
-    ? 'Calculating…'
-    : totalCostFull
-      ? `${totalCostFull} ${totalCostAssetAmount?.getSymbol() ?? ''}`.trim()
-      : DisplayFallback.Dash;
 
   return (
     <Stack gap="lg">
@@ -164,7 +137,10 @@ export const PaymentsPageContent = (): JSX.Element => {
                         Total paid
                       </Text>
                       <InfoTooltipIcon>
-                        <Text size="xs">{totalPaidTooltip}</Text>
+                        <TokenAmount
+                          amount={totalPaid}
+                          isLoading={isStreamsLoading}
+                        />
                       </InfoTooltipIcon>
                     </Group>
                     <TokenAmount
@@ -179,7 +155,10 @@ export const PaymentsPageContent = (): JSX.Element => {
                         Total cost / tick
                       </Text>
                       <InfoTooltipIcon>
-                        <Text size="xs">{totalCostTooltip}</Text>
+                        <TokenAmount
+                          amount={totalCostPerTick}
+                          isLoading={isStreamsLoading}
+                        />
                       </InfoTooltipIcon>
                     </Group>
                     <TokenAmount
