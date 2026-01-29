@@ -1,8 +1,7 @@
 import { type Atom, atom } from 'jotai';
-import { loadable } from 'jotai/utils';
-import type { Loadable } from 'jotai/vanilla/utils/loadable';
 import { CHAIN_KEYS } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
+import { type Loadable, loadable } from '@/utils/jotai';
 import { createTokenAtom } from './tokens.utils';
 
 export const tokenAtomsByChainKey = CHAIN_KEYS.reduce(
