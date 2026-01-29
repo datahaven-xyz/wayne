@@ -4,7 +4,6 @@ import { ReplicationLevel, StorageHubClient } from '@storagehub-sdk/core';
 import type { Address, Chain, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import type { DappFileInfo } from '@/services/mspService/types';
-import { format0xPrefixId } from '@/utils/bucketId';
 import { createViemChain } from '@/utils/createChain';
 
 export type StorageHubClientType = StorageHubClient;
@@ -94,11 +93,9 @@ async function issueStorageRequest(
   if (!fileLocation) throw new Error('Path to upload not found');
   if (!peerIds) throw new Error('Peer IDs not found');
 
-  const fixedBucketId = format0xPrefixId(bucketId);
-
   try {
     const hash = await client.issueStorageRequest(
-      fixedBucketId,
+      bucketId as Address,
       fileLocation,
       fingerprint,
       fileSize,
@@ -125,10 +122,8 @@ async function deleteBucket(
   if (!client) throw new Error('Storage Hub client not ready');
   if (!bucketId) throw new Error('Bucket ID not found');
 
-  const fixedId = format0xPrefixId(bucketId);
-
   try {
-    const hash = await client.deleteBucket(fixedId, gasOverrides);
+    const hash = await client.deleteBucket(bucketId as Address, gasOverrides);
     console.log('✅ deleteBucket hash = ', hash);
 
     return hash;
@@ -147,13 +142,13 @@ async function deleteFile(
   if (!fileInfo) throw new Error('deleteFile: FileInfo info not found');
 
   const param = {
-    fileKey: format0xPrefixId(fileInfo.fileKey),
-    fingerprint: format0xPrefixId(fileInfo.fingerprint),
-    bucketId: format0xPrefixId(fileInfo.bucketId),
+    fileKey: fileInfo.fileKey as Address,
+    fingerprint: fileInfo.fingerprint as Address,
+    bucketId: fileInfo.bucketId as Address,
     location: fileInfo.location,
     size: BigInt(fileInfo.size),
-    blockHash: format0xPrefixId(fileInfo.blockHash),
-    ...(fileInfo.txHash ? { txHash: format0xPrefixId(fileInfo.txHash) } : {}),
+    blockHash: fileInfo.blockHash as Address,
+    ...(fileInfo.txHash ? { txHash: fileInfo.txHash as Address } : {}),
   };
 
   try {
