@@ -7,12 +7,12 @@ import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
 import { getPaymentStreamTotals } from '@/components/pages/payments/PaymentsPageContent/paymentsPageContent.utils';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
 import { TokenAmount } from '@/components/TokenAmount';
+import { UserBalance } from '@/components/UserBalance/UserBalance';
 import {
   usePaymentsStreams,
   useStorageRunway,
   useStorageStats,
 } from '@/hooks/dataHaven/msp/useDhSdk';
-
 import { formatDurationFromSeconds } from '@/utils/date/date';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 
@@ -83,6 +83,8 @@ export const PaymentsPageContent = (): JSX.Element => {
               </Text>
             ) : null}
           </Group>
+
+          <UserBalance />
 
           <Stack gap="sm">
             <Text c="dimmed" size="sm">
