@@ -1,30 +1,28 @@
 import type { H256 } from '@polkadot/types/interfaces';
 import type { FileManager } from '@storagehub-sdk/core';
 import type {
-  MspClient,
   NonceResponse,
   Session,
-  SessionProvider,
   UserInfo,
 } from '@storagehub-sdk/msp-client';
+import { MspClient, type SessionProvider } from '@storagehub-sdk/msp-client';
 import type { WalletClient } from 'viem';
-import { getBucket, getBucketList } from '@/services/mspService/buckets';
-import { createClient } from '@/services/mspService/client';
 import {
-  downloadByKey,
-  getDownloadUrl,
-  getFileInfo,
-  getFileList,
-  uploadFile,
-} from '@/services/mspService/files';
+  mapBucket,
+  mapBuckets,
+} from '@/services/mspService/mappers/bucket.mapper';
+import { mapDownloadResult } from '@/services/mspService/mappers/download.mapper';
+import { mapFileInfo } from '@/services/mspService/mappers/fileInfo.mapper';
+import { mapFileEntryToFileInfo } from '@/services/mspService/mappers/files.mapper';
+import { mapHealth } from '@/services/mspService/mappers/health.mapper';
+import { mapMspInfo } from '@/services/mspService/mappers/info.mapper';
+import { mapPaymentStreams } from '@/services/mspService/mappers/paymentStreams.mapper';
+import { mapValuePropositions } from '@/services/mspService/mappers/prepositions.mapper';
+import { mapUploadReceipt } from '@/services/mspService/mappers/upload.mapper';
 import {
-  getHealth,
-  getInfo,
-  getPaymentStreams,
-  getPeerIDs,
-  getValuePropositions,
-} from '@/services/mspService/info';
-import { getStorageStats } from '@/services/mspService/stats';
+  isMspBucketNotFoundError,
+  printMspError,
+} from '@/services/mspService/mspError.utils';
 import type {
   DappBucket,
   DappDownloadResult,
@@ -37,7 +35,9 @@ import type {
   DappUploadReceipt,
   DappValuePreposition,
 } from '@/services/mspService/types';
-import { getNonce, getProfile, SIWE, verify } from './auth';
+import { isFolder } from '@/services/mspService/types';
+import { parsePeerIDsFromMspInfo } from '@/utils/msp';
+import { isWindowDefined } from '@/utils/window';
 
 interface UploadFileParams {
   bucketId: string;
@@ -62,84 +62,256 @@ export class MspService {
     baseUrl: string,
     sessionProvider: SessionProvider | undefined = async () => undefined,
   ): Promise<MspService> {
-    const client = await createClient(baseUrl, sessionProvider);
-    return new MspService(client);
+    try {
+      const client = await MspClient.connect({ baseUrl }, sessionProvider);
+      return new MspService(client);
+    } catch (error) {
+      printMspError(error, '❌ Create client failed');
+      throw error;
+    }
   }
 
-  SIWE(
+  async SIWE(
     walletClient: WalletClient,
     domain: string,
     uri: string,
   ): Promise<Session> {
-    return SIWE(this.client, walletClient, domain, uri);
+    try {
+      return await this.client.auth.SIWE(walletClient, domain, uri);
+    } catch (error) {
+      printMspError(error, '❌ SIWE failed');
+      throw error;
+    }
   }
 
-  getNonce(
+  async createNonce(
     address: string,
     chainId: number,
     domain: string,
     uri: string,
   ): Promise<NonceResponse> {
-    return getNonce(this.client, address, chainId, domain, uri);
+    try {
+      const nonce = await this.client.auth.getNonce(
+        address,
+        chainId,
+        domain,
+        uri,
+      );
+      console.log('✅ getNonce success nonce = ', nonce);
+      return nonce;
+    } catch (error) {
+      printMspError(error, '❌ Get nonce failed');
+      throw error;
+    }
   }
 
-  verify(message: string, signature: string): Promise<Session> {
-    return verify(this.client, message, signature);
+  async verifySignature(message: string, signature: string): Promise<Session> {
+    try {
+      return await this.client.auth.verify(message, signature);
+    } catch (error) {
+      printMspError(error, '❌ Verify failed');
+      throw error;
+    }
   }
 
-  getProfile(): Promise<UserInfo> {
-    return getProfile(this.client);
+  async getUserProfile(): Promise<UserInfo> {
+    try {
+      const userInfo = await this.client.auth.getProfile();
+      isWindowDefined() && console.log('🔄 getProfile useInfo = ', userInfo);
+      return userInfo;
+    } catch (error) {
+      printMspError(error, '❌ Get profile failed');
+      throw error;
+    }
   }
 
-  getHealth(): Promise<DappMspHealth> {
-    return getHealth(this.client);
+  async getHealthStatus(): Promise<DappMspHealth> {
+    try {
+      const resp = await this.client.info.getHealth();
+      return mapHealth(resp);
+    } catch (error) {
+      printMspError(error, '❌ Get health failed');
+      throw error;
+    }
   }
 
-  getBucketList(): Promise<DappBucket[]> {
-    return getBucketList(this.client);
+  async listBuckets(): Promise<DappBucket[]> {
+    try {
+      const buckets = await this.client.buckets.listBuckets();
+      isWindowDefined() && console.log('🔄 getBucketList buckets = ', buckets);
+      return mapBuckets(buckets);
+    } catch (error) {
+      printMspError(error, '❌ Get bucket list failed');
+      throw error;
+    }
   }
 
-  getFileList(bucketId: string, path?: string): Promise<DappFileOrFolder[]> {
-    return getFileList(this.client, bucketId, path);
+  async getBucketById(bucketId: string): Promise<DappBucket | null> {
+    try {
+      const bucket = await this.client.buckets.getBucket(bucketId);
+      isWindowDefined() && console.log('🔄 getBucket bucket = ', bucket);
+      return mapBucket(bucket);
+    } catch (error) {
+      if (isMspBucketNotFoundError(error)) {
+        printMspError(error, '⚠️ Bucket not found');
+        return null;
+      }
+
+      printMspError(error, '❌ Get bucket failed');
+      throw error;
+    }
   }
 
-  getBucket(bucketId: string): Promise<DappBucket | null> {
-    return getBucket(this.client, bucketId);
+  async getFileList(
+    bucketId: string,
+    path?: string,
+  ): Promise<DappFileOrFolder[]> {
+    try {
+      const result = await this.client.buckets.getFiles(bucketId, {
+        path: path,
+      });
+      isWindowDefined() && console.log('🔄 getFileList result = ', result);
+      return mapFileEntryToFileInfo(result);
+    } catch (error) {
+      printMspError(error, '❌ Get files failed');
+      throw error;
+    }
   }
 
-  uploadFile(params: UploadFileParams): Promise<DappUploadReceipt> {
-    return uploadFile({ client: this.client, ...params });
+  async uploadFile(params: UploadFileParams): Promise<DappUploadReceipt> {
+    try {
+      const uploadResponse = await this.client.files.uploadFile(
+        params.bucketId,
+        params.fileKey.toHex(),
+        await params.fileManager.getFileBlob(),
+        params.address,
+        params.fileLocation,
+      );
+      isWindowDefined() &&
+        console.log('✅uploadFile uploadResponse = ', uploadResponse);
+      return mapUploadReceipt(uploadResponse);
+    } catch (error) {
+      printMspError(error, '❌ Upload file failed');
+      throw error;
+    }
   }
 
-  downloadByKey(fileKey: string): Promise<DappDownloadResult> {
-    return downloadByKey(this.client, fileKey);
+  async downloadByKey(fileKey: string): Promise<DappDownloadResult> {
+    try {
+      const downloadResponse = await this.client.files.downloadFile(fileKey);
+      isWindowDefined() &&
+        console.log('🔄 downloadByKey downloadResponse = ', downloadResponse);
+      return mapDownloadResult(downloadResponse);
+    } catch (error) {
+      printMspError(error, '❌ Download file failed');
+      throw error;
+    }
   }
 
   getDownloadUrl(fileKey: string): string {
-    return getDownloadUrl(this.client, fileKey);
+    // TODO: Use SDK to get download url when it is available
+    return `${this.client.config.baseUrl}/download/${fileKey}`;
   }
 
-  getFileInfo(bucketId: string, fileKey: string): Promise<DappFileInfo> {
-    return getFileInfo(this.client, bucketId, fileKey);
+  async getFileInfo(bucketId: string, fileKey: string): Promise<DappFileInfo> {
+    try {
+      const fileInfo = await this.client.files.getFileInfo(bucketId, fileKey);
+      isWindowDefined() && console.log('🔄 getFileInfo fileInfo = ', fileInfo);
+      return mapFileInfo(fileInfo);
+    } catch (error) {
+      printMspError(error, '❌ Get file info failed');
+      throw error;
+    }
   }
 
-  getPaymentStreams(): Promise<{ streams: DappPaymentStream[] }> {
-    return getPaymentStreams(this.client);
+  async listPaymentStreams(): Promise<{ streams: DappPaymentStream[] }> {
+    try {
+      const result = await this.client.info.getPaymentStreams();
+      return mapPaymentStreams(result);
+    } catch (error) {
+      printMspError(error, '❌ Get payment streams failed');
+      throw error;
+    }
   }
 
-  getInfo(): Promise<DappMspInfo> {
-    return getInfo(this.client);
+  async getServiceInfo(): Promise<DappMspInfo> {
+    try {
+      const info = await this.client.info.getInfo();
+      return mapMspInfo(info);
+    } catch (error) {
+      printMspError(error, '❌ Get info failed');
+      throw error;
+    }
   }
 
-  getValuePropositions(): Promise<DappValuePreposition[]> {
-    return getValuePropositions(this.client);
+  async listValuePropositions(): Promise<DappValuePreposition[]> {
+    try {
+      const result = await this.client.info.getValuePropositions();
+      return mapValuePropositions(result);
+    } catch (error) {
+      printMspError(error, '❌ Get propositions failed');
+      throw error;
+    }
   }
 
-  getPeerIDs(): Promise<string[]> {
-    return getPeerIDs(this.client);
+  async getPeerIDs(): Promise<string[]> {
+    try {
+      const info = await this.client.info.getInfo();
+      return parsePeerIDsFromMspInfo(mapMspInfo(info));
+    } catch (error) {
+      printMspError(error, '❌ Get peer IDs failed');
+      throw error;
+    }
   }
 
-  getStorageStats(): Promise<DappStorageStats> {
-    return getStorageStats(this.client);
+  async getStorageStats(): Promise<DappStorageStats> {
+    try {
+      const buckets = await this.listBuckets();
+      const bucketStats = await Promise.all(
+        buckets.map((bucket) => this.getBucketStats(bucket.bucketId)),
+      );
+
+      const totals = bucketStats.reduce<DappStorageStats>(
+        (accumulator, stats) => ({
+          totalBuckets: accumulator.totalBuckets + 1,
+          totalFiles: accumulator.totalFiles + stats.totalFiles,
+          totalSizeBytes: accumulator.totalSizeBytes + stats.totalSizeBytes,
+        }),
+        {
+          totalBuckets: 0,
+          totalFiles: 0,
+          totalSizeBytes: 0,
+        },
+      );
+
+      return totals;
+    } catch (error) {
+      printMspError(error, '❌ Get storage stats failed');
+      throw error;
+    }
+  }
+
+  private async getBucketStats(
+    bucketId: string,
+    path?: string,
+  ): Promise<{ totalFiles: number; totalSizeBytes: number }> {
+    const entries = await this.getFileList(bucketId, path);
+    let totalFiles = 0;
+    let totalSizeBytes = 0;
+
+    for (const entry of entries) {
+      if (isFolder(entry)) {
+        const childPath = path ? `${path}/${entry.name}` : entry.name;
+        const childStats = await this.getBucketStats(bucketId, childPath);
+        totalFiles += childStats.totalFiles;
+        totalSizeBytes += childStats.totalSizeBytes;
+        continue;
+      }
+
+      totalFiles += 1;
+      totalSizeBytes += entry.sizeBytes;
+    }
+
+    return { totalFiles, totalSizeBytes };
   }
 }

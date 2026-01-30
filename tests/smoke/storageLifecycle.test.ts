@@ -120,7 +120,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         expect(storageHubClient).toBeDefined();
         expect(publicClient).toBeDefined();
 
-        const bucketList = await service.getBucketList();
+        const bucketList = await service.listBuckets();
         const existingBucket = bucketList.find(
           (bucket: DappBucket) => bucket.name === bucketName,
         );
@@ -160,7 +160,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           chainKey,
         });
 
-        const bucketListAfterDeletion = await service.getBucketList();
+        const bucketListAfterDeletion = await service.listBuckets();
         expect(
           bucketListAfterDeletion.find(
             (bucket: DappBucket) => bucket.name === bucketName,
@@ -196,7 +196,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         // 1. Check that the bucket does not exist ========================================================
         console.log('check if bucket exists', bucketName);
 
-        const bucketList = await service.getBucketList();
+        const bucketList = await service.listBuckets();
 
         expect(
           bucketList.find((bucket: DappBucket) => bucket.name === bucketName),
@@ -226,7 +226,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         task.meta.fileName = TEST_FILE_NAME;
 
         // 2. Create the bucket ========================================================
-        const valueProposition = await service.getValuePropositions();
+        const valueProposition = await service.listValuePropositions();
         const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
         task.meta.valuePropositionId = valuePropositionId;
 
@@ -516,7 +516,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           chainKey,
         });
 
-        const bucketList = await service.getBucketList();
+        const bucketList = await service.listBuckets();
         expect(
           bucketList.find((bucket: DappBucket) => bucket.name === bucketName),
         ).toBeUndefined();

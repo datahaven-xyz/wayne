@@ -132,7 +132,7 @@ async function getMessageFromMsp({
   const domain = getHost();
   const uri = getOrigin();
   const service = await MspService.create(mspUrl);
-  const nonce = await service.getNonce(accountAddress, id, domain, uri);
+  const nonce = await service.createNonce(accountAddress, id, domain, uri);
 
   return nonce.message;
 }
@@ -144,7 +144,7 @@ async function exchangeForToken({
 }: SIWXSession): Promise<string | undefined> {
   const { mspUrl } = getConfigByCaipId(chainId);
   const service = await MspService.create(mspUrl);
-  const session = await service.verify(message, signature);
+  const session = await service.verifySignature(message, signature);
 
   return session.token;
 }

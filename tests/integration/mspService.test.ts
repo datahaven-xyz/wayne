@@ -75,7 +75,7 @@ describe('MSP Service', { timeout: 300_000 }, () => {
       expect(address).toBeDefined();
       expect(mspClient).toBeDefined();
 
-      const buckets = await service.getBucketList();
+      const buckets = await service.listBuckets();
 
       console.log(`* [${config.chainKey}] Buckets: `, buckets);
 
@@ -140,7 +140,7 @@ describe('MSP Service', { timeout: 300_000 }, () => {
 
       expect(mspClient).toBeDefined();
 
-      const health = await service.getHealth();
+      const health = await service.getHealthStatus();
 
       expect(health).toBeDefined();
       expect(health.status).toBeDefined();
@@ -158,7 +158,7 @@ describe('MSP Service', { timeout: 300_000 }, () => {
 
       expect(mspClient).toBeDefined();
 
-      const info = await service.getInfo();
+      const info = await service.getServiceInfo();
 
       expect(info).toBeDefined();
       expect(info.client).toBeDefined();
@@ -185,7 +185,7 @@ describe('MSP Service', { timeout: 300_000 }, () => {
 
       expect(mspClient).toBeDefined();
 
-      const result = await service.getPaymentStreams();
+      const result = await service.listPaymentStreams();
 
       expect(result).toBeDefined();
       expect(result.streams).toBeDefined();
@@ -210,7 +210,7 @@ describe('MSP Service', { timeout: 300_000 }, () => {
 
       expect(mspClient).toBeDefined();
 
-      const valuePropositions = await service.getValuePropositions();
+      const valuePropositions = await service.listValuePropositions();
 
       expect(valuePropositions).toBeDefined();
       expect(Array.isArray(valuePropositions)).toBe(true);
@@ -240,7 +240,7 @@ describe('MSP Service', { timeout: 300_000 }, () => {
       expect(mspClient).toBeDefined();
       expect(address).toBeDefined();
 
-      const profile = await service.getProfile();
+      const profile = await service.getUserProfile();
 
       expect(profile).toBeDefined();
       expect(profile.address).toBeDefined();
@@ -258,7 +258,7 @@ describe('MSP Service', { timeout: 300_000 }, () => {
 
       expect(mspClient).toBeDefined();
 
-      const buckets = await service.getBucketList();
+      const buckets = await service.listBuckets();
 
       expect(buckets).toBeDefined();
       expect(Array.isArray(buckets)).toBe(true);
@@ -284,7 +284,7 @@ describe('MSP Service', { timeout: 300_000 }, () => {
 
       expect(mspClient).toBeDefined();
 
-      const bucket = await service.getBucket(config.bucketId);
+      const bucket = await service.getBucketById(config.bucketId);
 
       expect(bucket).toBeTruthy();
       expect(bucket).not.toBeNull();

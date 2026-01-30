@@ -11,7 +11,7 @@ export function useBucketList() {
 
   const query = useQuery({
     queryKey: ['buckets', service?.config.baseUrl],
-    queryFn: () => service!.getBucketList(),
+    queryFn: () => service!.listBuckets(),
     enabled: enabled,
   });
 
@@ -46,7 +46,7 @@ export function useBucket(id: string, options?: { skipAuth?: boolean }) {
 
   const query = useQuery({
     queryKey: ['bucket', service?.config.baseUrl, id],
-    queryFn: () => service!.getBucket(id),
+    queryFn: () => service!.getBucketById(id),
     enabled: enabled,
   });
 
@@ -62,7 +62,7 @@ export function useMspHealth() {
 
   const query = useQuery({
     queryKey: ['mspHealth', service?.config.baseUrl],
-    queryFn: () => service!.getHealth(),
+    queryFn: () => service!.getHealthStatus(),
     enabled: enabled,
   });
 
@@ -78,7 +78,7 @@ export function useMspInfo() {
 
   const query = useQuery({
     queryKey: ['mspInfo', service?.config.baseUrl],
-    queryFn: () => service!.getInfo(),
+    queryFn: () => service!.getServiceInfo(),
     enabled: enabled,
   });
 
@@ -152,7 +152,7 @@ export function usePaymentsStreams() {
 
   const query = useQuery({
     queryKey: ['paymentsStreams', service?.config.baseUrl],
-    queryFn: async () => await service!.getPaymentStreams(),
+    queryFn: async () => await service!.listPaymentStreams(),
     enabled: enabled,
     refetchOnWindowFocus: true,
     staleTime: Number.POSITIVE_INFINITY,
@@ -171,7 +171,7 @@ export function useValuePropositions() {
 
   const query = useQuery({
     queryKey: ['valuePropositions', service?.config.baseUrl],
-    queryFn: async () => await service!.getValuePropositions(),
+    queryFn: async () => await service!.listValuePropositions(),
     enabled: enabled,
   });
 

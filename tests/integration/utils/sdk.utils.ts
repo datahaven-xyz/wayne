@@ -282,7 +282,7 @@ export function waitForBucket({
 }: WaitForBucketParams): Promise<DappBucket> {
   const service = createMspService(client);
   return waitForResource<DappBucket>({
-    getItems: () => service.getBucketList(),
+    getItems: () => service.listBuckets(),
     isMatch: (bucket) => bucket.name === bucketName,
     shouldExist: true,
     timeoutMs,
@@ -306,7 +306,7 @@ export function waitForBucketDeleted({
 }: WaitForBucketDeletedParams): Promise<void> {
   const service = createMspService(client);
   return waitForResource<DappBucket>({
-    getItems: () => service.getBucketList(),
+    getItems: () => service.listBuckets(),
     isMatch: (bucket) => bucket.name === bucketName,
     shouldExist: false,
     timeoutMs,
