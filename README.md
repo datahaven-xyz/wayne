@@ -1,87 +1,60 @@
-# DataHaven Dapp
+# Wayne Dapp
 
-## Development
+Wayne is the DataHaven web app for managing storage buckets, uploading files, and interacting with the StorageHub network through a wallet-first experience.
+
+## Screenshots
+
+![Wayne Dapp - UI Overview](docs/screenshots/wayne-dapp-screenshot.svg)
+
+![Wayne Dapp - Logo](public/images/logo-white.svg)
+
+![Wayne Dapp - Polkadot](public/images/logo_polkadot.svg)
+
+## What this project does
+
+- Create and manage StorageHub buckets.
+- Upload, download, and delete files through MSP (Managed Storage Provider) APIs.
+- Submit on-chain storage requests and confirmations via StorageHub smart contracts.
+- Use a wallet connection flow (Reown AppKit + Wagmi) for authentication and signing.
+
+## Local development
+
+### Prerequisites
+
+- Node.js `22.x` or `24.x` (see `.nvmrc` for the pinned version).
+- `pnpm` (see `package.json` `packageManager`).
+- Optional: Docker for running a local Storage Hub stack.
+
+### Setup
 
 ```bash
 pnpm install
 ```
 
 ```bash
+cp .env.example .env
+```
+
+Update the required values in `.env` (see `.env.example` for the full list).
+
+```bash
 pnpm run dev
 ```
 
-## Environment variables with dotenvx (local development)
+The app runs at `http://localhost:3002`.
 
-### Setup dotenvx
+### dotenvx notes
 
-To use same keys for all projects, you can store them in macOS keychain.
+This project uses `dotenvx` to load environment variables. A plain `.env` works out of the box. If you want to encrypt `.env`, follow the `dotenvx` documentation and make sure your encryption keys are available in your environment.
 
-> **⚠️ Before rotating keys globally, make sure to decrypt .env files in other projects to avoid losing access to them.**
+## Local Storage Hub (optional)
 
-#### First: Create global environment variables for dotenvx
-
-For zsh:
-
-```bash
-export DOTENV_PUBLIC_KEY=$(security find-generic-password -a "$USER" -s "DOTENV_PUBLIC_KEY" -w)
-export DOTENV_PRIVATE_KEY=$(security find-generic-password -a "$USER" -s "DOTENV_PRIVATE_KEY" -w)
-```
-
-Reload terminal with `source ~/.zshrc` after creating the variables.
-Run `echo $DOTENV_PUBLIC_KEY` and `echo $DOTENV_PRIVATE_KEY` to check if the environment variables are set.
-
-#### Option A: Store keys in macOS keychain with script
-
-To generate new keys or rotate existing ones, run `pnpm env:rotate`. The script will:
-
-1. Encrypt the current environment
-2. Generate a new keypair
-3. Store the new keypair in macOS keychain
-4. Generate a new .env.example file
-
-Reload terminal with `source ~/.zshrc` after creating or changing the keys.
-
-#### Option B: Store keys in macOS keychain manually
-
-```bash
-security add-generic-password -a "$USER" -s "DOTENV_PUBLIC_KEY" -w "your_real_public_key_here"
-security add-generic-password -a "$USER" -s "DOTENV_PRIVATE_KEY" -w "your_real_private_key_here"
-```
-
-or with `-U` to update after changing the keys
-
-```bash
-security add-generic-password -a "$USER" -s "DOTENV_PUBLIC_KEY" -w "your_updated_public_key_here" -U
-security add-generic-password -a "$USER" -s "DOTENV_PRIVATE_KEY" -w "your_updated_private_key_here" -U
-```
-
-Reload terminal with `source ~/.zshrc` after changing the key.
-
-If needed you can check the keys from macOS keychain with:
-
-```bash
-security find-generic-password -a "$USER" -s "DOTENV_PUBLIC_KEY" -w
-security find-generic-password -a "$USER" -s "DOTENV_PRIVATE_KEY" -w
-```
-
-### Usage
-
-- For initial setup, run `pnpm env:rotate` - it will generate new keys and store them in macOS keychain automatically as well as will encrypt .env file.
-- For updating dotenvx keys (when .env file is already encrypted), run `pnpm env:rotate` as well.
-- For decrypting .env file, run `npx dotenvx decrypt` - it will use existing keys from macOS keychain (see setup above).
-- For encrypting .env file, run `npx dotenvx encrypt` - it will use existing keys from macOS keychain (see setup above).
-- For looking up keys from macOS keychain, run `npx dotenvx keypair` - it will print public and private keys to the console.
-- For generating new .env.example file, run `npx dotenvx ext genexample` - it will generate new .env.example file with all variables from .env file.
-- For more information see [dotenvx docs](https://dotenvx.com/docs/).
-
-## Local development with Storage Hub
-
-### Setup Storage Hub
+To test against a local Storage Hub:
 
 1. Clone the Storage Hub repository: <https://github.com/Moonsong-Labs/storage-hub>
 2. `cd test`
 3. `pnpm install`
-4. Run docker images and start script:
+4. Pull the docker images and start the chain:
 
 ```bash
 docker pull --platform linux/amd64 moonsonglabs/storage-hub:latest && \
@@ -91,7 +64,34 @@ docker tag moonsonglabs/storage-hub-msp-backend:latest sh-msp-backend:local && \
 pnpm docker:start:solochain-evm:initialised
 ```
 
-### Run DataHaven Dapp
+Then set `NEXT_PUBLIC_LOCAL_CHAIN_ENABLED=true` and run `pnpm run dev`.
 
-1. Set environment variables in the DataHaven Dapp: `NEXT_PUBLIC_LOCAL_CHAIN_ENABLED=true`
-2. Run the DataHaven Dapp: `pnpm run dev`
+## Architecture
+
+- Frontend: Next.js App Router with Mantine UI and Jotai state.
+- SDK layer: StorageHub SDK for on-chain actions; MSP client for off-chain file operations.
+- Data fetching: TanStack React Query.
+
+See:
+
+- `docs/ARCHITECTURE.md` for the full system overview.
+- `docs/SDK.md` for StorageHub and MSP integration details.
+
+## Scripts
+
+- `pnpm run lint:fix` for formatting and linting.
+- `pnpm run typecheck` for TypeScript checks.
+- `pnpm run test` for Vitest (local).
+- `pnpm run playwright:test` for end-to-end tests.
+
+## Contributing
+
+Read `CONTRIBUTING.md` before opening a PR. Be sure to follow the Code of Conduct (`CODE_OF_CONDUCT.md`) and Security Policy (`SECURITY.md`).
+
+## Release checklist
+
+For public releases, follow `docs/RELEASE_CHECKLIST.md`.
+
+## License
+
+This repository is released under the MIT License. See `LICENSE`.
