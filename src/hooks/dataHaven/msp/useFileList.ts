@@ -1,7 +1,6 @@
 import { useInterval, useTimeout } from '@mantine/hooks';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
-import { mspService } from '@/services/mspService';
 import type { DappFileOrFolder } from '@/services/mspService/types';
 import { useIsTokenValid } from '@/state/tokens';
 
@@ -16,16 +15,16 @@ export function useFileList(
   path?: string,
   options?: UseFileListOptions,
 ) {
-  const client = useMspClient();
+  const service = useMspClient();
   const isMspAuthValid = useIsTokenValid();
   const skipAuth = options?.skipAuth ?? false;
-  const baseEnabled = !!client && (skipAuth || !!isMspAuthValid) && !!bucketId;
+  const baseEnabled = !!service && (skipAuth || !!isMspAuthValid) && !!bucketId;
   const shouldFetch = baseEnabled && (options?.enabled ?? true);
 
   const query = useQuery({
     queryKey: ['files', bucketId, path],
     queryFn: async () => {
-      const files = await mspService.getFileList(client!, bucketId, path);
+      const files = await service!.getFileList(bucketId, path);
       options?.onSuccess?.(files);
       return files;
     },

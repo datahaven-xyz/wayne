@@ -13,7 +13,6 @@ import {
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
 import { useChainConfig } from '@/hooks/useChainConfig';
-import { mspService } from '@/services/mspService';
 
 interface UseMspAuthResult {
   signIn: () => Promise<{ token: string; user?: unknown } | undefined>;
@@ -27,7 +26,7 @@ type Props = {
 };
 
 export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
-  const client = useMspClient();
+  const service = useMspClient();
   const { address, isConnected } = useWallet();
   const chainId = useChainId();
   const { walletClient } = useDappWalletClient();
@@ -39,12 +38,12 @@ export function useMspAuth({ onSuccess }: Props): UseMspAuthResult {
   const mutation = useMutation({
     mutationKey: ['mspAuth', address, chainId],
     mutationFn: async () => {
-      if (!client) throw new Error('MSP client not ready');
+      if (!service) throw new Error('MSP client not ready');
       if (!isConnected || !address) throw new Error('Wallet not connected');
       if (!chainId) throw new Error('Missing chainId');
       if (!walletClient) throw new Error('Missing walletClient');
 
-      const session = await mspService.SIWE(client, walletClient, domain, uri);
+      const session = await service.SIWE(walletClient, domain, uri);
 
       if (!session.token) {
         throw new Error('Failed to exchange SIWX session for token');

@@ -2,17 +2,16 @@ import { useQuery } from '@tanstack/react-query';
 import { useDhBalances } from '@/hooks/chain/substrate/useDhChainBalances';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
-import { mspService } from '@/services/mspService';
 import { useIsTokenValid } from '@/state/tokens';
 
 export function useBucketList() {
-  const client = useMspClient();
+  const service = useMspClient();
   const isMspAuthValid = useIsTokenValid();
-  const enabled = !!client && !!isMspAuthValid;
+  const enabled = !!service && !!isMspAuthValid;
 
   const query = useQuery({
-    queryKey: ['buckets', client?.config.baseUrl],
-    queryFn: () => mspService.getBucketList(client!),
+    queryKey: ['buckets', service?.config.baseUrl],
+    queryFn: () => service!.getBucketList(),
     enabled: enabled,
   });
 
@@ -23,13 +22,13 @@ export function useBucketList() {
 }
 
 export function useStorageStats() {
-  const client = useMspClient();
+  const service = useMspClient();
   const isMspAuthValid = useIsTokenValid();
-  const enabled = !!client && !!isMspAuthValid;
+  const enabled = !!service && !!isMspAuthValid;
 
   const query = useQuery({
-    queryKey: ['storageStats', client?.config.baseUrl],
-    queryFn: () => mspService.getStorageStats(client!),
+    queryKey: ['storageStats', service?.config.baseUrl],
+    queryFn: () => service!.getStorageStats(),
     enabled: enabled,
   });
 
@@ -40,14 +39,14 @@ export function useStorageStats() {
 }
 
 export function useBucket(id: string, options?: { skipAuth?: boolean }) {
-  const client = useMspClient();
+  const service = useMspClient();
   const isMspAuthValid = useIsTokenValid();
   const skipAuth = options?.skipAuth ?? false;
-  const enabled = !!client && (skipAuth || !!isMspAuthValid) && !!id;
+  const enabled = !!service && (skipAuth || !!isMspAuthValid) && !!id;
 
   const query = useQuery({
-    queryKey: ['bucket', client?.config.baseUrl, id],
-    queryFn: () => mspService.getBucket(client!, id),
+    queryKey: ['bucket', service?.config.baseUrl, id],
+    queryFn: () => service!.getBucket(id),
     enabled: enabled,
   });
 
@@ -58,12 +57,12 @@ export function useBucket(id: string, options?: { skipAuth?: boolean }) {
 }
 
 export function useMspHealth() {
-  const client = useMspClient();
-  const enabled = !!client;
+  const service = useMspClient();
+  const enabled = !!service;
 
   const query = useQuery({
-    queryKey: ['mspHealth', client?.config.baseUrl],
-    queryFn: () => mspService.getHealth(client!),
+    queryKey: ['mspHealth', service?.config.baseUrl],
+    queryFn: () => service!.getHealth(),
     enabled: enabled,
   });
 
@@ -74,12 +73,12 @@ export function useMspHealth() {
 }
 
 export function useMspInfo() {
-  const client = useMspClient();
-  const enabled = !!client;
+  const service = useMspClient();
+  const enabled = !!service;
 
   const query = useQuery({
-    queryKey: ['mspInfo', client?.config.baseUrl],
-    queryFn: () => mspService.getInfo(client!),
+    queryKey: ['mspInfo', service?.config.baseUrl],
+    queryFn: () => service!.getInfo(),
     enabled: enabled,
   });
 
@@ -98,13 +97,13 @@ export function useFileInfo({
   fileKey: string;
   enabled?: boolean;
 }) {
-  const client = useMspClient();
+  const service = useMspClient();
 
-  const enabled = !!client && !!bucketId && !!fileKey && enabledParam;
+  const enabled = !!service && !!bucketId && !!fileKey && enabledParam;
 
   const query = useQuery({
-    queryKey: ['fileInfo', client?.config.baseUrl, bucketId, fileKey],
-    queryFn: () => mspService.getFileInfo(client!, bucketId, fileKey),
+    queryKey: ['fileInfo', service?.config.baseUrl, bucketId, fileKey],
+    queryFn: () => service!.getFileInfo(bucketId, fileKey),
     enabled: enabled,
   });
 
@@ -147,13 +146,13 @@ export function useStorageRunway() {
 }
 
 export function usePaymentsStreams() {
-  const client = useMspClient();
+  const service = useMspClient();
   const isMspAuthValid = useIsTokenValid();
-  const enabled = !!client && !!isMspAuthValid;
+  const enabled = !!service && !!isMspAuthValid;
 
   const query = useQuery({
-    queryKey: ['paymentsStreams', client?.config.baseUrl],
-    queryFn: async () => await mspService.getPaymentStreams(client!),
+    queryKey: ['paymentsStreams', service?.config.baseUrl],
+    queryFn: async () => await service!.getPaymentStreams(),
     enabled: enabled,
     refetchOnWindowFocus: true,
     staleTime: Number.POSITIVE_INFINITY,
@@ -166,13 +165,13 @@ export function usePaymentsStreams() {
 }
 
 export function useValuePropositions() {
-  const client = useMspClient();
+  const service = useMspClient();
   const isMspAuthValid = useIsTokenValid();
-  const enabled = !!client && !!isMspAuthValid;
+  const enabled = !!service && !!isMspAuthValid;
 
   const query = useQuery({
-    queryKey: ['valuePropositions', client?.config.baseUrl],
-    queryFn: async () => await mspService.getValuePropositions(client!),
+    queryKey: ['valuePropositions', service?.config.baseUrl],
+    queryFn: async () => await service!.getValuePropositions(),
     enabled: enabled,
   });
 
