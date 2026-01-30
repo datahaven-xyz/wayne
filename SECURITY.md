@@ -11,7 +11,7 @@ Only the latest release on the `main` branch is supported with security fixes.
 
 Please report security issues privately to:
 
-- Email: security@datahaven.network
+- Email: <security@datahaven.xyz>
 
 Include the following in your report:
 

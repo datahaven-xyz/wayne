@@ -8,8 +8,6 @@ Wayne is the DataHaven web app for managing storage buckets, uploading files, an
 
 ![Wayne Dapp - Logo](public/images/logo-white.svg)
 
-![Wayne Dapp - Polkadot](public/images/logo_polkadot.svg)
-
 ## What this project does
 
 - Create and manage StorageHub buckets.
