@@ -19,7 +19,8 @@ import type { PublicClient } from 'viem';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
-import { mspService } from '@/services/mspService';
+import { MspService } from '@/services/mspService';
+import type { DappBucket, DappFileOrFolder } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
 
 declare module 'vitest' {
@@ -81,6 +82,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
     let storageHubClient: Awaited<
       ReturnType<typeof getClients>
     >['storageHubClient'];
+    let service: MspService;
     let bucketName: string;
     let createdBucket: Awaited<ReturnType<typeof waitForBucket>>;
     let uploadedFileKey: string;
@@ -101,6 +103,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
       address = clients.address;
       publicClient = clients.publicClient;
       storageHubClient = clients.storageHubClient;
+      service = new MspService(mspClient);
 
       bucketName = createBucketName(chainKey);
     });
@@ -117,9 +120,9 @@ describe.sequential('Storage Asset Lifecycle', () => {
         expect(storageHubClient).toBeDefined();
         expect(publicClient).toBeDefined();
 
-        const bucketList = await mspService.getBucketList(mspClient);
+        const bucketList = await service.listBuckets();
         const existingBucket = bucketList.find(
-          (bucket) => bucket.name === bucketName,
+          (bucket: DappBucket) => bucket.name === bucketName,
         );
 
         task.meta.bucketId = existingBucket?.bucketId;
@@ -157,10 +160,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
           chainKey,
         });
 
-        const bucketListAfterDeletion =
-          await mspService.getBucketList(mspClient);
+        const bucketListAfterDeletion = await service.listBuckets();
         expect(
-          bucketListAfterDeletion.find((bucket) => bucket.name === bucketName),
+          bucketListAfterDeletion.find(
+            (bucket: DappBucket) => bucket.name === bucketName,
+          ),
         ).toBeUndefined();
 
         cleanupPassed = true;
@@ -192,10 +196,10 @@ describe.sequential('Storage Asset Lifecycle', () => {
         // 1. Check that the bucket does not exist ========================================================
         console.log('check if bucket exists', bucketName);
 
-        const bucketList = await mspService.getBucketList(mspClient);
+        const bucketList = await service.listBuckets();
 
         expect(
-          bucketList.find((bucket) => bucket.name === bucketName),
+          bucketList.find((bucket: DappBucket) => bucket.name === bucketName),
         ).toBeUndefined();
 
         // Mark step 1 as passed if we reach here without throwing
@@ -222,8 +226,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         task.meta.fileName = TEST_FILE_NAME;
 
         // 2. Create the bucket ========================================================
-        const valueProposition =
-          await mspService.getValuePropositions(mspClient);
+        const valueProposition = await service.listValuePropositions();
         const valuePropositionId = valueProposition?.[0]?.id as `0x${string}`;
         task.meta.valuePropositionId = valuePropositionId;
 
@@ -321,8 +324,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         // 4. Upload the file to MSP ========================================================
         await pRetry(
           () =>
-            mspService.uploadFile({
-              client: mspClient,
+            service.uploadFile({
               bucketId: createdBucket.bucketId,
               fileKey: fileUploadContext.fileKey,
               address,
@@ -371,8 +373,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         expect(readyFile.fileKey).toBe(uploadedFileKey);
 
         // Verify file info includes fingerprint
-        const fileInfo = await mspService.getFileInfo(
-          mspClient,
+        const fileInfo = await service.getFileInfo(
           createdBucket.bucketId,
           uploadedFileKey,
         );
@@ -408,7 +409,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
         expect(uploadedFileKey).toBeDefined();
         expect(uploadedFileSize).toBeGreaterThan(0);
 
-        const file = await mspService.downloadByKey(mspClient, uploadedFileKey);
+        const file = await service.downloadByKey(uploadedFileKey);
         expect(file).toBeDefined();
 
         const { totalBytes } = await readStreamBytes(file);
@@ -440,8 +441,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
 
         expect(uploadedFileKey).toBeDefined();
 
-        const fileInfo = await mspService.getFileInfo(
-          mspClient,
+        const fileInfo = await service.getFileInfo(
           createdBucket.bucketId,
           uploadedFileKey,
         );
@@ -464,13 +464,13 @@ describe.sequential('Storage Asset Lifecycle', () => {
           timeoutMs: TEST_TIMEOUT,
         });
 
-        const filesAfterDeletion = await mspService.getFileList(
-          mspClient,
+        const filesAfterDeletion = await service.getFileList(
           createdBucket.bucketId,
         );
         expect(
           filesAfterDeletion.find(
-            (item) => item.type === 'file' && item.name === TEST_FILE_NAME,
+            (item: DappFileOrFolder) =>
+              item.type === 'file' && item.name === TEST_FILE_NAME,
           ),
         ).toBeUndefined();
 
@@ -516,9 +516,9 @@ describe.sequential('Storage Asset Lifecycle', () => {
           chainKey,
         });
 
-        const bucketList = await mspService.getBucketList(mspClient);
+        const bucketList = await service.listBuckets();
         expect(
-          bucketList.find((bucket) => bucket.name === bucketName),
+          bucketList.find((bucket: DappBucket) => bucket.name === bucketName),
         ).toBeUndefined();
       },
       TEST_TIMEOUT,

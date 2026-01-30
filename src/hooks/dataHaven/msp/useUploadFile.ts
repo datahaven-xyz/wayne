@@ -8,7 +8,6 @@ import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
-import { mspService } from '@/services/mspService';
 import { useIsTokenValid } from '@/state/tokens';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
@@ -28,7 +27,7 @@ export function useUploadFile({
 }) {
   const { successNotification, errorNotification } = useMspNotifications();
   const invalidateFileList = useFileListInvalidate();
-  const client = useMspClient();
+  const service = useMspClient();
   const { address } = useWallet();
   const { fileManager } = useFileManager({
     file,
@@ -37,7 +36,7 @@ export function useUploadFile({
   const bucketIdH256 = bucketId ? createBucketIdH256(bucketId) : undefined;
   const isMspAuthValid = useIsTokenValid();
   const isDisabled =
-    !client || !address || !fileManager || !owner || !bucketIdH256;
+    !service || !address || !fileManager || !owner || !bucketIdH256;
 
   const cleanVirtualFolder = useRemoveVirtualFolder(bucketId, fileLocation);
 
@@ -46,7 +45,7 @@ export function useUploadFile({
       retry: 5,
       retryDelay: 5000,
       mutationFn: async () => {
-        if (!client) throw new Error('MSP client not ready');
+        if (!service) throw new Error('MSP client not ready');
         if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
         if (!address) throw new Error('Address not ready');
         if (!fileManager) throw new Error('File manager not ready');
@@ -59,8 +58,7 @@ export function useUploadFile({
           fileLocation,
         );
 
-        return mspService.uploadFile({
-          client: client!,
+        return service.uploadFile({
           bucketId,
           fileKey: fileKey!,
           fileManager: fileManager!,

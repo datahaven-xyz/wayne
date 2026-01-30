@@ -6,7 +6,12 @@ import type { Address } from 'viem';
 import { describe, expect, it } from 'vitest';
 import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
-import { mspService } from '@/services/mspService';
+import { MspService } from '@/services/mspService';
+import type {
+  DappBucket,
+  DappPaymentStream,
+  DappValuePreposition,
+} from '@/services/mspService/types';
 
 type TestConfig = {
   chainKey: ChainKey;
@@ -65,20 +70,20 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient, address } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(address).toBeDefined();
       expect(mspClient).toBeDefined();
 
-      const buckets = await mspService.getBucketList(mspClient);
+      const buckets = await service.listBuckets();
 
       console.log(`* [${config.chainKey}] Buckets: `, buckets);
 
-      const files = await mspService.getFileList(mspClient, config.bucketId);
+      const files = await service.getFileList(config.bucketId);
 
       console.log(`* [${config.chainKey}] Files:`, files);
 
-      const fileInfo = await mspService.getFileInfo(
-        mspClient,
+      const fileInfo = await service.getFileInfo(
         config.bucketId,
         config.fileKey,
       );
@@ -102,18 +107,18 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient, address } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(address).toBeDefined();
       expect(mspClient).toBeDefined();
 
-      const fileInfo = await mspService.getFileInfo(
-        mspClient,
+      const fileInfo = await service.getFileInfo(
         config.bucketId,
         config.fileKey,
       );
       expect(fileInfo).toBeDefined();
 
-      const file = await mspService.downloadByKey(mspClient, config.fileKey);
+      const file = await service.downloadByKey(config.fileKey);
 
       expect(file).toBeDefined();
       expect(file.stream).toBeDefined();
@@ -131,10 +136,11 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(mspClient).toBeDefined();
 
-      const health = await mspService.getHealth(mspClient);
+      const health = await service.getHealthStatus();
 
       expect(health).toBeDefined();
       expect(health.status).toBeDefined();
@@ -148,10 +154,11 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(mspClient).toBeDefined();
 
-      const info = await mspService.getInfo(mspClient);
+      const info = await service.getServiceInfo();
 
       expect(info).toBeDefined();
       expect(info.client).toBeDefined();
@@ -174,15 +181,16 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(mspClient).toBeDefined();
 
-      const result = await mspService.getPaymentStreams(mspClient);
+      const result = await service.listPaymentStreams();
 
       expect(result).toBeDefined();
       expect(result.streams).toBeDefined();
       expect(Array.isArray(result.streams)).toBe(true);
-      result.streams.forEach((stream) => {
+      result.streams.forEach((stream: DappPaymentStream) => {
         expect(stream.provider).toBeDefined();
         expect(stream.providerType).toBeDefined();
         expect(['msp', 'bsp']).toContain(stream.providerType);
@@ -198,15 +206,15 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(mspClient).toBeDefined();
 
-      const valuePropositions =
-        await mspService.getValuePropositions(mspClient);
+      const valuePropositions = await service.listValuePropositions();
 
       expect(valuePropositions).toBeDefined();
       expect(Array.isArray(valuePropositions)).toBe(true);
-      valuePropositions.forEach((vp) => {
+      valuePropositions.forEach((vp: DappValuePreposition) => {
         expect(vp.id).toBeDefined();
         expect(vp.valueProp).toBeDefined();
         expect(vp.valueProp.pricePerGbPerBlock).toBeDefined();
@@ -227,11 +235,12 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient, address } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(mspClient).toBeDefined();
       expect(address).toBeDefined();
 
-      const profile = await mspService.getProfile(mspClient);
+      const profile = await service.getUserProfile();
 
       expect(profile).toBeDefined();
       expect(profile.address).toBeDefined();
@@ -245,14 +254,15 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(mspClient).toBeDefined();
 
-      const buckets = await mspService.getBucketList(mspClient);
+      const buckets = await service.listBuckets();
 
       expect(buckets).toBeDefined();
       expect(Array.isArray(buckets)).toBe(true);
-      buckets.forEach((bucket) => {
+      buckets.forEach((bucket: DappBucket) => {
         expect(bucket.bucketId).toBeDefined();
         expect(bucket.name).toBeDefined();
         expect(typeof bucket.isPublic).toBe('boolean');
@@ -270,10 +280,11 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(mspClient).toBeDefined();
 
-      const bucket = await mspService.getBucket(mspClient, config.bucketId);
+      const bucket = await service.getBucketById(config.bucketId);
 
       expect(bucket).toBeTruthy();
       expect(bucket).not.toBeNull();
@@ -287,10 +298,11 @@ describe('MSP Service', { timeout: 300_000 }, () => {
     async (_chainKey, config) => {
       const chainConfig = getChainConfig(config.chainKey);
       const { mspClient } = await authenticateMspClient(chainConfig);
+      const service = new MspService(mspClient);
 
       expect(mspClient).toBeDefined();
 
-      const files = await mspService.getFileList(mspClient, config.bucketId);
+      const files = await service.getFileList(config.bucketId);
 
       expect(files).toBeDefined();
       expect(files).toMatchSnapshot(`fileList-${config.chainKey}`);

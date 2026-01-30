@@ -9,7 +9,7 @@ import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
-import { mspService } from '@/services/mspService';
+import { MspService } from '@/services/mspService';
 import type {
   DappBucket,
   DappDownloadResult,
@@ -29,6 +29,10 @@ interface GasOverrides {
   gas?: bigint;
   maxFeePerGas?: bigint;
   maxPriorityFeePerGas?: bigint;
+}
+
+function createMspService(client: MspClient): MspService {
+  return new MspService(client);
 }
 
 export async function authenticateMspClient(chainConfig: ChainConfig) {
@@ -276,8 +280,9 @@ export function waitForBucket({
   chainKey,
   timeoutMs = 30000,
 }: WaitForBucketParams): Promise<DappBucket> {
+  const service = createMspService(client);
   return waitForResource<DappBucket>({
-    getItems: () => mspService.getBucketList(client),
+    getItems: () => service.listBuckets(),
     isMatch: (bucket) => bucket.name === bucketName,
     shouldExist: true,
     timeoutMs,
@@ -299,8 +304,9 @@ export function waitForBucketDeleted({
   chainKey,
   timeoutMs = 30000,
 }: WaitForBucketDeletedParams): Promise<void> {
+  const service = createMspService(client);
   return waitForResource<DappBucket>({
-    getItems: () => mspService.getBucketList(client),
+    getItems: () => service.listBuckets(),
     isMatch: (bucket) => bucket.name === bucketName,
     shouldExist: false,
     timeoutMs,
@@ -326,8 +332,9 @@ export function waitForFileInBucket({
   path,
   timeoutMs = 30000,
 }: WaitForFileInBucketParams): Promise<DappFileOrFolder> {
+  const service = createMspService(client);
   return waitForResource<DappFileOrFolder>({
-    getItems: () => mspService.getFileList(client, bucketId, path),
+    getItems: () => service.getFileList(bucketId, path),
     isMatch: (item) => item.type === 'file' && item.name === fileName,
     shouldExist: true,
     timeoutMs,
@@ -353,8 +360,9 @@ export function waitForFileReady({
   path,
   timeoutMs = 30000,
 }: WaitForFileReadyParams): Promise<DappFile> {
+  const service = createMspService(client);
   return waitForResource<DappFileOrFolder>({
-    getItems: () => mspService.getFileList(client, bucketId, path),
+    getItems: () => service.getFileList(bucketId, path),
     isMatch: (item) =>
       item.type === 'file' &&
       item.name === fileName &&
@@ -383,8 +391,9 @@ export function waitForFileDeletedFromBucket({
   path,
   timeoutMs = 30000,
 }: WaitForFileDeletedFromBucketParams): Promise<void> {
+  const service = createMspService(client);
   return waitForResource<DappFileOrFolder>({
-    getItems: () => mspService.getFileList(client, bucketId, path),
+    getItems: () => service.getFileList(bucketId, path),
     isMatch: (item) => item.type === 'file' && item.name === fileName,
     shouldExist: false,
     timeoutMs,
@@ -412,20 +421,17 @@ export async function deleteFileIfExists({
   timeoutMs = 30000,
   gasOverrides,
 }: DeleteFileIfExistsParams): Promise<void> {
-  const items = await mspService.getFileList(mspClient, bucketId);
+  const service = createMspService(mspClient);
+  const items: DappFileOrFolder[] = await service.getFileList(bucketId);
   const existingFile = items.find(
-    (item) => item.type === 'file' && item.name === fileName,
+    (item: DappFileOrFolder) => item.type === 'file' && item.name === fileName,
   );
 
   if (!existingFile || existingFile.type !== 'file') {
     return;
   }
 
-  const fileInfo = await mspService.getFileInfo(
-    mspClient,
-    bucketId,
-    existingFile.fileKey,
-  );
+  const fileInfo = await service.getFileInfo(bucketId, existingFile.fileKey);
 
   await storageHubService.deleteFile(storageHubClient, fileInfo, gasOverrides);
   await waitForFileDeletedFromBucket({
@@ -514,7 +520,8 @@ export async function ensureStorageRequestExists({
     return { storageRequestExists: true };
   }
 
-  const peerIDs = await mspService.getPeerIDs(mspClient);
+  const service = createMspService(mspClient);
+  const peerIDs = await service.getPeerIDs();
 
   const txHash = await storageHubService.issueStorageRequest({
     client: storageHubClient,
