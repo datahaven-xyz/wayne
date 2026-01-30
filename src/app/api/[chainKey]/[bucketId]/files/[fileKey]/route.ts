@@ -5,7 +5,7 @@ import { getChainConfig } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
 import { getMspAuthToken } from '@/server/utils/auth';
 import { parseMspError } from '@/server/utils/msp.error';
-import { mspService } from '@/services/mspService';
+import { MspService } from '@/services/mspService';
 
 export const runtime = 'nodejs';
 
@@ -22,7 +22,7 @@ export async function GET(
     }
 
     const { session } = await getMspAuthToken(chainKey as ChainKey);
-    const client = await mspService.createClient(chain.mspUrl, async () => {
+    const service = await MspService.create(chain.mspUrl, async () => {
       return {
         token: session?.token ?? '',
         user: {
@@ -31,8 +31,8 @@ export async function GET(
       };
     });
 
-    const result = await mspService.downloadByKey(client, fileKey);
-    const fileInfo = await mspService.getFileInfo(client, bucketId, fileKey);
+    const result = await service.downloadByKey(fileKey);
+    const fileInfo = await service.getFileInfo(bucketId, fileKey);
 
     const headers = new Headers();
     headers.set(

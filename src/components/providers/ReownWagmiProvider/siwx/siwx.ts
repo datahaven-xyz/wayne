@@ -4,7 +4,7 @@ import {
   type SIWXMessage,
   type SIWXSession,
 } from '@reown/appkit-siwx';
-import { mspService } from '@/services/mspService';
+import { MspService } from '@/services/mspService';
 import {
   extractNonceAndIssuedAtFromMessage,
   getConfigByCaipId,
@@ -131,14 +131,8 @@ async function getMessageFromMsp({
   const { id, mspUrl } = getConfigByCaipId(chainId);
   const domain = getHost();
   const uri = getOrigin();
-  const client = await mspService.createClient(mspUrl);
-  const nonce = await mspService.getNonce(
-    client,
-    accountAddress,
-    id,
-    domain,
-    uri,
-  );
+  const service = await MspService.create(mspUrl);
+  const nonce = await service.createNonce(accountAddress, id, domain, uri);
 
   return nonce.message;
 }
@@ -149,8 +143,8 @@ async function exchangeForToken({
   data: { chainId },
 }: SIWXSession): Promise<string | undefined> {
   const { mspUrl } = getConfigByCaipId(chainId);
-  const client = await mspService.createClient(mspUrl);
-  const session = await mspService.verify(client, message, signature);
+  const service = await MspService.create(mspUrl);
+  const session = await service.verifySignature(message, signature);
 
   return session.token;
 }
