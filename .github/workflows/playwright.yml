@@ -7,6 +7,9 @@ on:
     branches: [develop]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
 
@@ -131,9 +134,6 @@ jobs:
       E2E_BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
     timeout-minutes: 30
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: read
     strategy:
       fail-fast: false
       max-parallel: 10
