@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a reproducible problem in Wayne Dapp.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please provide as much detail as possible.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen.
+      placeholder: "When I try to upload a file..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      description: Describe the expected behavior.
+      placeholder: "I expected the file to be uploaded successfully."
+    validations:
+      required: true    
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest set of steps needed to reproduce.
+      placeholder: |
+        1. Connect wallet
+        2. Open bucket
+        3. Upload file
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: Add any relevant logs, errors, or screenshots.
+      placeholder: "Paste logs or drag-and-drop screenshots."
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: App version or commit
+      description: Provide a version, commit hash, or branch.
+      placeholder: "main @ <commit>"
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, and wallet details.
+      placeholder: "macOS 14, Chrome 121, WalletConnect"
+    validations:
+      required: false

@@ -6,15 +6,17 @@ on:
       - release
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   observatory-scan:
     runs-on:
        group: DH-Web-apps
     timeout-minutes: 3
     permissions:
-      contents: write
-      packages: read
       pull-requests: write
+      contents: read
     steps:
       - name: 🤘 Checkout code
         uses: actions/checkout@v4

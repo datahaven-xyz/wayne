@@ -9,6 +9,9 @@ on:
     - cron: "0 5 * * 1" # Mondays at 05:00
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -21,7 +24,6 @@ jobs:
     permissions:
       checks: write
       contents: read
-      packages: read
     steps:
       - name: 🤘 Checkout code
         uses: actions/checkout@v5
