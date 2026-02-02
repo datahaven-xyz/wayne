@@ -1,6 +1,6 @@
 import { Divider, Group, Stack } from '@mantine/core';
 import mime from 'mime-types';
-import { type JSX, useMemo } from 'react';
+import { Activity, type JSX, useMemo } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
@@ -108,7 +108,18 @@ export function FileInfoModalContent({
           copyable
           truncate
         />
-        {isPublic && (
+        <FileInfoRow
+          label="Transaction"
+          value={
+            <OffsiteLink
+              copyable
+              label={'View in explorer'}
+              url={chain.getTransactionUrl({ txHash: fileInfo?.txHash })}
+              withConfirm={false}
+            />
+          }
+        />
+        <Activity mode={isPublic ? 'visible' : 'hidden'}>
           <FileInfoRow
             label="URL"
             value={
@@ -122,8 +133,8 @@ export function FileInfoModalContent({
               />
             }
           />
-        )}
-        {canPreview && (
+        </Activity>
+        <Activity mode={canPreview ? 'visible' : 'hidden'}>
           <FileInfoRow
             label={isPublic ? 'Preview URL' : 'Private Preview URL'}
             value={
@@ -139,7 +150,7 @@ export function FileInfoModalContent({
               />
             }
           />
-        )}
+        </Activity>
       </Stack>
       <Group
         className={classes.ModalButtonsContainer}
