@@ -16,7 +16,6 @@ import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TokenAmount } from '@/components/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
-import { useBspCount } from '@/hooks/chain/substrate/useBspCount';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import {
   MAX_INLINE_FILE_KEY_SIZE,
@@ -58,7 +57,7 @@ const REPLICATION_OPTIONS = [
 ];
 
 const MIN_REPLICAS = 1;
-
+const MAX_REPLICAS = 2;
 export interface FileUploadModalContentProps {
   close: () => void;
   currentPathInBucket: string;
@@ -98,8 +97,8 @@ export function FileUploadModalContent({
     file?.size,
   );
 
-  const bspCount = useBspCount();
-  const maxReplicas = bspCount || 1;
+  // const bspCount = useBspCount();
+  // const maxReplicas = bspCount || 1;
 
   const fileKeyHex = useMemo(() => {
     if (!fileKey) return undefined;
@@ -199,8 +198,8 @@ export function FileUploadModalContent({
             }
           }}
           min={MIN_REPLICAS}
-          max={maxReplicas}
-          description={`Enter a number between ${MIN_REPLICAS} and ${maxReplicas}`}
+          max={MAX_REPLICAS}
+          description={`Enter a number between ${MIN_REPLICAS} and ${MAX_REPLICAS}`}
         />
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
