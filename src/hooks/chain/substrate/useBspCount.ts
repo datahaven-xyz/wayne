@@ -15,6 +15,7 @@ function transformBspCount(value?: BspCountValue): number | undefined {
   return value.toNumber();
 }
 
+// ts-unused-exports:disable-next-line
 export function useBspCount(): number | undefined {
   const api = useApi();
 
