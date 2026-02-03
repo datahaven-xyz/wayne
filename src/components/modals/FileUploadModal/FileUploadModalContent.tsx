@@ -57,7 +57,7 @@ const REPLICATION_OPTIONS = [
 ];
 
 const MIN_REPLICAS = 1;
-const MAX_REPLICAS = 3; // TODO: change to the actual max replicas
+const MAX_REPLICAS = 2; // TODO: change to the actual max replicas
 
 export interface FileUploadModalContentProps {
   close: () => void;
