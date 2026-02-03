@@ -187,7 +187,6 @@ export function FileUploadModalContent({
       />
       {replicationLevel === ReplicationLevel.Custom && (
         <NumberInput
-          disabled
           label="Number of Replicas"
           value={customReplicas}
           onChange={(value) => {
