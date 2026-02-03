@@ -56,8 +56,8 @@ const REPLICATION_OPTIONS = [
   { value: ReplicationLevel.Custom, label: 'Custom' },
 ];
 
-const MAX_REPLICAS = 10;
 const MIN_REPLICAS = 1;
+const MAX_REPLICAS = 3; // TODO: change to the actual max replicas
 
 export interface FileUploadModalContentProps {
   close: () => void;
@@ -97,6 +97,9 @@ export function FileUploadModalContent({
   const { costs: uploadCosts, isLoading: isCostsLoading } = useFileUploadCost(
     file?.size,
   );
+
+  // const bspCount = useBspCount();
+  // const maxReplicas = bspCount || 1;
 
   const fileKeyHex = useMemo(() => {
     if (!fileKey) return undefined;
@@ -187,7 +190,6 @@ export function FileUploadModalContent({
       />
       {replicationLevel === ReplicationLevel.Custom && (
         <NumberInput
-          disabled
           label="Number of Replicas"
           value={customReplicas}
           onChange={(value) => {
