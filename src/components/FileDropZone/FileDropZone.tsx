@@ -1,0 +1,122 @@
+import { Card, Group, Text } from '@mantine/core';
+import {
+  Dropzone,
+  type DropzoneProps,
+  type FileRejection,
+  type FileWithPath,
+} from '@mantine/dropzone';
+import { showNotification } from '@mantine/notifications';
+import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
+import type { JSX, RefObject } from 'react';
+import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
+import { env } from '@/env.mjs';
+import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
+import { FileDropZoneSelectedContent } from './FileDropZoneSelectedContent';
+
+interface Props extends Partial<DropzoneProps> {
+  description: string;
+  selectedFile: File | undefined;
+  setFile: (file: FileWithPath | undefined) => void;
+  ref?: RefObject<HTMLInputElement>;
+  onReject?: (files: FileRejection[]) => void;
+}
+
+const MAX_FILE_SIZE_MB = env.NEXT_PUBLIC_UPLOAD_LIMIT_MB;
+const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 ** 2;
+
+export const FileDropZone = ({
+  description,
+  selectedFile,
+  setFile,
+  ref,
+  onReject,
+  ...props
+}: Props): JSX.Element => {
+  const handleFileReject = (fileRejections: FileRejection[]): void => {
+    fileRejections.forEach((rejection) => {
+      const fileName = rejection.file.name;
+      const isFileTooLarge = rejection.errors.some(
+        (error) => error.code === 'file-too-large',
+      );
+
+      if (isFileTooLarge) {
+        showNotification({
+          title: 'File too large',
+          message: `'${fileName}' is too large. The maximum file size is ${MAX_FILE_SIZE_MB}MB.`,
+          color: NOTIFICATION_COLORS.ERROR,
+        });
+      }
+      onReject?.(fileRejections);
+    });
+  };
+
+  const handleFileDrop = (files: FileWithPath[]): void => {
+    const droppedFile = files[0];
+    if (droppedFile && droppedFile.size === 0) {
+      showNotification({
+        title: 'Empty file',
+        message: `'${droppedFile.name}' is empty. Please select a file with content.`,
+        color: NOTIFICATION_COLORS.ERROR,
+      });
+      return;
+    }
+    setFile(droppedFile);
+  };
+  return (
+    <Card>
+      <Dropzone
+        multiple={false}
+        onDrop={handleFileDrop}
+        onReject={(files) => {
+          handleFileReject(files);
+        }}
+        maxSize={MAX_FILE_SIZE}
+        accept={UPLOAD_MIME_TYPES}
+        {...ref}
+        {...props}
+      >
+        <Group
+          justify="center"
+          gap="xl"
+          mih={220}
+          style={{ pointerEvents: 'none' }}
+        >
+          {selectedFile ? (
+            <FileDropZoneSelectedContent file={selectedFile} />
+          ) : (
+            <FileDropZoneDefaultContent />
+          )}
+        </Group>
+      </Dropzone>
+    </Card>
+  );
+};
+
+// Default content component - shows upload interface and text
+const FileDropZoneDefaultContent = (): JSX.Element => (
+  <>
+    <Dropzone.Accept>
+      <IconUpload size={52} color="var(--mantine-color-blue-6)" stroke={1.5} />
+    </Dropzone.Accept>
+    <Dropzone.Reject>
+      <IconX size={52} color="var(--mantine-color-red-6)" stroke={1.5} />
+    </Dropzone.Reject>
+    <Dropzone.Idle>
+      <IconPhoto size={52} color="var(--mantine-color-dimmed)" stroke={1.5} />
+    </Dropzone.Idle>
+
+    <div>
+      <Text size="md" inline>
+        Drag images here or click to select files
+      </Text>
+      <Group gap={3}>
+        <Text size="sm" inline mt={7}>
+          Drag and drop or
+        </Text>
+        <Text size="sm" inline mt={7} td="underline">
+          select from computer
+        </Text>
+      </Group>
+    </div>
+  </>
+);

@@ -1,0 +1,36 @@
+name: Mozilla Observatory
+
+on:
+  pull_request:
+    branches: 
+      - release
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observatory-scan:
+    runs-on:
+       group: DH-Web-apps
+    timeout-minutes: 3
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - name: 🤘 Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Mozilla Observatory Scan
+        id: scan
+        uses: opslayertech/mozilla-observatory-action@main
+        with:
+          url: ${{ vars.SANDBOX_URL}}
+
+      - name: Create or update PR comment
+        uses: peter-evans/create-or-update-comment@dec9d02d7ba794da3485751abf67551b0724c66b # v4
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          body: |
+            ${{ steps.scan.outputs.markdown-result }}
+

@@ -1,0 +1,33 @@
+import type { Session } from '@storagehub-sdk/msp-client';
+import { useQuery } from '@tanstack/react-query';
+import { useWallet } from '@/hooks/chain/EVM/useWallet';
+import { useChainConfig } from '@/hooks/useChainConfig';
+import { MspService } from '@/services/mspService';
+import { useToken } from '@/state/tokens';
+
+export function useMspClient(): MspService | null | undefined {
+  const chain = useChainConfig();
+  const { address } = useWallet();
+  const { token } = useToken();
+
+  const sessionProvider = async (): Promise<Session> => {
+    return {
+      token: token ?? '',
+      user: {
+        address: address ?? '',
+      },
+    };
+  };
+
+  const { data: client } = useQuery({
+    queryKey: ['mspClient', chain.mspUrl, token ?? null, address ?? null],
+    queryFn: async () => {
+      return MspService.create(chain.mspUrl, sessionProvider);
+    },
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: Number.POSITIVE_INFINITY,
+    enabled: !!chain,
+  });
+
+  return client;
+}

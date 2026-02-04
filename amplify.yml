@@ -1,0 +1,27 @@
+version: 1
+
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - export NEXT_PUBLIC_DEPLOY_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
+        - export NODE_OPTIONS="--max-old-space-size=4096"
+        - corepack enable pnpm
+        - pnpm --version
+        - pnpm install --frozen-lockfile
+        - env | grep -e NEXT_PUBLIC_ >> .env.production
+        - echo "NODE_ENV = production" >> .env.production
+        - echo "SOURCE_MAPS_ENABLED = true" >> .env.production
+    build:
+      commands:
+        - |
+          export APP_NAME="Wayne"
+          set -eu
+          trap 'bash ./scripts/deploy_slack_alert.sh "Failed"' ERR
+          pnpm run build
+          bash ./scripts/deploy_slack_alert.sh "Success"
+          trap - ERR
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'

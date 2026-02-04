@@ -1,0 +1,24 @@
+.NavbarCard {
+	height: 100%;
+	padding-top: var(--mantine-spacing-md);
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+
+	& a {
+		font-size: var(--mantine-font-size-sm);
+
+	}
+
+	@media (min-width: $mantine-breakpoint-sm) {
+		background-color: 'var(--mantine-color-navbar-card-background)';
+		height: 90%;
+		margin-top: var(--mantine-spacing-xl);
+
+		& a {
+			font-size: var(--mantine-font-size-md);
+
+		}
+
+	}
+
+}

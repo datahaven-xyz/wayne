@@ -1,0 +1,19 @@
+pre-commit:
+  parallel: true
+  commands:
+    typegen:
+      run: pnpm typegen
+    biome:
+      glob: "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}"
+      run: pnpm biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files} && git update-index --again
+      stage_fixed: true
+    spell:
+      run: pnpm cspell --no-summary --no-progress --no-must-find-files --files {staged_files}
+    lint:
+      run: pnpm lint:react
+    exports:
+      run: pnpm lint:exports
+    react-compiler:
+      run: pnpm lint:react
+    lint_css:
+      run: pnpm stylelint:fix  

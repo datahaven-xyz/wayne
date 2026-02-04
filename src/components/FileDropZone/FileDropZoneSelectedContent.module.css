@@ -1,0 +1,18 @@
+.previewBox {
+  align-items: center;
+  display: flex;
+  height: 180px;
+  justify-content: center;
+  width: 180px;
+}
+
+.fileName {
+  max-width: 240px;
+}
+
+.pdfFrame {
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: var(--mantine-radius-sm);
+  height: 100%;
+  width: 100%;
+}

@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`jwt > should decode the token 1`] = `
+{
+  "address": "0xF1B49713122c5937a9AE0fe9DF809D5BBB9C595C",
+  "exp": 1759430816,
+  "iat": 1759412816,
+}
+`;
+
+exports[`jwt > should decode the token 2 1`] = `
+{
+  "address": "0xf1b49713122c5937a9ae0fe9df809d5bbb9c595c",
+  "exp": 1763471110,
+  "iat": 1763453110,
+}
+`;

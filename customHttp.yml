@@ -1,0 +1,25 @@
+customHeaders:
+  - pattern: "/_next/**"
+    headers: &standard_headers
+      - key: "X-Frame-Options"
+        value: "DENY"
+      - key: "X-Content-Type-Options"
+        value: "nosniff"
+      - key: "Content-Security-Policy"
+        value: "default-src 'none'; img-src 'self';"
+      - key: "Strict-Transport-Security"
+        value: "max-age=63072000; includeSubDomains; preload"
+      - key: "Referrer-Policy"
+        value: "no-referrer"
+      - key: "Cache-Control"
+        value: "max-age=2592000, s-maxage=2592000, public, immutable"
+      - key: "Cross-Origin-Resource-Policy"
+        value: "same-origin"
+      - key: "X-XSS-Protection"
+        value: "1; mode=block"
+      - key: "Permissions-Policy"
+        value: "microphone=(), geolocation=(), fullscreen=(), camera=()"
+
+  - pattern: "**/*.{png,jpg,jpeg,gif,webp,svg,css,txt,xml,ico,woff,woff2,ttf,eot,otf}"
+    headers: *standard_headers
+

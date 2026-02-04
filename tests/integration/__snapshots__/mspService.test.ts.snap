@@ -1,0 +1,51 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MSP Service > should get bucket info from stagenet > bucket-stagenet 1`] = `
+{
+  "bucketId": "0x7e581d8a289d562c209197863cbc82ece447427fe425ce261e791777c31bea83",
+  "fileCount": 1,
+  "isPublic": true,
+  "name": "integration-tests-DO_NOT_DELETE",
+  "root": "0xb79bb0e1597df707edc4d6e7031d1f4b331c3a4bca480974da3836d10fe61d98",
+  "sizeBytes": 32003,
+  "valuePropId": "0x628a23c7aa64902e13f63ffdd0725e07723745f84cabda048d901020d200da1e",
+}
+`;
+
+exports[`MSP Service > should get bucket info from testnet > bucket-testnet 1`] = `
+{
+  "bucketId": "0x7e581d8a289d562c209197863cbc82ece447427fe425ce261e791777c31bea83",
+  "fileCount": 1,
+  "isPublic": true,
+  "name": "integration-tests-DO_NOT_DELETE",
+  "root": "0xdbc5d8a9a6e524d1b5757ccaf62697f2208da64e6bcd4b12848f5f6da15e80fd",
+  "sizeBytes": 1686951,
+  "valuePropId": "0x628a23c7aa64902e13f63ffdd0725e07723745f84cabda048d901020d200da1e",
+}
+`;
+
+exports[`MSP Service > should get file list from stagenet > fileList-stagenet 1`] = `
+[
+  {
+    "fileKey": "0x48301bb1ca8d91c91dcf5b7d92dcace8496660c92ff35d89e75c3693e4a1be7c",
+    "name": "bleach second.gif",
+    "sizeBytes": 32003,
+    "status": "ready",
+    "type": "file",
+    "uploadedAt": 2025-12-15T18:22:37.090Z,
+  },
+]
+`;
+
+exports[`MSP Service > should get file list from testnet > fileList-testnet 1`] = `
+[
+  {
+    "fileKey": "0x84385cec98aa4e30381be5c0d7bbed7b779c856f777db4b5ea9d0d3778c0df61",
+    "name": "orihime-bleach.gif",
+    "sizeBytes": 1686951,
+    "status": "ready",
+    "type": "file",
+    "uploadedAt": 2025-12-15T17:37:37.588Z,
+  },
+]
+`;

@@ -1,0 +1,26 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "pnpm start",
+      "startServerReadyPattern": "Ready in .*",
+      "startServerReadyTimeout": 220000,
+      "url": [
+        "http://localhost:3002",
+        "http://localhost:3002/stagenet",
+        "http://localhost:3002/stagenet/buckets",
+        "http://localhost:3002/stagenet/settings",
+        "http://localhost:3002/stagenet/storage",
+        "http://localhost:3002/stagenet/payments",
+        "http://localhost:3002/stagenet/trash"
+      ]
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.1 }],
+        "categories:accessibility": ["error", { "minScore": 0.8 }],
+        "categories:best-practices": ["error", { "minScore": 0.75 }],
+        "categories:seo": ["error", { "minScore": 0.9 }]
+      }
+    }
+  }
+}

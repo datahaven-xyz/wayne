@@ -1,0 +1,42 @@
+.notification {
+  position: relative;
+  padding-inline-start: 35px;
+}
+
+.notification::before {
+  width: 20px;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.navLink {
+  position: relative;
+  background-color: transparent;
+  color: light-dark(var(--mantine-color-texts), var(--mantine-color-white));
+}
+
+.navLink::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background-color: var(--mantine-color-green-filled);
+  opacity: 0;
+  transition: all 0.2s ease;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.navLink:hover {
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-primary-color-light-hover);
+}
+
+.navLink[data-active="true"]:hover {
+  background-color: transparent;
+}
+
+.navLink[data-active="true"]::before {
+  opacity: 1;
+}
