@@ -203,13 +203,7 @@ export function useWriteContractAndConfirm({
       console.log('writeContract internal onConfirmed');
       callbacksRef.current.onConfirmed?.();
     }
-  }, [
-    isSuccess,
-    finalData,
-    transactionSuccess,
-    chainConfig.getTransactionUrl,
-    action,
-  ]);
+  }, [isSuccess, finalData, transactionSuccess, chainConfig, action]);
 
   useEffect(() => {
     if (isTransactionError) {
