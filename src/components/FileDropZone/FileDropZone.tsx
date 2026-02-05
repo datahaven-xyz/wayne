@@ -8,7 +8,6 @@ import {
 import { showNotification } from '@mantine/notifications';
 import { IconPhoto, IconUpload, IconX } from '@tabler/icons-react';
 import type { JSX, RefObject } from 'react';
-import { UPLOAD_MIME_TYPES } from '@/config/mimeTypes';
 import { env } from '@/env.mjs';
 import { NOTIFICATION_COLORS } from '@/hooks/notifications/useNotifications';
 import { FileDropZoneSelectedContent } from './FileDropZoneSelectedContent';
@@ -71,7 +70,7 @@ export const FileDropZone = ({
           handleFileReject(files);
         }}
         maxSize={MAX_FILE_SIZE}
-        accept={UPLOAD_MIME_TYPES}
+        // accept={UPLOAD_MIME_TYPES}
         {...ref}
         {...props}
       >
