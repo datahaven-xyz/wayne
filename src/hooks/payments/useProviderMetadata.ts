@@ -3,20 +3,21 @@
 import type { ApiPromise } from '@polkadot/api';
 import type { Option } from '@polkadot/types';
 import type { Codec } from '@polkadot/types/types';
-import { u8aToString } from '@polkadot/util';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useApi } from '@/hooks/chain/substrate/useApi';
 import type { DappPaymentStream } from '@/services/mspService/types';
 import { ellipsis } from '@/utils/address';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
+import { decodeMultiaddress } from '@/utils/multiaddress';
+import { calculateBigIntPercentage, toSafeNumber } from '@/utils/number';
+import { unwrapOption } from '@/utils/polkadot';
+import {
+  PROVIDER_STATUS_PRIORITY,
+  type ProviderStatus,
+} from '@/utils/provider';
 
 type ProviderRole = DappPaymentStream['providerType'];
-export type ProviderStatus =
-  | 'active'
-  | 'awaitingTopUp'
-  | 'insolvent'
-  | 'unknown';
 
 export interface ProviderMetadata {
   address: string;
@@ -41,64 +42,6 @@ interface ProviderEntry {
   address: string;
   role: ProviderRole;
 }
-
-const STATUS_PRIORITY: ProviderStatus[] = [
-  'insolvent',
-  'awaitingTopUp',
-  'active',
-  'unknown',
-];
-
-const cleanMultiaddress = (value: string | null | undefined): string => {
-  if (!value) {
-    return '';
-  }
-
-  return value.split('\u0000').join('').trim();
-};
-
-const decodeMultiaddress = (bytes: Codec): string => {
-  try {
-    const decoded = u8aToString(bytes.toU8a());
-    if (decoded) {
-      return cleanMultiaddress(decoded);
-    }
-  } catch (error) {
-    console.warn('Unable to decode multiaddress', error);
-  }
-
-  const human =
-    (bytes.toHuman?.() as string | null | undefined) ?? bytes.toString();
-  return cleanMultiaddress(human);
-};
-
-const toSafeNumber = (value?: string): number | undefined => {
-  if (!value) {
-    return undefined;
-  }
-
-  try {
-    const bigValue = BigInt(value);
-    if (bigValue > BigInt(Number.MAX_SAFE_INTEGER)) {
-      return Number.MAX_SAFE_INTEGER;
-    }
-
-    return Number(bigValue);
-  } catch (error) {
-    console.warn('Failed to parse numeric chain value', error);
-    return Number(value);
-  }
-};
-
-const unwrapOption = <T extends Codec>(
-  option?: Option<T> | null,
-): T | undefined => {
-  if (!option) {
-    return undefined;
-  }
-
-  return option.isSome ? option.unwrap() : undefined;
-};
 
 const buildMetadata = (params: {
   providerStruct?: Codec;
@@ -134,23 +77,10 @@ const buildMetadata = (params: {
       ? formatFileSize(safeNumber)
       : undefined;
   })();
-  const capacityUsedPercent = (() => {
-    if (!capacityValue || !capacityUsedValue) {
-      return undefined;
-    }
-
-    try {
-      const total = BigInt(capacityValue);
-      const used = BigInt(capacityUsedValue);
-      if (total === 0n) {
-        return 0;
-      }
-
-      return Number((used * 100n) / total);
-    } catch {
-      return undefined;
-    }
-  })();
+  const capacityUsedPercent = calculateBigIntPercentage(
+    capacityUsedValue,
+    capacityValue,
+  );
   const reputationWeight = toSafeNumber(struct?.reputationWeight?.toString?.());
   const signUpBlock = toSafeNumber(struct?.signUpBlock?.toString?.());
 
@@ -292,8 +222,12 @@ export function useProviderMetadata(
             return acc;
           }
 
-          const existingPriority = STATUS_PRIORITY.indexOf(existing.status);
-          const incomingPriority = STATUS_PRIORITY.indexOf(metadata.status);
+          const existingPriority = PROVIDER_STATUS_PRIORITY.indexOf(
+            existing.status,
+          );
+          const incomingPriority = PROVIDER_STATUS_PRIORITY.indexOf(
+            metadata.status,
+          );
 
           if (incomingPriority >= 0 && incomingPriority < existingPriority) {
             acc[metadata.address] = metadata;

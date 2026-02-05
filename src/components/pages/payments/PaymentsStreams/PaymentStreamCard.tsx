@@ -16,19 +16,9 @@ import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { AddressOrIdentity } from '@/components/AddressOrIdentity/AddressOrIdentity';
 import { TokenAmount } from '@/components/TokenAmount';
-import type {
-  ProviderMetadata,
-  ProviderStatus,
-} from '@/hooks/payments/useProviderMetadata';
+import type { ProviderMetadata } from '@/hooks/payments/useProviderMetadata';
 import type { DappPaymentStream } from '@/services/mspService/types';
-
-const STATUS_CONFIG: Record<ProviderStatus, { label: string; color: string }> =
-  {
-    active: { label: 'Active', color: 'green' },
-    awaitingTopUp: { label: 'Awaiting Top-Up', color: 'yellow' },
-    insolvent: { label: 'Insolvent', color: 'red' },
-    unknown: { label: 'Unknown', color: 'gray' },
-  };
+import { PROVIDER_STATUS_CONFIG } from '@/utils/provider';
 
 interface Props {
   stream: DappPaymentStream;
@@ -47,7 +37,8 @@ export const PaymentStreamCard = ({
   const hasMetadata = Boolean(providerMetadata);
   const capacityPercent = providerMetadata?.capacityUsedPercent ?? 0;
   const canShowDetails = !isLoadingMetadata && hasMetadata;
-  const statusConfig = STATUS_CONFIG[providerMetadata?.status ?? 'unknown'];
+  const statusConfig =
+    PROVIDER_STATUS_CONFIG[providerMetadata?.status ?? 'unknown'];
 
   return (
     <Card

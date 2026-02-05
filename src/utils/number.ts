@@ -1,5 +1,52 @@
 import Big from 'big.js';
 
+/**
+ * Safely converts a string to a number, capping at MAX_SAFE_INTEGER.
+ * Returns undefined if the value is falsy or conversion fails.
+ */
+export function toSafeNumber(value?: string): number | undefined {
+  if (!value) {
+    return undefined;
+  }
+
+  try {
+    const bigValue = BigInt(value);
+    if (bigValue > BigInt(Number.MAX_SAFE_INTEGER)) {
+      return Number.MAX_SAFE_INTEGER;
+    }
+
+    return Number(bigValue);
+  } catch (error) {
+    console.warn('Failed to parse numeric chain value', error);
+    return Number(value);
+  }
+}
+
+/**
+ * Calculates percentage from two bigint values.
+ * Returns undefined if inputs are invalid, 0 if total is 0.
+ */
+export function calculateBigIntPercentage(
+  used?: string,
+  total?: string,
+): number | undefined {
+  if (!used || !total) {
+    return undefined;
+  }
+
+  try {
+    const totalBigInt = BigInt(total);
+    const usedBigInt = BigInt(used);
+    if (totalBigInt === 0n) {
+      return 0;
+    }
+
+    return Number((usedBigInt * 100n) / totalBigInt);
+  } catch {
+    return undefined;
+  }
+}
+
 // ts-unused-exports:disable-next-line
 export function getPercentage(val: number, total: number) {
   if (total === 0 && val === 0) {
