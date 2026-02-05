@@ -5,15 +5,17 @@ import { PageLoader } from '@/components/PageLoader';
 import { PaginationBar } from '@/components/PaginationBar';
 import { PaymentStreamCard } from '@/components/pages/payments/PaymentsStreams/PaymentStreamCard';
 import { usePaymentsStreams } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useProviderMetadata } from '@/hooks/payments/useProviderMetadata';
 
 const INITIAL_PAGE_SIZE = 5;
 
 export const PaymentsStreams = (): JSX.Element => {
   const { data, isLoading } = usePaymentsStreams();
+  const streams = data?.streams ?? [];
+  const { providers, isLoading: isLoadingMetadata } =
+    useProviderMetadata(streams);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(INITIAL_PAGE_SIZE);
-
-  const streams = data?.streams ?? [];
   const totalPages = Math.max(1, Math.ceil(streams.length / pageSize));
 
   useEffect(() => {
@@ -35,9 +37,11 @@ export const PaymentsStreams = (): JSX.Element => {
         key={`${stream.provider}-${startIndex + index}`}
         stream={stream}
         index={startIndex + index + 1}
+        providerMetadata={providers[stream.provider]}
+        isLoadingMetadata={isLoadingMetadata}
       />
     ));
-  }, [pagedStreams, startIndex]);
+  }, [pagedStreams, startIndex, providers, isLoadingMetadata]);
 
   const isEmpty = !isLoading && streams.length === 0;
 

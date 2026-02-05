@@ -1,15 +1,54 @@
-import { Badge, Card, Group, Stack, Text, Title } from '@mantine/core';
+import {
+  Badge,
+  Card,
+  Collapse,
+  Group,
+  Progress,
+  Skeleton,
+  Stack,
+  Text,
+  Title,
+  Tooltip,
+  UnstyledButton,
+} from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 import type { JSX } from 'react';
-import { Address } from '@/components/Address/Address';
+import { AddressOrIdentity } from '@/components/AddressOrIdentity/AddressOrIdentity';
 import { TokenAmount } from '@/components/TokenAmount';
+import type {
+  ProviderMetadata,
+  ProviderStatus,
+} from '@/hooks/payments/useProviderMetadata';
 import type { DappPaymentStream } from '@/services/mspService/types';
+
+const STATUS_CONFIG: Record<ProviderStatus, { label: string; color: string }> =
+  {
+    active: { label: 'Active', color: 'green' },
+    awaitingTopUp: { label: 'Awaiting Top-Up', color: 'yellow' },
+    insolvent: { label: 'Insolvent', color: 'red' },
+    unknown: { label: 'Unknown', color: 'gray' },
+  };
 
 interface Props {
   stream: DappPaymentStream;
   index: number;
+  providerMetadata?: ProviderMetadata;
+  isLoadingMetadata?: boolean;
 }
 
-export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
+export const PaymentStreamCard = ({
+  stream,
+  index,
+  providerMetadata,
+  isLoadingMetadata,
+}: Props): JSX.Element => {
+  const [detailsOpened, { toggle: toggleDetails }] = useDisclosure(false);
+  const hasMetadata = Boolean(providerMetadata);
+  const capacityPercent = providerMetadata?.capacityUsedPercent ?? 0;
+  const canShowDetails = !isLoadingMetadata && hasMetadata;
+  const statusConfig = STATUS_CONFIG[providerMetadata?.status ?? 'unknown'];
+
   return (
     <Card
       p={{ sm: 'md', base: 'sm' }}
@@ -24,18 +63,24 @@ export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
           #{index}
         </Title>
         <Group gap="sm" wrap="nowrap">
-          <Address
-            address={stream.provider}
-            copyable
-            truncate
-            pre={6}
-            post={4}
-          />
+          <AddressOrIdentity address={stream.provider} withAddress copyable />
           <Badge variant="light" size="lg" radius="sm">
             <Text size="xs" fw={600} tt="uppercase">
               {stream.providerType}
             </Text>
           </Badge>
+          {hasMetadata && (
+            <Badge
+              variant="light"
+              color={statusConfig.color}
+              size="lg"
+              radius="sm"
+            >
+              <Text size="xs" fw={600}>
+                {statusConfig.label}
+              </Text>
+            </Badge>
+          )}
         </Group>
       </Group>
 
@@ -53,6 +98,116 @@ export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
           <TokenAmount amount={stream.costPerTick} />
         </Stack>
       </Group>
+
+      {isLoadingMetadata && (
+        <Stack gap="xs" mt="sm">
+          <Skeleton height={8} radius="xl" />
+          <Skeleton height={12} width="60%" />
+        </Stack>
+      )}
+
+      {canShowDetails && (
+        <>
+          <UnstyledButton onClick={toggleDetails} mt="sm">
+            <Group gap={4}>
+              <Text size="sm" c="dimmed" fw={500}>
+                {detailsOpened ? 'Hide details' : 'Show details'}
+              </Text>
+              {detailsOpened ? (
+                <IconChevronUp size={16} color="var(--mantine-color-dimmed)" />
+              ) : (
+                <IconChevronDown
+                  size={16}
+                  color="var(--mantine-color-dimmed)"
+                />
+              )}
+            </Group>
+          </UnstyledButton>
+
+          <Collapse in={detailsOpened}>
+            <Stack gap="xs" mt="sm">
+              <Stack gap={4}>
+                <Group justify="space-between">
+                  <Text fw={600} size="xs" c="dimmed">
+                    Capacity
+                  </Text>
+                  <Text size="xs" c="dimmed">
+                    {providerMetadata?.capacityUsedLabel ?? '—'} /{' '}
+                    {providerMetadata?.capacityLabel ?? '—'} ({capacityPercent}
+                    %)
+                  </Text>
+                </Group>
+                <Progress
+                  value={capacityPercent}
+                  size="sm"
+                  radius="xl"
+                  color={capacityPercent > 90 ? 'red' : 'blue'}
+                />
+              </Stack>
+
+              <Group gap="xl" wrap="wrap">
+                {providerMetadata?.endpoint && (
+                  <Stack gap={2}>
+                    <Text fw={600} size="xs" c="dimmed">
+                      Endpoint
+                    </Text>
+                    <Tooltip label={providerMetadata.endpoint} withArrow>
+                      <Text size="sm" lineClamp={1} maw={200}>
+                        {providerMetadata.endpoint}
+                      </Text>
+                    </Tooltip>
+                  </Stack>
+                )}
+                {providerMetadata?.reputationWeight !== undefined && (
+                  <Stack gap={2}>
+                    <Text fw={600} size="xs" c="dimmed">
+                      Reputation
+                    </Text>
+                    <Text size="sm">{providerMetadata.reputationWeight}</Text>
+                  </Stack>
+                )}
+                {providerMetadata?.signUpBlock !== undefined && (
+                  <Stack gap={2}>
+                    <Text fw={600} size="xs" c="dimmed">
+                      Sign-up Block
+                    </Text>
+                    <Text size="sm">
+                      {providerMetadata.signUpBlock.toLocaleString()}
+                    </Text>
+                  </Stack>
+                )}
+              </Group>
+
+              <Group gap="xl" wrap="wrap">
+                {providerMetadata?.ownerAccount && (
+                  <Stack gap={2}>
+                    <Text fw={600} size="xs" c="dimmed">
+                      Owner Account
+                    </Text>
+                    <AddressOrIdentity
+                      address={providerMetadata.ownerAccount}
+                      withAddress
+                      copyable
+                    />
+                  </Stack>
+                )}
+                {providerMetadata?.paymentAccount && (
+                  <Stack gap={2}>
+                    <Text fw={600} size="xs" c="dimmed">
+                      Payment Account
+                    </Text>
+                    <AddressOrIdentity
+                      address={providerMetadata.paymentAccount}
+                      withAddress
+                      copyable
+                    />
+                  </Stack>
+                )}
+              </Group>
+            </Stack>
+          </Collapse>
+        </>
+      )}
     </Card>
   );
 };
