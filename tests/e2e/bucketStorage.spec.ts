@@ -11,7 +11,7 @@ import {
 import { expect, test } from './utils/fixtures';
 
 const BUCKETS_PATH = '/testnet/buckets';
-const TEMPORARY_TEST_BUCKET_NAME = `${getDeterministicBucketName()}-playwright`;
+const TEMPORARY_TEST_BUCKET_NAME = `${getDeterministicBucketName()}-playwright-2`;
 const FILE_NAME = 'sample-file.txt';
 const SAMPLE_FILE_PATH = fileURLToPath(
   new URL('./sample-file.txt', import.meta.url),
