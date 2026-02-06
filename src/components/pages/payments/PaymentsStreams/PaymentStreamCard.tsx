@@ -15,7 +15,7 @@ import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { AddressOrIdentity } from '@/components/AddressOrIdentity/AddressOrIdentity';
 import { TokenAmount } from '@/components/TokenAmount';
-import type { ProviderMetadata } from '@/hooks/payments';
+import type { ProviderMetadata } from '@/hooks/payments/types';
 import type { AggregatedPaymentStream } from '@/services/mspService/types';
 import { PROVIDER_STATUS_CONFIG } from '@/utils/provider';
 
