@@ -11,6 +11,7 @@ import { ChainKey } from '@/config/config.constants';
 import { MspService } from '@/services/mspService';
 import type { DappBucket } from '@/services/mspService/types';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
+import { getPercentage } from '@/utils/number';
 
 /** Progress callback shape from SDK (not exported, so defined here) */
 interface UploadProgress {
@@ -68,9 +69,9 @@ function createUploadProgressLogger(
     lastLogTime = now;
 
     const elapsedSeconds = ((now - startTime) / 1000).toFixed(1);
-    const percentage = (
-      (progress.uploadedBytes / progress.totalBytes) *
-      100
+    const percentage = getPercentage(
+      progress.uploadedBytes,
+      progress.totalBytes,
     ).toFixed(1);
     const speedMbps = ((progress.speed * 8) / 1_000_000).toFixed(2);
 
