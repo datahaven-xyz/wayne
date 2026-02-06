@@ -3,6 +3,7 @@ import type { FileManager } from '@storagehub-sdk/core';
 import type {
   NonceResponse,
   Session,
+  UploadOptions,
   UserInfo,
 } from '@storagehub-sdk/msp-client';
 import { MspClient, type SessionProvider } from '@storagehub-sdk/msp-client';
@@ -178,7 +179,10 @@ export class MspService {
     }
   }
 
-  async uploadFile(params: UploadFileParams): Promise<DappUploadReceipt> {
+  async uploadFile(
+    params: UploadFileParams,
+    options?: UploadOptions,
+  ): Promise<DappUploadReceipt> {
     try {
       const uploadResponse = await this.client.files.uploadFile(
         params.bucketId,
@@ -186,6 +190,7 @@ export class MspService {
         await params.fileManager.getFileBlob(),
         params.address,
         params.fileLocation,
+        options,
       );
       isWindowDefined() &&
         console.log('✅uploadFile uploadResponse = ', uploadResponse);
