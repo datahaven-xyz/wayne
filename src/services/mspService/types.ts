@@ -149,6 +149,14 @@ export interface DappPaymentStream {
   costPerTick: string;
 }
 
+export interface AggregatedPaymentStream {
+  provider: string;
+  providerType: PaymentProviderType;
+  totalAmountPaid: string;
+  costPerTick: string;
+  streamCount: number;
+}
+
 export interface DappValuePreposition {
   id: string;
   valueProp: {

@@ -6,17 +6,25 @@ import { PaginationBar } from '@/components/PaginationBar';
 import { PaymentStreamCard } from '@/components/pages/payments/PaymentsStreams/PaymentStreamCard';
 import { usePaymentsStreams } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useProviderMetadata } from '@/hooks/payments/useProviderMetadata';
+import { aggregatePaymentStreams } from '@/utils/provider';
 
 const INITIAL_PAGE_SIZE = 5;
 
 export const PaymentsStreams = (): JSX.Element => {
   const { data, isLoading } = usePaymentsStreams();
   const streams = data?.streams ?? [];
+  const aggregatedStreams = useMemo(
+    () => aggregatePaymentStreams(streams),
+    [streams],
+  );
   const { providers, isLoading: isLoadingMetadata } =
     useProviderMetadata(streams);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(INITIAL_PAGE_SIZE);
-  const totalPages = Math.max(1, Math.ceil(streams.length / pageSize));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(aggregatedStreams.length / pageSize),
+  );
 
   useEffect(() => {
     if (page > totalPages) {
@@ -28,8 +36,8 @@ export const PaymentsStreams = (): JSX.Element => {
 
   const pagedStreams = useMemo(() => {
     const end = startIndex + pageSize;
-    return streams.slice(startIndex, end);
-  }, [streams, startIndex, pageSize]);
+    return aggregatedStreams.slice(startIndex, end);
+  }, [aggregatedStreams, startIndex, pageSize]);
 
   const streamCards = useMemo(() => {
     return pagedStreams.map((stream, index) => (
@@ -43,7 +51,7 @@ export const PaymentsStreams = (): JSX.Element => {
     ));
   }, [pagedStreams, startIndex, providers, isLoadingMetadata]);
 
-  const isEmpty = !isLoading && streams.length === 0;
+  const isEmpty = !isLoading && aggregatedStreams.length === 0;
 
   const handlePageSizeChange = (newPageSize: number) => {
     setPageSize(newPageSize);
@@ -65,7 +73,7 @@ export const PaymentsStreams = (): JSX.Element => {
           <>
             {streamCards}
             <PaginationBar
-              totalItems={streams.length}
+              totalItems={aggregatedStreams.length}
               page={page}
               pageSize={pageSize}
               onPageChange={setPage}

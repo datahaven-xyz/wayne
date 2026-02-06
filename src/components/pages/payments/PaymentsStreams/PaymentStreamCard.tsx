@@ -8,7 +8,6 @@ import {
   Stack,
   Text,
   Title,
-  Tooltip,
   UnstyledButton,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
@@ -17,11 +16,11 @@ import type { JSX } from 'react';
 import { AddressOrIdentity } from '@/components/AddressOrIdentity/AddressOrIdentity';
 import { TokenAmount } from '@/components/TokenAmount';
 import type { ProviderMetadata } from '@/hooks/payments/useProviderMetadata';
-import type { DappPaymentStream } from '@/services/mspService/types';
+import type { AggregatedPaymentStream } from '@/services/mspService/types';
 import { PROVIDER_STATUS_CONFIG } from '@/utils/provider';
 
 interface Props {
-  stream: DappPaymentStream;
+  stream: AggregatedPaymentStream;
   index: number;
   providerMetadata?: ProviderMetadata;
   isLoadingMetadata?: boolean;
@@ -58,6 +57,12 @@ export const PaymentStreamCard = ({
           <Badge variant="light" size="lg" radius="sm">
             <Text size="xs" fw={600} tt="uppercase">
               {stream.providerType}
+            </Text>
+          </Badge>
+          <Badge variant="outline" size="lg" radius="sm">
+            <Text size="xs" fw={600}>
+              {stream.streamCount}{' '}
+              {stream.streamCount === 1 ? 'stream' : 'streams'}
             </Text>
           </Badge>
           {hasMetadata && (
@@ -137,18 +142,6 @@ export const PaymentStreamCard = ({
               </Stack>
 
               <Group gap="xl" wrap="wrap">
-                {providerMetadata?.endpoint && (
-                  <Stack gap={2}>
-                    <Text fw={600} size="xs" c="dimmed">
-                      Endpoint
-                    </Text>
-                    <Tooltip label={providerMetadata.endpoint} withArrow>
-                      <Text size="sm" lineClamp={1} maw={200}>
-                        {providerMetadata.endpoint}
-                      </Text>
-                    </Tooltip>
-                  </Stack>
-                )}
                 {providerMetadata?.reputationWeight !== undefined && (
                   <Stack gap={2}>
                     <Text fw={600} size="xs" c="dimmed">
