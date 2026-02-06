@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { initWasm } from '@storagehub-sdk/core';
+import type { UploadOptions } from '@storagehub-sdk/msp-client';
 import {
   ensureStorageRequestExists,
   getClients,
@@ -9,6 +10,18 @@ import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
 import { MspService } from '@/services/mspService';
 import type { DappBucket } from '@/services/mspService/types';
+import { formatFileSize } from '@/utils/fileSize/fileSize';
+import { getPercentage } from '@/utils/number';
+
+/** Progress callback shape from SDK (not exported, so defined here) */
+interface UploadProgress {
+  uploadedChunks: number;
+  totalChunks: number;
+  uploadedBytes: number;
+  totalBytes: number;
+  speed: number;
+  eta: number;
+}
 
 // ============================================================================
 // CONFIGURATION - Modify these values for your test
@@ -28,6 +41,50 @@ const BUCKET_NAME = 'script-uploads';
 
 /** Destination path/name within the bucket */
 const FILE_LOCATION = FILE_NAME;
+
+/** MSP client timeout in milliseconds (10 minutes for large file uploads) */
+const MSP_TIMEOUT_MS = 10 * 60 * 1000;
+
+// ============================================================================
+// HELPER FUNCTIONS
+// ============================================================================
+
+function formatEta(seconds: number): string {
+  if (seconds <= 0 || !Number.isFinite(seconds)) return '--';
+  if (seconds < 60) return `${Math.round(seconds)}s`;
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.round(seconds % 60);
+  return `${minutes}m ${remainingSeconds}s`;
+}
+
+function createUploadProgressLogger(
+  startTime: number,
+): (progress: UploadProgress) => void {
+  let lastLogTime = 0;
+  const LOG_INTERVAL_MS = 2000; // Log at most every 2 seconds
+
+  return (progress: UploadProgress) => {
+    const now = performance.now();
+    if (now - lastLogTime < LOG_INTERVAL_MS) return;
+    lastLogTime = now;
+
+    const elapsedSeconds = ((now - startTime) / 1000).toFixed(1);
+    const percentage = getPercentage(
+      progress.uploadedBytes,
+      progress.totalBytes,
+    ).toFixed(1);
+    const speedMbps = ((progress.speed * 8) / 1_000_000).toFixed(2);
+
+    console.log(
+      `   📊 Progress: ${percentage}% | ` +
+        `${formatFileSize(progress.uploadedBytes)}/${formatFileSize(progress.totalBytes)} | ` +
+        `Chunks: ${progress.uploadedChunks}/${progress.totalChunks} | ` +
+        `Speed: ${speedMbps} Mbps | ` +
+        `ETA: ${formatEta(progress.eta)} | ` +
+        `Elapsed: ${elapsedSeconds}s`,
+    );
+  };
+}
 
 // ============================================================================
 // MAIN UPLOAD FUNCTION
@@ -49,8 +106,9 @@ async function uploadFile() {
 
   // 3. Setup clients (mspClient, storageHubClient, publicClient)
   console.log('🔐 Setting up clients and authenticating...');
+  console.log(`   ⏱️ MSP timeout: ${MSP_TIMEOUT_MS / 1000 / 60} minutes`);
   const { mspClient, address, publicClient, storageHubClient } =
-    await getClients(chainConfig);
+    await getClients(chainConfig, { timeoutMs: MSP_TIMEOUT_MS });
   console.log(`✅ Authenticated as: ${address}\n`);
 
   // 4. Create MspService and find bucket
@@ -121,17 +179,45 @@ async function uploadFile() {
     console.log(`   Tx hash: ${storageRequestResult.txHash}\n`);
   }
 
-  // 8. Upload file to MSP
+  // 8. Upload file to MSP with progress tracking
   console.log('⬆️ Uploading file to MSP...');
-  const uploadResult = await service.uploadFile({
-    bucketId: bucket.bucketId,
-    fileKey: fileUploadContext.fileKey,
-    address,
-    fileLocation: FILE_LOCATION,
-    fileManager: fileUploadContext.fileManager,
-  });
+
+  const uploadStartTime = performance.now();
+
+  const uploadOptions: UploadOptions = {
+    mspDistribution: false,
+    onProgress: createUploadProgressLogger(uploadStartTime),
+  };
+
+  const uploadResult = await service
+    .uploadFile(
+      {
+        bucketId: bucket.bucketId,
+        fileKey: fileUploadContext.fileKey,
+        address,
+        fileLocation: FILE_LOCATION,
+        fileManager: fileUploadContext.fileManager,
+      },
+      uploadOptions,
+    )
+    .catch((error: unknown) => {
+      const elapsedMs = performance.now() - uploadStartTime;
+      const elapsedSeconds = (elapsedMs / 1000).toFixed(2);
+      const elapsedMinutes = (elapsedMs / 60_000).toFixed(2);
+      console.error(
+        `\n❌ Upload failed after ${elapsedSeconds}s (${elapsedMinutes} minutes)`,
+      );
+      throw error;
+    });
+
+  const uploadDurationMs = performance.now() - uploadStartTime;
+  const uploadDurationSeconds = (uploadDurationMs / 1000).toFixed(2);
+  const uploadDurationMinutes = (uploadDurationMs / 60_000).toFixed(2);
 
   console.log('✅ File uploaded successfully!');
+  console.log(
+    `   ⏱️ Upload duration: ${uploadDurationSeconds}s (${uploadDurationMinutes} minutes)`,
+  );
   console.log('   Receipt:', uploadResult);
 
   // 9. Verify upload
