@@ -7,7 +7,6 @@ import type {
 import type { Codec } from '@polkadot/types/types';
 import { ellipsis } from '@/utils/address';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
-import { decodeMultiaddress } from '@/utils/multiaddress';
 import { calculateBigIntPercentage, toSafeNumber } from '@/utils/number';
 import type { ProviderStatus } from '@/utils/provider';
 import type { ProviderEntry, ProviderMetadata, ProviderRole } from './types';
@@ -23,13 +22,10 @@ const buildMetadata = (params: {
   status?: ProviderStatus;
 }): ProviderMetadata => {
   const { providerStruct, address, role, status: providedStatus } = params;
+  console.log({ providerStruct });
 
   const struct = providerStruct;
-  const multiaddresses: string[] = struct?.multiaddresses
-    ? Array.from(struct.multiaddresses).map((ma) => decodeMultiaddress(ma))
-    : [];
 
-  const endpoint = multiaddresses.find((item) => Boolean(item));
   const providerFound = Boolean(struct);
   const status: ProviderStatus =
     providedStatus ?? (providerFound ? 'active' : 'unknown');
@@ -73,10 +69,8 @@ const buildMetadata = (params: {
   return {
     address,
     role,
-    displayName: endpoint || ellipsis(address, 6, 4),
+    displayName: ellipsis(address, 6, 4),
     status,
-    endpoint,
-    multiaddresses,
     rawCapacity: capacityValue,
     rawCapacityUsed: capacityUsedValue,
     capacityLabel,
@@ -154,7 +148,6 @@ export const fetchProviderMetadata = async (
       role,
       status: 'unknown',
       displayName: ellipsis(address, 6, 4),
-      multiaddresses: [],
     } satisfies ProviderMetadata;
   }
 };

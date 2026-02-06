@@ -9,8 +9,6 @@ export interface ProviderMetadata {
   providerId?: string;
   displayName: string;
   status: ProviderStatus;
-  endpoint?: string;
-  multiaddresses: string[];
   rawCapacity?: string;
   rawCapacityUsed?: string;
   capacityLabel?: string;
