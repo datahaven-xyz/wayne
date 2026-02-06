@@ -15,7 +15,7 @@ import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { AddressOrIdentity } from '@/components/AddressOrIdentity/AddressOrIdentity';
 import { TokenAmount } from '@/components/TokenAmount';
-import type { ProviderMetadata } from '@/hooks/payments/useProviderMetadata';
+import type { ProviderMetadata } from '@/hooks/payments';
 import type { AggregatedPaymentStream } from '@/services/mspService/types';
 import { PROVIDER_STATUS_CONFIG } from '@/utils/provider';
 
@@ -148,6 +148,26 @@ export const PaymentStreamCard = ({
                       Reputation
                     </Text>
                     <Text size="sm">{providerMetadata.reputationWeight}</Text>
+                  </Stack>
+                )}
+                {providerMetadata?.amountOfBuckets !== undefined && (
+                  <Stack gap={2}>
+                    <Text fw={600} size="xs" c="dimmed">
+                      Buckets
+                    </Text>
+                    <Text size="sm">
+                      {providerMetadata.amountOfBuckets.toLocaleString()}
+                    </Text>
+                  </Stack>
+                )}
+                {providerMetadata?.amountOfValueProps !== undefined && (
+                  <Stack gap={2}>
+                    <Text fw={600} size="xs" c="dimmed">
+                      Value Props
+                    </Text>
+                    <Text size="sm">
+                      {providerMetadata.amountOfValueProps.toLocaleString()}
+                    </Text>
                   </Stack>
                 )}
                 {providerMetadata?.signUpBlock !== undefined && (

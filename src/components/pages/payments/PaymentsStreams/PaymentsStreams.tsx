@@ -5,7 +5,7 @@ import { PageLoader } from '@/components/PageLoader';
 import { PaginationBar } from '@/components/PaginationBar';
 import { PaymentStreamCard } from '@/components/pages/payments/PaymentsStreams/PaymentStreamCard';
 import { usePaymentsStreams } from '@/hooks/dataHaven/msp/useDhSdk';
-import { useProviderMetadata } from '@/hooks/payments/useProviderMetadata';
+import { useProviderMetadata } from '@/hooks/payments';
 import { aggregatePaymentStreams } from '@/utils/provider';
 
 const INITIAL_PAGE_SIZE = 5;
