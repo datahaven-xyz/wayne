@@ -18,7 +18,7 @@ interface Props {
 export function BSPDetails({ metadata }: Props): JSX.Element {
   return (
     <Grid>
-      <Grid.Col span={{ base: 4 }}>
+      <Grid.Col span={{ base: 12, xs: 6, lg: 4 }}>
         <Stack gap={2}>
           <Text size="xs" c="dimmed">
             Reputation
@@ -28,7 +28,7 @@ export function BSPDetails({ metadata }: Props): JSX.Element {
           </Text>
         </Stack>
       </Grid.Col>
-      <Grid.Col span={{ base: 4 }}>
+      <Grid.Col span={{ base: 12, xs: 6, lg: 4 }}>
         <Stack gap={2}>
           <Text size="xs" c="dimmed">
             Sign Up Block
@@ -38,7 +38,7 @@ export function BSPDetails({ metadata }: Props): JSX.Element {
           </Text>
         </Stack>
       </Grid.Col>
-      <Grid.Col span={{ base: 4 }}>
+      <Grid.Col span={{ base: 12, xs: 6, lg: 4 }}>
         <Stack gap={2}>
           <Text size="xs" c="dimmed">
             Root
@@ -52,7 +52,7 @@ export function BSPDetails({ metadata }: Props): JSX.Element {
           />
         </Stack>
       </Grid.Col>
-      <Grid.Col span={{ base: 4 }}>
+      <Grid.Col span={{ base: 12, xs: 6, lg: 4 }}>
         <Stack gap={2}>
           <Text size="xs" c="dimmed">
             Owner
@@ -60,7 +60,7 @@ export function BSPDetails({ metadata }: Props): JSX.Element {
           <AddressOrIdentity copyable address={metadata?.ownerAccount ?? ''} />
         </Stack>
       </Grid.Col>
-      <Grid.Col span={{ base: 4 }}>
+      <Grid.Col span={{ base: 12, xs: 6, lg: 4 }}>
         <Stack gap={2}>
           <Text size="xs" c="dimmed">
             Payment Account
