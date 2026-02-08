@@ -1,8 +1,22 @@
-import { Badge, Card, Group, Stack, Text, Title } from '@mantine/core';
+import {
+  Badge,
+  Card,
+  Collapse,
+  Divider,
+  Group,
+  Stack,
+  Text,
+  Title,
+  UnstyledButton,
+} from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import { Address } from '@/components/Address/Address';
 import { TokenAmount } from '@/components/TokenAmount';
 import type { DappPaymentStream } from '@/services/mspService/types';
+import { BSPDetails } from './BSPDetails';
+import { MSPDetails } from './MSPDetails';
 
 interface Props {
   stream: DappPaymentStream;
@@ -10,6 +24,9 @@ interface Props {
 }
 
 export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
+  const [opened, { toggle }] = useDisclosure(false);
+  const isMSP = stream.providerType === 'msp';
+
   return (
     <Card
       p={{ sm: 'md', base: 'sm' }}
@@ -53,6 +70,27 @@ export const PaymentStreamCard = ({ stream, index }: Props): JSX.Element => {
           <TokenAmount amount={stream.costPerTick} />
         </Stack>
       </Group>
+
+      <Divider my="sm" />
+
+      <UnstyledButton onClick={toggle} w="100%">
+        <Group justify="space-between">
+          <Text size="sm" c="dimmed" fw={500}>
+            More Details
+          </Text>
+          {opened ? <IconChevronUp size={16} /> : <IconChevronDown size={16} />}
+        </Group>
+      </UnstyledButton>
+
+      <Collapse in={opened}>
+        <Stack mt="sm">
+          {isMSP ? (
+            <MSPDetails providerId={stream.provider} />
+          ) : (
+            <BSPDetails providerId={stream.provider} />
+          )}
+        </Stack>
+      </Collapse>
     </Card>
   );
 };

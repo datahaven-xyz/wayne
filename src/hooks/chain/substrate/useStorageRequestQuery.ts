@@ -5,19 +5,15 @@ import z from 'zod';
 import { useApi } from '@/hooks/chain/substrate/useApi';
 
 const StorageRequestMetadataSchema = z.object({
-  requestedAt: z.number().int().min(0),
-  expiresAt: z.number().int().min(0),
-  owner: z.string().regex(/^0x[a-fA-F0-9]{40}$/),
-  bucketId: z.string().regex(/^0x[a-fA-F0-9]{64}$/),
-  location: z.string().regex(/^0x[a-fA-F0-9]+$/),
-  fingerprint: z.string().regex(/^0x[a-fA-F0-9]{64}$/),
-  size: z.number().int().min(0),
-  msp: z.tuple([z.string().regex(/^0x[a-fA-F0-9]{64}$/), z.boolean()]),
-  userPeerIds: z.array(z.string().regex(/^0x[a-fA-F0-9]+$/)).min(1),
-  bspsRequired: z.number().int().min(0),
-  bspsConfirmed: z.number().int().min(0),
-  bspsVolunteered: z.number().int().min(0),
-  depositPaid: z.string().regex(/^0x[a-fA-F0-9]+$/),
+  capacity: z.number().int().min(0),
+  capacityUsed: z.number().int().min(0),
+  multiaddresses: z.array(z.string().regex(/^0x[a-fA-F0-9]+$/)).min(1),
+  amountOfBuckets: z.number().int().min(0),
+  amountOfValueProps: z.number().int().min(0),
+  lastCapacityChange: z.number().int().min(0),
+  ownerAccount: z.string().regex(/^0x[a-fA-F0-9]{40}$/),
+  paymentAccount: z.string().regex(/^0x[a-fA-F0-9]{40}$/),
+  signUpBlock: z.number().int().min(0),
 });
 
 const StorageRequestQueryResultSchema = z.object({
