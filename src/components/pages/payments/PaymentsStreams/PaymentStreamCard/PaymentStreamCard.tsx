@@ -4,6 +4,7 @@ import {
   Collapse,
   Divider,
   Group,
+  Skeleton,
   Text,
   UnstyledButton,
 } from '@mantine/core';
@@ -99,12 +100,14 @@ export function PaymentStreamCard({ stream, count }: Props): JSX.Element {
             borderBottomRightRadius: 'var(--mantine-radius-lg)',
           }}
         >
-          <Activity mode={!isLoading ? 'visible' : 'hidden'}>
-            {isMSP ? (
-              <MSPDetails metadata={mspData?.storageRequest} />
-            ) : (
-              <BSPDetails metadata={bspData?.storageRequest} />
-            )}
+          <Activity mode={isLoading ? 'visible' : 'hidden'}>
+            <Skeleton h={200} />
+          </Activity>
+          <Activity mode={!isLoading && isMSP ? 'visible' : 'hidden'}>
+            <MSPDetails metadata={mspData?.storageRequest} />
+          </Activity>
+          <Activity mode={!isLoading && !isMSP ? 'visible' : 'hidden'}>
+            <BSPDetails metadata={bspData?.storageRequest} />
           </Activity>
         </Box>
       </Collapse>

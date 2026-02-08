@@ -16,6 +16,12 @@ export function aggregateStreams(
 
     if (existing) {
       existing.count += 1;
+      existing.stream.costPerTick = (
+        BigInt(existing.stream.costPerTick) + BigInt(stream.costPerTick)
+      ).toString();
+      existing.stream.totalAmountPaid = (
+        BigInt(existing.stream.totalAmountPaid) + BigInt(stream.totalAmountPaid)
+      ).toString();
     } else {
       streamMap.set(key, { stream, count: 1 });
     }
