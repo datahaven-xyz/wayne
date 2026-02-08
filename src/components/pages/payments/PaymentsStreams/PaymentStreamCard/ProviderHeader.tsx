@@ -64,7 +64,7 @@ export function ProviderHeader({
         <Group gap="xs" wrap="nowrap">
           <Activity mode={count > 1 ? 'visible' : 'hidden'}>
             <Badge size="sm" variant="light" color="gray" radius="sm">
-              {count} instances
+              {count}x
             </Badge>
           </Activity>
 
