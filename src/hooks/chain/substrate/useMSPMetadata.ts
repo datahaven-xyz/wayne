@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import z from 'zod';
 import { useApi } from './useApi';
 
-const MainStorageProviderMetadataSchema = z.object({
+const MSPMetadataSchema = z.object({
   capacity: z.number().int().min(0),
   capacityUsed: z.number().int().min(0),
   multiaddresses: z.array(z.string().regex(/^0x[a-fA-F0-9]+$/)).min(1),
@@ -16,40 +16,23 @@ const MainStorageProviderMetadataSchema = z.object({
   signUpBlock: z.number().int().min(0),
 });
 
-const MainStorageProviderQueryResultSchema = z.object({
-  exists: z.boolean(),
-  storageRequest: MainStorageProviderMetadataSchema.optional(),
-});
-
-type MainStorageProviderQueryResult = z.infer<
-  typeof MainStorageProviderQueryResultSchema
->;
+type MSPMetadata = z.infer<typeof MSPMetadataSchema>;
 
 function transform(
   result: Option<PalletStorageProvidersMainStorageProvider>,
-): MainStorageProviderQueryResult | undefined {
-  const isEmpty = result.isEmpty;
-
-  if (isEmpty) {
-    return {
-      exists: false,
-    };
+): MSPMetadata | undefined {
+  if (result.isEmpty) {
+    return undefined;
   }
 
   const json = result.toJSON();
-
-  const validatedData = MainStorageProviderMetadataSchema.parse(json);
-
-  return {
-    exists: true,
-    storageRequest: validatedData,
-  };
+  return MSPMetadataSchema.parse(json);
 }
 
 export function useMSPMetadata(providerId: string) {
   const api = useApi();
 
-  const result = useQuery({
+  return useQuery({
     queryKey: ['MSPMetadata', api, providerId],
     queryFn: async () => {
       return await api?.query.providers.mainStorageProviders(providerId);
@@ -59,6 +42,4 @@ export function useMSPMetadata(providerId: string) {
     select: (data) =>
       transform(data as Option<PalletStorageProvidersMainStorageProvider>),
   });
-
-  return result;
 }

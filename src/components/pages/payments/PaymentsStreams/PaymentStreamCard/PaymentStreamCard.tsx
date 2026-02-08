@@ -38,7 +38,7 @@ export function PaymentStreamCard({ stream, count }: Props): JSX.Element {
   );
 
   const isLoading = isMSP ? isMSPLoading : isBSPLoading;
-  const metadata = isMSP ? mspData?.storageRequest : bspData?.storageRequest;
+  const metadata = isMSP ? mspData : bspData;
 
   const isInsolvent = metadata && metadata.capacity <= metadata.capacityUsed;
 
@@ -104,10 +104,10 @@ export function PaymentStreamCard({ stream, count }: Props): JSX.Element {
             <Skeleton h={200} />
           </Activity>
           <Activity mode={!isLoading && isMSP ? 'visible' : 'hidden'}>
-            <MSPDetails metadata={mspData?.storageRequest} />
+            <MSPDetails metadata={mspData} />
           </Activity>
           <Activity mode={!isLoading && !isMSP ? 'visible' : 'hidden'}>
-            <BSPDetails metadata={bspData?.storageRequest} />
+            <BSPDetails metadata={bspData} />
           </Activity>
         </Box>
       </Collapse>

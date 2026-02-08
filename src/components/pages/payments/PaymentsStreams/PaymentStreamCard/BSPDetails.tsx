@@ -12,7 +12,7 @@ interface BSPMetadata {
 }
 
 interface Props {
-  metadata: BSPMetadata | undefined;
+  metadata?: BSPMetadata;
 }
 
 export function BSPDetails({ metadata }: Props): JSX.Element {

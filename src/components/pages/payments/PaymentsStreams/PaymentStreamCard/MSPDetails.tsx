@@ -11,7 +11,7 @@ interface MSPMetadata {
 }
 
 interface Props {
-  metadata: MSPMetadata | undefined;
+  metadata?: MSPMetadata;
 }
 
 export function MSPDetails({ metadata }: Props): JSX.Element {

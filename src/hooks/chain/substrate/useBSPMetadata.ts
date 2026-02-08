@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import z from 'zod';
 import { useApi } from './useApi';
 
-const BackupStorageProviderMetadataSchema = z.object({
+const BSPMetadataSchema = z.object({
   capacity: z.number().int().min(0),
   capacityUsed: z.number().int().min(0),
   multiaddresses: z.array(z.string().regex(/^0x[a-fA-F0-9]+$/)).min(1),
@@ -16,40 +16,23 @@ const BackupStorageProviderMetadataSchema = z.object({
   signUpBlock: z.number().int().min(0),
 });
 
-const BackupStorageProviderQueryResultSchema = z.object({
-  exists: z.boolean(),
-  storageRequest: BackupStorageProviderMetadataSchema.optional(),
-});
-
-type BackupStorageProviderQueryResult = z.infer<
-  typeof BackupStorageProviderQueryResultSchema
->;
+type BSPMetadata = z.infer<typeof BSPMetadataSchema>;
 
 function transform(
   result: Option<PalletStorageProvidersBackupStorageProvider>,
-): BackupStorageProviderQueryResult | undefined {
-  const isEmpty = result.isEmpty;
-
-  if (isEmpty) {
-    return {
-      exists: false,
-    };
+): BSPMetadata | undefined {
+  if (result.isEmpty) {
+    return undefined;
   }
 
   const json = result.toJSON();
-
-  const validatedData = BackupStorageProviderMetadataSchema.parse(json);
-
-  return {
-    exists: true,
-    storageRequest: validatedData,
-  };
+  return BSPMetadataSchema.parse(json);
 }
 
 export function useBSPMetadata(providerId: string) {
   const api = useApi();
 
-  const result = useQuery({
+  return useQuery({
     queryKey: ['BSPMetadata', api, providerId],
     queryFn: async () => {
       return await api?.query.providers.backupStorageProviders(providerId);
@@ -59,6 +42,4 @@ export function useBSPMetadata(providerId: string) {
     select: (data) =>
       transform(data as Option<PalletStorageProvidersBackupStorageProvider>),
   });
-
-  return result;
 }
