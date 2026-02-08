@@ -18,7 +18,7 @@ export function StreamStats({
   isLoading,
 }: Props): JSX.Element {
   return (
-    <Box px="md" pb="md">
+    <Box px="md" pt={'xs'}>
       <Grid gutter="md">
         <Grid.Col span={{ base: 6, sm: 3 }}>
           <Stack gap={2}>

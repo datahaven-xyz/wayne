@@ -70,9 +70,10 @@ export function PaymentStreamCard({ stream, count }: Props): JSX.Element {
         isLoading={isLoading}
       />
 
+      <Divider mt={'sm'} />
+
       <UnstyledButton onClick={toggle} w="100%">
         <Box px="md" py="sm">
-          <Divider py={6} />
           <Group justify="space-between">
             <Text size="sm" fw={500}>
               Provider Details
@@ -93,15 +94,9 @@ export function PaymentStreamCard({ stream, count }: Props): JSX.Element {
       </UnstyledButton>
 
       <Collapse in={opened}>
-        <Box
-          p="md"
-          style={{
-            borderBottomLeftRadius: 'var(--mantine-radius-lg)',
-            borderBottomRightRadius: 'var(--mantine-radius-lg)',
-          }}
-        >
+        <Box px="md" pb={'md'}>
           <Activity mode={isLoading ? 'visible' : 'hidden'}>
-            <Skeleton h={200} />
+            <Skeleton h={80} />
           </Activity>
           <Activity mode={!isLoading && isMSP ? 'visible' : 'hidden'}>
             <MSPDetails metadata={mspData} />
