@@ -42,6 +42,7 @@ yarn-error.log*
 .env
 .env.backup
 .env*.local
+.env.keys
 
 # vercel
 .vercel

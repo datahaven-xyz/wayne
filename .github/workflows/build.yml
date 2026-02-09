@@ -31,5 +31,3 @@ jobs:
         if: always()
         id: build
         run: pnpm build
-        
-

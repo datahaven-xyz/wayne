@@ -86,6 +86,20 @@ See:
 
 Read `CONTRIBUTING.md` before opening a PR. Be sure to follow the Code of Conduct (`CODE_OF_CONDUCT.md`) and Security Policy (`SECURITY.md`).
 
+> **Note for external contributors:** Some CI workflows require secrets and
+> infrastructure managed by the DataHaven team. See the "CI for External
+> Contributors" section in `CONTRIBUTING.md` for details on which checks may be
+> skipped when running from a fork.
+
+## Security
+
+- **Secret scanning** -- [gitleaks](https://github.com/gitleaks/gitleaks) runs
+  in CI and as a local pre-commit hook to prevent accidental secret commits.
+- **Dependency updates** -- Dependabot is enabled for both npm packages and
+  GitHub Actions.
+- **Vulnerability reporting** -- See `SECURITY.md` for responsible disclosure
+  instructions.
+
 ## Release checklist
 
 For public releases, follow `docs/RELEASE_CHECKLIST.md`.
