@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import z from 'zod';
 import { useApi } from './useApi';
 
-const BSPMetadataSchema = z.object({
+export const BSPMetadataSchema = z.object({
   capacity: z.number().int().min(0),
   capacityUsed: z.number().int().min(0),
   multiaddresses: z.array(z.string().regex(/^0x[a-fA-F0-9]+$/)).min(1),
@@ -16,7 +16,7 @@ const BSPMetadataSchema = z.object({
   signUpBlock: z.number().int().min(0),
 });
 
-type BSPMetadata = z.infer<typeof BSPMetadataSchema>;
+export type BSPMetadata = z.infer<typeof BSPMetadataSchema>;
 
 function transform(
   result: Option<PalletStorageProvidersBackupStorageProvider>,
