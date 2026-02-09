@@ -4,7 +4,7 @@ Wayne is the DataHaven web app for managing storage buckets, uploading files, an
 
 ## Screenshots
 
-![Wayne Dapp - UI Overview](docs/screenshots/wayne-dapp-screenshot.svg)
+![Wayne Dapp - UI Overview](docs/screenshots/dapp-screenshot.png)
 
 ![Wayne Dapp - Logo](public/images/logo-white.svg)
 
