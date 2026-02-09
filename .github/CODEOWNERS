@@ -1,1 +1,4 @@
-* @Rihyx @thedekerone @ekenigs
+* @datahaven-xyz/dh-devs @datahaven-xyz/opslayer-dapps
+
+# Specific code owners for sensitive folders
+/.github/ @datahaven-xyz/dh-devs @datahaven-xyz/opslayer-dapps
