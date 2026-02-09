@@ -1,27 +1,14 @@
 title = "Gitleaks Configuration"
 
-# Test JWTs used in unit tests (not real credentials)
-[[allowlist]]
-description = "Test JWT tokens in jwt.test.ts"
-paths = ['src/utils/jwt/jwt\.test\.ts']
-regexTarget = "match"
-
-# Test file keys / hashes in integration test snapshots
-[[allowlist]]
-description = "Test file keys in integration test snapshots"
-paths = ['tests/integration/.*/__snapshots__/.*\.snap', 'tests/integration/__snapshots__/.*\.snap']
-regexTarget = "match"
-
-# Test file keys in integration test source files
-[[allowlist]]
-description = "Test file keys in integration tests"
-paths = ['tests/integration/.*\.test\.ts']
-regexTarget = "match"
-
-# Mock API keys used for UI placeholder data (not real credentials)
-[[allowlist]]
-description = "Mock UUID API keys in UI components"
-regexes = [
-  '''[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'''
+[allowlist]
+description = "Global allowlist for known false positives (test data, mock values)"
+paths = [
+  # Test JWTs in unit tests
+  '''src/utils/jwt/jwt\.test\.ts''',
+  # Integration test snapshots containing file hashes
+  '''tests/integration/.*__snapshots__/.*\.snap''',
+  # Integration test source files with test file keys
+  '''tests/integration/.*\.test\.ts''',
+  # Mock UUID API keys in UI placeholder components
+  '''src/components/pages/account/ApiKeys/.*\.tsx''',
 ]
-paths = ['src/components/pages/account/ApiKeys/.*\.tsx']
