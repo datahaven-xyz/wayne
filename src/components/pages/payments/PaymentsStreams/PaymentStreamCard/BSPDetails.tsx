@@ -3,7 +3,7 @@ import type { JSX } from 'react';
 import { Address } from '@/components/Address/Address';
 import { AddressOrIdentity } from '@/components/AddressOrIdentity/AddressOrIdentity';
 
-interface BSPMetadata {
+interface BspMetadata {
   reputationWeight?: number;
   signUpBlock?: number;
   root?: string;
@@ -12,10 +12,10 @@ interface BSPMetadata {
 }
 
 interface Props {
-  metadata?: BSPMetadata;
+  metadata?: BspMetadata;
 }
 
-export function BSPDetails({ metadata }: Props): JSX.Element {
+export function BspDetails({ metadata }: Props): JSX.Element {
   return (
     <Grid>
       <Grid.Col span={{ base: 12, xs: 6, lg: 4 }}>

@@ -2,7 +2,7 @@ import { Grid, Stack, Text } from '@mantine/core';
 import type { JSX } from 'react';
 import { AddressOrIdentity } from '@/components/AddressOrIdentity/AddressOrIdentity';
 
-interface MSPMetadata {
+interface MspMetadata {
   amountOfBuckets?: number;
   amountOfValueProps?: number;
   signUpBlock?: number;
@@ -11,10 +11,10 @@ interface MSPMetadata {
 }
 
 interface Props {
-  metadata?: MSPMetadata;
+  metadata?: MspMetadata;
 }
 
-export function MSPDetails({ metadata }: Props): JSX.Element {
+export function MspDetails({ metadata }: Props): JSX.Element {
   return (
     <Grid gutter="md">
       <Grid.Col span={{ base: 12, xs: 6, lg: 4 }}>

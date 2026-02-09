@@ -11,13 +11,13 @@ import {
 import { useDisclosure } from '@mantine/hooks';
 import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 import { Activity, type JSX, useMemo } from 'react';
-import { useBSPMetadata } from '@/hooks/chain/substrate/useBSPMetadata';
-import { useMSPMetadata } from '@/hooks/chain/substrate/useMSPMetadata';
+import { useBspMetadata } from '@/hooks/chain/substrate/useBspMetadata';
+import { useMspMetadata } from '@/hooks/chain/substrate/useMspMetadata';
 import type { DappPaymentStream } from '@/services/mspService/types';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 import { getPercentage } from '@/utils/number';
-import { BSPDetails } from './BSPDetails';
-import { MSPDetails } from './MSPDetails';
+import { BspDetails } from './BspDetails';
+import { MspDetails } from './MspDetails';
 import { ProviderHeader } from './ProviderHeader';
 import { StreamStats } from './StreamStats';
 
@@ -28,17 +28,17 @@ interface Props {
 
 export function PaymentStreamCard({ stream, count }: Props): JSX.Element {
   const [opened, { toggle }] = useDisclosure(false);
-  const isMSP = stream.providerType === 'msp';
+  const isMsp = stream.providerType === 'msp';
 
-  const { data: mspData, isLoading: isMSPLoading } = useMSPMetadata(
-    isMSP ? stream.provider : '',
+  const { data: mspData, isLoading: isMspLoading } = useMspMetadata(
+    isMsp ? stream.provider : '',
   );
-  const { data: bspData, isLoading: isBSPLoading } = useBSPMetadata(
-    !isMSP ? stream.provider : '',
+  const { data: bspData, isLoading: isBspLoading } = useBspMetadata(
+    !isMsp ? stream.provider : '',
   );
 
-  const isLoading = isMSP ? isMSPLoading : isBSPLoading;
-  const metadata = isMSP ? mspData : bspData;
+  const isLoading = isMsp ? isMspLoading : isBspLoading;
+  const metadata = isMsp ? mspData : bspData;
 
   const isInsolvent = metadata && metadata.capacity <= metadata.capacityUsed;
 
@@ -98,11 +98,11 @@ export function PaymentStreamCard({ stream, count }: Props): JSX.Element {
           <Activity mode={isLoading ? 'visible' : 'hidden'}>
             <Skeleton h={80} />
           </Activity>
-          <Activity mode={!isLoading && isMSP ? 'visible' : 'hidden'}>
-            <MSPDetails metadata={mspData} />
+          <Activity mode={!isLoading && isMsp ? 'visible' : 'hidden'}>
+            <MspDetails metadata={mspData} />
           </Activity>
-          <Activity mode={!isLoading && !isMSP ? 'visible' : 'hidden'}>
-            <BSPDetails metadata={bspData} />
+          <Activity mode={!isLoading && !isMsp ? 'visible' : 'hidden'}>
+            <BspDetails metadata={bspData} />
           </Activity>
         </Box>
       </Collapse>

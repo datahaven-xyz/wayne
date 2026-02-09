@@ -16,7 +16,7 @@ import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TokenAmount } from '@/components/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
-import { useBSPCount } from '@/hooks/chain/substrate/useBspCount';
+import { useBspCount } from '@/hooks/chain/substrate/useBspCount';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import {
   MAX_INLINE_FILE_KEY_SIZE,
@@ -99,7 +99,7 @@ export function FileUploadModalContent({
     file?.size,
   );
 
-  const bspCount = useBSPCount();
+  const bspCount = useBspCount();
   const maxReplicas = bspCount.data || DEFAULT_MAX_REPLICAS;
 
   const fileKeyHex = useMemo(() => {
