@@ -19,15 +19,14 @@ concurrency:
 
 jobs:
   build:
-    runs-on:
-       group: DH-Web-apps
+    runs-on: ubuntu-latest
     env:
       NODE_ENV: test
       SKIP_ENV_VALIDATION: true
     steps:
       - uses: opslayertech/setup-node@pnpm
 
-      - name:  Run Build
+      - name: Run Build
         if: always()
         id: build
         run: pnpm build
