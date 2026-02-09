@@ -35,7 +35,19 @@ function createMspService(client: MspClient): MspService {
   return new MspService(client);
 }
 
-export async function authenticateMspClient(chainConfig: ChainConfig) {
+/** Default timeout for MSP client operations (10 minutes for large file uploads) */
+const DEFAULT_MSP_TIMEOUT_MS = 10 * 60 * 1000;
+
+interface AuthenticateMspClientOptions {
+  timeoutMs?: number;
+}
+
+export async function authenticateMspClient(
+  chainConfig: ChainConfig,
+  options?: AuthenticateMspClientOptions,
+) {
+  const timeoutMs = options?.timeoutMs ?? DEFAULT_MSP_TIMEOUT_MS;
+
   const mnemonic = readSeed();
   const chain = createViemChain(chainConfig);
   const account = mnemonicToAccount(mnemonic);
@@ -52,7 +64,7 @@ export async function authenticateMspClient(chainConfig: ChainConfig) {
   });
 
   const authClient = await MspClient.connect(
-    { baseUrl: chainConfig.mspUrl },
+    { baseUrl: chainConfig.mspUrl, timeoutMs },
     async () => undefined,
   );
 
@@ -64,7 +76,7 @@ export async function authenticateMspClient(chainConfig: ChainConfig) {
   const sessionProvider = async (): Promise<Session> => session;
 
   const mspClient = await MspClient.connect(
-    { baseUrl: chainConfig.mspUrl },
+    { baseUrl: chainConfig.mspUrl, timeoutMs },
     sessionProvider,
   );
 
@@ -121,9 +133,16 @@ export async function prepareFileUploadContext({
   };
 }
 
-export async function getClients(chainConfig: ChainConfig) {
+interface GetClientsOptions {
+  timeoutMs?: number;
+}
+
+export async function getClients(
+  chainConfig: ChainConfig,
+  options?: GetClientsOptions,
+) {
   const { mspClient, address, walletClient, publicClient } =
-    await authenticateMspClient(chainConfig);
+    await authenticateMspClient(chainConfig, options);
 
   const storageHubClient = storageHubService.createClient(
     chainConfig,

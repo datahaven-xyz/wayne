@@ -3,8 +3,9 @@ import { Activity, type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PageLoader } from '@/components/PageLoader';
 import { PaginationBar } from '@/components/PaginationBar';
-import { PaymentStreamCard } from '@/components/pages/payments/PaymentsStreams/PaymentStreamCard';
 import { usePaymentsStreams } from '@/hooks/dataHaven/msp/useDhSdk';
+import { PaymentStreamCard } from './PaymentStreamCard';
+import { aggregateStreams } from './PaymentsStreams.utils';
 
 const INITIAL_PAGE_SIZE = 5;
 
@@ -13,8 +14,15 @@ export const PaymentsStreams = (): JSX.Element => {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(INITIAL_PAGE_SIZE);
 
-  const streams = data?.streams ?? [];
-  const totalPages = Math.max(1, Math.ceil(streams.length / pageSize));
+  const aggregatedStreams = useMemo(
+    () => aggregateStreams(data?.streams ?? []),
+    [data?.streams],
+  );
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(aggregatedStreams.length / pageSize),
+  );
 
   useEffect(() => {
     if (page > totalPages) {
@@ -26,20 +34,10 @@ export const PaymentsStreams = (): JSX.Element => {
 
   const pagedStreams = useMemo(() => {
     const end = startIndex + pageSize;
-    return streams.slice(startIndex, end);
-  }, [streams, startIndex, pageSize]);
+    return aggregatedStreams.slice(startIndex, end);
+  }, [aggregatedStreams, startIndex, pageSize]);
 
-  const streamCards = useMemo(() => {
-    return pagedStreams.map((stream, index) => (
-      <PaymentStreamCard
-        key={`${stream.provider}-${startIndex + index}`}
-        stream={stream}
-        index={startIndex + index + 1}
-      />
-    ));
-  }, [pagedStreams, startIndex]);
-
-  const isEmpty = !isLoading && streams.length === 0;
+  const isEmpty = !isLoading && aggregatedStreams.length === 0;
 
   const handlePageSizeChange = (newPageSize: number) => {
     setPageSize(newPageSize);
@@ -59,9 +57,16 @@ export const PaymentsStreams = (): JSX.Element => {
           <NoRecordsFound label="No payment streams found" />
         ) : (
           <>
-            {streamCards}
+            {pagedStreams.map(({ stream, count }) => (
+              <PaymentStreamCard
+                key={`${stream.provider}-${stream.providerType}`}
+                stream={stream}
+                count={count}
+              />
+            ))}
+
             <PaginationBar
-              totalItems={streams.length}
+              totalItems={aggregatedStreams.length}
               page={page}
               pageSize={pageSize}
               onPageChange={setPage}

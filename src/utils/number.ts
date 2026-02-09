@@ -7,7 +7,7 @@ export function getPercentage(val: number, total: number) {
   }
 
   if (total === 0) {
-    throw new Error("Total can't be 0");
+    return 0;
   }
 
   return (val / total) * 100;

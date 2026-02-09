@@ -1,7 +1,6 @@
 import {
   Group,
   Loader,
-  NumberInput,
   Progress,
   Select,
   Stack,
@@ -16,6 +15,7 @@ import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TokenAmount } from '@/components/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
+import { useBspCount } from '@/hooks/chain/substrate/useBspCount';
 import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import {
   MAX_INLINE_FILE_KEY_SIZE,
@@ -57,7 +57,7 @@ const REPLICATION_OPTIONS = [
 ];
 
 const MIN_REPLICAS = 1;
-const MAX_REPLICAS = 2; // TODO: change to the actual max replicas
+const DEFAULT_MAX_REPLICAS = 2; // TODO: change to the actual max replicas
 
 export interface FileUploadModalContentProps {
   close: () => void;
@@ -98,8 +98,8 @@ export function FileUploadModalContent({
     file?.size,
   );
 
-  // const bspCount = useBspCount();
-  // const maxReplicas = bspCount || 1;
+  const bspCount = useBspCount();
+  const maxReplicas = bspCount.data || DEFAULT_MAX_REPLICAS;
 
   const fileKeyHex = useMemo(() => {
     if (!fileKey) return undefined;
@@ -189,18 +189,22 @@ export function FileUploadModalContent({
         }}
       />
       {replicationLevel === ReplicationLevel.Custom && (
-        <NumberInput
+        <Select
           label="Number of Replicas"
-          value={customReplicas}
+          value={String(customReplicas)}
           onChange={(value) => {
-            const numValue = typeof value === 'number' ? value : Number(value);
-            if (!Number.isNaN(numValue)) {
-              setCustomReplicas(numValue);
+            if (value) {
+              setCustomReplicas(Number(value));
             }
           }}
-          min={MIN_REPLICAS}
-          max={MAX_REPLICAS}
-          description={`Enter a number between ${MIN_REPLICAS} and ${MAX_REPLICAS}`}
+          data={Array.from(
+            { length: maxReplicas - MIN_REPLICAS + 1 },
+            (_, i) => {
+              const num = MIN_REPLICAS + i;
+              return { value: String(num), label: String(num) };
+            },
+          )}
+          description={`Select a number between ${MIN_REPLICAS} and ${maxReplicas}`}
         />
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
