@@ -1,7 +1,6 @@
 import {
   Group,
   Loader,
-  NumberInput,
   Progress,
   Select,
   Stack,
@@ -190,18 +189,22 @@ export function FileUploadModalContent({
         }}
       />
       {replicationLevel === ReplicationLevel.Custom && (
-        <NumberInput
+        <Select
           label="Number of Replicas"
-          value={customReplicas}
+          value={String(customReplicas)}
           onChange={(value) => {
-            const numValue = typeof value === 'number' ? value : Number(value);
-            if (!Number.isNaN(numValue)) {
-              setCustomReplicas(numValue);
+            if (value) {
+              setCustomReplicas(Number(value));
             }
           }}
-          min={MIN_REPLICAS}
-          max={maxReplicas}
-          description={`Enter a number between ${MIN_REPLICAS} and ${maxReplicas}`}
+          data={Array.from(
+            { length: maxReplicas - MIN_REPLICAS + 1 },
+            (_, i) => {
+              const num = MIN_REPLICAS + i;
+              return { value: String(num), label: String(num) };
+            },
+          )}
+          description={`Select a number between ${MIN_REPLICAS} and ${maxReplicas}`}
         />
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
