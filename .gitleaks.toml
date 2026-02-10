@@ -1,0 +1,14 @@
+title = "Gitleaks Configuration"
+
+[allowlist]
+description = "Global allowlist for known false positives (test data, mock values)"
+paths = [
+  # Test JWTs in unit tests
+  '''src/utils/jwt/jwt\.test\.ts''',
+  # Integration test snapshots containing file hashes
+  '''tests/integration/.*__snapshots__/.*\.snap''',
+  # Integration test source files with test file keys
+  '''tests/integration/.*\.test\.ts''',
+  # Mock UUID API keys in UI placeholder components
+  '''src/components/pages/account/ApiKeys/.*\.tsx''',
+]

@@ -7,6 +7,13 @@ interface ChainEndpoints {
   explorer?: string;
 }
 
+/**
+ * Public network endpoints for each supported chain.
+ *
+ * These URLs point to publicly accessible RPC nodes, MSP backends, and block
+ * explorers operated by the DataHaven project. They are intentionally
+ * hardcoded so the dapp works out of the box without extra configuration.
+ */
 export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
   [ChainKey.LOCAL]: {
     ws: 'ws://127.0.0.1:9888',
