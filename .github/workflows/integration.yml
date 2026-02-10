@@ -28,7 +28,7 @@ jobs:
       E2E_TEST_SEED_PHRASE: ${{ secrets.E2E_TEST_SEED_PHRASE }}
       NEXT_PUBLIC_STAGENET_CHAIN_ENABLED: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: opslayertech/setup-node@pnpm
 

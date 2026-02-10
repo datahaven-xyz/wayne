@@ -27,7 +27,7 @@ jobs:
       SMOKE_TEST_CHAIN_KEYS: "stagenet"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: opslayertech/setup-node@pnpm
 
@@ -53,7 +53,7 @@ jobs:
     if: failure()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: opslayertech/setup-node@pnpm
 
