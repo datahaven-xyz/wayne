@@ -42,6 +42,39 @@ Keep commit messages short and descriptive. Prefer the format:
 - Prefer small, focused functions and reusable hooks.
 - Follow existing file structure and naming conventions.
 
+## CI for External Contributors
+
+Some CI workflows rely on infrastructure managed by the DataHaven team
+(self-hosted runner groups, GitHub environments, and repository secrets). If you
+are contributing from a fork, the following workflows may be skipped or fail:
+
+- **Integration tests** -- require the `sandbox` environment and
+  `E2E_TEST_SEED_PHRASE` secret.
+- **Playwright E2E tests** -- require `METAMASK_PASSWORD` and
+  `E2E_TEST_SEED_PHRASE` secrets.
+- **Smoke tests** -- scheduled workflows that run against live networks.
+- **Dastardly / Observatory scans** -- require `DAPP_URL` / `SANDBOX_URL`
+  variables.
+
+The **build**, **lint**, and **unit test** workflows run on public GitHub
+runners and should work on forks without any extra setup.
+
+## Secret Scanning
+
+This repository uses [gitleaks](https://github.com/gitleaks/gitleaks) to
+prevent accidental secret commits. The check runs as a CI workflow and as a
+local pre-commit hook via [lefthook](https://github.com/evilmartians/lefthook).
+
+To install the pre-commit hook locally:
+
+```bash
+pnpm install   # lefthook installs automatically via the postinstall hook
+```
+
+If you don't have `gitleaks` installed, grab it from
+<https://github.com/gitleaks/gitleaks#installing> or run `brew install gitleaks`
+on macOS.
+
 ## Reporting Issues
 
 Use the GitHub issue templates for bug reports and feature requests.

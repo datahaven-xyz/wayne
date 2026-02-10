@@ -2,9 +2,7 @@ name: playwright
 
 on:
   push:
-    branches: [main, develop]
-  pull_request:
-    branches: [develop]
+    branches: [main, release]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +23,7 @@ env:
 jobs:
   variables:
     runs-on:
-       group: DH-Web-apps
+      group: DH-Web-apps
     outputs:
       commit_message: ${{ steps.message.outputs.message }}
       commit_hash: ${{ steps.hash.outputs.hash }}

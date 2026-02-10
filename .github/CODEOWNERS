@@ -1,4 +1,5 @@
+# Default owners for all files
 * @datahaven-xyz/dh-devs @datahaven-xyz/opslayer-dapps
 
-# Specific code owners for sensitive folders
+# CI / CD and workflow configuration
 /.github/ @datahaven-xyz/dh-devs @datahaven-xyz/opslayer-dapps
