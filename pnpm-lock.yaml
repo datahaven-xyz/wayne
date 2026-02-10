@@ -48,11 +48,11 @@ importers:
         specifier: 8.3.14
         version: 8.3.14(@mantine/core@8.3.14(@mantine/hooks@8.3.14(react@19.2.4))(@types/react@19.2.13)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(@mantine/hooks@8.3.14(react@19.2.4))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@moonbeam-network/xcm-config':
-        specifier: 4.6.10
-        version: 4.6.10(@polkadot/api-augment@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/types@16.5.4)(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(@wormhole-foundation/sdk-connect@4.9.1)(@wormhole-foundation/sdk-evm@4.9.1(bufferutil@4.1.0)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6)
+        specifier: 4.6.11
+        version: 4.6.11(@polkadot/api-augment@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/types@16.5.4)(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(@wormhole-foundation/sdk-connect@4.9.1)(@wormhole-foundation/sdk-evm@4.9.1(bufferutil@4.1.0)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6)
       '@moonbeam-network/xcm-types':
-        specifier: 4.3.7
-        version: 4.3.7(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
+        specifier: 4.3.8
+        version: 4.3.8(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
       '@moonbeam-network/xcm-utils':
         specifier: 4.2.3
         version: 4.2.3(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)
@@ -202,8 +202,8 @@ importers:
         specifier: 3.0.1
         version: 3.0.1
       '@types/node':
-        specifier: 25.2.2
-        version: 25.2.2
+        specifier: 25.2.3
+        version: 25.2.3
       '@types/react':
         specifier: 19.2.13
         version: 19.2.13
@@ -263,10 +263,10 @@ importers:
         version: 8.55.0(eslint@10.0.0)(typescript@5.9.3)
       vite-tsconfig-paths:
         specifier: 6.1.0
-        version: 6.1.0(typescript@5.9.3)(vite@7.3.1(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2))
+        version: 6.1.0(typescript@5.9.3)(vite@7.3.1(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2))
       vitest:
         specifier: 4.0.18
-        version: 4.0.18(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)
+        version: 4.0.18(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)
 
 packages:
 
@@ -1473,29 +1473,29 @@ packages:
   '@moonbeam-network/types-bundle@1.0.2':
     resolution: {integrity: sha512-qVyy8x2tEZQoUqqU0ILZhp4vLazl10kQwTk8mdUYkQ8Nd/6RncSe/xzfWkl6pUHmPfK5RZlNDDI8Jao3+2xsiw==}
 
-  '@moonbeam-network/xcm-builder@4.5.0':
-    resolution: {integrity: sha512-s/dG+J3IKkIxgNgU8lf6xuJqljKG1bBl6N8WytIHMwB0TnehRb6qx8EalPsWdgpsNLARqQVSX9C2h40sSXhEGA==}
+  '@moonbeam-network/xcm-builder@4.5.1':
+    resolution: {integrity: sha512-w9saMhXbbMicQtd2VDjWTSDfANcAf0f4aN8YgVKav8OYtRW2NS3PFBlDX8+W4iGjAud31Qm/6dE/3BgnjZG4Iw==}
     peerDependencies:
       '@polkadot/api': 16.5.4
       '@polkadot/api-augment': 16.5.4
       '@polkadot/types': 16.5.4
       '@polkadot/util': 14.0.1
       '@polkadot/util-crypto': 14.0.1
-      '@wormhole-foundation/sdk-connect': ^4.7.4
-      '@wormhole-foundation/sdk-evm': ^4.7.4
-      viem: ^2.44.2
+      '@wormhole-foundation/sdk-connect': ^4.10.0
+      '@wormhole-foundation/sdk-evm': ^4.10.0
+      viem: ^2.45.2
 
-  '@moonbeam-network/xcm-config@4.6.10':
-    resolution: {integrity: sha512-h5cUi5ltnUXcouX60+KiYjMRkvz826Ky+v7yh/F0UkZNe89r2CLG46Mmfcjh8SeMb/mWUECaaRzzxNt/34E3Gw==}
+  '@moonbeam-network/xcm-config@4.6.11':
+    resolution: {integrity: sha512-cbXdZced4aKwMEuIL6OX7QgeqgoLMwqbLMrJM3TNjfqca0lyRQghf1wIyXgOXpLzdV84FnP0BiJmxZPvZ24rUw==}
     peerDependencies:
       '@polkadot/types': 16.5.4
       '@polkadot/util': 14.0.1
       '@polkadot/util-crypto': 14.0.1
 
-  '@moonbeam-network/xcm-types@4.3.7':
-    resolution: {integrity: sha512-8NkGkdUIAuq6+iTmoxoEdWa0qx+9BiJ5FTiuVMKeXlFUxIKiIB6+AGq9v+Wsifc2bGHRpiHGGCSX5JQazBjWOg==}
+  '@moonbeam-network/xcm-types@4.3.8':
+    resolution: {integrity: sha512-heQnTt7WnTm0NUOPly/EraLlIQt2diUjaGTAR4XsKxXYLxfGuIAVKieHDoKWht/aIuxUt0QXmimK+lHnJ8kimw==}
     peerDependencies:
-      viem: ^2.44.2
+      viem: ^2.45.2
 
   '@moonbeam-network/xcm-utils@4.2.3':
     resolution: {integrity: sha512-n+MiR2+NFh05Z8f67WHaFidBGnnq9TlkBXjeE7OMnNJASi84ZwnlgFI016HXdWp02w5FR1QoaAEwsoYKJBZf1g==}
@@ -3281,8 +3281,8 @@ packages:
   '@types/node@22.7.5':
     resolution: {integrity: sha512-jML7s2NAzMWc//QSJ1a3prpk78cOPchGvXJsC3C6R6PSMoooztvRVQEz89gmBTBY1SPMaqo5teB4uNHPdetShQ==}
 
-  '@types/node@25.2.2':
-    resolution: {integrity: sha512-BkmoP5/FhRYek5izySdkOneRyXYN35I860MFAGupTdebyE66uZaR+bXLHq8k4DirE5DwQi3NuhvRU1jqTVwUrQ==}
+  '@types/node@25.2.3':
+    resolution: {integrity: sha512-m0jEgYlYz+mDJZ2+F4v8D1AyQb+QzsNqRuI7xg1VQX/KlKS0qT9r1Mo16yo5F/MtifXFgaofIFsdFMox2SxIbQ==}
 
   '@types/react-dom@19.2.3':
     resolution: {integrity: sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ==}
@@ -6137,8 +6137,8 @@ packages:
   undici-types@7.16.0:
     resolution: {integrity: sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==}
 
-  undici-types@7.20.0:
-    resolution: {integrity: sha512-PZDAAlMkNw5ZzN/ebfyrwzrMWfIf7Jbn9iM/I6SF456OKrb2wnfqVowaxEY/cMAM8MjFu1zhdpJyA0L+rTYwNw==}
+  undici-types@7.21.0:
+    resolution: {integrity: sha512-w9IMgQrz4O0YN1LtB7K5P63vhlIOvC7opSmouCJ+ZywlPAlO9gIkJ+otk6LvGpAs2wg4econaCz3TvQ9xPoyuQ==}
 
   unicorn-magic@0.4.0:
     resolution: {integrity: sha512-wH590V9VNgYH9g3lH9wWjTrUoKsjLF6sGLjhR4sH1LWpLmCOH0Zf7PukhDA8BiS7KHe4oPNkcTHqYkj7SOGUOw==}
@@ -7716,9 +7716,9 @@ snapshots:
       - utf-8-validate
       - yaml
 
-  '@moonbeam-network/xcm-builder@4.5.0(@polkadot/api-augment@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/types@16.5.4)(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(@wormhole-foundation/sdk-connect@4.9.1)(@wormhole-foundation/sdk-evm@4.9.1(bufferutil@4.1.0)(utf-8-validate@5.0.10))(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))':
+  '@moonbeam-network/xcm-builder@4.5.1(@polkadot/api-augment@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/types@16.5.4)(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(@wormhole-foundation/sdk-connect@4.9.1)(@wormhole-foundation/sdk-evm@4.9.1(bufferutil@4.1.0)(utf-8-validate@5.0.10))(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))':
     dependencies:
-      '@moonbeam-network/xcm-types': 4.3.7(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
+      '@moonbeam-network/xcm-types': 4.3.8(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
       '@moonbeam-network/xcm-utils': 4.2.3(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)
       '@polkadot/api': 16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
       '@polkadot/api-augment': 16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
@@ -7732,10 +7732,10 @@ snapshots:
     transitivePeerDependencies:
       - '@polkadot/apps-config'
 
-  '@moonbeam-network/xcm-config@4.6.10(@polkadot/api-augment@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/types@16.5.4)(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(@wormhole-foundation/sdk-connect@4.9.1)(@wormhole-foundation/sdk-evm@4.9.1(bufferutil@4.1.0)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6)':
+  '@moonbeam-network/xcm-config@4.6.11(@polkadot/api-augment@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/types@16.5.4)(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(@wormhole-foundation/sdk-connect@4.9.1)(@wormhole-foundation/sdk-evm@4.9.1(bufferutil@4.1.0)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6)':
     dependencies:
-      '@moonbeam-network/xcm-builder': 4.5.0(@polkadot/api-augment@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/types@16.5.4)(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(@wormhole-foundation/sdk-connect@4.9.1)(@wormhole-foundation/sdk-evm@4.9.1(bufferutil@4.1.0)(utf-8-validate@5.0.10))(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
-      '@moonbeam-network/xcm-types': 4.3.7(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
+      '@moonbeam-network/xcm-builder': 4.5.1(@polkadot/api-augment@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/types@16.5.4)(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(@wormhole-foundation/sdk-connect@4.9.1)(@wormhole-foundation/sdk-evm@4.9.1(bufferutil@4.1.0)(utf-8-validate@5.0.10))(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
+      '@moonbeam-network/xcm-types': 4.3.8(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
       '@moonbeam-network/xcm-utils': 4.2.3(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)
       '@polkadot/types': 16.5.4
       '@polkadot/util': 14.0.1
@@ -7752,7 +7752,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@moonbeam-network/xcm-types@4.3.7(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))':
+  '@moonbeam-network/xcm-types@4.3.8(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)(viem@2.45.2(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))':
     dependencies:
       '@moonbeam-network/xcm-utils': 4.2.3(@polkadot/api@16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10))(@polkadot/apps-config@0.169.1(@polkadot/keyring@14.0.1(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1))(bufferutil@4.1.0)(postcss@8.5.6)(react-dom@19.2.4(react@19.2.4))(react-is@16.13.1)(react@19.2.4)(tsx@4.21.0)(utf-8-validate@5.0.10)(yaml@2.8.2))(@polkadot/util-crypto@14.0.1(@polkadot/util@14.0.1))(@polkadot/util@14.0.1)
       big.js: 7.0.1
@@ -10471,7 +10471,7 @@ snapshots:
       '@solana/errors': 5.5.1(typescript@5.9.3)
       '@solana/rpc-spec': 5.5.1(typescript@5.9.3)
       '@solana/rpc-spec-types': 5.5.1(typescript@5.9.3)
-      undici-types: 7.20.0
+      undici-types: 7.21.0
     optionalDependencies:
       typescript: 5.9.3
     optional: true
@@ -10843,11 +10843,11 @@ snapshots:
 
   '@types/bn.js@4.11.6':
     dependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
 
   '@types/bn.js@5.2.0':
     dependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
 
   '@types/chai@5.2.3':
     dependencies:
@@ -10856,7 +10856,7 @@ snapshots:
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
     optional: true
 
   '@types/d3-array@3.2.2': {}
@@ -10899,7 +10899,7 @@ snapshots:
 
   '@types/node-fetch@2.6.13':
     dependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
       form-data: 4.0.5
 
   '@types/node@12.20.55':
@@ -10909,7 +10909,7 @@ snapshots:
     dependencies:
       undici-types: 6.19.8
 
-  '@types/node@25.2.2':
+  '@types/node@25.2.3':
     dependencies:
       undici-types: 7.16.0
 
@@ -10934,16 +10934,16 @@ snapshots:
 
   '@types/websocket@1.0.10':
     dependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
 
   '@types/ws@7.4.7':
     dependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
     optional: true
 
   '@types/ws@8.18.1':
     dependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
     optional: true
 
   '@typescript-eslint/eslint-plugin@8.55.0(@typescript-eslint/parser@8.55.0(eslint@10.0.0)(typescript@5.9.3))(eslint@10.0.0)(typescript@5.9.3)':
@@ -11066,13 +11066,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.0.3
 
-  '@vitest/mocker@4.0.18(vite@7.3.1(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2))':
+  '@vitest/mocker@4.0.18(vite@7.3.1(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2))':
     dependencies:
       '@vitest/spy': 4.0.18
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 7.3.1(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)
+      vite: 7.3.1(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)
 
   '@vitest/pretty-format@4.0.18':
     dependencies:
@@ -11754,7 +11754,7 @@ snapshots:
 
   canvas-renderer@2.2.1:
     dependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
 
   chai@6.2.2: {}
 
@@ -14195,7 +14195,7 @@ snapshots:
 
   undici-types@7.16.0: {}
 
-  undici-types@7.20.0:
+  undici-types@7.21.0:
     optional: true
 
   unicorn-magic@0.4.0: {}
@@ -14373,17 +14373,17 @@ snapshots:
       - utf-8-validate
       - zod
 
-  vite-tsconfig-paths@6.1.0(typescript@5.9.3)(vite@7.3.1(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)):
+  vite-tsconfig-paths@6.1.0(typescript@5.9.3)(vite@7.3.1(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)):
     dependencies:
       debug: 4.4.3
       globrex: 0.1.2
       tsconfck: 3.1.6(typescript@5.9.3)
-      vite: 7.3.1(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)
+      vite: 7.3.1(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)
     transitivePeerDependencies:
       - supports-color
       - typescript
 
-  vite@7.3.1(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2):
+  vite@7.3.1(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2):
     dependencies:
       esbuild: 0.27.3
       fdir: 6.5.0(picomatch@4.0.3)
@@ -14392,16 +14392,16 @@ snapshots:
       rollup: 4.57.1
       tinyglobby: 0.2.15
     optionalDependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
       fsevents: 2.3.3
       sugarss: 5.0.1(postcss@8.5.6)
       tsx: 4.21.0
       yaml: 2.8.2
 
-  vitest@4.0.18(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2):
+  vitest@4.0.18(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2):
     dependencies:
       '@vitest/expect': 4.0.18
-      '@vitest/mocker': 4.0.18(vite@7.3.1(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2))
+      '@vitest/mocker': 4.0.18(vite@7.3.1(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2))
       '@vitest/pretty-format': 4.0.18
       '@vitest/runner': 4.0.18
       '@vitest/snapshot': 4.0.18
@@ -14418,10 +14418,10 @@ snapshots:
       tinyexec: 1.0.2
       tinyglobby: 0.2.15
       tinyrainbow: 3.0.3
-      vite: 7.3.1(@types/node@25.2.2)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)
+      vite: 7.3.1(@types/node@25.2.3)(sugarss@5.0.1(postcss@8.5.6))(tsx@4.21.0)(yaml@2.8.2)
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@types/node': 25.2.2
+      '@types/node': 25.2.3
     transitivePeerDependencies:
       - jiti
       - less
