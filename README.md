@@ -1,12 +1,13 @@
+
 # Wayne Dapp
+
+![Wayne Dapp - Logo](public/images/logo-white.svg)
 
 Wayne is the DataHaven web app for managing storage buckets, uploading files, and interacting with the StorageHub network through a wallet-first experience.
 
 ## Screenshots
 
 ![Wayne Dapp - UI Overview](docs/screenshots/dapp-screenshot.png)
-
-![Wayne Dapp - Logo](public/images/logo-white.svg)
 
 ## What this project does
 
