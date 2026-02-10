@@ -16,7 +16,7 @@ const MspMetadataSchema = z.object({
   signUpBlock: z.number().int().min(0),
 });
 
-type MspMetadata = z.infer<typeof MspMetadataSchema>;
+export type MspMetadata = z.infer<typeof MspMetadataSchema>;
 
 function transform(
   result: Option<PalletStorageProvidersMainStorageProvider>,
