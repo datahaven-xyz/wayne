@@ -8,16 +8,12 @@ interface Props {
   providerType: PaymentProviderType;
   providerAddress: string;
   count: number;
-  isLoading: boolean;
-  isInsolvent: boolean;
 }
 
 export function ProviderHeader({
   providerType,
   providerAddress,
   count,
-  isLoading,
-  isInsolvent,
 }: Props): JSX.Element {
   const isMSP = providerType === 'msp';
   const ProviderIcon = isMSP ? IconCloud : IconServer;
@@ -65,17 +61,6 @@ export function ProviderHeader({
           <Activity mode={count > 1 ? 'visible' : 'hidden'}>
             <Badge size="sm" variant="light" color="gray" radius="sm">
               {count}x
-            </Badge>
-          </Activity>
-
-          <Activity mode={!isLoading ? 'visible' : 'hidden'}>
-            <Badge
-              size="sm"
-              variant="dot"
-              color={isInsolvent ? 'red' : 'dhGreen'}
-              radius="xl"
-            >
-              {isInsolvent ? 'Insolvent' : 'Ready'}
             </Badge>
           </Activity>
         </Group>

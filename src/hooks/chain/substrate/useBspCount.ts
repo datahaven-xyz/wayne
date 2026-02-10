@@ -1,6 +1,6 @@
 'use client';
 
-import type { Option, StorageKey } from '@polkadot/types';
+import type { Option, StorageKey, u32 } from '@polkadot/types';
 import type { H256 } from '@polkadot/types/interfaces';
 import type { PalletStorageProvidersBackupStorageProvider } from '@polkadot/types/lookup';
 import { useQuery } from '@tanstack/react-query';
@@ -9,6 +9,7 @@ import {
   type BspMetadata,
   BspMetadataSchema,
 } from '@/services/mspService/schemas/bspMetadata.schema';
+import { useApiCall } from './useApiCall';
 
 // Maximum blocks since last capacity change to consider a Bsp healthy
 // ~7 days at 6 second block time (7 * 24 * 60 * 60 / 6 = 100800)
@@ -70,20 +71,14 @@ function countHealthyBsps(
 
 export function useBspCount() {
   const api = useApi();
+  const specName = api?.consts.system.version.specName.toHuman();
 
-  const { data: currentBlock } = useQuery({
-    queryKey: ['currentBlock', api],
-    queryFn: async () => {
-      const header = await api?.rpc.chain.getHeader();
-      return header?.number.toNumber() ?? 0;
-    },
-    retry: 3,
-    enabled: Boolean(api),
-    refetchInterval: 6000, // Refetch every ~1 block
-  });
+  const currentBlock = useApiCall(api?.query.system.number, [], (number: u32) =>
+    number.toNumber(),
+  );
 
   return useQuery({
-    queryKey: ['BspCount', api, currentBlock],
+    queryKey: ['BspCount', specName, currentBlock],
     queryFn: async () => {
       return await api?.query.providers.backupStorageProviders.entries();
     },

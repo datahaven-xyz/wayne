@@ -53,9 +53,10 @@ export function useStorageRequestQuery(
   fileKey: H256 | undefined,
 ): UseQueryResult<StorageRequestQueryResult | undefined, Error> {
   const api = useApi();
+  const specName = api?.consts.system.version.specName.toHuman();
 
   const result = useQuery({
-    queryKey: ['storage-request', api, fileKey?.toHex()],
+    queryKey: ['storage-request', specName, fileKey?.toHex()],
     queryFn: async () => {
       return await api?.query.fileSystem.storageRequests(fileKey);
     },

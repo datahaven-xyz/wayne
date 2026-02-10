@@ -20,9 +20,10 @@ function transform(
 
 export function useBspMetadata(providerId: string) {
   const api = useApi();
+  const specName = api?.consts.system.version.specName.toHuman();
 
   return useQuery({
-    queryKey: ['BspMetadata', api, providerId],
+    queryKey: ['BspMetadata', specName, providerId],
     queryFn: async () => {
       return await api?.query.providers.backupStorageProviders(providerId);
     },
