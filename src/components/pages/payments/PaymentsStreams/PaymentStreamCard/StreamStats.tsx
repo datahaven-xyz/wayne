@@ -47,15 +47,15 @@ export function StreamStats({
                   {capacityLabel}
                 </Text>
               </Activity>
+              <Activity mode={!isLoading ? 'visible' : 'hidden'}>
+                <Progress
+                  value={capacityPercentage}
+                  size={6}
+                  radius="xl"
+                  color={capacityPercentage > 90 ? 'red' : 'dhGreen'}
+                />
+              </Activity>
             </Group>
-            <Activity mode={!isLoading ? 'visible' : 'hidden'}>
-              <Progress
-                value={capacityPercentage}
-                size={6}
-                radius="xl"
-                color={capacityPercentage > 90 ? 'red' : 'dhGreen'}
-              />
-            </Activity>
           </Stack>
         </Grid.Col>
       </Grid>

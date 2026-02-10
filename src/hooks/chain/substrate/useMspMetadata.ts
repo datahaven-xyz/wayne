@@ -32,8 +32,10 @@ function transform(
 export function useMspMetadata(providerId: string) {
   const api = useApi();
 
+  const specName = api?.consts.system.version.specName.toHuman();
+
   return useQuery({
-    queryKey: ['MspMetadata', api, providerId],
+    queryKey: ['MspMetadata', specName, providerId],
     queryFn: async () => {
       return await api?.query.providers.mainStorageProviders(providerId);
     },
