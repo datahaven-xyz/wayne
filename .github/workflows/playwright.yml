@@ -31,7 +31,7 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       playwright_version: ${{ steps.playwright_version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
