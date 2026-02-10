@@ -16,7 +16,7 @@ const MspMetadataSchema = z.object({
   signUpBlock: z.number().int().min(0),
 });
 
-type MspMetadata = z.infer<typeof MspMetadataSchema>;
+export type MspMetadata = z.infer<typeof MspMetadataSchema>;
 
 function transform(
   result: Option<PalletStorageProvidersMainStorageProvider>,
@@ -32,8 +32,10 @@ function transform(
 export function useMspMetadata(providerId: string) {
   const api = useApi();
 
+  const specName = api?.consts.system.version.specName.toHuman();
+
   return useQuery({
-    queryKey: ['MspMetadata', api, providerId],
+    queryKey: ['MspMetadata', specName, providerId],
     queryFn: async () => {
       return await api?.query.providers.mainStorageProviders(providerId);
     },
