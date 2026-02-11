@@ -10,7 +10,10 @@ import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
-import { getFileKey, getFingerprint } from '@/services/fileService';
+import {
+  computeFileKey,
+  computeFingerprint,
+} from '@/services/filesService/filesService';
 import { MspService } from '@/services/mspService';
 import type {
   DappBucket,
@@ -103,7 +106,7 @@ export async function prepareFileUploadContext({
     bucketId,
     fileLocation,
   });
-  const fingerprintHex = await getFingerprint(file);
+  const fingerprintHex = await computeFingerprint(file);
 
   return {
     file,
@@ -130,7 +133,7 @@ export async function getClients(
   return { mspClient, address, walletClient, publicClient, storageHubClient };
 }
 
-export function createInMemoryFile(filePath: string): File {
+function createInMemoryFile(filePath: string): File {
   const { base } = path.parse(filePath);
   const mimeType = mime.lookup(base);
 
@@ -151,14 +154,19 @@ interface GetFileDetailsParams {
   fileLocation: string;
 }
 
-export async function getFileDetails({
+async function getFileDetails({
   filePath,
   address,
   bucketId,
   fileLocation,
 }: GetFileDetailsParams) {
   const file = createInMemoryFile(filePath);
-  const fileKey = await getFileKey({ file, address, bucketId, fileLocation });
+  const fileKey = await computeFileKey({
+    file,
+    address,
+    bucketId,
+    fileLocation,
+  });
 
   return {
     file,

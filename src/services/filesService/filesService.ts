@@ -3,7 +3,7 @@ import { FileManager } from '@storagehub-sdk/core';
 import type { Address } from 'viem';
 import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
 
-export async function getFingerprint(file: File): Promise<HexString> {
+export async function computeFingerprint(file: File): Promise<HexString> {
   const fileManager = createFileManager(file);
 
   const fingerprint = await fileManager.getFingerprint();
@@ -16,19 +16,19 @@ export async function getFingerprint(file: File): Promise<HexString> {
   return hex;
 }
 
-export interface GetFileKeyParams {
+export interface ComputeFileKeyParams {
   file: File;
   address: Address;
   bucketId: string;
   fileLocation: string;
 }
 
-export async function getFileKey({
+export async function computeFileKey({
   file,
   address,
   bucketId,
   fileLocation,
-}: GetFileKeyParams): Promise<HexString> {
+}: ComputeFileKeyParams): Promise<HexString> {
   const fileManager = createFileManager(file);
   const fileKey = await fileManager.computeFileKey(
     createOwner(address),

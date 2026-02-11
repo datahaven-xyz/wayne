@@ -4,7 +4,7 @@ import type { FileWithPath } from '@mantine/dropzone';
 import type { HexString } from '@polkadot/util/types';
 import { useQuery } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
-import { getFileKey } from '@/services/fileService';
+import { getFileKeyAsync } from '@/services/filesService/filesAsyncService';
 
 interface Props {
   file: FileWithPath | undefined;
@@ -49,7 +49,7 @@ export function useFileKey({
       if (!bucketId) throw new Error('Bucket id not found');
       if (!fileLocation) throw new Error('File location not found');
 
-      return await getFileKey({
+      return await getFileKeyAsync({
         file,
         address,
         bucketId,
