@@ -1,15 +1,7 @@
-import {
-  Group,
-  Loader,
-  Progress,
-  Select,
-  Stack,
-  Text,
-  TextInput,
-} from '@mantine/core';
+import { Group, Progress, Select, Stack, Text, TextInput } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import { ReplicationLevel } from '@storagehub-sdk/core';
-import { type JSX, useEffect, useMemo, useState } from 'react';
+import { type JSX, useEffect, useMemo, useRef, useState } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
@@ -29,6 +21,7 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import type { DappBucket } from '@/services/mspService/types';
 import { isFile } from '@/services/mspService/types';
+import { useAddUpload } from '@/state/fileUploads/fileUploads.hooks';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 import classes from '@/styles/common.module.css';
 import { isDefined, isNotDefined } from '@/utils/common';
@@ -81,6 +74,7 @@ export function FileUploadModalContent({
     currentPathInBucket || undefined,
   );
   const addPendingFile = useAddPendingFile();
+  const addUpload = useAddUpload();
   const { errorNotification } = useMspNotifications();
   const replicas =
     replicationLevel === ReplicationLevel.Custom ? customReplicas : undefined;
@@ -121,6 +115,8 @@ export function FileUploadModalContent({
     isStorageRequestExists,
     isFingerprinting,
     isUploadLoading,
+    isBackgroundUpload,
+    uploadId,
   } = useDhFileUpload({
     bucket,
     fileLocation,
@@ -152,6 +148,34 @@ export function FileUploadModalContent({
       );
     }
   }, [file?.name, currentPathInBucket]);
+
+  const hasClosedForBackground = useRef(false);
+
+  useEffect(() => {
+    if (
+      isBackgroundUpload &&
+      isUploadLoading &&
+      file &&
+      !hasClosedForBackground.current
+    ) {
+      hasClosedForBackground.current = true;
+      addUpload({
+        id: uploadId,
+        fileName: file.name,
+        fileSize: file.size,
+      });
+      addPendingFile(file.name);
+      close();
+    }
+  }, [
+    isBackgroundUpload,
+    isUploadLoading,
+    file,
+    uploadId,
+    addUpload,
+    addPendingFile,
+    close,
+  ]);
 
   const isUploading = isUploadLoading && !isFingerprinting;
   const isBusy = isLoading || isCostsLoading;
@@ -200,18 +224,20 @@ export function FileUploadModalContent({
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
 
-      {isFingerprinting && (
-        <Group gap="xs">
-          <Loader size="xs" />
-          <Text size="sm">Computing fingerprint...</Text>
-        </Group>
-      )}
-      {isUploading && (
-        <Stack gap={4}>
-          <Text size="sm">Uploading file...</Text>
-          <Progress value={100} animated striped />
-        </Stack>
-      )}
+      <Stack
+        gap={4}
+        style={{
+          visibility:
+            isFingerprinting || (isUploading && !isBackgroundUpload)
+              ? 'visible'
+              : 'hidden',
+        }}
+      >
+        <Text size="sm">
+          {isFingerprinting ? 'Computing fingerprint...' : 'Uploading file...'}
+        </Text>
+        <Progress value={100} animated striped size="md" />
+      </Stack>
 
       <Stack gap={6}>
         <Group justify="space-between" gap="xs" wrap="nowrap">
@@ -248,19 +274,18 @@ export function FileUploadModalContent({
           />
         </Group>
       </Stack>
-      {(hasDuplicateFile || isError) && (
-        <ErrorText ta="center">
-          {hasDuplicateFile
-            ? 'File already exists at this location.'
-            : mapErrorMessage(error?.message)}
-        </ErrorText>
-      )}
-
-      <Group
-        className={classes.ModalButtonsContainer}
-        justify="space-between"
-        mt="md"
+      <ErrorText
+        ta="center"
+        style={{
+          visibility: hasDuplicateFile || isError ? 'visible' : 'hidden',
+        }}
       >
+        {hasDuplicateFile
+          ? 'File already exists at this location.'
+          : mapErrorMessage(error?.message) || '\u00A0'}
+      </ErrorText>
+
+      <Group className={classes.ModalButtonsContainer} justify="space-between">
         <TransparentButton onClick={close} disabled={isBusy}>
           cancel
         </TransparentButton>

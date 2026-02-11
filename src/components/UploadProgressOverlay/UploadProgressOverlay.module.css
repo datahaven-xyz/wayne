@@ -1,0 +1,15 @@
+.overlay {
+  position: fixed;
+  bottom: var(--mantine-spacing-md);
+  left: var(--mantine-spacing-md);
+  z-index: 300;
+  width: 320px;
+  max-height: 50vh;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+.card {
+  background-color: var(--mantine-color-body);
+  border: 1px solid var(--mantine-color-default-border);
+}

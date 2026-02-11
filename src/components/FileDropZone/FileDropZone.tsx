@@ -77,7 +77,7 @@ export const FileDropZone = ({
         <Group
           justify="center"
           gap="xl"
-          mih={220}
+          mih={140}
           style={{ pointerEvents: 'none' }}
         >
           {selectedFile ? (
