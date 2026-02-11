@@ -1,18 +1,18 @@
 import type { FileWithPath } from '@mantine/dropzone';
+import type { HexString } from '@polkadot/util/types';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
-import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
-import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
+import { getFingerprintAsync } from '@/services/filesService/filesAsyncService';
 import { storageHubService } from '@/services/storageHubService';
-import { computeFingerprintHex } from '@/utils/storage-hub/computeFingerprint';
 
 type Props = {
+  fileKey: HexString | undefined;
   fileLocation: string;
   bucketId: string;
   file: FileWithPath | undefined;
@@ -33,6 +33,7 @@ type StorageRequestPhase =
 export function useStorageRequest({
   onSuccess,
   onError,
+  fileKey,
   fileLocation,
   bucketId,
   file,
@@ -48,12 +49,6 @@ export function useStorageRequest({
 
   const isDisabled = !client || !fileLocation || !bucketId || !file;
 
-  const { fileKey } = useFileKey({
-    file,
-    bucketId,
-    fileLocation,
-  });
-
   const { data: storageRequestResult } = useStorageRequestQuery(fileKey);
 
   const {
@@ -67,7 +62,7 @@ export function useStorageRequest({
     mutationFn: async () => {
       if (!file) throw new Error('File not ready');
       setPhase(StorageRequestPhase.Fingerprinting);
-      const fingerprintHex = await computeFingerprintHex(file);
+      const fingerprint = await getFingerprintAsync(file);
       setPhase(StorageRequestPhase.Submitting);
 
       const fileSize = BigInt(file?.size ?? 0);
@@ -77,7 +72,7 @@ export function useStorageRequest({
         mspId: chain.mspId,
         bucketId,
         fileLocation,
-        fingerprint: fingerprintHex as Address,
+        fingerprint,
         fileSize,
         peerIds: peerIDs!,
         replicas,

@@ -301,8 +301,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
           fileLocation: TEST_FILE_NAME,
           address,
         });
-        task.meta.fileKey = fileUploadContext.fileKey.toHex();
-        task.meta.fileSize = fileUploadContext.fileSize;
+        task.meta.fileKey = fileUploadContext.fileKey;
+        task.meta.fileSize = fileUploadContext.file.size;
         task.meta.fingerprintHex = fileUploadContext.fingerprintHex;
 
         const gasOverrides = await getGasOverrides(publicClient);
@@ -315,7 +315,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
           fileLocation: TEST_FILE_NAME,
           fileKey: fileUploadContext.fileKey,
           fingerprintHex: fileUploadContext.fingerprintHex,
-          fileSize: fileUploadContext.fileSize,
+          fileSize: fileUploadContext.file.size,
           gasOverrides,
         });
 
@@ -325,11 +325,11 @@ describe.sequential('Storage Asset Lifecycle', () => {
         await pRetry(
           () =>
             service.uploadFile({
+              file: fileUploadContext.file,
               bucketId: createdBucket.bucketId,
               fileKey: fileUploadContext.fileKey,
               address,
               fileLocation: TEST_FILE_NAME,
-              fileManager: fileUploadContext.fileManager,
             }),
           {
             minTimeout: 5000,
@@ -343,8 +343,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
             },
           },
         );
-        uploadedFileKey = fileUploadContext.fileKey.toHex();
-        uploadedFileSize = fileUploadContext.fileSize;
+        uploadedFileKey = fileUploadContext.fileKey;
+        uploadedFileSize = fileUploadContext.file.size;
         task.meta.fileKey = uploadedFileKey;
         task.meta.fileSize = uploadedFileSize;
 

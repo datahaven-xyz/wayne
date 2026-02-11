@@ -1,12 +1,10 @@
 'use client';
 
 import type { FileWithPath } from '@mantine/dropzone';
-import type { H256 } from '@polkadot/types/interfaces';
+import type { HexString } from '@polkadot/util/types';
 import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
-import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
-import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
+import { getFileKeyAsync } from '@/services/filesService/filesAsyncService';
 
 interface Props {
   file: FileWithPath | undefined;
@@ -16,7 +14,7 @@ interface Props {
 }
 
 type UseFileKeyResult = {
-  fileKey: H256 | undefined;
+  fileKey: HexString | undefined;
   isError: boolean;
   error: Error | null;
   isLoading: boolean;
@@ -32,30 +30,9 @@ export function useFileKey({
   enabled,
 }: Props): UseFileKeyResult {
   const { address } = useWallet();
-  const { fileManager } = useFileManager({ file });
 
-  const fileSizeBytes = file?.size ?? 0;
-  const shouldComputeFileKey =
-    fileSizeBytes > 0 && fileSizeBytes <= MAX_INLINE_FILE_KEY_SIZE;
-
-  const owner = useMemo(() => {
-    if (address) {
-      return createOwner(address);
-    }
-  }, [address]);
-
-  const bucketIdH256 = useMemo(() => {
-    if (bucketId) {
-      return createBucketIdH256(bucketId);
-    }
-  }, [bucketId]);
-
-  const isReady =
-    !!fileManager &&
-    !!owner &&
-    !!bucketIdH256 &&
-    !!fileLocation &&
-    shouldComputeFileKey;
+  const isFileValid = file?.size && file.size <= MAX_INLINE_FILE_KEY_SIZE;
+  const isReady = !!address && !!bucketId && !!fileLocation && isFileValid;
   const isEnabled = enabled ?? isReady;
 
   const {
@@ -67,11 +44,17 @@ export function useFileKey({
   } = useQuery({
     queryKey: ['useFileKey', file?.path, bucketId, fileLocation],
     queryFn: async () => {
-      return await fileManager?.computeFileKey(
-        owner!,
-        bucketIdH256!,
+      if (!file) throw new Error('File not found');
+      if (!address) throw new Error('Address not found');
+      if (!bucketId) throw new Error('Bucket id not found');
+      if (!fileLocation) throw new Error('File location not found');
+
+      return await getFileKeyAsync({
+        file,
+        address,
+        bucketId,
         fileLocation,
-      );
+      });
     },
     enabled: Boolean(isEnabled && isReady),
   });
