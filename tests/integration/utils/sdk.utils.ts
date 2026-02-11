@@ -1,14 +1,16 @@
-import { createReadStream, readFileSync } from 'node:fs';
-import { Readable } from 'node:stream';
-import type { H256 } from '@polkadot/types/interfaces';
-import { FileManager, ReplicationLevel } from '@storagehub-sdk/core';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import type { HexString } from '@polkadot/util/types';
+import { ReplicationLevel } from '@storagehub-sdk/core';
 import { MspClient, type Session } from '@storagehub-sdk/msp-client';
+import mime from 'mime-types';
 import { readSeed } from 'tests/common.utils';
 import type { Address, PublicClient } from 'viem';
 import { createPublicClient, createWalletClient, http } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
 import type { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
+import { getFileKey, getFingerprint } from '@/services/fileService';
 import { MspService } from '@/services/mspService';
 import type {
   DappBucket,
@@ -23,7 +25,6 @@ import {
 } from '@/services/storageHubService';
 import { createViemChain } from '@/utils/createChain';
 import { getPolkadotApi } from '@/utils/polkadot';
-import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
 
 interface GasOverrides {
   gas?: bigint;
@@ -83,18 +84,11 @@ export async function authenticateMspClient(
   return { mspClient, address, walletClient, publicClient };
 }
 
-interface FileUploadContext {
-  fileManager: FileManager;
-  fileKey: H256;
-  fileSize: number;
-  fingerprintHex: string;
-}
-
 interface PrepareFileUploadContextParams {
+  address: string;
   filePath: string;
   bucketId: string;
   fileLocation: string;
-  address: string;
 }
 
 export async function prepareFileUploadContext({
@@ -102,33 +96,18 @@ export async function prepareFileUploadContext({
   bucketId,
   fileLocation,
   address,
-}: PrepareFileUploadContextParams): Promise<FileUploadContext> {
-  const {
-    fileManager,
-    fileKey: fileKeyH256,
-    fileSize,
-  } = await getFileDetails({
+}: PrepareFileUploadContextParams) {
+  const { file, fileKey } = await getFileDetails({
     filePath,
-    address: address as `0x${string}`,
+    address: address as Address,
     bucketId,
     fileLocation,
   });
-
-  const fingerprint = await fileManager.getFingerprint();
-  const fingerprintHex = fingerprint?.toHex();
-
-  if (!fingerprintHex) {
-    throw new Error('Failed to get file fingerprint');
-  }
-
-  if (fileSize <= 0) {
-    throw new Error(`Invalid file size computed for ${fileLocation}`);
-  }
+  const fingerprintHex = await getFingerprint(file);
 
   return {
-    fileManager,
-    fileKey: fileKeyH256,
-    fileSize,
+    file,
+    fileKey,
     fingerprintHex,
   };
 }
@@ -151,24 +130,18 @@ export async function getClients(
   return { mspClient, address, walletClient, publicClient, storageHubClient };
 }
 
-// ts-unused-exports:disable-next-line
-export function createInMemoryFile(filePath: string) {
-  const buffer = readFileSync(filePath);
-  console.log('createInMemoryFile', filePath);
-  console.log('buffer.length', buffer.length);
+export function createInMemoryFile(filePath: string): File {
+  const { base } = path.parse(filePath);
+  const mimeType = mime.lookup(base);
 
-  return {
-    buffer,
-    fileSize: buffer.length,
-    fileManager: new FileManager({
-      size: buffer.length,
-      // Return a fresh stream on every call to avoid exhausted streams
-      stream: () =>
-        Readable.toWeb(
-          createReadStream(filePath),
-        ) as unknown as ReadableStream<Uint8Array>,
-    }),
-  };
+  if (!mimeType) {
+    throw new Error(`Failed to get mime type for file: ${base}`);
+  }
+
+  const buffer = readFileSync(filePath);
+  const file = new File([buffer], base, { type: mimeType });
+
+  return file;
 }
 
 interface GetFileDetailsParams {
@@ -178,42 +151,17 @@ interface GetFileDetailsParams {
   fileLocation: string;
 }
 
-interface GetFileDetailsResult {
-  fileManager: FileManager;
-  fileSize: number;
-  owner: ReturnType<typeof createOwner>;
-  bucketIdH256: H256;
-  fileKey: H256;
-}
-
-// ts-unused-exports:disable-next-line
 export async function getFileDetails({
   filePath,
   address,
   bucketId,
   fileLocation,
-}: GetFileDetailsParams): Promise<GetFileDetailsResult> {
-  // 1. Create file manager
-  const { fileManager, fileSize } = createInMemoryFile(filePath);
-
-  // 2. Create owner from address
-  const owner = createOwner(address);
-
-  // 3. Create bucketIdH256 from bucketId
-  const bucketIdH256 = createBucketIdH256(bucketId);
-
-  // 4. Compute fileKey using fileManager.computeFileKey
-  const fileKey = await fileManager.computeFileKey(
-    owner,
-    bucketIdH256,
-    fileLocation,
-  );
+}: GetFileDetailsParams) {
+  const file = createInMemoryFile(filePath);
+  const fileKey = await getFileKey({ file, address, bucketId, fileLocation });
 
   return {
-    fileManager,
-    fileSize,
-    owner,
-    bucketIdH256,
+    file,
     fileKey,
   };
 }
@@ -495,7 +443,7 @@ interface EnsureStorageRequestExistsParams {
   publicClient: PublicClient;
   bucketId: string;
   fileLocation: string;
-  fileKey: H256;
+  fileKey: HexString;
   fingerprintHex: string;
   fileSize: number;
   replicas?: number;

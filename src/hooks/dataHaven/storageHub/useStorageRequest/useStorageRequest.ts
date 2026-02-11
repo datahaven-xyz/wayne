@@ -1,4 +1,5 @@
 import type { FileWithPath } from '@mantine/dropzone';
+import type { HexString } from '@polkadot/util/types';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -6,13 +7,13 @@ import type { Address } from 'viem';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
-import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { storageHubService } from '@/services/storageHubService';
 import { computeFingerprintHex } from '@/utils/storage-hub/computeFingerprint';
 
 type Props = {
+  fileKey: HexString | undefined;
   fileLocation: string;
   bucketId: string;
   file: FileWithPath | undefined;
@@ -33,6 +34,7 @@ type StorageRequestPhase =
 export function useStorageRequest({
   onSuccess,
   onError,
+  fileKey,
   fileLocation,
   bucketId,
   file,
@@ -47,12 +49,6 @@ export function useStorageRequest({
   const { peerIDs } = usePeerIDs();
 
   const isDisabled = !client || !fileLocation || !bucketId || !file;
-
-  const { fileKey } = useFileKey({
-    file,
-    bucketId,
-    fileLocation,
-  });
 
   const { data: storageRequestResult } = useStorageRequestQuery(fileKey);
 

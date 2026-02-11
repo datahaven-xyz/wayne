@@ -1,15 +1,16 @@
 /// <reference lib="webworker" />
 declare const self: DedicatedWorkerGlobalScope;
 
-import { FileManager } from '@storagehub-sdk/core';
+import type { HexString } from '@polkadot/util/types';
+import { getFingerprint } from '@/services/fileService';
 
 export interface FingerprintWorkerRequest {
   file: File;
 }
 
 export type FingerprintWorkerResponse =
-  | { fingerprintHex: string }
-  | { error: string };
+  | { success: true; hex: HexString }
+  | { success: false; error: Error };
 
 self.addEventListener(
   'message',
@@ -21,23 +22,16 @@ self.addEventListener(
         throw new Error('File not available for fingerprint');
       }
 
-      const fileManager = new FileManager({
-        size: file.size,
-        stream: () => file.stream(),
-      });
-      const fingerprint = await fileManager.getFingerprint();
-      const fingerprintHex = fingerprint?.toHex();
-
-      if (!fingerprintHex) {
-        throw new Error('Fingerprint not available');
-      }
+      const hex = await getFingerprint(file);
 
       self.postMessage({
-        fingerprintHex,
+        success: true,
+        hex,
       } satisfies FingerprintWorkerResponse);
     } catch (error) {
       self.postMessage({
-        error: error instanceof Error ? error.message : 'Fingerprint failed',
+        success: false,
+        error: error as Error,
       } satisfies FingerprintWorkerResponse);
     }
   },

@@ -1,6 +1,7 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
+import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
 import type { DappBucket } from '@/services/mspService/types';
 
@@ -36,6 +37,11 @@ export function useDhFileUpload({
   onSuccess,
   onError,
 }: Props): ReturnType {
+  const { fileKey } = useFileKey({
+    file,
+    bucketId: bucket.bucketId,
+    fileLocation,
+  });
   const {
     uploadFile,
     isSuccess: isUploadSuccess,
@@ -44,8 +50,9 @@ export function useDhFileUpload({
     error: uploadError,
   } = useUploadFile({
     bucketId: bucket.bucketId,
+    file,
+    fileKey,
     fileLocation,
-    file: file,
     onSuccess: () => {
       onSuccess?.();
     },
@@ -64,8 +71,9 @@ export function useDhFileUpload({
     isFingerprinting,
   } = useStorageRequest({
     bucketId: bucket.bucketId,
+    file,
+    fileKey,
     fileLocation,
-    file: file,
     replicas,
     replicationLevel,
     onSuccess: () => {
