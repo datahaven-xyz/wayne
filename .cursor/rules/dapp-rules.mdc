@@ -82,6 +82,7 @@ Jotai
 
 - Keep atoms granular and scoped.
 - Use derived atoms for computed state.
+- In components and in other hooks use atoms though hooks, never use `getDefaultStore()`.
 
 Error Handling and Validation
 
