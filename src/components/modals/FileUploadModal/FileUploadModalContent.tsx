@@ -21,7 +21,6 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import type { DappBucket } from '@/services/mspService/types';
 import { isFile } from '@/services/mspService/types';
-import { useAddUpload } from '@/state/fileUploads/fileUploads.hooks';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 import classes from '@/styles/common.module.css';
 import { isDefined, isNotDefined } from '@/utils/common';
@@ -74,7 +73,6 @@ export function FileUploadModalContent({
     currentPathInBucket || undefined,
   );
   const addPendingFile = useAddPendingFile();
-  const addUpload = useAddUpload();
   const { errorNotification } = useMspNotifications();
   const replicas =
     replicationLevel === ReplicationLevel.Custom ? customReplicas : undefined;
@@ -115,8 +113,6 @@ export function FileUploadModalContent({
     isStorageRequestExists,
     isFingerprinting,
     isUploadLoading,
-    isBackgroundUpload,
-    uploadId,
   } = useDhFileUpload({
     bucket,
     fileLocation,
@@ -152,30 +148,12 @@ export function FileUploadModalContent({
   const hasClosedForBackground = useRef(false);
 
   useEffect(() => {
-    if (
-      isBackgroundUpload &&
-      isUploadLoading &&
-      file &&
-      !hasClosedForBackground.current
-    ) {
+    if (isUploadLoading && file && !hasClosedForBackground.current) {
       hasClosedForBackground.current = true;
-      addUpload({
-        id: uploadId,
-        fileName: file.name,
-        fileSize: file.size,
-      });
       addPendingFile(file.name);
       close();
     }
-  }, [
-    isBackgroundUpload,
-    isUploadLoading,
-    file,
-    uploadId,
-    addUpload,
-    addPendingFile,
-    close,
-  ]);
+  }, [isUploadLoading, file, addPendingFile, close]);
 
   const isUploading = isUploadLoading && !isFingerprinting;
   const isBusy = isLoading || isCostsLoading;
@@ -227,10 +205,7 @@ export function FileUploadModalContent({
       <Stack
         gap={4}
         style={{
-          visibility:
-            isFingerprinting || (isUploading && !isBackgroundUpload)
-              ? 'visible'
-              : 'hidden',
+          visibility: isFingerprinting || isUploading ? 'visible' : 'hidden',
         }}
       >
         <Text size="sm">

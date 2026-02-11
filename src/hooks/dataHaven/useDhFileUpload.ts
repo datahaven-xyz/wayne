@@ -111,7 +111,5 @@ export function useDhFileUpload({
     isError,
     error,
     isFingerprinting,
-    isBackgroundUpload,
-    uploadId,
   };
 }
