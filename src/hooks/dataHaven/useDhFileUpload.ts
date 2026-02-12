@@ -69,7 +69,6 @@ export function useDhFileUpload({
       isBackgroundUpload && setComplete(uploadId);
     },
     onError: (error: Error) => {
-      console.error('useDhFileUpload onError', error);
       onError?.(error);
       isBackgroundUpload && setUploadError(uploadId, error.message);
     },
