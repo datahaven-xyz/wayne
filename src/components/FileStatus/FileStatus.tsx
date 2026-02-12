@@ -19,7 +19,7 @@ const DAPP_FILE_STATUS_LABEL_BY_STATUS = new Map<DappFileStatus, string>([
   [inProgressFileStatus, 'In Progress'],
   [readyFileStatus, 'Ready'],
   [expiredFileStatus, 'Expired'],
-  [deletionInProgressFileStatus, 'Deletion In Progress'],
+  [deletionInProgressFileStatus, 'Deleting'],
   [revokedFileStatus, 'Revoked'],
   [rejectedFileStatus, 'Rejected'],
 ]);
@@ -75,7 +75,7 @@ export const FileStatus = ({ status, ...props }: Props): JSX.Element => {
   const tooltip = getTooltip(status);
 
   return (
-    <Tooltip w={props.w} label={tooltip} disabled={!tooltip}>
+    <Tooltip label={tooltip} disabled={!tooltip}>
       <Badge color={getColor(status)} {...props}>
         {getLabel(status)}
       </Badge>
