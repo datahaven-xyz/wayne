@@ -25,6 +25,35 @@ import classes from './UploadProgressOverlay.module.css';
 
 const AUTO_DISMISS_MS = 15_000;
 
+export function UploadProgressOverlay(): JSX.Element | null {
+  const uploads = useActiveUploads();
+
+  if (uploads.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className={classes.overlay}>
+      <Stack gap="xs">
+        {uploads.map((entry) => (
+          <Transition
+            key={entry.id}
+            mounted
+            transition="slide-right"
+            duration={200}
+          >
+            {(style) => (
+              <div style={style}>
+                <UploadCard entry={entry} />
+              </div>
+            )}
+          </Transition>
+        ))}
+      </Stack>
+    </div>
+  );
+}
+
 function UploadCard({ entry }: { entry: FileUploadEntry }): JSX.Element {
   const dismiss = useDismissUpload();
 
@@ -86,34 +115,5 @@ function UploadCard({ entry }: { entry: FileUploadEntry }): JSX.Element {
         </Group>
       </Stack>
     </Paper>
-  );
-}
-
-export function UploadProgressOverlay(): JSX.Element | null {
-  const uploads = useActiveUploads();
-
-  if (uploads.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className={classes.overlay}>
-      <Stack gap="xs">
-        {uploads.map((entry) => (
-          <Transition
-            key={entry.id}
-            mounted
-            transition="slide-right"
-            duration={200}
-          >
-            {(style) => (
-              <div style={style}>
-                <UploadCard entry={entry} />
-              </div>
-            )}
-          </Transition>
-        ))}
-      </Stack>
-    </div>
   );
 }
