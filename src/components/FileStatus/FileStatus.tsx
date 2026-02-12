@@ -75,7 +75,7 @@ export const FileStatus = ({ status, ...props }: Props): JSX.Element => {
   const tooltip = getTooltip(status);
 
   return (
-    <Tooltip w={props.w} label={tooltip} disabled={!tooltip}>
+    <Tooltip label={tooltip} disabled={!tooltip}>
       <Badge color={getColor(status)} {...props}>
         {getLabel(status)}
       </Badge>
