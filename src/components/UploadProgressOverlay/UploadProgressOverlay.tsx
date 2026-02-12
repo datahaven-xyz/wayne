@@ -9,6 +9,7 @@ import {
   Text,
   Transition,
 } from '@mantine/core';
+import { useTimeout } from '@mantine/hooks';
 import { IconCheck, IconUpload, IconX } from '@tabler/icons-react';
 import type { JSX } from 'react';
 import {
@@ -22,14 +23,19 @@ import {
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 import classes from './UploadProgressOverlay.module.css';
 
+const AUTO_DISMISS_MS = 15_000;
+
 function UploadCard({ entry }: { entry: FileUploadEntry }): JSX.Element {
   const dismiss = useDismissUpload();
 
   const isUploading = entry.status === UploadStatus.Uploading;
   const isSuccess = entry.status === UploadStatus.Success;
   const isError = entry.status === UploadStatus.Error;
-
   const progressColor = isError ? 'red' : isSuccess ? 'teal' : 'dhGreen';
+
+  const { start } = useTimeout(() => dismiss(entry.id), AUTO_DISMISS_MS);
+
+  (isSuccess || isError) && start();
 
   return (
     <Paper shadow="md" radius="md" p="sm" className={classes.card}>
