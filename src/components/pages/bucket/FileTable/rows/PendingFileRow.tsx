@@ -17,9 +17,19 @@ export const PendingFileRow = ({ file }: Props): JSX.Element => {
       role={'button'}
     >
       <Table.Td>
-        <Group align="center">
+        <Group align="center" wrap="nowrap">
           <IconFile />
-          <Text fw={700}>{file.name}</Text>
+          <Text
+            lineClamp={1}
+            style={{
+              wordBreak: 'break-all',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+            fw={700}
+          >
+            {file.name}
+          </Text>
           <PendingTooltip type="file" />
         </Group>
       </Table.Td>
