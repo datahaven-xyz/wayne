@@ -1,14 +1,19 @@
 import {
   type AppKitNetwork,
-  datahavenTestnet,
+  datahavenTestnet as datahavenTestnetReown,
   defineChain as defineReownChain,
 } from '@reown/appkit/networks';
 import { type Chain, defineChain as defineViemChain } from 'viem';
+import { datahavenTestnet as datahavenTestnetViem } from 'viem/chains';
 import { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
 
 const existingReownChains = new Map<ChainKey, AppKitNetwork>([
-  [ChainKey.TESTNET, datahavenTestnet],
+  [ChainKey.TESTNET, datahavenTestnetReown],
+]);
+
+const existingViemChains = new Map<ChainKey, Chain>([
+  [ChainKey.TESTNET, datahavenTestnetViem],
 ]);
 
 function createBlockExplorers(chain: ChainConfig) {
@@ -53,6 +58,10 @@ export function createReownChain(chain: ChainConfig): AppKitNetwork {
 }
 
 export function createViemChain(chain: ChainConfig): Chain {
+  if (existingViemChains.has(chain.key)) {
+    return existingViemChains.get(chain.key)!;
+  }
+
   return defineViemChain({
     id: chain.id,
     name: chain.name,
