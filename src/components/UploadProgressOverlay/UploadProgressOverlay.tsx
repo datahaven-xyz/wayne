@@ -39,7 +39,7 @@ export function UploadProgressOverlay(): JSX.Element | null {
           <Transition
             key={entry.id}
             mounted
-            transition="slide-right"
+            transition="slide-up"
             duration={200}
           >
             {(style) => (
