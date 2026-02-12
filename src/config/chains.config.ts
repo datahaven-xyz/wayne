@@ -1,3 +1,4 @@
+import { datahavenTestnet as datahavenTestnetViem } from 'viem/chains';
 import { env } from '@/env.mjs';
 import { getDefaultChainKey } from '@/utils/chainKey';
 import {
@@ -57,7 +58,7 @@ const stagenet: ChainConfig = {
 };
 
 const testnet: ChainConfig = {
-  id: 55931,
+  id: datahavenTestnetViem.id,
   asset: mockHaveChainAsset,
   testnet: true,
   mspId: '0x0000000000000000000000000000000000000000000000000000000000000001',
@@ -66,7 +67,7 @@ const testnet: ChainConfig = {
   genesisHash:
     '0xdbf403d348916fb0694485bc7f9c0d8c53fdf86664ebac019af209c090c3df99',
   key: ChainKey.TESTNET,
-  name: 'DataHaven Testnet',
+  name: datahavenTestnetViem.name,
   ss58Format: 55931,
   filesystemContractAddress: '0x0000000000000000000000000000000000000404',
   ws: ENDPOINTS[ChainKey.TESTNET].ws,
@@ -76,10 +77,7 @@ const testnet: ChainConfig = {
     mockHaveAssetAmount.copyWith({ amount }),
   getTransactionUrl: ({ txHash }) =>
     `${ENDPOINTS[ChainKey.TESTNET].explorer as string}/tx/${txHash}`,
-  explorer: {
-    name: 'Dhscan Testnet',
-    url: ENDPOINTS[ChainKey.TESTNET].explorer as string,
-  },
+  explorer: datahavenTestnetViem.blockExplorers?.default,
 };
 
 // ! This config is main. the chains added to it will be allowed in the whole dapp
