@@ -19,7 +19,7 @@ const DAPP_FILE_STATUS_LABEL_BY_STATUS = new Map<DappFileStatus, string>([
   [inProgressFileStatus, 'In Progress'],
   [readyFileStatus, 'Ready'],
   [expiredFileStatus, 'Expired'],
-  [deletionInProgressFileStatus, 'Deletion In Progress'],
+  [deletionInProgressFileStatus, 'Deleting'],
   [revokedFileStatus, 'Revoked'],
   [rejectedFileStatus, 'Rejected'],
 ]);
