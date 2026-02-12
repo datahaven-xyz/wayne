@@ -1,19 +1,15 @@
 import {
   type AppKitNetwork,
+  datahavenTestnet,
   defineChain as defineReownChain,
 } from '@reown/appkit/networks';
 import { type Chain, defineChain as defineViemChain } from 'viem';
+import { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
 
-// const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
-
-// Disable Reown RPC for these chains
-// Need to disable for now for testnet too because of the 429 error
-// const REOWN_RPC_BLACKLIST = [
-//   ChainKey.LOCAL,
-//   ChainKey.STAGENET,
-//   ChainKey.TESTNET, // fixed from "@reown/appkit": "1.8.18"
-// ];
+const existingReownChains = new Map<ChainKey, AppKitNetwork>([
+  [ChainKey.TESTNET, datahavenTestnet],
+]);
 
 function createBlockExplorers(chain: ChainConfig) {
   return chain.explorer
@@ -26,20 +22,11 @@ function createBlockExplorers(chain: ChainConfig) {
     : undefined;
 }
 
-// function createDefaultWalletConnectRpcUrl(chain: ChainConfig) {
-//   if (REOWN_RPC_BLACKLIST.includes(chain.key)) {
-//     return {
-//       http: [chain.http],
-//     };
-//   }
-//   return {
-//     http: [
-//       `https://rpc.walletconnect.org/v1/?chainId=eip155:${chain.id}&projectId=${projectId}`,
-//     ],
-//   };
-// }
-
 export function createReownChain(chain: ChainConfig): AppKitNetwork {
+  if (existingReownChains.has(chain.key)) {
+    return existingReownChains.get(chain.key)!;
+  }
+
   const chainConfig = {
     id: chain.id,
     name: chain.name,
