@@ -14,7 +14,7 @@ Code Style and Structure
 - Structure files with exported components, sub-components, helpers, static content, and types.
 - Favor named exports for components and functions.
 - Use lowercase with dashes for directory names (e.g., `components/auth-wizard`).
-- Prefer using callback like `onMutate`, `onSuccess` and `onError` over reacting in `useEffect` on `isLoading`, `isSuccess` and `isError`.
+- Prefer using callbacks like `onMutate`, `onSuccess` and `onError` over reacting in `useEffect` on `isLoading`, `isSuccess` and `isError`.
 
 TypeScript
 
