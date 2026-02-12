@@ -91,7 +91,7 @@ export const FileTable = ({
           <Table miw={720}>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>
+                <Table.Th w={300}>
                   <UnstyledButton
                     onClick={() => handleSort('name')}
                     onKeyDown={(e) => handleSortKeyDown('name', e)}
@@ -119,10 +119,12 @@ export const FileTable = ({
                     NAME
                   </UnstyledButton>
                 </Table.Th>
-                <Table.Th>CID</Table.Th>
-                <Table.Th>STATUS</Table.Th>
-                <Table.Th>UPLOADED</Table.Th>
-                <Table.Th>
+                <Table.Th ta={'center'}>CID</Table.Th>
+                <Table.Th ta={'center'} w={120}>
+                  STATUS
+                </Table.Th>
+                <Table.Th ta={'center'}>UPLOADED</Table.Th>
+                <Table.Th ta={'center'}>
                   <UnstyledButton
                     onClick={() => handleSort('size')}
                     onKeyDown={(e) => handleSortKeyDown('size', e)}
@@ -150,7 +152,9 @@ export const FileTable = ({
                     SIZE
                   </UnstyledButton>
                 </Table.Th>
-                <Table.Th w={30}>ACTIONS</Table.Th>
+                <Table.Th ta={'center'} w={30}>
+                  ACTIONS
+                </Table.Th>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
