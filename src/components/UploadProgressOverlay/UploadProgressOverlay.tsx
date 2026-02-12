@@ -5,6 +5,7 @@ import {
   Group,
   Paper,
   Progress,
+  ScrollArea,
   Stack,
   Text,
   Transition,
@@ -106,13 +107,17 @@ function UploadCard({ entry }: { entry: FileUploadEntry }): JSX.Element {
             {formatFileSize(entry.fileSize)}
           </Text>
           <Text size="xs" c="dimmed">
-            {isSuccess
-              ? 'Complete'
-              : isError
-                ? (entry.error ?? 'Upload failed')
-                : 'Uploading...'}
+            {isSuccess ? 'Complete' : isError ? '' : 'Uploading...'}
           </Text>
         </Group>
+
+        {isError && (
+          <ScrollArea.Autosize mah={60} type="auto" offsetScrollbars>
+            <Text size="xs" c="red" className={classes.errorText}>
+              {entry.error ?? 'Upload failed'}
+            </Text>
+          </ScrollArea.Autosize>
+        )}
       </Stack>
     </Paper>
   );

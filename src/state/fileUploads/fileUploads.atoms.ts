@@ -1,10 +1,12 @@
 import { atom } from 'jotai';
 
-export enum UploadStatus {
-  Uploading = 'uploading',
-  Success = 'success',
-  Error = 'error',
-}
+export const UploadStatus = {
+  Uploading: 'uploading',
+  Success: 'success',
+  Error: 'error',
+} as const;
+
+type UploadStatus = (typeof UploadStatus)[keyof typeof UploadStatus];
 
 export interface FileUploadEntry {
   id: string;

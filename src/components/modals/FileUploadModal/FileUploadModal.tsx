@@ -3,7 +3,7 @@ import type { FileWithPath } from '@mantine/dropzone';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { ReplicationLevel } from '@storagehub-sdk/core';
 import { IconUpload } from '@tabler/icons-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   FileUploadModalContent,
   type FileUploadModalInnerProps,
@@ -14,6 +14,7 @@ import type { DappBucket } from '@/services/mspService/types';
 import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 
 export const fileUploadModalId = 'fileUploadModal';
+const BACKGROUND_UPLOAD_THRESHOLD = 5 * 1024 * 1024; // 5 MB
 
 const getTitle = () => {
   return (
@@ -64,6 +65,7 @@ export const FileUploadModal = ({
   );
   const addPendingFile = useAddPendingFile();
 
+  const isBackgroundUpload = (file?.size ?? 0) > BACKGROUND_UPLOAD_THRESHOLD;
   const replicas =
     replicationLevel === ReplicationLevel.Custom ? customReplicas : undefined;
 
@@ -82,12 +84,14 @@ export const FileUploadModal = ({
     bucket: innerProps.bucket,
     fileLocation,
     file,
+    isBackgroundUpload,
     replicas,
     replicationLevel,
+    onMutate: () => {
+      isBackgroundUpload && context.closeModal(id);
+    },
     onSuccess: () => {
-      if (file) {
-        addPendingFile(file.name);
-      }
+      file && addPendingFile(file.name);
       context.closeModal(id);
       refetch();
     },
@@ -103,16 +107,6 @@ export const FileUploadModal = ({
       );
     }
   }, [file?.name, innerProps.currentPathInBucket]);
-
-  // Close modal when upload starts for large files
-  const hasClosedForBackground = useRef(false);
-  useEffect(() => {
-    if (isUploadLoading && file && !hasClosedForBackground.current) {
-      hasClosedForBackground.current = true;
-      addPendingFile(file.name);
-      context.closeModal(id);
-    }
-  }, [isUploadLoading, file, addPendingFile, context, id]);
 
   return (
     <FileUploadModalContent

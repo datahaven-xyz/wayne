@@ -11,14 +11,14 @@ import {
   useSetUploadError,
 } from '@/state/fileUploads/fileUploads.hooks';
 
-const BACKGROUND_UPLOAD_THRESHOLD = 5 * 1024 * 1024; // 5 MB
-
 interface Props {
   bucket: DappBucket;
   fileLocation: string;
   file: FileWithPath | undefined;
+  isBackgroundUpload: boolean;
   replicationLevel: ReplicationLevel;
   replicas?: number;
+  onMutate?: () => void;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
 }
@@ -27,13 +27,13 @@ export function useDhFileUpload({
   bucket,
   fileLocation,
   file,
+  isBackgroundUpload,
   replicas,
   replicationLevel,
+  onMutate,
   onSuccess,
   onError,
 }: Props) {
-  const isBackgroundUpload = (file?.size ?? 0) > BACKGROUND_UPLOAD_THRESHOLD;
-
   const uploadId = useId();
   const addUpload = useAddUpload();
   const setComplete = useSetUploadComplete();
@@ -57,6 +57,7 @@ export function useDhFileUpload({
     fileKey,
     fileLocation,
     onMutate: () => {
+      onMutate?.();
       isBackgroundUpload &&
         addUpload({
           id: uploadId,

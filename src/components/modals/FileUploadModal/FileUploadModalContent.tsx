@@ -1,4 +1,12 @@
-import { Group, Progress, Select, Stack, Text, TextInput } from '@mantine/core';
+import {
+  Group,
+  Progress,
+  ScrollArea,
+  Select,
+  Stack,
+  Text,
+  TextInput,
+} from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import { ReplicationLevel } from '@storagehub-sdk/core';
 import { type JSX, useEffect, useMemo } from 'react';
@@ -227,16 +235,20 @@ export function FileUploadModalContent({
           />
         </Group>
       </Stack>
-      <ErrorText
-        ta="center"
+      <ScrollArea.Autosize
+        mah={44}
+        type="auto"
+        offsetScrollbars
         style={{
           visibility: hasDuplicateFile || isError ? 'visible' : 'hidden',
         }}
       >
-        {hasDuplicateFile
-          ? 'File already exists at this location.'
-          : mapErrorMessage(error?.message) || '\u00A0'}
-      </ErrorText>
+        <ErrorText ta="center">
+          {hasDuplicateFile
+            ? 'File already exists at this location.'
+            : mapErrorMessage(error?.message) || '\u00A0'}
+        </ErrorText>
+      </ScrollArea.Autosize>
 
       <Group className={classes.ModalButtonsContainer} justify="space-between">
         <TransparentButton onClick={close} disabled={isBusy}>
