@@ -1,3 +1,4 @@
+import { datahavenTestnet as datahavenTestnetViem } from 'viem/chains';
 import { ChainKey } from './config.constants';
 
 interface ChainEndpoints {
@@ -26,10 +27,10 @@ export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
     mspUrl: 'https://deo-dh-backend.stagenet.datahaven-infra.network',
   },
   [ChainKey.TESTNET]: {
-    ws: 'wss://services.datahaven-testnet.network/testnet',
-    http: 'https://services.datahaven-testnet.network/testnet',
+    ws: datahavenTestnetViem.rpcUrls.default.webSocket[0],
+    http: datahavenTestnetViem.rpcUrls.default.http[0],
     mspUrl: 'https://deo-dh-backend.testnet.datahaven-infra.network',
-    explorer: 'https://testnet.dhscan.io',
+    explorer: datahavenTestnetViem.blockExplorers?.default?.url,
   },
   [ChainKey.MAINNET]: {
     ws: '',

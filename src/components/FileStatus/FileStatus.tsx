@@ -1,4 +1,4 @@
-import { Badge, Tooltip } from '@mantine/core';
+import { Badge, type BadgeProps, Tooltip } from '@mantine/core';
 import type { JSX } from 'react';
 
 import {
@@ -11,7 +11,7 @@ import {
   revokedFileStatus,
 } from '@/services/mspService/types';
 
-type Props = {
+type Props = BadgeProps & {
   status: DappFileStatus;
 };
 
@@ -19,7 +19,7 @@ const DAPP_FILE_STATUS_LABEL_BY_STATUS = new Map<DappFileStatus, string>([
   [inProgressFileStatus, 'In Progress'],
   [readyFileStatus, 'Ready'],
   [expiredFileStatus, 'Expired'],
-  [deletionInProgressFileStatus, 'Deletion In Progress'],
+  [deletionInProgressFileStatus, 'Deleting'],
   [revokedFileStatus, 'Revoked'],
   [rejectedFileStatus, 'Rejected'],
 ]);
@@ -71,12 +71,14 @@ const getLabel = (status: DappFileStatus) =>
 const getTooltip = (status: DappFileStatus) =>
   STATUS_TOOLTIP_BY_STATUS.get(status) ?? status;
 
-export const FileStatus = ({ status }: Props): JSX.Element => {
+export const FileStatus = ({ status, ...props }: Props): JSX.Element => {
   const tooltip = getTooltip(status);
 
   return (
     <Tooltip label={tooltip} disabled={!tooltip}>
-      <Badge color={getColor(status)}>{getLabel(status)}</Badge>
+      <Badge color={getColor(status)} {...props}>
+        {getLabel(status)}
+      </Badge>
     </Tooltip>
   );
 };

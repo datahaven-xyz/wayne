@@ -1,5 +1,4 @@
-import type { H256 } from '@polkadot/types/interfaces';
-import type { FileManager } from '@storagehub-sdk/core';
+import type { HexString } from '@polkadot/util/types';
 import type {
   NonceResponse,
   Session,
@@ -41,11 +40,11 @@ import { parsePeerIDsFromMspInfo } from '@/utils/msp';
 import { isWindowDefined } from '@/utils/window';
 
 interface UploadFileParams {
+  file: File;
   bucketId: string;
-  fileKey: H256;
+  fileKey: HexString;
   address: string;
   fileLocation: string;
-  fileManager: FileManager;
 }
 
 export class MspService {
@@ -186,8 +185,8 @@ export class MspService {
     try {
       const uploadResponse = await this.client.files.uploadFile(
         params.bucketId,
-        params.fileKey.toHex(),
-        await params.fileManager.getFileBlob(),
+        params.fileKey,
+        params.file.stream(),
         params.address,
         params.fileLocation,
         options,

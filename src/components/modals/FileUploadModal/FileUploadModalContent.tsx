@@ -101,24 +101,15 @@ export function FileUploadModalContent({
   const bspCount = useBspCount();
   const maxReplicas = bspCount.data || DEFAULT_MAX_REPLICAS;
 
-  const fileKeyHex = useMemo(() => {
-    if (!fileKey) return undefined;
-    if ('toHex' in fileKey && typeof fileKey.toHex === 'function') {
-      return fileKey.toHex();
-    }
-    return fileKey.toString();
-  }, [fileKey]);
-
   const hasDuplicateFile = useMemo(() => {
-    if (!fileKeyHex) return false;
+    if (!fileKey) return false;
     return Boolean(
       files?.some(
         (item) =>
-          isFile(item) &&
-          item.fileKey.toLowerCase() === fileKeyHex.toLowerCase(),
+          isFile(item) && item.fileKey.toLowerCase() === fileKey.toLowerCase(),
       ),
     );
-  }, [files, fileKeyHex]);
+  }, [files, fileKey]);
 
   const {
     createStorageRequest,
