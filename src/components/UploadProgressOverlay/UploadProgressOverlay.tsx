@@ -12,7 +12,7 @@ import {
 } from '@mantine/core';
 import { useTimeout } from '@mantine/hooks';
 import { IconCheck, IconUpload, IconX } from '@tabler/icons-react';
-import type { JSX } from 'react';
+import { Activity, type JSX } from 'react';
 import {
   type FileUploadEntry,
   UploadStatus,
@@ -81,7 +81,7 @@ function UploadCard({ entry }: { entry: FileUploadEntry }): JSX.Element {
               {entry.fileName}
             </Text>
           </Group>
-          {!isUploading && (
+          <Activity mode={isUploading ? 'hidden' : 'visible'}>
             <ActionIcon
               size="xs"
               variant="subtle"
@@ -91,7 +91,7 @@ function UploadCard({ entry }: { entry: FileUploadEntry }): JSX.Element {
             >
               <IconX size={14} />
             </ActionIcon>
-          )}
+          </Activity>
         </Group>
 
         <Progress
@@ -111,13 +111,13 @@ function UploadCard({ entry }: { entry: FileUploadEntry }): JSX.Element {
           </Text>
         </Group>
 
-        {isError && (
+        <Activity mode={isError ? 'visible' : 'hidden'}>
           <ScrollArea.Autosize mah={60} type="auto" offsetScrollbars>
             <Text size="xs" c="red" className={classes.errorText}>
               {entry.error ?? 'Upload failed'}
             </Text>
           </ScrollArea.Autosize>
-        )}
+        </Activity>
       </Stack>
     </Paper>
   );
