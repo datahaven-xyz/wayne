@@ -1,7 +1,7 @@
 import {
   Group,
-  Loader,
   Progress,
+  ScrollArea,
   Select,
   Stack,
   Text,
@@ -9,27 +9,24 @@ import {
 } from '@mantine/core';
 import type { FileWithPath } from '@mantine/dropzone';
 import { ReplicationLevel } from '@storagehub-sdk/core';
-import { type JSX, useEffect, useMemo, useState } from 'react';
+import { type JSX, useEffect, useMemo } from 'react';
 import { ActionCallButton } from '@/components/ActionCallButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileDropZone } from '@/components/FileDropZone';
 import { TokenAmount } from '@/components/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useBspCount } from '@/hooks/chain/substrate/useBspCount';
-import { useFileList } from '@/hooks/dataHaven/msp/useFileList';
 import {
   MAX_INLINE_FILE_KEY_SIZE,
   useFileKey,
 } from '@/hooks/dataHaven/storageHub/useFileKey';
-import { useDhFileUpload } from '@/hooks/dataHaven/useDhFileUpload';
 import { useFileUploadCost } from '@/hooks/dataHaven/useFileUploadCost';
 import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
-import type { DappBucket } from '@/services/mspService/types';
+import type { DappBucket, DappFileOrFolder } from '@/services/mspService/types';
 import { isFile } from '@/services/mspService/types';
-import { useAddPendingFile } from '@/state/pendingFiles/pendingFiles.hooks';
 import classes from '@/styles/common.module.css';
 import { isDefined, isNotDefined } from '@/utils/common';
 import { mapErrorMessage } from '@/utils/errorMessage';
@@ -59,31 +56,55 @@ const REPLICATION_OPTIONS = [
 const MIN_REPLICAS = 1;
 const DEFAULT_MAX_REPLICAS = 2; // TODO: change to the actual max replicas
 
-export interface FileUploadModalContentProps {
-  close: () => void;
-  currentPathInBucket: string;
+export interface FileUploadModalInnerProps {
+  currentPathInBucket: string | undefined;
   bucket: DappBucket;
 }
 
+interface FileUploadModalContentProps {
+  close: () => void;
+  bucket: DappBucket;
+  file: FileWithPath | undefined;
+  setFile: (file: FileWithPath | undefined) => void;
+  fileLocation: string;
+  replicationLevel: ReplicationLevel;
+  setReplicationLevel: (level: ReplicationLevel) => void;
+  customReplicas: number;
+  setCustomReplicas: (replicas: number) => void;
+  files: DappFileOrFolder[] | undefined;
+  createStorageRequest: () => void;
+  uploadFile: () => void;
+  isLoading: boolean;
+  isError: boolean;
+  error: Error | null;
+  isStorageRequestSuccess: boolean;
+  isStorageRequestExists: boolean;
+  isFingerprinting: boolean;
+  isUploadLoading: boolean;
+}
+
 export function FileUploadModalContent({
-  currentPathInBucket,
   bucket,
   close,
+  file,
+  setFile,
+  fileLocation,
+  replicationLevel,
+  setReplicationLevel,
+  customReplicas,
+  setCustomReplicas,
+  files,
+  createStorageRequest,
+  uploadFile,
+  isLoading,
+  isError,
+  error,
+  isStorageRequestSuccess,
+  isStorageRequestExists,
+  isFingerprinting,
+  isUploadLoading,
 }: FileUploadModalContentProps): JSX.Element {
-  const [file, setFile] = useState<FileWithPath>();
-  const [fileLocation, setFileLocation] = useState<string>('');
-  const [replicationLevel, setReplicationLevel] = useState<ReplicationLevel>(
-    ReplicationLevel.Custom,
-  );
-  const [customReplicas, setCustomReplicas] = useState<number>(1);
-  const { data: files, refetch } = useFileList(
-    bucket.bucketId,
-    currentPathInBucket || undefined,
-  );
-  const addPendingFile = useAddPendingFile();
   const { errorNotification } = useMspNotifications();
-  const replicas =
-    replicationLevel === ReplicationLevel.Custom ? customReplicas : undefined;
   const fileSizeBytes = file?.size ?? 0;
   const shouldComputeFileKey =
     fileSizeBytes > 0 && fileSizeBytes <= MAX_INLINE_FILE_KEY_SIZE;
@@ -111,29 +132,6 @@ export function FileUploadModalContent({
     );
   }, [files, fileKey]);
 
-  const {
-    createStorageRequest,
-    uploadFile,
-    isLoading,
-    isError,
-    error,
-    isStorageRequestSuccess,
-    isStorageRequestExists,
-    isFingerprinting,
-    isUploadLoading,
-  } = useDhFileUpload({
-    bucket,
-    fileLocation,
-    file,
-    replicas,
-    replicationLevel: replicationLevel,
-    onSuccess: () => {
-      file && addPendingFile(file.name);
-      close();
-      refetch();
-    },
-  });
-
   useEffect(() => {
     if (hasDuplicateFile && file?.name) {
       errorNotification({
@@ -142,16 +140,6 @@ export function FileUploadModalContent({
       });
     }
   }, [errorNotification, file?.name, hasDuplicateFile]);
-
-  useEffect(() => {
-    if (file?.name) {
-      setFileLocation(
-        currentPathInBucket
-          ? `${currentPathInBucket}/${file?.name}`
-          : file.name,
-      );
-    }
-  }, [file?.name, currentPathInBucket]);
 
   const isUploading = isUploadLoading && !isFingerprinting;
   const isBusy = isLoading || isCostsLoading;
@@ -200,18 +188,17 @@ export function FileUploadModalContent({
       )}
       <TextInput label="File Location" value={fileLocation} disabled />
 
-      {isFingerprinting && (
-        <Group gap="xs">
-          <Loader size="xs" />
-          <Text size="sm">Computing fingerprint...</Text>
-        </Group>
-      )}
-      {isUploading && (
-        <Stack gap={4}>
-          <Text size="sm">Uploading file...</Text>
-          <Progress value={100} animated striped />
-        </Stack>
-      )}
+      <Stack
+        gap={4}
+        style={{
+          visibility: isFingerprinting || isUploading ? 'visible' : 'hidden',
+        }}
+      >
+        <Text size="sm">
+          {isFingerprinting ? 'Computing fingerprint...' : 'Uploading file...'}
+        </Text>
+        <Progress value={100} animated striped size="md" />
+      </Stack>
 
       <Stack gap={6}>
         <Group justify="space-between" gap="xs" wrap="nowrap">
@@ -248,19 +235,22 @@ export function FileUploadModalContent({
           />
         </Group>
       </Stack>
-      {(hasDuplicateFile || isError) && (
+      <ScrollArea.Autosize
+        mah={44}
+        type="auto"
+        offsetScrollbars
+        style={{
+          visibility: hasDuplicateFile || isError ? 'visible' : 'hidden',
+        }}
+      >
         <ErrorText ta="center">
           {hasDuplicateFile
             ? 'File already exists at this location.'
-            : mapErrorMessage(error?.message)}
+            : mapErrorMessage(error?.message) || '\u00A0'}
         </ErrorText>
-      )}
+      </ScrollArea.Autosize>
 
-      <Group
-        className={classes.ModalButtonsContainer}
-        justify="space-between"
-        mt="md"
-      >
+      <Group className={classes.ModalButtonsContainer} justify="space-between">
         <TransparentButton onClick={close} disabled={isBusy}>
           cancel
         </TransparentButton>

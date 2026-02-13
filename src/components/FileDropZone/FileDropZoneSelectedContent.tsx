@@ -12,7 +12,7 @@ interface Props {
 
 const MAX_PREVIEW_SIZE_MB = 15;
 const MAX_PREVIEW_SIZE = MAX_PREVIEW_SIZE_MB * 1024 ** 2;
-const PREVIEW_SIZE = 180;
+const PREVIEW_SIZE = 100;
 
 export function FileDropZoneSelectedContent({ file }: Props): JSX.Element {
   const isPdf = file.type === 'application/pdf';

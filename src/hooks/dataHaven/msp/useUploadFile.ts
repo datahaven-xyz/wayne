@@ -16,6 +16,7 @@ export function useUploadFile({
   fileKey,
   bucketId,
   fileLocation,
+  onMutate,
   onSuccess,
   onError,
 }: {
@@ -23,6 +24,7 @@ export function useUploadFile({
   fileKey: HexString | undefined;
   bucketId: string;
   fileLocation: string;
+  onMutate?: () => void;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
 }) {
@@ -55,6 +57,9 @@ export function useUploadFile({
           address,
           fileLocation,
         });
+      },
+      onMutate() {
+        onMutate?.();
       },
       onSuccess: (_data) => {
         successNotification({

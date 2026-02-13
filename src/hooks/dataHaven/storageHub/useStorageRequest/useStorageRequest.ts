@@ -2,7 +2,7 @@ import type { FileWithPath } from '@mantine/dropzone';
 import type { HexString } from '@polkadot/util/types';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useWaitForTxAndConfirm } from '@/hooks/chain/EVM/useWaitForTxAndConfirm';
 import { useStorageRequestQuery } from '@/hooks/chain/substrate/useStorageRequestQuery';
 import { usePeerIDs } from '@/hooks/dataHaven/msp/usePeerIDs';
@@ -40,6 +40,7 @@ export function useStorageRequest({
   replicas,
   replicationLevel,
 }: Props) {
+  const fingerprintCache = useRef<Record<string, HexString>>({});
   const [phase, setPhase] = useState<StorageRequestPhase>(
     StorageRequestPhase.Idle,
   );
@@ -61,8 +62,14 @@ export function useStorageRequest({
   } = useMutation({
     mutationFn: async () => {
       if (!file) throw new Error('File not ready');
-      setPhase(StorageRequestPhase.Fingerprinting);
-      const fingerprint = await getFingerprintAsync(file);
+
+      let fingerprint = fingerprintCache.current[file.name];
+
+      if (!fingerprint) {
+        setPhase(StorageRequestPhase.Fingerprinting);
+        fingerprint = await getFingerprintAsync(file);
+        fingerprintCache.current[file.name] = fingerprint;
+      }
       setPhase(StorageRequestPhase.Submitting);
 
       const fileSize = BigInt(file?.size ?? 0);
