@@ -138,15 +138,15 @@ async function uploadFile() {
   console.log(`   Destination: ${FILE_LOCATION}`);
 
   const fileUploadContext = await prepareFileUploadContext({
+    address,
     filePath: FILE_PATH,
     bucketId: bucket.bucketId,
     fileLocation: FILE_LOCATION,
-    address,
   });
 
   console.log('✅ File prepared:');
-  console.log(`   Size: ${fileUploadContext.fileSize} bytes`);
-  console.log(`   File key: ${fileUploadContext.fileKey.toHex()}`);
+  console.log(`   Size: ${fileUploadContext.file.size} bytes`);
+  console.log(`   File key: ${fileUploadContext.fileKey}`);
   console.log(`   Fingerprint: ${fileUploadContext.fingerprintHex}\n`);
 
   // 6. Get gas overrides
@@ -168,7 +168,7 @@ async function uploadFile() {
     fileLocation: FILE_LOCATION,
     fileKey: fileUploadContext.fileKey,
     fingerprintHex: fileUploadContext.fingerprintHex,
-    fileSize: fileUploadContext.fileSize,
+    fileSize: fileUploadContext.file.size,
     gasOverrides,
   });
 
@@ -192,11 +192,11 @@ async function uploadFile() {
   const uploadResult = await service
     .uploadFile(
       {
+        file: fileUploadContext.file,
         bucketId: bucket.bucketId,
         fileKey: fileUploadContext.fileKey,
         address,
         fileLocation: FILE_LOCATION,
-        fileManager: fileUploadContext.fileManager,
       },
       uploadOptions,
     )

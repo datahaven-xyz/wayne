@@ -1,27 +1,30 @@
 import type { FileWithPath } from '@mantine/dropzone';
+import type { HexString } from '@polkadot/util/types';
 import { useMutation } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useFileListInvalidate } from '@/hooks/dataHaven/msp/useFileList';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
-import { useFileManager } from '@/hooks/dataHaven/storageHub/useFileManager';
 import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
 import { useIsTokenValid } from '@/state/tokens';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
-import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
 
 export function useUploadFile({
   file,
+  fileKey,
   bucketId,
   fileLocation,
+  onMutate,
   onSuccess,
   onError,
 }: {
   file: FileWithPath | undefined;
+  fileKey: HexString | undefined;
   bucketId: string;
   fileLocation: string;
+  onMutate?: () => void;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
 }) {
@@ -29,14 +32,9 @@ export function useUploadFile({
   const invalidateFileList = useFileListInvalidate();
   const service = useMspClient();
   const { address } = useWallet();
-  const { fileManager } = useFileManager({
-    file,
-  });
-  const owner = address ? createOwner(address) : undefined;
-  const bucketIdH256 = bucketId ? createBucketIdH256(bucketId) : undefined;
+
   const isMspAuthValid = useIsTokenValid();
-  const isDisabled =
-    !service || !address || !fileManager || !owner || !bucketIdH256;
+  const isDisabled = !service || !address || !bucketId;
 
   const cleanVirtualFolder = useRemoveVirtualFolder(bucketId, fileLocation);
 
@@ -48,23 +46,20 @@ export function useUploadFile({
         if (!service) throw new Error('MSP client not ready');
         if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
         if (!address) throw new Error('Address not ready');
-        if (!fileManager) throw new Error('File manager not ready');
-        if (!owner) throw new Error('Owner not ready');
-        if (!bucketIdH256) throw new Error('Bucket id not ready');
-
-        const fileKey = await fileManager.computeFileKey(
-          owner,
-          bucketIdH256,
-          fileLocation,
-        );
+        if (!bucketId) throw new Error('Bucket id not ready');
+        if (!file) throw new Error('File not ready');
+        if (!fileKey) throw new Error('File key not ready');
 
         return service.uploadFile({
+          file,
           bucketId,
-          fileKey: fileKey!,
-          fileManager: fileManager!,
-          address: address!,
+          fileKey,
+          address,
           fileLocation,
         });
+      },
+      onMutate() {
+        onMutate?.();
       },
       onSuccess: (_data) => {
         successNotification({

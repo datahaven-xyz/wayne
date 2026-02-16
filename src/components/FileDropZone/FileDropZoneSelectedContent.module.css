@@ -1,9 +1,9 @@
 .previewBox {
   align-items: center;
   display: flex;
-  height: 180px;
+  height: 100px;
   justify-content: center;
-  width: 180px;
+  width: 100px;
 }
 
 .fileName {

@@ -33,6 +33,8 @@ module.exports = {
     '*.test.ts',
     '**/*.snap',
     '.vscode/settings.json',
+    '.agents/skills/**',
+    '.cursor/skills/**',
   ],
   words: vscodeConfig['cSpell.words'],
 };
