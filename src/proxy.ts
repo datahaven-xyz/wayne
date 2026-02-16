@@ -10,6 +10,7 @@ const allowedPaths: (string | RegExp)[] = [
   new RegExp(`^/(${keys})/(${PAGE_KEYS_LIST.join('|')})$`),
   new RegExp(`^/(${keys})/${PageKeys.BUCKETS}(?:/.*)?$`),
   new RegExp(`^/share/(${keys})/buckets/(?:.*)?$`),
+  new RegExp(`^/preview/(${keys})/0x[a-fA-F0-9]{64}/0x[a-fA-F0-9]{64}$`),
 ];
 
 export async function proxy(request: NextRequest) {

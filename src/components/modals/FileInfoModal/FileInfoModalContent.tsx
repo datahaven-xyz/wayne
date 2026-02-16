@@ -1,13 +1,13 @@
 import { Divider, Group, Stack } from '@mantine/core';
 import mime from 'mime-types';
-import { Activity, type JSX, useMemo } from 'react';
+import { Activity, type JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { ErrorText } from '@/components/ErrorText';
 import { FileInfoRow } from '@/components/modals/FileInfoModal/FileInfoRow';
+import { openFilePreviewModal } from '@/components/modals/FilePreviewModal/FilePreviewModal';
 import { OffsiteLink } from '@/components/OffsiteLink';
 import { PageLoader } from '@/components/PageLoader';
 import { TransparentButton } from '@/components/TransparentButton';
-import { env } from '@/env.mjs';
 import { useDownloadUrl } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadUrl';
 import { useBucket, useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
@@ -16,6 +16,7 @@ import classes from '@/styles/common.module.css';
 import { formatDate } from '@/utils/date/date';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
+import { resolveDownloadUrl, resolvePreviewUrl } from '@/utils/resolveFileUrl';
 
 interface Props {
   close: () => void;
@@ -37,36 +38,25 @@ export function FileInfoModalContent({
   } = useFileInfo({ bucketId, fileKey: file.fileKey });
 
   const { data: bucket } = useBucket(bucketId);
-  const isPublic = bucket?.isPublic;
+  const isPublic = bucket?.isPublic ?? false;
 
   const fileMimeType = mime.lookup(file.name);
   const canPreview = !isPublic
     ? true
     : fileMimeType && isPreviewMimeType(fileMimeType);
 
-  const downloadUrl = useDownloadUrl(file);
+  const publicDownloadUrl = useDownloadUrl(file);
 
-  const privateDownloadUrl = useMemo(() => {
-    const searchParams = new URLSearchParams({
-      chainKey: chain.key,
-      bucketId,
-      fileKey: file.fileKey,
-      action: 'download',
-    });
+  const fileUrlParams = {
+    fileKey: file.fileKey,
+    bucketId,
+    isPublic,
+    chainKey: chain.key,
+    mspBaseUrl: chain.mspUrl,
+  };
 
-    return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
-  }, [bucketId, chain.key, file.fileKey]);
-
-  const previewUrl = useMemo(() => {
-    const searchParams = new URLSearchParams({
-      chainKey: chain.key,
-      bucketId,
-      fileKey: file.fileKey,
-      action: 'preview',
-    });
-
-    return `${env.NEXT_PUBLIC_REOWN_PROJECT_URL}/api/dt/?${searchParams.toString()}`;
-  }, [bucketId, chain.key, file.fileKey]);
+  const downloadUrl = resolveDownloadUrl(fileUrlParams);
+  const previewPagePath = resolvePreviewUrl(fileUrlParams);
 
   if (isLoading) {
     return <PageLoader />;
@@ -75,6 +65,11 @@ export function FileInfoModalContent({
   if (isError) {
     return <ErrorText>{error?.message}</ErrorText>;
   }
+
+  const handlePreview = () => {
+    close();
+    openFilePreviewModal(bucketId, file);
+  };
 
   return (
     <>
@@ -125,10 +120,8 @@ export function FileInfoModalContent({
             value={
               <OffsiteLink
                 copyable
-                label={
-                  isPublic ? 'File Download URL' : 'Private File Download URL'
-                }
-                url={downloadUrl}
+                label="File Download URL"
+                url={publicDownloadUrl}
                 withConfirm={false}
               />
             }
@@ -136,16 +129,12 @@ export function FileInfoModalContent({
         </Activity>
         <Activity mode={canPreview ? 'visible' : 'hidden'}>
           <FileInfoRow
-            label={isPublic ? 'Preview URL' : 'Private Preview URL'}
+            label="Preview URL"
             value={
               <OffsiteLink
                 copyable
-                label={
-                  bucket?.isPublic
-                    ? 'File Preview URL'
-                    : 'Private File Preview URL'
-                }
-                url={previewUrl}
+                label="File Preview URL"
+                url={`${window.location.origin}${previewPagePath}`}
                 withConfirm={false}
               />
             }
@@ -160,12 +149,15 @@ export function FileInfoModalContent({
         <TransparentButton size="sm" onClick={close}>
           Close
         </TransparentButton>
+        <Activity mode={canPreview ? 'visible' : 'hidden'}>
+          <TransparentButton size="sm" onClick={handlePreview}>
+            Preview
+          </TransparentButton>
+        </Activity>
         <ActionButton
           size="sm"
           onClick={() =>
-            isPublic
-              ? window.open(downloadUrl, '_blank', 'noopener,noreferrer')
-              : window.open(privateDownloadUrl, '_blank', 'noopener,noreferrer')
+            window.open(downloadUrl, '_blank', 'noopener,noreferrer')
           }
           disabled={isError}
           isLoading={isLoading}
