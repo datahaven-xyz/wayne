@@ -37,7 +37,8 @@
       "!stylelintcache",
       "!tsconfig.tsbuildinfo",
       "!**/*.css",
-      "!**/tests/e2e/metamask"
+      "!**/tests/e2e/metamask",
+      "!**/.cursor"
     ]
   },
   "linter": {
@@ -71,8 +72,10 @@
         "noUnusedPrivateClassMembers": "error"
       },
       "nursery": {
-        "noImportCycles": "error",
         "noFloatingPromises": "error"
+      },
+      "suspicious": {
+        "noImportCycles": "error"
       }
     },
     "includes": [
