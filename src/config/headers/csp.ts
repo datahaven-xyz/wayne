@@ -1,4 +1,4 @@
-import { allDatahavenEndpoints } from '../endpoints';
+import { allDatahavenEndpoints, allMspEndpoints } from '../endpoints';
 
 const walletConnectReown = [
   'https://verify.walletconnect.org',
@@ -41,6 +41,7 @@ const frameAncestorsUrls = [
 const frameSrcUrls = [
   'blob:',
   ...walletConnectReown,
+  ...allMspEndpoints,
   'https://www.google.com',
   'https://www.gstatic.com',
 ];
@@ -60,6 +61,7 @@ const imgSrcUrls = [
   'https://avatars.githubusercontent.com', // REOWN
   'https://raw.githubusercontent.com/MetaMask/metamask-mobile/main/logo.png',
   'https://wayne.dh-apps.xyz/images/icon-moose-orange.png',
+  ...allMspEndpoints,
 ];
 
 export function getContentSecurityPolicy(nonce: string) {
@@ -72,6 +74,7 @@ export function getContentSecurityPolicy(nonce: string) {
     "default-src 'none'",
     `style-src 'self' 'unsafe-inline' ${styleSrcUrls.join(' ')}`,
     `img-src 'self' blob: data: ${imgSrcUrls.join(' ')}`,
+    `media-src 'self' blob: ${allMspEndpoints.join(' ')}`,
     "base-uri 'none'",
     "object-src 'none'",
     "form-action 'self'",

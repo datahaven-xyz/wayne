@@ -4,10 +4,13 @@ import { ActionIcon, Menu, Tooltip } from '@mantine/core';
 import {
   IconDotsVertical,
   IconDownload,
+  IconEye,
   IconPencil,
   IconTrash,
 } from '@tabler/icons-react';
+import mime from 'mime-types';
 import { Activity, type JSX, useState } from 'react';
+import { openFilePreviewModal } from '@/components/modals/FilePreviewModal/FilePreviewModal';
 import { RowLoader } from '@/components/RowLoader';
 
 import { useDownloadByKey } from '@/hooks/dataHaven/msp/downloadFIle/useDownloadByKey';
@@ -17,6 +20,7 @@ import {
   inProgressFileStatus,
 } from '@/services/mspService/types';
 import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
+import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
 
 export const FileRowActionIcon = ({
   file,
@@ -49,6 +53,9 @@ export const FileRowActionIcon = ({
       setLoading(false);
     },
   });
+
+  const fileMimeType = mime.lookup(file.name);
+  const canPreview = fileMimeType && isPreviewMimeType(fileMimeType);
 
   const deleteTooltipLabel = isInProgress
     ? 'Cannot delete while upload is in progress.'
@@ -91,6 +98,17 @@ export const FileRowActionIcon = ({
           e.stopPropagation();
         }}
       >
+        <Activity mode={canPreview ? 'visible' : 'hidden'}>
+          <Menu.Item
+            leftSection={<IconEye size={16} />}
+            onClick={(e) => {
+              e.stopPropagation();
+              openFilePreviewModal(bucketId, file);
+            }}
+          >
+            Preview
+          </Menu.Item>
+        </Activity>
         <Menu.Item
           leftSection={<IconDownload size={16} />}
           onClick={(e) => {

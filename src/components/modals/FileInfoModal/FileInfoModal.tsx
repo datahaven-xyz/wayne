@@ -9,15 +9,12 @@ export const fileInfoModalId = 'fileInfoModal';
 const getTitle = (file: DappFile) => {
   const Icon = getIconForMimeType(file);
   return (
-    <>
-      <Group align="center" gap="sm" mb="xs">
-        <Icon size={24} />
-        <Text fw={700} fz="lg">
-          {file.name}
-        </Text>
-      </Group>
-      <Text>Asset Information</Text>
-    </>
+    <Group align="center" gap="sm" wrap="nowrap">
+      <Icon size={24} />
+      <Text fw={700} fz="lg" truncate>
+        {file.name}
+      </Text>
+    </Group>
   );
 };
 
