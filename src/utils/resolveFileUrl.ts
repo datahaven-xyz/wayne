@@ -29,13 +29,9 @@ export function resolveDownloadUrl(params: ResolveFileUrlParams): string {
 
 /**
  * Returns the raw content URL for rendering a file in img/iframe/video elements.
- * Public files use the direct MSP endpoint.
- * Private files use the existing API preview route with auth (Content-Disposition: inline).
+ * Always routes through our API preview route to ensure Content-Disposition: inline
+ * is set, which is required for browsers to render PDFs in iframes instead of downloading.
  */
 export function resolveContentUrl(params: ResolveFileUrlParams): string {
-  if (params.isPublic) {
-    return `${params.mspBaseUrl}/download/${params.fileKey}`;
-  }
-
   return `/api/${params.chainKey}/${params.bucketId}/files/${params.fileKey}/preview`;
 }

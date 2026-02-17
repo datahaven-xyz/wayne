@@ -37,11 +37,7 @@ export async function GET(
     });
 
     const result = await service.downloadByKey(fileKey);
-    console.log('[preview] downloadByKey = ');
-    console.log(result);
     const fileInfo = await service.getFileInfo(bucketId, fileKey);
-    console.log('[preview] getFileInfo = ');
-    console.log(fileInfo);
 
     const filename = fileInfo.location?.split('/').pop() || fileKey;
 

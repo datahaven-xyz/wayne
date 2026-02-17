@@ -146,9 +146,6 @@ export function FileInfoModalContent({
         justify="flex-end"
         mt="xl"
       >
-        <TransparentButton size="sm" onClick={close}>
-          Close
-        </TransparentButton>
         <Activity mode={canPreview ? 'visible' : 'hidden'}>
           <TransparentButton size="sm" onClick={handlePreview}>
             Preview
