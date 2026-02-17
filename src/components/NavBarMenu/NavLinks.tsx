@@ -1,5 +1,6 @@
 import {
   type Icon,
+  IconAbacus,
   IconBrandMinecraft,
   IconCreditCard,
   IconHome,
@@ -37,6 +38,13 @@ export function NavLinks() {
         icon: IconBrandMinecraft,
         pageKey: PageKeys.BUCKETS,
       },
+      {
+        label: 'Overview',
+        path: `/${key}/${PageKeys.OVERVIEW}`,
+        icon: IconAbacus,
+        pageKey: PageKeys.OVERVIEW,
+      },
+
       // { label: 'Storage', path: `/${key}/${PageKeys.STORAGE}`, icon: IconDatabase },
       {
         label: 'Payments',
