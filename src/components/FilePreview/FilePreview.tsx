@@ -5,7 +5,7 @@ import { IconFileOff } from '@tabler/icons-react';
 import mime from 'mime-types';
 import type { JSX } from 'react';
 import { ActionButton } from '@/components/ActionButton';
-import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
+import { getPreviewCategory } from '@/utils/mimeType/mimeType';
 import classes from './FilePreview.module.css';
 
 interface FilePreviewProps {
@@ -13,28 +13,6 @@ interface FilePreviewProps {
   fileName: string;
   downloadUrl: string;
   isLoading?: boolean;
-}
-
-function getPreviewCategory(
-  mimeType: string | false,
-): 'image' | 'pdf' | 'video' | 'unsupported' {
-  if (!mimeType || !isPreviewMimeType(mimeType)) {
-    return 'unsupported';
-  }
-
-  if (mimeType.startsWith('image/')) {
-    return 'image';
-  }
-
-  if (mimeType === 'application/pdf') {
-    return 'pdf';
-  }
-
-  if (mimeType.startsWith('video/') || mimeType === 'application/mp4') {
-    return 'video';
-  }
-
-  return 'unsupported';
 }
 
 export function FilePreview({
