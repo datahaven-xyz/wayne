@@ -1,9 +1,10 @@
 import { Container } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { MainTitle } from '@/components/MainTitle';
 import { PageAuthWrapper } from '@/components/PageAuthWrapper/PageAuthWrapper';
 import { PageLoader } from '@/components/PageLoader';
-import { Overview } from '@/components/pages/home/Overview';
+import { BucketsPageContent } from '@/components/pages/bucket/BucketsPageContent';
 import type { ChainKey } from '@/config/config.constants';
 import { env } from '@/env.mjs';
 import { checkAuthentication } from '@/server/utils/auth';
@@ -39,8 +40,10 @@ export default async function Home(props: PageProps<'/[chainKey]'>) {
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
+        <MainTitle visibleFrom="sm" title="Welcome to Wayne" />
+
         <Suspense fallback={<PageLoader />}>
-          <Overview />
+          <BucketsPageContent />
         </Suspense>
       </Container>
     </PageAuthWrapper>
