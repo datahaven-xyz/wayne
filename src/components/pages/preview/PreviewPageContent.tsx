@@ -13,17 +13,23 @@ import type { JSX } from 'react';
 import { ErrorText } from '@/components/ErrorText';
 import { FilePreview } from '@/components/FilePreview/FilePreview';
 import { PageLoader } from '@/components/PageLoader';
+import { getChainConfig } from '@/config/chains.config';
+import type { ChainKey } from '@/config/config.constants';
 import { useBucket, useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
-import { useChainConfig } from '@/hooks/useChainConfig';
 import { resolveContentUrl, resolveDownloadUrl } from '@/utils/resolveFileUrl';
 
 interface Props {
+  chainKey: string;
   fileId: string;
   bucketId: string;
 }
 
-export function PreviewPageContent({ fileId, bucketId }: Props): JSX.Element {
-  const chain = useChainConfig();
+export function PreviewPageContent({
+  chainKey,
+  fileId,
+  bucketId,
+}: Props): JSX.Element {
+  const chain = getChainConfig(chainKey as ChainKey);
   const { data: bucket, isLoading: isBucketLoading } = useBucket(bucketId);
   const {
     data: fileInfo,

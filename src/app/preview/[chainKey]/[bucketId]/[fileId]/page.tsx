@@ -19,11 +19,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FilePreviewPage(
   props: PageProps<'/preview/[chainKey]/[bucketId]/[fileId]'>,
 ) {
-  const { fileId, bucketId } = await props.params;
+  const { chainKey, fileId, bucketId } = await props.params;
 
   return (
     <Suspense fallback={<PageLoader />}>
-      <PreviewPageContent fileId={fileId} bucketId={bucketId} />
+      <PreviewPageContent
+        chainKey={chainKey}
+        fileId={fileId}
+        bucketId={bucketId}
+      />
     </Suspense>
   );
 }
