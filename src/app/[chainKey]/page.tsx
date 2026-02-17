@@ -40,7 +40,7 @@ export default async function Home(props: PageProps<'/[chainKey]'>) {
   return (
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
-        <MainTitle visibleFrom="sm" title="Welcome to Wayne" />
+        <MainTitle visibleFrom="sm" title="Buckets" />
 
         <Suspense fallback={<PageLoader />}>
           <BucketsPageContent />
