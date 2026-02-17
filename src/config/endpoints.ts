@@ -39,8 +39,16 @@ export const ENDPOINTS: Record<ChainKey, ChainEndpoints> = {
   },
 };
 
+const isRemoteUrl = (url: string) =>
+  !url.includes('127.0.0.1') && !url.includes('localhost');
+
 // Filter out localhost endpoints for CSP compliance (they use HTTP)
 export const allDatahavenEndpoints = Object.values(ENDPOINTS)
   .flatMap((e) => [e.http, e.ws, e.mspUrl])
   .filter(Boolean)
-  .filter((url) => !url.includes('127.0.0.1') && !url.includes('localhost'));
+  .filter(isRemoteUrl);
+
+export const allMspEndpoints = Object.values(ENDPOINTS)
+  .map((e) => e.mspUrl)
+  .filter(Boolean)
+  .filter(isRemoteUrl);
