@@ -1,6 +1,7 @@
 import {
   type Icon,
-  IconBrandMinecraft,
+  IconAbacus,
+  // IconBrandMinecraft,
   IconCreditCard,
   IconHome,
   IconUser,
@@ -31,12 +32,19 @@ export function NavLinks() {
         icon: IconHome,
         pageKey: PageKeys.HOME,
       },
+      // {
+      //   label: 'Buckets',
+      //   path: `/${key}/${PageKeys.BUCKETS}`,
+      //   icon: IconBrandMinecraft,
+      //   pageKey: PageKeys.BUCKETS,
+      // },
       {
-        label: 'Buckets',
-        path: `/${key}/${PageKeys.BUCKETS}`,
-        icon: IconBrandMinecraft,
-        pageKey: PageKeys.BUCKETS,
+        label: 'Overview',
+        path: `/${key}/${PageKeys.OVERVIEW}`,
+        icon: IconAbacus,
+        pageKey: PageKeys.OVERVIEW,
       },
+
       // { label: 'Storage', path: `/${key}/${PageKeys.STORAGE}`, icon: IconDatabase },
       {
         label: 'Payments',

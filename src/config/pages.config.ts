@@ -4,6 +4,7 @@ export enum PageKeys {
   // STORAGE = 'storage',
   PAYMENTS = 'payments',
   SETTINGS = 'settings',
+  OVERVIEW = 'overview',
   // TRASH = 'trash',
 }
 

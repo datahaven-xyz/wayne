@@ -21,6 +21,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: '/:chainKey/buckets',
+        destination: '/:chainKey',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
