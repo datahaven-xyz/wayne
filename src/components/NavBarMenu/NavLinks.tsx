@@ -1,6 +1,6 @@
 import {
   type Icon,
-  IconAbacus,
+  IconClipboardList,
   // IconBrandMinecraft,
   IconCreditCard,
   IconHome,
@@ -41,7 +41,7 @@ export function NavLinks() {
       {
         label: 'Overview',
         path: `/${key}/${PageKeys.OVERVIEW}`,
-        icon: IconAbacus,
+        icon: IconClipboardList,
         pageKey: PageKeys.OVERVIEW,
       },
 
