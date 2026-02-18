@@ -1,21 +1,20 @@
 import {
   type AppKitNetwork,
+  datahavenTestnet as datahavenTestnetReown,
   defineChain as defineReownChain,
 } from '@reown/appkit/networks';
 import { type Chain, defineChain as defineViemChain } from 'viem';
+import { datahavenTestnet as datahavenTestnetViem } from 'viem/chains';
 import { ChainKey } from '@/config/config.constants';
 import type { ChainConfig } from '@/config/config.interfaces';
-import { env } from '@/env.mjs';
 
-const projectId = env.NEXT_PUBLIC_REOWN_PROJECT_ID;
+const existingReownChains = new Map<ChainKey, AppKitNetwork>([
+  [ChainKey.TESTNET, datahavenTestnetReown],
+]);
 
-// Disable Reown RPC for these chains
-// Need to disable for now for testnet too because of the 429 error
-const REOWN_RPC_BLACKLIST = [
-  ChainKey.LOCAL,
-  ChainKey.STAGENET,
-  // ChainKey.TESTNET,
-];
+const existingViemChains = new Map<ChainKey, Chain>([
+  [ChainKey.TESTNET, datahavenTestnetViem],
+]);
 
 function createBlockExplorers(chain: ChainConfig) {
   return chain.explorer
@@ -28,21 +27,12 @@ function createBlockExplorers(chain: ChainConfig) {
     : undefined;
 }
 
-function createDefaultWalletConnectRpcUrl(chain: ChainConfig) {
-  if (REOWN_RPC_BLACKLIST.includes(chain.key)) {
-    return {
-      http: [chain.http],
-    };
-  }
-  return {
-    http: [
-      `https://rpc.walletconnect.org/v1/?chainId=eip155:${chain.id}&projectId=${projectId}`,
-    ],
-  };
-}
-
 export function createReownChain(chain: ChainConfig): AppKitNetwork {
-  return defineReownChain({
+  if (existingReownChains.has(chain.key)) {
+    return existingReownChains.get(chain.key)!;
+  }
+
+  const chainConfig = {
     id: chain.id,
     name: chain.name,
     testnet: chain.testnet,
@@ -52,18 +42,26 @@ export function createReownChain(chain: ChainConfig): AppKitNetwork {
       decimals: 18,
     },
     rpcUrls: {
-      default: createDefaultWalletConnectRpcUrl(chain),
+      default: {
+        http: [chain.http],
+      },
       public: {
         http: [chain.http],
       },
     },
-    chainNamespace: 'eip155',
-    caipNetworkId: `eip155:${chain.id}`,
+    chainNamespace: 'eip155' as const,
+    caipNetworkId: `eip155:${chain.id}` as const,
     blockExplorers: createBlockExplorers(chain),
-  });
+  };
+
+  return defineReownChain(chainConfig);
 }
 
 export function createViemChain(chain: ChainConfig): Chain {
+  if (existingViemChains.has(chain.key)) {
+    return existingViemChains.get(chain.key)!;
+  }
+
   return defineViemChain({
     id: chain.id,
     name: chain.name,
@@ -73,7 +71,9 @@ export function createViemChain(chain: ChainConfig): Chain {
       decimals: 18,
     },
     rpcUrls: {
-      default: createDefaultWalletConnectRpcUrl(chain),
+      default: {
+        http: [chain.http],
+      },
       public: {
         http: [chain.http],
       },

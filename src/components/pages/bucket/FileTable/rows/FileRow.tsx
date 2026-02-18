@@ -57,21 +57,21 @@ export function FileRow({
       </Table.Td>
 
       <Table.Td>
-        <Group gap="xs" wrap="nowrap">
+        <Group justify="center" gap="xs" wrap="nowrap">
           <Text>{ellipsis(file.fileKey, 7, 7)}</Text>
           <CopyIcon value={file.fileKey} size={16} />
         </Group>
       </Table.Td>
 
       <Table.Td>
-        {'status' in file ? <FileStatus status={file.status} /> : ''}
+        {'status' in file ? <FileStatus w={'100%'} status={file.status} /> : ''}
       </Table.Td>
 
-      <Table.Td>{formatDate(file.uploadedAt)}</Table.Td>
+      <Table.Td ta={'center'}>{formatDate(file.uploadedAt)}</Table.Td>
 
-      <Table.Td>{formatFileSize(file.sizeBytes)}</Table.Td>
+      <Table.Td ta={'center'}>{formatFileSize(file.sizeBytes)}</Table.Td>
 
-      <Table.Td>
+      <Table.Td ta={'center'}>
         <FileRowActionIcon
           file={file}
           bucketId={bucketId}

@@ -37,11 +37,7 @@ export async function GET(
     });
 
     const result = await service.downloadByKey(fileKey);
-    console.log('[preview] downloadByKey = ');
-    console.log(result);
     const fileInfo = await service.getFileInfo(bucketId, fileKey);
-    console.log('[preview] getFileInfo = ');
-    console.log(fileInfo);
 
     const filename = fileInfo.location?.split('/').pop() || fileKey;
 
@@ -70,14 +66,15 @@ export async function GET(
     }
 
     const detectedMime = actualMime || fileTypeFromName;
-    const isVideo = detectedMime?.startsWith('video/');
+    const skipCompression =
+      detectedMime?.startsWith('video/') || detectedMime === 'application/pdf';
 
     const headers = new Headers();
     headers.set('Content-Type', detectedMime);
     headers.set('Content-Disposition', `inline; filename="${filename}"`);
     let responseBody: ReadableStream = streamForResponse;
 
-    if (!isVideo) {
+    if (!skipCompression) {
       headers.set('Content-Encoding', 'gzip');
       headers.delete('Content-Length');
       headers.delete('Content-Range');

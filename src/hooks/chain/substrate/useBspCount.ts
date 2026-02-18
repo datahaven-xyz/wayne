@@ -1,23 +1,89 @@
 'use client';
 
+import type { Option, StorageKey, u32 } from '@polkadot/types';
+import type { H256 } from '@polkadot/types/interfaces';
+import type { PalletStorageProvidersBackupStorageProvider } from '@polkadot/types/lookup';
+import { useQuery } from '@tanstack/react-query';
 import { useApi } from '@/hooks/chain/substrate/useApi';
-import { useApiCall } from '@/hooks/chain/substrate/useApiCall';
+import {
+  type BspMetadata,
+  BspMetadataSchema,
+} from '@/services/mspService/schemas/bspMetadata.schema';
+import { useApiCall } from './useApiCall';
 
-interface BspCountValue {
-  toNumber: () => number;
-}
+// Maximum blocks since last capacity change to consider a Bsp healthy
+// ~7 days at 6 second block time (7 * 24 * 60 * 60 / 6 = 100800)
+const MAX_BLOCKS_SINCE_LAST_CAPACITY_CHANGE = 100800;
 
-function transformBspCount(value?: BspCountValue): number | undefined {
-  if (!value) {
+type BspEntry = [
+  StorageKey<[H256]>,
+  Option<PalletStorageProvidersBackupStorageProvider>,
+];
+
+function parseBspMetadata(entry: BspEntry): BspMetadata | undefined {
+  const [, bspOption] = entry;
+  if (!bspOption || bspOption.isEmpty) {
     return undefined;
   }
 
-  return value.toNumber();
+  const parsed = BspMetadataSchema.safeParse(bspOption.toJSON());
+  if (!parsed.success) {
+    return undefined;
+  }
+
+  return parsed.data;
 }
 
-// ts-unused-exports:disable-next-line
-export function useBspCount(): number | undefined {
-  const api = useApi();
+function isHealthyBsp(metadata: BspMetadata, currentBlock: number): boolean {
+  if (metadata.capacity <= 0) {
+    return false;
+  }
 
-  return useApiCall(api?.query.providers.bspCount, [], transformBspCount);
+  if (metadata.capacity <= metadata.capacityUsed) {
+    return false;
+  }
+
+  // Last capacity change must not be too far from current block
+  const blocksSinceLastChange = currentBlock - metadata.lastCapacityChange;
+  if (blocksSinceLastChange > MAX_BLOCKS_SINCE_LAST_CAPACITY_CHANGE) {
+    return false;
+  }
+
+  return true;
+}
+
+function countHealthyBsps(
+  entries: BspEntry[] | undefined,
+  currentBlock: number,
+): number {
+  if (!entries?.length) {
+    return 0;
+  }
+
+  return entries.reduce((count, entry) => {
+    const metadata = parseBspMetadata(entry);
+    if (metadata && isHealthyBsp(metadata, currentBlock)) {
+      return count + 1;
+    }
+    return count;
+  }, 0);
+}
+
+export function useBspCount() {
+  const api = useApi();
+  const specName = api?.consts.system.version.specName.toHuman();
+
+  const currentBlock = useApiCall(api?.query.system.number, [], (number: u32) =>
+    number.toNumber(),
+  );
+
+  return useQuery({
+    queryKey: ['BspCount', specName, currentBlock],
+    queryFn: async () => {
+      return await api?.query.providers.backupStorageProviders.entries();
+    },
+    retry: 3,
+    enabled: Boolean(api) && currentBlock !== undefined,
+    select: (data) => countHealthyBsps(data, currentBlock ?? 0),
+  });
 }

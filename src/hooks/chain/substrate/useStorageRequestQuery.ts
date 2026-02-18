@@ -1,5 +1,5 @@
-import type { H256 } from '@polkadot/types/interfaces';
 import type { PalletFileSystemStorageRequestMetadata } from '@polkadot/types/lookup';
+import type { HexString } from '@polkadot/util/types';
 import { type UseQueryResult, useQuery } from '@tanstack/react-query';
 import z from 'zod';
 import { useApi } from '@/hooks/chain/substrate/useApi';
@@ -50,12 +50,13 @@ function transform(
 }
 
 export function useStorageRequestQuery(
-  fileKey: H256 | undefined,
+  fileKey: HexString | undefined,
 ): UseQueryResult<StorageRequestQueryResult | undefined, Error> {
   const api = useApi();
+  const specName = api?.consts.system.version.specName.toHuman();
 
   const result = useQuery({
-    queryKey: ['storage-request', api, fileKey?.toHex()],
+    queryKey: ['storage-request', specName, fileKey],
     queryFn: async () => {
       return await api?.query.fileSystem.storageRequests(fileKey);
     },

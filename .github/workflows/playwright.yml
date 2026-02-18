@@ -2,9 +2,7 @@ name: playwright
 
 on:
   push:
-    branches: [main, develop]
-  pull_request:
-    branches: [develop]
+    branches: [main, release]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +23,7 @@ env:
 jobs:
   variables:
     runs-on:
-       group: DH-Web-apps
+      group: DH-Web-apps
     outputs:
       commit_message: ${{ steps.message.outputs.message }}
       commit_hash: ${{ steps.hash.outputs.hash }}
@@ -33,7 +31,7 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       playwright_version: ${{ steps.playwright_version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -89,7 +87,7 @@ jobs:
 
       - name: 🗃️ Playwright cache
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
           path: |
@@ -163,7 +161,7 @@ jobs:
       - run: pwd
 
       - name: 🧪 Restore playwright binaries
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           fail-on-cache-miss: "true"
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
@@ -174,7 +172,7 @@ jobs:
 
       - name: 📦 Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: test-results-${{ env.TESTNAME }}
           path: test-results
@@ -182,7 +180,7 @@ jobs:
 
       - name: 📦 Upload test Snapshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: snapshots-${{ env.TESTNAME }}
           path: tests/e2e/${{ env.TESTNAME }}.spec.ts-snapshots
