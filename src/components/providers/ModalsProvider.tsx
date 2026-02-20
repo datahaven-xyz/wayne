@@ -15,6 +15,10 @@ import {
   fileInfoModalId,
 } from '@/components/modals/FileInfoModal';
 import {
+  FilePreviewModal,
+  filePreviewModalId,
+} from '@/components/modals/FilePreviewModal/FilePreviewModal';
+import {
   FileUploadModal,
   fileUploadModalId,
 } from '@/components/modals/FileUploadModal';
@@ -39,6 +43,7 @@ interface Props {
 const modals = {
   [bucketInfoModalId]: BucketInfoModal,
   [fileInfoModalId]: FileInfoModal,
+  [filePreviewModalId]: FilePreviewModal,
   [addFundsModalId]: AddFundsModal,
   [createBucketModalId]: CreateBucketModal,
   [fileUploadModalId]: FileUploadModal,
