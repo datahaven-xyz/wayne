@@ -48,7 +48,8 @@ export function AppShell({ children, isAuthenticated: isAuthSSR }: Props) {
           backgroundSize,
         },
         header: {
-          backgroundColor: 'transparent',
+          backgroundColor: 'var(--mantine-color-other-background-color)',
+          zIndex: 100,
         },
         navbar: {
           backgroundColor: 'transparent',

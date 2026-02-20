@@ -65,16 +65,9 @@ cdk.out
 # Optional stylelint cache
 .stylelintcache
 
-
-# Ignore kluster.ai Verify Code rules
-.cursor/rules/kluster-code-verify.mdc
-
 JUST_FOR_TESTING/
 
 next-env.d.ts
-
-
-.kluster
 
 AGENTS.md
 
