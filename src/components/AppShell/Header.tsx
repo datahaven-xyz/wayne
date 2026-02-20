@@ -10,11 +10,11 @@ export const Header = (): JSX.Element => {
   return (
     <MantineAppShell.Header>
       <Group
-        pt={{ sm: 'xl', base: 'md' }}
+        py={{ sm: 'xl', base: 'md' }}
+        px={{ base: 'md', sm: 'lg' }}
         justify={'space-between'}
         align={'center'}
         wrap={'nowrap'}
-        px={{ base: 'xs', sm: 'md' }}
         h={'100%'}
       >
         <Group gap="xs" wrap="nowrap">

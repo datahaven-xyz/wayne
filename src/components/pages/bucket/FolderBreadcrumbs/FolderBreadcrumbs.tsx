@@ -33,13 +33,29 @@ export const FolderBreadcrumbs = ({
           href: getHref(basePath, index, splittedPath),
         }))
         ?.map((item) => (
-          <Anchor href={item.href} key={item.title} component={Link}>
+          <Anchor
+            href={item.href}
+            key={item.title}
+            component={Link}
+            c={
+              'light-dark(var(--mantine-color-black), var(--mantine-color-dhGreen-6))'
+            }
+            inherit={false}
+          >
             {item.title}
           </Anchor>
         )) ?? [];
 
     return [
-      <Anchor href={basePath} key="bucket" component={Link}>
+      <Anchor
+        href={basePath}
+        key="bucket"
+        component={Link}
+        c={
+          'light-dark(var(--mantine-color-black), var(--mantine-color-dhGreen-6))'
+        }
+        inherit={false}
+      >
         {bucket?.name}
       </Anchor>,
       ...folders,
