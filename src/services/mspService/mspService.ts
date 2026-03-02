@@ -193,6 +193,15 @@ export class MspService {
         params.fileLocation,
         options,
       );
+
+      console.log(
+        '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:197 ░▒▒▓▓████████████████████\x1b[0m',
+      );
+      console.log('* uploadResponse = ');
+      console.log(uploadResponse);
+      console.log(
+        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+      );
       isWindowDefined() &&
         console.log('✅uploadFile uploadResponse = ', uploadResponse);
       return mapUploadReceipt(uploadResponse);
