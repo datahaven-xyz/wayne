@@ -62,9 +62,7 @@ export function useDhFileUpload({
     replicas,
     replicationLevel,
     onSuccess: () => {
-      console.log('🚀 ~ useStorageRequest ~ onSuccess:');
       if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
-        console.log('🚀 ~ useStorageRequest ~ uploadFile:');
         uploadFile();
       }
     },

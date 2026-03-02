@@ -45,14 +45,9 @@ export function useUploadFile({
 
   const { mutate, data, isPending, isSuccess, isError, error, ...rest } =
     useMutation({
-      // retry: 5,
-      // retryDelay: 5000,
+      retry: 5,
+      retryDelay: 5000,
       mutationFn: async () => {
-        console.log(
-          '\x1b[34m████████████████████▓▓▒▒░ useUploadFile.ts:49 ░▒▒▓▓████████████████████\x1b[0m',
-        );
-        // ! @Rihyx: added delay instead of retry to weird behavior with file upload (with SDK 0.5.0 retries were not working for me)
-        // await new Promise((resolve) => setTimeout(resolve, 6000));
         if (!service) throw new Error(`${prefix} MSP client not ready`);
         if (!isMspAuthValid)
           throw new Error(`${prefix} MSP authentication is not valid`);
