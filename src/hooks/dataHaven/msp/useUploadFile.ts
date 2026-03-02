@@ -12,6 +12,8 @@ import { useIsTokenValid } from '@/state/tokens';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 import type { HexString } from '@/types/hex';
 
+const prefix = '[useUploadFile]';
+
 export function useUploadFile({
   file,
   fileKey,
@@ -46,15 +48,19 @@ export function useUploadFile({
       // retry: 5,
       // retryDelay: 5000,
       mutationFn: async () => {
+        console.log(
+          '\x1b[34m████████████████████▓▓▒▒░ useUploadFile.ts:49 ░▒▒▓▓████████████████████\x1b[0m',
+        );
         // ! @Rihyx: added delay instead of retry to weird behavior with file upload (with SDK 0.5.0 retries were not working for me)
-        await new Promise((resolve) => setTimeout(resolve, 6000));
-        if (!service) throw new Error('MSP client not ready');
-        if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
-        if (!address) throw new Error('Address not ready');
-        if (!bucketId) throw new Error('Bucket id not ready');
-        if (!file) throw new Error('File not ready');
-        if (!fileKey) throw new Error('File key not ready');
-        if (!fingerprint) throw new Error('Fingerprint not ready');
+        // await new Promise((resolve) => setTimeout(resolve, 6000));
+        if (!service) throw new Error(`${prefix} MSP client not ready`);
+        if (!isMspAuthValid)
+          throw new Error(`${prefix} MSP authentication is not valid`);
+        if (!address) throw new Error(`${prefix} Address not ready`);
+        if (!bucketId) throw new Error(`${prefix} Bucket id not ready`);
+        if (!file) throw new Error(`${prefix} File not ready`);
+        if (!fileKey) throw new Error(`${prefix} File key not ready`);
+        if (!fingerprint) throw new Error(`${prefix} Fingerprint not ready`);
 
         const uploadResponse = await service.uploadFile({
           file,
@@ -80,7 +86,7 @@ export function useUploadFile({
         invalidateFileList();
       },
       onError: (error) => {
-        printMspError(error, '❌ Upload file failed in useUploadFile');
+        printMspError(error, `❌ ${prefix} Upload file failed`);
         errorNotification({
           action: MSP_ACTIONS.fileUpload,
           message: error.message,

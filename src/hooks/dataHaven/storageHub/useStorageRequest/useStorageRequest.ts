@@ -11,6 +11,8 @@ import { getFingerprintAsync } from '@/services/filesService/filesAsyncService';
 import { storageHubService } from '@/services/storageHubService';
 import type { HexString } from '@/types/hex';
 
+const prefix = '[useStorageRequest]';
+
 type Props = {
   fileKey: HexString | undefined;
   fileLocation: string;
@@ -64,7 +66,14 @@ export function useStorageRequest({
     isError,
   } = useMutation({
     mutationFn: async () => {
-      if (!file) throw new Error('File not ready');
+      if (!file) throw new Error(`${prefix} File not ready`);
+      if (!client) throw new Error(`${prefix} Storage Hub client not ready`);
+      if (!fileKey) throw new Error(`${prefix} File key not ready`);
+      if (!bucketId) throw new Error(`${prefix} Bucket id not ready`);
+      if (!fileLocation) throw new Error(`${prefix} File location not ready`);
+      if (!peerIDs) throw new Error(`${prefix} Peer IDs not ready`);
+      if (!replicationLevel)
+        throw new Error(`${prefix} Replication level not ready`);
 
       let fingerprint = fingerprintCache.current[file.name];
 
