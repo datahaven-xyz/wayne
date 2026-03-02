@@ -46,6 +46,7 @@ export function useUploadFile({
       // retry: 5,
       // retryDelay: 5000,
       mutationFn: async () => {
+        // ! @Rihyx: added delay instead of retry to weird behavior with file upload (with SDK 0.5.0 retries were not working for me)
         await new Promise((resolve) => setTimeout(resolve, 6000));
         if (!service) throw new Error('MSP client not ready');
         if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
