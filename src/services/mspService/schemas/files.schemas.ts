@@ -9,7 +9,14 @@ const fileTreeSchema: z.ZodType<FileTree> = z.lazy(() =>
       name: z.string(),
       fileKey: hexPrefixedStringSchema,
       sizeBytes: z.number(),
-      status: z.enum(['inProgress', 'ready', 'expired', 'deletionInProgress']),
+      status: z.enum([
+        'inProgress',
+        'ready',
+        'expired',
+        'deletionInProgress',
+        'rejected',
+        'revoked',
+      ]),
       uploadedAt: z.date(),
     }),
     z.object({
