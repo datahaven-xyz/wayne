@@ -1,6 +1,6 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
-import { useEffect, useId } from 'react';
+import { useId } from 'react';
 import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
@@ -61,6 +61,11 @@ export function useDhFileUpload({
     fileLocation,
     replicas,
     replicationLevel,
+    onSuccess: () => {
+      if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
+        uploadFile();
+      }
+    },
   });
 
   const {
@@ -93,12 +98,6 @@ export function useDhFileUpload({
       isBackgroundUpload && setUploadError(uploadId, error.message);
     },
   });
-
-  useEffect(() => {
-    if (isStorageRequestSuccess && !isUploadLoading && !isUploadSuccess) {
-      uploadFile();
-    }
-  }, [isStorageRequestSuccess, isUploadLoading, isUploadSuccess, uploadFile]);
 
   const isLoading = isStorageRequestLoading || isUploadLoading;
   const isError = isStorageRequestError || isUploadError;
