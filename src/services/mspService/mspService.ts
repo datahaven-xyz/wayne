@@ -200,14 +200,6 @@ export class MspService {
         console.log('✅uploadFile uploadResponse = ', uploadResponse);
       return mapUploadReceipt(uploadResponse);
     } catch (error) {
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:200 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* error = ');
-      console.log(error);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
       printMspError(error, `❌ ${prefix} Upload file failed`);
       throw error;
     }
