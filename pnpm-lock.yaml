@@ -99,17 +99,17 @@ importers:
         specifier: 1.8.18
         version: 1.8.18(@types/react@19.2.14)(bufferutil@4.1.0)(immer@11.1.4)(lit@3.3.0)(react@19.2.4)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@19.2.4))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.2.14)(react@19.2.4))(zod@4.3.6)
       '@storagehub-sdk/core':
-        specifier: 0.4.4
-        version: 0.4.4(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6)
+        specifier: 0.5.0
+        version: 0.5.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6)
       '@storagehub-sdk/msp-client':
-        specifier: 0.4.4
-        version: 0.4.4(@storagehub-sdk/core@0.4.4(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6))(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
+        specifier: 0.5.0
+        version: 0.5.0(@storagehub-sdk/core@0.5.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6))(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))
       '@storagehub/api-augment':
-        specifier: 0.4.0
-        version: 0.4.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+        specifier: 0.4.2
+        version: 0.4.2(bufferutil@4.1.0)(utf-8-validate@5.0.10)
       '@storagehub/types-bundle':
-        specifier: 0.4.0
-        version: 0.4.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+        specifier: 0.4.2
+        version: 0.4.2(bufferutil@4.1.0)(utf-8-validate@5.0.10)
       '@t3-oss/env-nextjs':
         specifier: 0.13.10
         version: 0.13.10(typescript@5.9.3)(zod@4.3.6)
@@ -3060,24 +3060,24 @@ packages:
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
-  '@storagehub-sdk/core@0.4.4':
-    resolution: {integrity: sha512-3tvsp5ILx4r1JWzqef02EKKL+u9nZIrl+/PMpj4Ode17v+mDmYI2ME3On9fZ8/+dEIAXWgqGh8/EjkYdP9PAEQ==}
+  '@storagehub-sdk/core@0.5.0':
+    resolution: {integrity: sha512-xunEyZTcjMtHShDgzF3tz+teEH5bQNCSfMQQCdD4+dBsGrEiZT+czwvTk+DS6mdhDfv+DwNp3UYOui3BJmaMWw==}
     engines: {node: '>=22'}
     peerDependencies:
       viem: '>=2.38.3'
 
-  '@storagehub-sdk/msp-client@0.4.4':
-    resolution: {integrity: sha512-7TLSQAhwJ+RFxU5SbknRw37Qkhts3u2DycdZyA7aUe6e+QyD917QNnlYcM/JJLZFFiqGwy+Nrk07xhKv1zKAZg==}
+  '@storagehub-sdk/msp-client@0.5.0':
+    resolution: {integrity: sha512-yu/czV1CbF0sTDv80zYdBsN8mCFR59LuYEynzw1EamBb2sQWEkStj+D4rXnxMVmaKdugQvl7oNUpacEAuvKmyw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@storagehub-sdk/core': '>=0.0.5'
       viem: '>=2.38.3'
 
-  '@storagehub/api-augment@0.4.0':
-    resolution: {integrity: sha512-i4MUJ+8K+UuvS/7Nk4lRIQQu6j+PjzAzi1ih6Yh4rEzABO29OaXRv8GBteXuFEUzQ4oZUk2TMgp18vyAR15zFw==}
+  '@storagehub/api-augment@0.4.2':
+    resolution: {integrity: sha512-L3q5ZsZD+iLPEdBs2ZTKeH5fDaihiUJQpyxSC3pj0geOdE97m+FqxgOALEvAZT7Eqi0m38B0xneREzwPpIGtnA==}
 
-  '@storagehub/types-bundle@0.4.0':
-    resolution: {integrity: sha512-T1HPzBnM9KjGOP3EhtjNxncSslIDSjiXEpgZPhPEGtTOR8nHU0cOs5xozM2L2LqYxAtOftLPeg0I/np4fDoGng==}
+  '@storagehub/types-bundle@0.4.2':
+    resolution: {integrity: sha512-kkWYP1WwiVP0NGQqIWLfcOsIkb1BJXk7Qw+pkNIzf7QW6HpJaPySJybRksK6ClwKdqzNXXyZ4Sw0vBO1//8h0w==}
 
   '@stylistic/stylelint-config@4.0.0':
     resolution: {integrity: sha512-04H8xfsIR/pWpAPQI5aGxwgjeikb8vy4OSNvzRdRcAITYSfX1UUTgGL5jm8iZxN8MSWfN77hMlV1LknE0Ho6tg==}
@@ -3663,6 +3663,9 @@ packages:
 
   axios@1.13.5:
     resolution: {integrity: sha512-cz4ur7Vb0xS4/KUN0tPWe44eqxrIu31me+fbang3ijiNscE129POzipJJA6zniq2C/Z6sJCjMimjS8Lc/GAs8Q==}
+
+  axios@1.13.6:
+    resolution: {integrity: sha512-ChTCHMouEe2kn713WHbQGcuYrr6fXTBiu460OTwWrWob16g1bXn4vtz07Ope7ewMozJAnEquLk5lWQWtBig9DQ==}
 
   babel-plugin-react-compiler@1.0.0:
     resolution: {integrity: sha512-Ixm8tFfoKKIPYdCCKYTsqv+Fd4IJ0DQqMyEimo+pxUOMUR9cVPlwTrFt9Avu+3cb6Zp3mAzl+t1MrG2fxxKsxw==}
@@ -10607,7 +10610,7 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@storagehub-sdk/core@0.4.4(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6)':
+  '@storagehub-sdk/core@0.5.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6)':
     dependencies:
       '@polkadot/types': 16.5.4
       abitype: 1.2.3(typescript@5.9.3)(zod@4.3.6)
@@ -10619,12 +10622,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@storagehub-sdk/msp-client@0.4.4(@storagehub-sdk/core@0.4.4(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6))(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))':
+  '@storagehub-sdk/msp-client@0.5.0(@storagehub-sdk/core@0.5.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6))(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))':
     dependencies:
-      '@storagehub-sdk/core': 0.4.4(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6)
+      '@storagehub-sdk/core': 0.5.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(viem@2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6))(zod@4.3.6)
       viem: 2.46.3(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.3.6)
 
-  '@storagehub/api-augment@0.4.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)':
+  '@storagehub/api-augment@0.4.2(bufferutil@4.1.0)(utf-8-validate@5.0.10)':
     dependencies:
       '@polkadot/api': 16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
       '@polkadot/api-base': 16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
@@ -10632,7 +10635,7 @@ snapshots:
       '@polkadot/typegen': 16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
       '@polkadot/types': 16.5.4
       '@polkadot/types-codec': 16.5.4
-      '@storagehub/types-bundle': 0.4.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+      '@storagehub/types-bundle': 0.4.2(bufferutil@4.1.0)(utf-8-validate@5.0.10)
       tsx: 4.20.5
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -10640,7 +10643,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@storagehub/types-bundle@0.4.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)':
+  '@storagehub/types-bundle@0.4.2(bufferutil@4.1.0)(utf-8-validate@5.0.10)':
     dependencies:
       '@polkadot/api': 16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
       '@polkadot/api-base': 16.5.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
@@ -11415,7 +11418,7 @@ snapshots:
     dependencies:
       '@wormhole-foundation/sdk-base': 4.9.1
       '@wormhole-foundation/sdk-definitions': 4.9.1
-      axios: 1.13.5
+      axios: 1.13.6
     transitivePeerDependencies:
       - debug
 
@@ -11527,6 +11530,15 @@ snapshots:
     optional: true
 
   axios@1.13.5:
+    dependencies:
+      follow-redirects: 1.15.11
+      form-data: 4.0.5
+      proxy-from-env: 1.1.0
+    transitivePeerDependencies:
+      - debug
+    optional: true
+
+  axios@1.13.6:
     dependencies:
       follow-redirects: 1.15.11
       form-data: 4.0.5
