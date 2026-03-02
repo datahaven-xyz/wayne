@@ -39,6 +39,8 @@ import type { HexString } from '@/types/hex';
 import { parsePeerIDsFromMspInfo } from '@/utils/msp';
 import { isWindowDefined } from '@/utils/window';
 
+const prefix = '[MspService]';
+
 interface UploadFileParams {
   file: File;
   bucketId: HexString;
@@ -67,7 +69,7 @@ export class MspService {
       const client = await MspClient.connect({ baseUrl }, sessionProvider);
       return new MspService(client);
     } catch (error) {
-      printMspError(error, '❌ Create client failed');
+      printMspError(error, `❌ ${prefix} Create client failed`);
       throw error;
     }
   }
@@ -80,7 +82,7 @@ export class MspService {
     try {
       return await this.client.auth.SIWE(walletClient, domain, uri);
     } catch (error) {
-      printMspError(error, '❌ SIWE failed');
+      printMspError(error, `❌ ${prefix} SIWE failed`);
       throw error;
     }
   }
@@ -101,7 +103,7 @@ export class MspService {
       console.log('✅ getNonce success nonce = ', nonce);
       return nonce;
     } catch (error) {
-      printMspError(error, '❌ Get nonce failed');
+      printMspError(error, `❌ ${prefix} Get nonce failed`);
       throw error;
     }
   }
@@ -110,7 +112,7 @@ export class MspService {
     try {
       return await this.client.auth.verify(message, signature);
     } catch (error) {
-      printMspError(error, '❌ Verify failed');
+      printMspError(error, `❌ ${prefix} Verify failed`);
       throw error;
     }
   }
@@ -121,7 +123,7 @@ export class MspService {
       isWindowDefined() && console.log('🔄 getProfile useInfo = ', userInfo);
       return userInfo;
     } catch (error) {
-      printMspError(error, '❌ Get profile failed');
+      printMspError(error, `❌ ${prefix} Get profile failed`);
       throw error;
     }
   }
@@ -131,7 +133,7 @@ export class MspService {
       const resp = await this.client.info.getHealth();
       return mapHealth(resp);
     } catch (error) {
-      printMspError(error, '❌ Get health failed');
+      printMspError(error, `❌ ${prefix} Get health failed`);
       throw error;
     }
   }
@@ -142,7 +144,7 @@ export class MspService {
       isWindowDefined() && console.log('🔄 getBucketList buckets = ', buckets);
       return mapBuckets(buckets);
     } catch (error) {
-      printMspError(error, '❌ Get bucket list failed');
+      printMspError(error, `❌ ${prefix} Get bucket list failed`);
       throw error;
     }
   }
@@ -158,7 +160,7 @@ export class MspService {
         return null;
       }
 
-      printMspError(error, '❌ Get bucket failed');
+      printMspError(error, `❌ ${prefix} Get bucket failed`);
       throw error;
     }
   }
@@ -174,7 +176,7 @@ export class MspService {
       isWindowDefined() && console.log('🔄 getFileList result = ', result);
       return mapFileEntryToFileInfo(result);
     } catch (error) {
-      printMspError(error, '❌ Get files failed');
+      printMspError(error, `❌ ${prefix} Get files failed`);
       throw error;
     }
   }
@@ -184,6 +186,7 @@ export class MspService {
     options?: UploadOptions,
   ): Promise<DappUploadReceipt> {
     try {
+      console.log('▶️ MSP Service: uploadFile start');
       const uploadResponse = await this.client.files.uploadFile(
         params.bucketId,
         params.fileKey,
@@ -193,20 +196,19 @@ export class MspService {
         params.fileLocation,
         options,
       );
-
-      console.log(
-        '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:197 ░▒▒▓▓████████████████████\x1b[0m',
-      );
-      console.log('* uploadResponse = ');
-      console.log(uploadResponse);
-      console.log(
-        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
-      );
       isWindowDefined() &&
         console.log('✅uploadFile uploadResponse = ', uploadResponse);
       return mapUploadReceipt(uploadResponse);
     } catch (error) {
-      printMspError(error, '❌ Upload file failed');
+      console.log(
+        '\x1b[34m████████████████████▓▓▒▒░ mspService.ts:200 ░▒▒▓▓████████████████████\x1b[0m',
+      );
+      console.log('* error = ');
+      console.log(error);
+      console.log(
+        '\x1b[34m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\x1b[0m',
+      );
+      printMspError(error, `❌ ${prefix} Upload file failed`);
       throw error;
     }
   }
@@ -218,7 +220,7 @@ export class MspService {
         console.log('🔄 downloadByKey downloadResponse = ', downloadResponse);
       return mapDownloadResult(downloadResponse);
     } catch (error) {
-      printMspError(error, '❌ Download file failed');
+      printMspError(error, `❌ ${prefix} Download file failed`);
       throw error;
     }
   }
@@ -237,7 +239,7 @@ export class MspService {
       isWindowDefined() && console.log('🔄 getFileInfo fileInfo = ', fileInfo);
       return mapFileInfo(fileInfo);
     } catch (error) {
-      printMspError(error, '❌ Get file info failed');
+      printMspError(error, `❌ ${prefix} Get file info failed`);
       throw error;
     }
   }
@@ -247,7 +249,7 @@ export class MspService {
       const result = await this.client.info.getPaymentStreams();
       return mapPaymentStreams(result);
     } catch (error) {
-      printMspError(error, '❌ Get payment streams failed');
+      printMspError(error, `❌ ${prefix} Get payment streams failed`);
       throw error;
     }
   }
@@ -257,7 +259,7 @@ export class MspService {
       const info = await this.client.info.getInfo();
       return mapMspInfo(info);
     } catch (error) {
-      printMspError(error, '❌ Get info failed');
+      printMspError(error, `❌ ${prefix} Get info failed`);
       throw error;
     }
   }
@@ -267,7 +269,7 @@ export class MspService {
       const result = await this.client.info.getValuePropositions();
       return mapValuePropositions(result);
     } catch (error) {
-      printMspError(error, '❌ Get propositions failed');
+      printMspError(error, `❌ ${prefix} Get propositions failed`);
       throw error;
     }
   }
@@ -277,7 +279,7 @@ export class MspService {
       const info = await this.client.info.getInfo();
       return parsePeerIDsFromMspInfo(mapMspInfo(info));
     } catch (error) {
-      printMspError(error, '❌ Get peer IDs failed');
+      printMspError(error, `❌ ${prefix} Get peer IDs failed`);
       throw error;
     }
   }
@@ -304,7 +306,7 @@ export class MspService {
 
       return totals;
     } catch (error) {
-      printMspError(error, '❌ Get storage stats failed');
+      printMspError(error, `❌ ${prefix} Get storage stats failed`);
       throw error;
     }
   }

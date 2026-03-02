@@ -7,6 +7,7 @@ import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
+import { printMspError } from '@/services/mspService/mspError.utils';
 import { useIsTokenValid } from '@/state/tokens';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
 import type { HexString } from '@/types/hex';
@@ -42,9 +43,10 @@ export function useUploadFile({
 
   const { mutate, data, isPending, isSuccess, isError, error, ...rest } =
     useMutation({
-      retry: 5,
-      retryDelay: 5000,
+      // retry: 5,
+      // retryDelay: 5000,
       mutationFn: async () => {
+        await new Promise((resolve) => setTimeout(resolve, 6000));
         if (!service) throw new Error('MSP client not ready');
         if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
         if (!address) throw new Error('Address not ready');
@@ -53,7 +55,7 @@ export function useUploadFile({
         if (!fileKey) throw new Error('File key not ready');
         if (!fingerprint) throw new Error('Fingerprint not ready');
 
-        return service.uploadFile({
+        const uploadResponse = await service.uploadFile({
           file,
           bucketId,
           fileKey,
@@ -61,6 +63,8 @@ export function useUploadFile({
           address: address as HexString,
           fileLocation,
         });
+
+        return uploadResponse;
       },
       onMutate() {
         onMutate?.();
@@ -75,6 +79,7 @@ export function useUploadFile({
         invalidateFileList();
       },
       onError: (error) => {
+        printMspError(error, '❌ Upload file failed in useUploadFile');
         errorNotification({
           action: MSP_ACTIONS.fileUpload,
           message: error.message,
