@@ -16,7 +16,7 @@ const createFile = (
   name,
   type: 'file',
   sizeBytes,
-  fileKey: `key-${name}`,
+  fileKey: `0x${name}`,
   status,
   uploadedAt,
 });

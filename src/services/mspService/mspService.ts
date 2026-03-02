@@ -1,4 +1,3 @@
-import type { HexString } from '@polkadot/util/types';
 import type {
   NonceResponse,
   Session,
@@ -36,14 +35,16 @@ import type {
   DappValuePreposition,
 } from '@/services/mspService/types';
 import { isFolder } from '@/services/mspService/types';
+import type { HexString } from '@/types/hex';
 import { parsePeerIDsFromMspInfo } from '@/utils/msp';
 import { isWindowDefined } from '@/utils/window';
 
 interface UploadFileParams {
   file: File;
-  bucketId: string;
+  bucketId: HexString;
   fileKey: HexString;
-  address: string;
+  fingerprint: HexString;
+  address: HexString;
   fileLocation: string;
 }
 
@@ -187,6 +188,7 @@ export class MspService {
         params.bucketId,
         params.fileKey,
         params.file.stream(),
+        params.fingerprint,
         params.address,
         params.fileLocation,
         options,
@@ -217,7 +219,10 @@ export class MspService {
     return `${this.client.config.baseUrl}/download/${fileKey}`;
   }
 
-  async getFileInfo(bucketId: string, fileKey: string): Promise<DappFileInfo> {
+  async getFileInfo(
+    bucketId: HexString,
+    fileKey: HexString,
+  ): Promise<DappFileInfo> {
     try {
       const fileInfo = await this.client.files.getFileInfo(bucketId, fileKey);
       isWindowDefined() && console.log('🔄 getFileInfo fileInfo = ', fileInfo);

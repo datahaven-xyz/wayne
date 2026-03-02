@@ -4,6 +4,7 @@ import { ReplicationLevel, StorageHubClient } from '@storagehub-sdk/core';
 import type { Address, Chain, WalletClient } from 'viem';
 import type { ChainConfig } from '@/config/config.interfaces';
 import type { DappFileInfo } from '@/services/mspService/types';
+import type { HexString } from '@/types/hex';
 import { createViemChain } from '@/utils/createChain';
 
 export type StorageHubClientType = StorageHubClient;
@@ -62,7 +63,7 @@ async function createBucket(
 interface IssueStorageRequestParams {
   client: StorageHubClientType;
   mspId: Address;
-  bucketId: string;
+  bucketId: HexString;
   fileLocation: string;
   fingerprint: Address;
   fileSize: bigint;

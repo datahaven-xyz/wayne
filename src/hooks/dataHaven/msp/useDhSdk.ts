@@ -3,6 +3,7 @@ import { useDhBalances } from '@/hooks/chain/substrate/useDhChainBalances';
 import { useMspClient } from '@/hooks/dataHaven/msp/useMspClient';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { useIsTokenValid } from '@/state/tokens';
+import type { HexString } from '@/types/hex';
 
 export function useBucketList() {
   const service = useMspClient();
@@ -93,8 +94,8 @@ export function useFileInfo({
   fileKey,
   enabled: enabledParam = true,
 }: {
-  bucketId: string;
-  fileKey: string;
+  bucketId: HexString;
+  fileKey: HexString;
   enabled?: boolean;
 }) {
   const service = useMspClient();

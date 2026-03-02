@@ -26,6 +26,6 @@ const rootTreeSchema = z.object({
 });
 
 export const fileListResponseSchema = z.object({
-  bucketId: z.string(),
+  bucketId: hexPrefixedStringSchema,
   tree: rootTreeSchema,
 });

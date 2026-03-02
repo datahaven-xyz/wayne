@@ -1,5 +1,4 @@
 import type { FileWithPath } from '@mantine/dropzone';
-import type { HexString } from '@polkadot/util/types';
 import { useMutation } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useFileListInvalidate } from '@/hooks/dataHaven/msp/useFileList';
@@ -10,10 +9,12 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import { useIsTokenValid } from '@/state/tokens';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
+import type { HexString } from '@/types/hex';
 
 export function useUploadFile({
   file,
   fileKey,
+  fingerprint,
   bucketId,
   fileLocation,
   onMutate,
@@ -22,7 +23,8 @@ export function useUploadFile({
 }: {
   file: FileWithPath | undefined;
   fileKey: HexString | undefined;
-  bucketId: string;
+  fingerprint: HexString | undefined;
+  bucketId: HexString;
   fileLocation: string;
   onMutate?: () => void;
   onSuccess?: () => void;
@@ -49,12 +51,14 @@ export function useUploadFile({
         if (!bucketId) throw new Error('Bucket id not ready');
         if (!file) throw new Error('File not ready');
         if (!fileKey) throw new Error('File key not ready');
+        if (!fingerprint) throw new Error('Fingerprint not ready');
 
         return service.uploadFile({
           file,
           bucketId,
           fileKey,
-          address,
+          fingerprint,
+          address: address as HexString,
           fileLocation,
         });
       },

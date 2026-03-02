@@ -10,6 +10,7 @@ import { getChainConfig } from '@/config/chains.config';
 import { ChainKey } from '@/config/config.constants';
 import { MspService } from '@/services/mspService';
 import type { DappBucket } from '@/services/mspService/types';
+import type { HexString } from '@/types/hex';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 import { getPercentage } from '@/utils/number';
 
@@ -195,7 +196,8 @@ async function uploadFile() {
         file: fileUploadContext.file,
         bucketId: bucket.bucketId,
         fileKey: fileUploadContext.fileKey,
-        address,
+        fingerprint: fileUploadContext.fingerprintHex,
+        address: address as HexString,
         fileLocation: FILE_LOCATION,
       },
       uploadOptions,

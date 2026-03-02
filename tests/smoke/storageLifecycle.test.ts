@@ -22,6 +22,7 @@ import { ChainKey } from '@/config/config.constants';
 import { MspService } from '@/services/mspService';
 import type { DappBucket, DappFileOrFolder } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
+import type { HexString } from '@/types/hex';
 
 declare module 'vitest' {
   interface TaskMeta {
@@ -85,7 +86,7 @@ describe.sequential('Storage Asset Lifecycle', () => {
     let service: MspService;
     let bucketName: string;
     let createdBucket: Awaited<ReturnType<typeof waitForBucket>>;
-    let uploadedFileKey: string;
+    let uploadedFileKey: HexString;
     let uploadedFileSize: number;
     let fileUploadContext: Awaited<ReturnType<typeof prepareFileUploadContext>>;
 
@@ -328,7 +329,8 @@ describe.sequential('Storage Asset Lifecycle', () => {
               file: fileUploadContext.file,
               bucketId: createdBucket.bucketId,
               fileKey: fileUploadContext.fileKey,
-              address,
+              fingerprint: fileUploadContext.fingerprintHex,
+              address: address as HexString,
               fileLocation: TEST_FILE_NAME,
             }),
           {

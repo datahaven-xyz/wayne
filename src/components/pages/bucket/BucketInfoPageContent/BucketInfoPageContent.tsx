@@ -22,10 +22,11 @@ import {
 } from '@/hooks/notifications/useNotifications';
 import { useChainKey } from '@/hooks/useChainKey';
 import { useAddVirtualFolderForBucket } from '@/state/virtualFolders/virtualFolders.hooks';
+import type { HexString } from '@/types/hex';
 import { FileCardStack } from '../FileCardStack';
 
 type Props = {
-  id: string;
+  id: HexString;
   splittedPath?: string[];
   isReadOnly?: boolean;
 };

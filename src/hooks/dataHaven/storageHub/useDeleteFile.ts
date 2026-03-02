@@ -9,9 +9,10 @@ import {
 } from '@/hooks/notifications/useMspNotifications';
 import type { DappFile } from '@/services/mspService/types';
 import { storageHubService } from '@/services/storageHubService';
+import type { HexString } from '@/types/hex';
 
 type Props = {
-  bucketId: string;
+  bucketId: HexString;
   file: DappFile;
   enabled: boolean;
   onSuccess?: () => void;

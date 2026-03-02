@@ -1,6 +1,6 @@
 import type { FileWithPath } from '@mantine/dropzone';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 import { useUploadFile } from '@/hooks/dataHaven/msp/useUploadFile';
 import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useStorageRequest } from '@/hooks/dataHaven/storageHub/useStorageRequest/useStorageRequest';
@@ -46,6 +46,24 @@ export function useDhFileUpload({
   });
 
   const {
+    exists: isStorageRequestExists,
+    fingerprint,
+    createStorageRequest,
+    isSuccess: isStorageRequestSuccess,
+    isLoading: isStorageRequestLoading,
+    isError: isStorageRequestError,
+    error: storageRequestError,
+    isFingerprinting,
+  } = useStorageRequest({
+    bucketId: bucket.bucketId,
+    file,
+    fileKey,
+    fileLocation,
+    replicas,
+    replicationLevel,
+  });
+
+  const {
     uploadFile,
     isSuccess: isUploadSuccess,
     isLoading: isUploadLoading,
@@ -55,6 +73,7 @@ export function useDhFileUpload({
     bucketId: bucket.bucketId,
     file,
     fileKey,
+    fingerprint,
     fileLocation,
     onMutate: () => {
       onMutate?.();
@@ -75,27 +94,11 @@ export function useDhFileUpload({
     },
   });
 
-  const {
-    exists: isStorageRequestExists,
-    createStorageRequest,
-    isSuccess: isStorageRequestSuccess,
-    isLoading: isStorageRequestLoading,
-    isError: isStorageRequestError,
-    error: storageRequestError,
-    isFingerprinting,
-  } = useStorageRequest({
-    bucketId: bucket.bucketId,
-    file,
-    fileKey,
-    fileLocation,
-    replicas,
-    replicationLevel,
-    onSuccess: () => {
-      if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
-        uploadFile();
-      }
-    },
-  });
+  useEffect(() => {
+    if (isStorageRequestSuccess && !isUploadLoading && !isUploadSuccess) {
+      uploadFile();
+    }
+  }, [isStorageRequestSuccess, isUploadLoading, isUploadSuccess, uploadFile]);
 
   const isLoading = isStorageRequestLoading || isUploadLoading;
   const isError = isStorageRequestError || isUploadError;

@@ -6,6 +6,7 @@ import {
   isPendingFile,
   isVirtualFolder,
 } from '@/services/mspService/types';
+import type { HexString } from '@/types/hex';
 
 import { FileRow } from './rows/FileRow';
 import { FolderRow } from './rows/FolderRow';
@@ -14,7 +15,7 @@ import { VirtualFolderRow } from './rows/VirtualFolderRow';
 
 type Props = {
   items: DappFilesAndVirtualFolders[];
-  bucketId: string;
+  bucketId: HexString;
   page: number;
   pageSize: number;
   isReadOnly?: boolean;

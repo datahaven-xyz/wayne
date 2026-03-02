@@ -12,6 +12,7 @@ import { useBucket } from '@/hooks/dataHaven/msp/useDhSdk';
 import { useChainConfig } from '@/hooks/useChainConfig';
 import type { DappFile } from '@/services/mspService/types';
 import classes from '@/styles/common.module.css';
+import type { HexString } from '@/types/hex';
 import {
   resolveContentUrl,
   resolveDownloadUrl,
@@ -20,7 +21,7 @@ import {
 
 interface Props {
   close: () => void;
-  bucketId: string;
+  bucketId: HexString;
   file: DappFile;
 }
 

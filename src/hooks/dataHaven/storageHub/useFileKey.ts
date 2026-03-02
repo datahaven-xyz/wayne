@@ -1,14 +1,14 @@
 'use client';
 
 import type { FileWithPath } from '@mantine/dropzone';
-import type { HexString } from '@polkadot/util/types';
 import { useQuery } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { getFileKeyAsync } from '@/services/filesService/filesAsyncService';
+import type { HexString } from '@/types/hex';
 
 interface Props {
   file: FileWithPath | undefined;
-  bucketId: string;
+  bucketId: HexString;
   fileLocation: string;
   enabled?: boolean;
 }
