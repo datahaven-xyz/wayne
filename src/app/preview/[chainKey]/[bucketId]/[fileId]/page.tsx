@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PageLoader } from '@/components/PageLoader';
 import { PreviewPageContent } from '@/components/pages/preview/PreviewPageContent';
+import type { HexString } from '@/types/hex';
 
 const title = 'File Preview - DataHaven App';
 const description =
@@ -25,8 +26,8 @@ export default async function FilePreviewPage(
     <Suspense fallback={<PageLoader />}>
       <PreviewPageContent
         chainKey={chainKey}
-        fileId={fileId}
-        bucketId={bucketId}
+        fileId={fileId as HexString}
+        bucketId={bucketId as HexString}
       />
     </Suspense>
   );

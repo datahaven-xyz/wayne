@@ -46,37 +46,8 @@ export function useDhFileUpload({
   });
 
   const {
-    uploadFile,
-    isSuccess: isUploadSuccess,
-    isLoading: isUploadLoading,
-    isError: isUploadError,
-    error: uploadError,
-  } = useUploadFile({
-    bucketId: bucket.bucketId,
-    file,
-    fileKey,
-    fileLocation,
-    onMutate: () => {
-      onMutate?.();
-      isBackgroundUpload &&
-        addUpload({
-          id: uploadId,
-          fileName: file?.name ?? '',
-          fileSize: file?.size ?? 0,
-        });
-    },
-    onSuccess: () => {
-      onSuccess?.();
-      isBackgroundUpload && setComplete(uploadId);
-    },
-    onError: (error: Error) => {
-      onError?.(error);
-      isBackgroundUpload && setUploadError(uploadId, error.message);
-    },
-  });
-
-  const {
     exists: isStorageRequestExists,
+    fingerprint,
     createStorageRequest,
     isSuccess: isStorageRequestSuccess,
     isLoading: isStorageRequestLoading,
@@ -94,6 +65,37 @@ export function useDhFileUpload({
       if (!isUploadLoading && !isUploadSuccess && !isUploadError) {
         uploadFile();
       }
+    },
+  });
+
+  const {
+    uploadFile,
+    isSuccess: isUploadSuccess,
+    isLoading: isUploadLoading,
+    isError: isUploadError,
+    error: uploadError,
+  } = useUploadFile({
+    bucketId: bucket.bucketId,
+    file,
+    fileKey,
+    fingerprint,
+    fileLocation,
+    onMutate: () => {
+      onMutate?.();
+      isBackgroundUpload &&
+        addUpload({
+          id: uploadId,
+          fileName: file?.name ?? '',
+          fileSize: file?.size ?? 0,
+        });
+    },
+    onSuccess: () => {
+      onSuccess?.();
+      isBackgroundUpload && setComplete(uploadId);
+    },
+    onError: (error: Error) => {
+      onError?.(error);
+      isBackgroundUpload && setUploadError(uploadId, error.message);
     },
   });
 

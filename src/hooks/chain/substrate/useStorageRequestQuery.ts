@@ -1,8 +1,8 @@
 import type { PalletFileSystemStorageRequestMetadata } from '@polkadot/types/lookup';
-import type { HexString } from '@polkadot/util/types';
 import { type UseQueryResult, useQuery } from '@tanstack/react-query';
 import z from 'zod';
 import { useApi } from '@/hooks/chain/substrate/useApi';
+import type { HexString } from '@/types/hex';
 
 const StorageRequestMetadataSchema = z.object({
   requestedAt: z.number().int().min(0),

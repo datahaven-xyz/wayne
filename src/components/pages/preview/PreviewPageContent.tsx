@@ -16,12 +16,13 @@ import { PageLoader } from '@/components/PageLoader';
 import { getChainConfig } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
 import { useBucket, useFileInfo } from '@/hooks/dataHaven/msp/useDhSdk';
+import type { HexString } from '@/types/hex';
 import { resolveContentUrl, resolveDownloadUrl } from '@/utils/resolveFileUrl';
 
 interface Props {
   chainKey: string;
-  fileId: string;
-  bucketId: string;
+  fileId: HexString;
+  bucketId: HexString;
 }
 
 export function PreviewPageContent({

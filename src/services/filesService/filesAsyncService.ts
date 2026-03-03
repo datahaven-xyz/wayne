@@ -1,9 +1,9 @@
-import type { HexString } from '@polkadot/util/types';
 import {
   type ComputeFileKeyParams,
   computeFileKey,
   computeFingerprint,
 } from '@/services/filesService/filesService';
+import type { HexString } from '@/types/hex';
 import { runInWorker } from '@/utils/worker';
 
 const FINGERPRINT_URL = new URL('./fingerprint.worker.ts', import.meta.url);

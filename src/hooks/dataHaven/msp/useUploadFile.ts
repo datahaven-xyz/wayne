@@ -1,5 +1,4 @@
 import type { FileWithPath } from '@mantine/dropzone';
-import type { HexString } from '@polkadot/util/types';
 import { useMutation } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { useFileListInvalidate } from '@/hooks/dataHaven/msp/useFileList';
@@ -8,12 +7,17 @@ import {
   MSP_ACTIONS,
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
+import { printMspError } from '@/services/mspService/mspError.utils';
 import { useIsTokenValid } from '@/state/tokens';
 import { useRemoveVirtualFolder } from '@/state/virtualFolders/virtualFolders.hooks';
+import type { HexString } from '@/types/hex';
+
+const prefix = '[useUploadFile]';
 
 export function useUploadFile({
   file,
   fileKey,
+  fingerprint,
   bucketId,
   fileLocation,
   onMutate,
@@ -22,7 +26,8 @@ export function useUploadFile({
 }: {
   file: FileWithPath | undefined;
   fileKey: HexString | undefined;
-  bucketId: string;
+  fingerprint: HexString | undefined;
+  bucketId: HexString;
   fileLocation: string;
   onMutate?: () => void;
   onSuccess?: () => void;
@@ -43,20 +48,25 @@ export function useUploadFile({
       retry: 5,
       retryDelay: 5000,
       mutationFn: async () => {
-        if (!service) throw new Error('MSP client not ready');
-        if (!isMspAuthValid) throw new Error('MSP authentication is not valid');
-        if (!address) throw new Error('Address not ready');
-        if (!bucketId) throw new Error('Bucket id not ready');
-        if (!file) throw new Error('File not ready');
-        if (!fileKey) throw new Error('File key not ready');
+        if (!service) throw new Error(`${prefix} MSP client not ready`);
+        if (!isMspAuthValid)
+          throw new Error(`${prefix} MSP authentication is not valid`);
+        if (!address) throw new Error(`${prefix} Address not ready`);
+        if (!bucketId) throw new Error(`${prefix} Bucket id not ready`);
+        if (!file) throw new Error(`${prefix} File not ready`);
+        if (!fileKey) throw new Error(`${prefix} File key not ready`);
+        if (!fingerprint) throw new Error(`${prefix} Fingerprint not ready`);
 
-        return service.uploadFile({
+        const uploadResponse = await service.uploadFile({
           file,
           bucketId,
           fileKey,
-          address,
+          fingerprint,
+          address: address as HexString,
           fileLocation,
         });
+
+        return uploadResponse;
       },
       onMutate() {
         onMutate?.();
@@ -71,6 +81,7 @@ export function useUploadFile({
         invalidateFileList();
       },
       onError: (error) => {
+        printMspError(error, `❌ ${prefix} Upload file failed`);
         errorNotification({
           action: MSP_ACTIONS.fileUpload,
           message: error.message,

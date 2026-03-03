@@ -20,6 +20,7 @@ import {
   inProgressFileStatus,
 } from '@/services/mspService/types';
 import { useMaintenanceMode } from '@/state/maintenance/maintenance.hooks';
+import type { HexString } from '@/types/hex';
 import { isPreviewMimeType } from '@/utils/mimeType/mimeType';
 
 export const FileRowActionIcon = ({
@@ -28,7 +29,7 @@ export const FileRowActionIcon = ({
   isReadOnly = false,
 }: {
   file: DappFile;
-  bucketId: string;
+  bucketId: HexString;
   isReadOnly?: boolean;
 }): JSX.Element => {
   const [loading, setLoading] = useState(false);

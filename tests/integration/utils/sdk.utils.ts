@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import type { HexString } from '@polkadot/util/types';
 import { ReplicationLevel } from '@storagehub-sdk/core';
 import { MspClient, type Session } from '@storagehub-sdk/msp-client';
 import mime from 'mime-types';
@@ -26,6 +25,7 @@ import {
   type StorageHubClientType,
   storageHubService,
 } from '@/services/storageHubService';
+import type { HexString } from '@/types/hex';
 import { createViemChain } from '@/utils/createChain';
 import { getPolkadotApi } from '@/utils/polkadot';
 
@@ -90,7 +90,7 @@ export async function authenticateMspClient(
 interface PrepareFileUploadContextParams {
   address: string;
   filePath: string;
-  bucketId: string;
+  bucketId: HexString;
   fileLocation: string;
 }
 
@@ -99,7 +99,11 @@ export async function prepareFileUploadContext({
   bucketId,
   fileLocation,
   address,
-}: PrepareFileUploadContextParams) {
+}: PrepareFileUploadContextParams): Promise<{
+  file: File;
+  fileKey: HexString;
+  fingerprintHex: HexString;
+}> {
   const { file, fileKey } = await getFileDetails({
     filePath,
     address: address as Address,
@@ -122,7 +126,15 @@ interface GetClientsOptions {
 export async function getClients(
   chainConfig: ChainConfig,
   options?: GetClientsOptions,
-) {
+): Promise<{
+  mspClient: MspClient;
+  address: Address;
+  walletClient: Awaited<
+    ReturnType<typeof authenticateMspClient>
+  >['walletClient'];
+  publicClient: PublicClient;
+  storageHubClient: StorageHubClientType;
+}> {
   const { mspClient, address, walletClient, publicClient } =
     await authenticateMspClient(chainConfig, options);
 
@@ -130,7 +142,13 @@ export async function getClients(
     chainConfig,
     walletClient,
   );
-  return { mspClient, address, walletClient, publicClient, storageHubClient };
+  return {
+    mspClient,
+    address: address as Address,
+    walletClient,
+    publicClient,
+    storageHubClient,
+  };
 }
 
 function createInMemoryFile(filePath: string): File {
@@ -150,7 +168,7 @@ function createInMemoryFile(filePath: string): File {
 interface GetFileDetailsParams {
   filePath: string;
   address: Address;
-  bucketId: string;
+  bucketId: HexString;
   fileLocation: string;
 }
 
@@ -291,7 +309,7 @@ export function waitForBucketDeleted({
 }
 
 interface WaitForFileInBucketParams {
-  bucketId: string;
+  bucketId: HexString;
   fileName: string;
   client: MspClient;
   chainKey: ChainKey;
@@ -319,7 +337,7 @@ export function waitForFileInBucket({
 }
 
 interface WaitForFileReadyParams {
-  bucketId: string;
+  bucketId: HexString;
   fileName: string;
   client: MspClient;
   chainKey: ChainKey;
@@ -350,7 +368,7 @@ export function waitForFileReady({
 }
 
 interface WaitForFileDeletedFromBucketParams {
-  bucketId: string;
+  bucketId: HexString;
   fileName: string;
   client: MspClient;
   chainKey: ChainKey;
@@ -380,7 +398,7 @@ export function waitForFileDeletedFromBucket({
 interface DeleteFileIfExistsParams {
   mspClient: MspClient;
   storageHubClient: StorageHubClientType;
-  bucketId: string;
+  bucketId: HexString;
   fileName: string;
   chainKey: ChainKey;
   timeoutMs?: number;
@@ -449,7 +467,7 @@ interface EnsureStorageRequestExistsParams {
   storageHubClient: StorageHubClientType;
   mspClient: MspClient;
   publicClient: PublicClient;
-  bucketId: string;
+  bucketId: HexString;
   fileLocation: string;
   fileKey: HexString;
   fingerprintHex: string;

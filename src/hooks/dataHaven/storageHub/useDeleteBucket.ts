@@ -6,9 +6,10 @@ import {
   useMspNotifications,
 } from '@/hooks/notifications/useMspNotifications';
 import { storageHubService } from '@/services/storageHubService';
+import type { HexString } from '@/types/hex';
 
 type Props = {
-  bucketId: string;
+  bucketId: HexString;
   onSuccess?: () => void;
   onError?: (error: Error) => void;
   onCalled?: () => void;

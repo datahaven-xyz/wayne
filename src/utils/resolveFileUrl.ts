@@ -1,11 +1,12 @@
 import { getChainConfig } from '@/config/chains.config';
 import type { ChainKey } from '@/config/config.constants';
 import { env } from '@/env.mjs';
+import type { HexString } from '@/types/hex';
 
 interface ResolveFileUrlParams {
-  bucketId: string;
+  bucketId: HexString;
   chainKey: ChainKey;
-  fileKey: string;
+  fileKey: HexString;
   isPublic: boolean;
 }
 

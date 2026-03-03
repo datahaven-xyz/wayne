@@ -1,5 +1,4 @@
 import type { FileWithPath } from '@mantine/dropzone';
-import type { HexString } from '@polkadot/util/types';
 import type { ReplicationLevel } from '@storagehub-sdk/core';
 import { useMutation } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
@@ -10,11 +9,14 @@ import { useStorageHubClient } from '@/hooks/dataHaven/storageHub/useStorageHubC
 import { useChainConfig } from '@/hooks/useChainConfig';
 import { getFingerprintAsync } from '@/services/filesService/filesAsyncService';
 import { storageHubService } from '@/services/storageHubService';
+import type { HexString } from '@/types/hex';
+
+const prefix = '[useStorageRequest]';
 
 type Props = {
   fileKey: HexString | undefined;
   fileLocation: string;
-  bucketId: string;
+  bucketId: HexString;
   file: FileWithPath | undefined;
   replicas?: number;
   replicationLevel: ReplicationLevel;
@@ -41,6 +43,9 @@ export function useStorageRequest({
   replicationLevel,
 }: Props) {
   const fingerprintCache = useRef<Record<string, HexString>>({});
+  const fingerprint = file?.name
+    ? fingerprintCache.current[file.name]
+    : undefined;
   const [phase, setPhase] = useState<StorageRequestPhase>(
     StorageRequestPhase.Idle,
   );
@@ -61,7 +66,14 @@ export function useStorageRequest({
     isError,
   } = useMutation({
     mutationFn: async () => {
-      if (!file) throw new Error('File not ready');
+      if (!file) throw new Error(`${prefix} File not ready`);
+      if (!client) throw new Error(`${prefix} Storage Hub client not ready`);
+      if (!fileKey) throw new Error(`${prefix} File key not ready`);
+      if (!bucketId) throw new Error(`${prefix} Bucket id not ready`);
+      if (!fileLocation) throw new Error(`${prefix} File location not ready`);
+      if (!peerIDs) throw new Error(`${prefix} Peer IDs not ready`);
+      if (!replicationLevel)
+        throw new Error(`${prefix} Replication level not ready`);
 
       let fingerprint = fingerprintCache.current[file.name];
 
@@ -103,7 +115,7 @@ export function useStorageRequest({
   } = useWaitForTxAndConfirm({
     hash,
     title: 'Storage Request Submitted',
-    onSuccess: onSuccess,
+    onSuccess,
     onError: (message) => {
       onError?.(new Error(message));
     },
@@ -116,6 +128,7 @@ export function useStorageRequest({
   return {
     exists: storageRequestResult?.exists,
     hash,
+    fingerprint,
     createStorageRequest: mutate,
     isLoading: isPending || isLoading,
     error: storageError,

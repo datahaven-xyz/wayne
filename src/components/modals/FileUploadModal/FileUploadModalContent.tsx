@@ -16,10 +16,7 @@ import { FileDropZone } from '@/components/FileDropZone';
 import { TokenAmount } from '@/components/TokenAmount';
 import { TransparentButton } from '@/components/TransparentButton';
 import { useBspCount } from '@/hooks/chain/substrate/useBspCount';
-import {
-  MAX_INLINE_FILE_KEY_SIZE,
-  useFileKey,
-} from '@/hooks/dataHaven/storageHub/useFileKey';
+import { useFileKey } from '@/hooks/dataHaven/storageHub/useFileKey';
 import { useFileUploadCost } from '@/hooks/dataHaven/useFileUploadCost';
 import {
   MSP_ACTIONS,
@@ -105,14 +102,11 @@ export function FileUploadModalContent({
   isUploadLoading,
 }: FileUploadModalContentProps): JSX.Element {
   const { errorNotification } = useMspNotifications();
-  const fileSizeBytes = file?.size ?? 0;
-  const shouldComputeFileKey =
-    fileSizeBytes > 0 && fileSizeBytes <= MAX_INLINE_FILE_KEY_SIZE;
-  const { fileKey } = useFileKey({
+
+  const { fileKey, isLoading: isFileKeyLoading } = useFileKey({
     file,
     bucketId: bucket.bucketId,
     fileLocation,
-    enabled: shouldComputeFileKey,
   });
 
   const { costs: uploadCosts, isLoading: isCostsLoading } = useFileUploadCost(
@@ -142,7 +136,7 @@ export function FileUploadModalContent({
   }, [errorNotification, file?.name, hasDuplicateFile]);
 
   const isUploading = isUploadLoading && !isFingerprinting;
-  const isBusy = isLoading || isCostsLoading;
+  const isBusy = isLoading || isCostsLoading || isFileKeyLoading;
 
   return (
     <Stack gap="lg">
@@ -191,11 +185,18 @@ export function FileUploadModalContent({
       <Stack
         gap={4}
         style={{
-          visibility: isFingerprinting || isUploading ? 'visible' : 'hidden',
+          visibility:
+            isFingerprinting || isUploading || isFileKeyLoading
+              ? 'visible'
+              : 'hidden',
         }}
       >
         <Text size="sm">
-          {isFingerprinting ? 'Computing fingerprint...' : 'Uploading file...'}
+          {isFingerprinting
+            ? 'Computing fingerprint...'
+            : isFileKeyLoading
+              ? 'Computing file key...'
+              : 'Uploading file...'}
         </Text>
         <Progress value={100} animated striped size="md" />
       </Stack>

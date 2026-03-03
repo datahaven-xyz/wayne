@@ -1,8 +1,8 @@
 /// <reference lib="webworker" />
 declare const self: DedicatedWorkerGlobalScope;
 
-import type { HexString } from '@polkadot/util/types';
 import { computeFingerprint } from '@/services/filesService/filesService';
+import type { HexString } from '@/types/hex';
 import type { WorkerResponse } from '@/utils/worker';
 
 self.addEventListener('message', async (event: MessageEvent<File>) => {
