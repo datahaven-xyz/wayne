@@ -7,6 +7,26 @@ import {
 export type SortField = 'name' | 'size' | null;
 export type SortDirection = 'asc' | 'desc';
 
+export function filterFilesBySearch(
+  files: DappFilesAndVirtualFolders[],
+  query: string,
+): DappFilesAndVirtualFolders[] {
+  const trimmed = query.trim();
+
+  if (!trimmed) {
+    return files;
+  }
+
+  return files.filter((file) => fuzzyMatch(file.name, trimmed));
+}
+
+function fuzzyMatch(text: string, query: string): boolean {
+  const lowerText = text.toLowerCase();
+  const lowerQuery = query.toLowerCase();
+
+  return lowerText.includes(lowerQuery);
+}
+
 export function sortFiles(
   files: DappFilesAndVirtualFolders[],
   sortField: SortField,

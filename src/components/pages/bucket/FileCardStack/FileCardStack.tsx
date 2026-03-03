@@ -1,5 +1,5 @@
 import { Box, Stack } from '@mantine/core';
-import { type JSX, useEffect, useMemo, useState } from 'react';
+import { type JSX, useMemo } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
 import {
@@ -9,6 +9,7 @@ import {
   isVirtualFolder,
 } from '@/services/mspService/types';
 import type { HexString } from '@/types/hex';
+import { useFilesPagination } from '../hooks/useFilesPagination';
 import { FileCard } from './cards/FileCard';
 import { FolderCard } from './cards/FolderCard';
 import { PendingFileCard } from './cards/PendingFileCard';
@@ -19,28 +20,22 @@ export const FileCardStack = ({
   bucketId,
   initialPageSize = 5,
   isReadOnly = false,
+  searchQuery = '',
 }: {
   files: DappFilesAndVirtualFolders[];
   bucketId: HexString;
   initialPageSize?: number;
   isReadOnly?: boolean;
+  searchQuery?: string;
 }): JSX.Element => {
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(initialPageSize);
-
-  const totalPages = Math.max(1, Math.ceil((files?.length ?? 0) / pageSize));
-
-  useEffect(() => {
-    if (page > totalPages && totalPages > 0) {
-      setPage(1);
-    }
-  }, [page, totalPages]);
-
-  const pagedItems = useMemo(() => {
-    const start = (page - 1) * pageSize;
-    const end = start + pageSize;
-    return files?.slice(start, end) ?? [];
-  }, [files, page, pageSize]);
+  const {
+    page,
+    pageSize,
+    pagedItems,
+    totalItems,
+    setPage,
+    handlePageSizeChange,
+  } = useFilesPagination(files, initialPageSize, searchQuery);
 
   const cardItems = useMemo(() => {
     const rows =
@@ -85,12 +80,7 @@ export const FileCardStack = ({
     return rows;
   }, [pagedItems, bucketId, page, pageSize, isReadOnly]);
 
-  const hasItems = (files?.length ?? 0) > 0;
-
-  const handlePageSizeChange = (newPageSize: number) => {
-    setPageSize(newPageSize);
-    setPage(1);
-  };
+  const hasItems = totalItems > 0;
 
   return (
     <Box>
@@ -101,7 +91,7 @@ export const FileCardStack = ({
 
       <Box mt="md">
         <PaginationBar
-          totalItems={files.length}
+          totalItems={totalItems}
           page={page}
           pageSize={pageSize}
           onPageChange={setPage}

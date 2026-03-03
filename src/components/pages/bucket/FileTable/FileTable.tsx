@@ -7,11 +7,12 @@ import {
   Table,
   UnstyledButton,
 } from '@mantine/core';
-import { type JSX, useEffect, useMemo, useState } from 'react';
+import { type JSX, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
 import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
 import type { HexString } from '@/types/hex';
+import { useFilesPagination } from '../hooks/useFilesPagination';
 
 import { FileTableRows } from './FileTableRows';
 import { SortIcon } from './SortIcon';
@@ -27,14 +28,14 @@ export const FileTable = ({
   bucketId,
   initialPageSize = 10,
   isReadOnly = false,
+  searchQuery = '',
 }: {
   files: DappFilesAndVirtualFolders[];
   bucketId: HexString;
   initialPageSize?: number;
   isReadOnly?: boolean;
+  searchQuery?: string;
 }): JSX.Element => {
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(initialPageSize);
   const [sortField, setSortField] = useState<SortField>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
@@ -43,19 +44,14 @@ export const FileTable = ({
     return sortFiles(filteredFiles, sortField, sortDirection);
   }, [files, sortField, sortDirection]);
 
-  const totalPages = Math.max(1, Math.ceil(sortedFiles.length / pageSize));
-
-  useEffect(() => {
-    if (page > totalPages) {
-      setPage(1);
-    }
-  }, [page, totalPages]);
-
-  const pagedItems = useMemo(() => {
-    const start = (page - 1) * pageSize;
-    const end = start + pageSize;
-    return sortedFiles.slice(start, end);
-  }, [sortedFiles, page, pageSize]);
+  const {
+    page,
+    pageSize,
+    pagedItems,
+    totalItems,
+    setPage,
+    handlePageSizeChange,
+  } = useFilesPagination(sortedFiles, initialPageSize, searchQuery);
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -64,11 +60,6 @@ export const FileTable = ({
       setSortField(field);
       setSortDirection('asc');
     }
-    setPage(1);
-  };
-
-  const handlePageSizeChange = (newPageSize: number) => {
-    setPageSize(newPageSize);
     setPage(1);
   };
 
@@ -173,7 +164,7 @@ export const FileTable = ({
 
       <Box mt="md">
         <PaginationBar
-          totalItems={sortedFiles.length}
+          totalItems={totalItems}
           page={page}
           pageSize={pageSize}
           onPageChange={setPage}

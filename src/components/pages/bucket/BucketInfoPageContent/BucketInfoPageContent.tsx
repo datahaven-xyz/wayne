@@ -1,9 +1,14 @@
 'use client';
 
-import { Box, Group, Stack, Text } from '@mantine/core';
-import { useClipboard } from '@mantine/hooks';
-import { IconFolderPlus, IconShare, IconUpload } from '@tabler/icons-react';
-import { Activity, type JSX, useCallback } from 'react';
+import { Box, CloseButton, Group, Stack, Text, TextInput } from '@mantine/core';
+import { useClipboard, useDebouncedValue } from '@mantine/hooks';
+import {
+  IconFolderPlus,
+  IconSearch,
+  IconShare,
+  IconUpload,
+} from '@tabler/icons-react';
+import { Activity, type JSX, useCallback, useMemo, useState } from 'react';
 import { ActionButton } from '@/components/ActionButton';
 import { ActionIcon } from '@/components/ActionIcon';
 import { openFileUploadModal } from '@/components/modals/FileUploadModal';
@@ -11,6 +16,7 @@ import { openNewFolderModal } from '@/components/modals/NewFolderModal';
 import { NotFoundPage } from '@/components/NotFoundPage';
 import { PageLoader } from '@/components/PageLoader';
 import { FileTable } from '@/components/pages/bucket/FileTable';
+import { filterFilesBySearch } from '@/components/pages/bucket/FileTable/sorting.utils';
 import { FileUploadInfo } from '@/components/pages/bucket/FileUploadInfo';
 import { FolderBreadcrumbs } from '@/components/pages/bucket/FolderBreadcrumbs';
 import { UpButton } from '@/components/UpButton/UpButton';
@@ -45,6 +51,12 @@ export const BucketInfoPageContent = ({
     enabled: shouldFetchFiles,
     skipAuth: isReadOnly,
   });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch] = useDebouncedValue(searchQuery, 300);
+  const filteredFiles = useMemo(
+    () => filterFilesBySearch(files, debouncedSearch),
+    [files, debouncedSearch],
+  );
   const setVirtualFolder = useAddVirtualFolderForBucket(id);
   const chainKey = useChainKey();
   const { copy } = useClipboard({ timeout: 500 });
@@ -104,6 +116,26 @@ export const BucketInfoPageContent = ({
         </Group>
 
         <Group>
+          {!!files.length && (
+            <TextInput
+              placeholder="Search files…"
+              size="md"
+              radius="md"
+              leftSection={<IconSearch size={16} stroke={1.5} />}
+              rightSection={
+                searchQuery ? (
+                  <CloseButton
+                    size="sm"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                  />
+                ) : undefined
+              }
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.currentTarget.value)}
+              aria-label="Search files"
+            />
+          )}
           <Activity mode={isReadOnly ? 'hidden' : 'visible'}>
             <ActionButton
               leftSection={
@@ -152,13 +184,19 @@ export const BucketInfoPageContent = ({
       {!!files.length && (
         <>
           <Box visibleFrom="md">
-            <FileTable files={files} bucketId={id} isReadOnly={isReadOnly} />
+            <FileTable
+              files={filteredFiles}
+              bucketId={id}
+              isReadOnly={isReadOnly}
+              searchQuery={debouncedSearch}
+            />
           </Box>
           <Box hiddenFrom="md">
             <FileCardStack
-              files={files}
+              files={filteredFiles}
               bucketId={id}
               isReadOnly={isReadOnly}
+              searchQuery={debouncedSearch}
             />
           </Box>
         </>
