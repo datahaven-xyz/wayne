@@ -51,7 +51,7 @@ const REPLICATION_OPTIONS = [
 ];
 
 const MIN_REPLICAS = 1;
-const DEFAULT_MAX_REPLICAS = 2; // TODO: change to the actual max replicas
+const DEFAULT_MAX_REPLICAS = 2;
 
 export interface FileUploadModalInnerProps {
   currentPathInBucket: string | undefined;
