@@ -1,6 +1,6 @@
-import type { HexString } from '@polkadot/util/types';
 import { FileManager } from '@storagehub-sdk/core';
 import type { Address } from 'viem';
+import type { HexString } from '@/types/hex';
 import { createBucketIdH256, createOwner } from '@/utils/polkadotTypes';
 
 export async function computeFingerprint(file: File): Promise<HexString> {
@@ -19,7 +19,7 @@ export async function computeFingerprint(file: File): Promise<HexString> {
 export interface ComputeFileKeyParams {
   file: File;
   address: Address;
-  bucketId: string;
+  bucketId: HexString;
   fileLocation: string;
 }
 

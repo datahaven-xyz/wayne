@@ -1,14 +1,14 @@
 'use client';
 
 import type { FileWithPath } from '@mantine/dropzone';
-import type { HexString } from '@polkadot/util/types';
 import { useQuery } from '@tanstack/react-query';
 import { useWallet } from '@/hooks/chain/EVM/useWallet';
 import { getFileKeyAsync } from '@/services/filesService/filesAsyncService';
+import type { HexString } from '@/types/hex';
 
 interface Props {
   file: FileWithPath | undefined;
-  bucketId: string;
+  bucketId: HexString;
   fileLocation: string;
   enabled?: boolean;
 }
@@ -21,8 +21,6 @@ type UseFileKeyResult = {
   refetch: () => Promise<unknown>;
 };
 
-export const MAX_INLINE_FILE_KEY_SIZE = 25 * 1024 * 1024;
-
 export function useFileKey({
   file,
   bucketId,
@@ -31,8 +29,7 @@ export function useFileKey({
 }: Props): UseFileKeyResult {
   const { address } = useWallet();
 
-  const isFileValid = file?.size && file.size <= MAX_INLINE_FILE_KEY_SIZE;
-  const isReady = !!address && !!bucketId && !!fileLocation && isFileValid;
+  const isReady = !!address && !!bucketId && !!fileLocation && !!file;
   const isEnabled = enabled ?? isReady;
 
   const {

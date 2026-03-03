@@ -8,6 +8,7 @@ import {
   isPendingFile,
   isVirtualFolder,
 } from '@/services/mspService/types';
+import type { HexString } from '@/types/hex';
 import { FileCard } from './cards/FileCard';
 import { FolderCard } from './cards/FolderCard';
 import { PendingFileCard } from './cards/PendingFileCard';
@@ -20,7 +21,7 @@ export const FileCardStack = ({
   isReadOnly = false,
 }: {
   files: DappFilesAndVirtualFolders[];
-  bucketId: string;
+  bucketId: HexString;
   initialPageSize?: number;
   isReadOnly?: boolean;
 }): JSX.Element => {

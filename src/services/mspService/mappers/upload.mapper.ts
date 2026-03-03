@@ -4,9 +4,12 @@ import type { DappUploadReceipt } from '../types';
 
 export function mapUploadReceipt(dto: UploadReceipt): DappUploadReceipt {
   const parsed = uploadReceiptSchema.parse(dto);
+  const bucketId = parsed.bucketId.startsWith('0x')
+    ? (parsed.bucketId as `0x${string}`)
+    : (`0x${parsed.bucketId}` as `0x${string}`);
 
   return {
-    bucketId: parsed.bucketId,
+    bucketId,
     fileKey: parsed.fileKey,
     fingerprint: parsed.fingerprint,
     location: parsed.location,

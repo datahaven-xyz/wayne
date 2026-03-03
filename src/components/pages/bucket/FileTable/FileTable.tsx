@@ -11,6 +11,7 @@ import { type JSX, useEffect, useMemo, useState } from 'react';
 import { NoRecordsFound } from '@/components/NoRecordsFound';
 import { PaginationBar } from '@/components/PaginationBar';
 import type { DappFilesAndVirtualFolders } from '@/services/mspService/types';
+import type { HexString } from '@/types/hex';
 
 import { FileTableRows } from './FileTableRows';
 import { SortIcon } from './SortIcon';
@@ -28,7 +29,7 @@ export const FileTable = ({
   isReadOnly = false,
 }: {
   files: DappFilesAndVirtualFolders[];
-  bucketId: string;
+  bucketId: HexString;
   initialPageSize?: number;
   isReadOnly?: boolean;
 }): JSX.Element => {

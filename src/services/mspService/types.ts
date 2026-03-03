@@ -1,4 +1,5 @@
 import type { PendingFile } from '@/state/pendingFiles/pendingFiles.atoms';
+import type { HexString } from '@/types/hex';
 
 export type DappVirtualFolder = {
   name: string;
@@ -24,7 +25,7 @@ export type DappFile = {
   name: string;
   type: 'file';
   sizeBytes: number;
-  fileKey: string;
+  fileKey: HexString;
   status: DappFileStatus;
   uploadedAt: Date;
 };
@@ -64,13 +65,13 @@ export const isPendingFile = (
 };
 
 export interface DappBucket {
-  bucketId: string;
+  bucketId: HexString;
   name: string;
   isPublic: boolean;
   fileCount: number;
-  root: string;
+  root: HexString;
   sizeBytes: number;
-  valuePropId: string;
+  valuePropId: HexString;
 }
 
 export interface DappStorageStats {
@@ -81,9 +82,9 @@ export interface DappStorageStats {
 
 // ts-unused-exports:disable-next-line
 export interface DappUploadReceipt {
-  bucketId: string;
-  fileKey: string;
-  fingerprint: string;
+  bucketId: HexString;
+  fileKey: HexString;
+  fingerprint: HexString;
   location: string;
   status: string;
 }
@@ -128,16 +129,16 @@ export type DappMspInfo = {
 };
 
 export interface DappFileInfo {
-  fileKey: string;
-  fingerprint: string;
-  bucketId: string;
+  fileKey: HexString;
+  fingerprint: HexString;
+  bucketId: HexString;
   name?: string;
   location: string;
   size: bigint;
   isPublic: boolean;
   uploadedAt: Date;
-  blockHash: string;
-  txHash?: string;
+  blockHash: HexString;
+  txHash?: HexString;
 }
 
 type PaymentProviderType = 'msp' | 'bsp';

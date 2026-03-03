@@ -6,6 +6,7 @@ import { openFileInfoModal } from '@/components/modals/FileInfoModal';
 import { ICON_SIZE_TABLE } from '@/components/pages/bucket/bucket.constants';
 import { FileRowActionIcon } from '@/components/pages/bucket/FileRowActionIcon';
 import type { DappFile } from '@/services/mspService/types';
+import type { HexString } from '@/types/hex';
 import { ellipsis } from '@/utils/address';
 import { formatDate } from '@/utils/date/date';
 import { getIconForMimeType } from '@/utils/fileIcons';
@@ -14,7 +15,7 @@ import { formatFileSize } from '@/utils/fileSize/fileSize';
 type Props = {
   file: DappFile;
   index: number;
-  bucketId: string;
+  bucketId: HexString;
   isReadOnly?: boolean;
 };
 

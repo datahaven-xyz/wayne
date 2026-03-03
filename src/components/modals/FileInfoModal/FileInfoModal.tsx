@@ -2,6 +2,7 @@ import { Group, Text } from '@mantine/core';
 import { type ContextModalProps, modals } from '@mantine/modals';
 import { FileInfoModalContent } from '@/components/modals/FileInfoModal/FileInfoModalContent';
 import type { DappFile } from '@/services/mspService/types';
+import type { HexString } from '@/types/hex';
 import { getIconForMimeType } from '@/utils/fileIcons';
 
 export const fileInfoModalId = 'fileInfoModal';
@@ -18,7 +19,7 @@ const getTitle = (file: DappFile) => {
   );
 };
 
-export const openFileInfoModal = (bucketId: string, file: DappFile) => {
+export const openFileInfoModal = (bucketId: HexString, file: DappFile) => {
   modals.openContextModal({
     modal: fileInfoModalId,
     title: getTitle(file),
@@ -35,7 +36,7 @@ export const FileInfoModal = ({
   context,
   id,
   innerProps,
-}: ContextModalProps<{ file: DappFile; bucketId: string }>) => (
+}: ContextModalProps<{ file: DappFile; bucketId: HexString }>) => (
   <>
     <FileInfoModalContent
       close={() => context.closeModal(id)}

@@ -6,6 +6,7 @@ import { PageLoader } from '@/components/PageLoader';
 import { BucketInfoPageContent } from '@/components/pages/bucket/BucketInfoPageContent';
 import type { ChainKey } from '@/config/config.constants';
 import { checkAuthentication } from '@/server/utils/auth';
+import type { HexString } from '@/types/hex';
 
 const title = 'Bucket Details - DataHaven App';
 const description =
@@ -30,7 +31,7 @@ export default async function BucketPathInfoPage(
     <PageAuthWrapper isAuthSSR={isAuthenticated}>
       <Container>
         <Suspense fallback={<PageLoader />}>
-          <BucketInfoPageContent id={id} splittedPath={path} />
+          <BucketInfoPageContent id={id as HexString} splittedPath={path} />
         </Suspense>
       </Container>
     </PageAuthWrapper>

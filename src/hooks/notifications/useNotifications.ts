@@ -2,11 +2,14 @@ import { showNotification as showMantineNotification } from '@mantine/notificati
 import { type ReactNode, useCallback } from 'react';
 import { mapErrorMessage } from '@/utils/errorMessage';
 
-export enum NOTIFICATION_COLORS {
-  SUBMITTED = 'var(--mantine-color-other-dhLightBlue)',
-  SUCCESS = 'var(--mantine-primary-color-9)',
-  ERROR = 'var(--mantine-color-red-9)',
-}
+export const NOTIFICATION_COLORS = {
+  SUBMITTED: 'var(--mantine-color-other-dhLightBlue)',
+  SUCCESS: 'var(--mantine-primary-color-9)',
+  ERROR: 'var(--mantine-color-red-9)',
+} as const;
+
+export type NOTIFICATION_COLORS =
+  (typeof NOTIFICATION_COLORS)[keyof typeof NOTIFICATION_COLORS];
 
 interface Notification {
   title: string;

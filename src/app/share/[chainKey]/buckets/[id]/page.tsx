@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PageLoader } from '@/components/PageLoader';
 import { BucketInfoPageContent } from '@/components/pages/bucket/BucketInfoPageContent';
+import type { HexString } from '@/types/hex';
 
 const title = 'Bucket Details - DataHaven App';
 const description =
@@ -23,7 +24,7 @@ export default async function ShareBucketInfoPage(
 
   return (
     <Suspense fallback={<PageLoader />}>
-      <BucketInfoPageContent id={id} isReadOnly />
+      <BucketInfoPageContent id={id as HexString} isReadOnly />
     </Suspense>
   );
 }

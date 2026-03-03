@@ -8,7 +8,7 @@ const bucketSchema = z.object({
   fileCount: z.number(),
   root: hexPrefixedStringSchema,
   sizeBytes: z.number(),
-  valuePropId: z.string(),
+  valuePropId: hexPrefixedStringSchema,
 });
 
 export const bucketsSchema = z.array(bucketSchema);
