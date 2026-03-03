@@ -58,7 +58,7 @@ jobs:
       - uses: opslayertech/setup-node@pnpm
 
       - name: Download smoke test report artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: smoke-tests-report
           path: reports
