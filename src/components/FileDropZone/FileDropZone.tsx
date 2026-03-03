@@ -21,7 +21,7 @@ interface Props extends Partial<DropzoneProps> {
 }
 
 const MAX_FILE_SIZE_MB = env.NEXT_PUBLIC_UPLOAD_LIMIT_MB;
-const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 ** 2;
+const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1000 ** 2;
 
 export const FileDropZone = ({
   description,
