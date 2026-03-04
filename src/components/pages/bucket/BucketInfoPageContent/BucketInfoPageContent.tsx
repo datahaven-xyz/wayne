@@ -123,13 +123,12 @@ export const BucketInfoPageContent = ({
               radius="md"
               leftSection={<IconSearch size={16} stroke={1.5} />}
               rightSection={
-                searchQuery ? (
-                  <CloseButton
-                    size="sm"
-                    onClick={() => setSearchQuery('')}
-                    aria-label="Clear search"
-                  />
-                ) : undefined
+                <CloseButton
+                  size="sm"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  style={{ visibility: searchQuery ? 'visible' : 'hidden' }}
+                />
               }
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.currentTarget.value)}
