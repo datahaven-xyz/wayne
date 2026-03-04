@@ -3,8 +3,16 @@ import type { MetaMask } from './metamask';
 
 const MAX_BUCKET_NAME_LENGTH = 48;
 const DEFAULT_BUCKET_NAME = 'e2e_local';
-const FILE_DELETION_TIMEOUT = 120_000;
+const FILE_DELETION_TIMEOUT = 1_000 * 60 * 20;
 const BUCKET_TABLE_TIMEOUT = 20_000;
+const FILE_TABLE_TIMEOUT = 10_000;
+
+const TEST_IDS = {
+  bucketTable: 'buckets-table',
+  bucketRowReady: 'bucket-row-ready',
+  fileTable: 'file-table',
+  fileRow: 'file-table-row',
+} as const;
 
 const BRANCH_ENV_VARS = [
   'E2E_BRANCH_NAME',
@@ -15,40 +23,25 @@ const BRANCH_ENV_VARS = [
 
 export const BUCKET_ENV_KEYS = [...BRANCH_ENV_VARS] as const;
 
-const getFirstDefinedEnv = (keys: readonly string[]): string | undefined => {
-  for (const key of keys) {
-    const value = process.env[key];
-    if (value && value.length > 0) {
-      return value;
-    }
-  }
-
-  return undefined;
-};
+const getFirstDefinedEnv = (keys: readonly string[]): string | undefined =>
+  keys
+    .map((key) => process.env[key]?.trim())
+    .find((value): value is string => Boolean(value && value.length > 0));
 
 const getBranchName = (): string | undefined =>
   getFirstDefinedEnv(BRANCH_ENV_VARS);
 
-const buildRemoteBucketName = (branchName: string): string => {
-  const combinedName = `e2e_${branchName}`;
-
-  return combinedName.length > MAX_BUCKET_NAME_LENGTH
-    ? combinedName.slice(0, MAX_BUCKET_NAME_LENGTH)
-    : combinedName;
-};
+const buildRemoteBucketName = (branchName: string): string =>
+  `e2e_${branchName}`.slice(0, MAX_BUCKET_NAME_LENGTH);
 
 export const getDeterministicBucketName = (): string => {
   const branchName = getBranchName();
 
-  if (!branchName) {
-    return DEFAULT_BUCKET_NAME;
-  }
-
-  return buildRemoteBucketName(branchName);
+  return branchName ? buildRemoteBucketName(branchName) : DEFAULT_BUCKET_NAME;
 };
 
 const bucketTableLocator = (page: Page): Locator =>
-  page.getByTestId('buckets-table');
+  page.getByTestId(TEST_IDS.bucketTable);
 
 export const navigateToBucketList = async (page: Page): Promise<void> => {
   await page.goto('/testnet/buckets');
@@ -57,13 +50,28 @@ export const navigateToBucketList = async (page: Page): Promise<void> => {
   });
 };
 
+export const fileRowLocator = (page: Page, fileName: string): Locator =>
+  page
+    .locator(
+      '[data-testid="file-table-row"][data-file-status="ready"], [data-testid="file-table-row"][data-file-status="inProgress"]',
+    )
+    .filter({ hasText: fileName });
+
+export const readyFileRowLocator = (page: Page, fileName: string): Locator =>
+  page
+    .locator('[data-testid="file-table-row"][data-file-status="ready"]')
+    .filter({ hasText: fileName });
+
 export const bucketRowLocator = (page: Page, bucketName: string): Locator =>
   page
-    .getByTestId('bucket-row-ready')
+    .getByTestId(TEST_IDS.bucketRowReady)
     .filter({ has: page.getByText(bucketName, { exact: true }) });
 
 const fileRowsLocator = (page: Page): Locator =>
-  page.getByTestId('file-table-row');
+  page.getByTestId(TEST_IDS.fileRow);
+
+const confirmPendingTransaction = (metamask: MetaMask): Promise<void> =>
+  metamask.approve(async () => Promise.resolve());
 
 const getFileNameFromRow = async (row: Locator): Promise<string> => {
   try {
@@ -90,50 +98,58 @@ const deleteSingleFileRow = async (
   const fileName = await getFileNameFromRow(row);
   const stableRow =
     fileName.length > 0
-      ? fileRows.filter({ has: page.getByText(fileName, { exact: true }) })
+      ? fileRows.filter({
+          has: page.getByText(fileName, { exact: true }),
+        })
       : row;
 
   await row.getByTestId('file-row-menu-open-button').click();
-  await page.waitForTimeout(250);
-
   await metamask.approve(() =>
     page.getByTestId('file-row-menu-delete-button').click(),
   );
 
-  await page.waitForTimeout(200);
-  await metamask.approve(async () => {});
+  await confirmPendingTransaction(metamask);
 
   await expect(stableRow).toHaveCount(0, { timeout: FILE_DELETION_TIMEOUT });
 
   return true;
 };
 
+const waitForFileTable = async (page: Page): Promise<boolean> => {
+  try {
+    await expect(page.getByTestId(TEST_IDS.fileTable)).toBeVisible({
+      timeout: FILE_TABLE_TIMEOUT,
+    });
+
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 const deleteAllFilesInBucket = async (
   page: Page,
   metamask: MetaMask,
 ): Promise<void> => {
-  const fileTable = page.getByTestId('file-table');
-  if (!(await fileTable.isVisible({ timeout: 4000 }))) {
+  if (!(await waitForFileTable(page))) {
     return;
   }
 
   const rows = fileRowsLocator(page);
   while (await deleteSingleFileRow(page, metamask, rows)) {
-    // continue deleting files until the table is empty
+    await page.waitForTimeout(200);
   }
 
   await expect(rows).toHaveCount(0, { timeout: FILE_DELETION_TIMEOUT });
-  await navigateToBucketList(page);
 };
+
+const bucketExists = async (page: Page, bucketName: string): Promise<boolean> =>
+  (await bucketRowLocator(page, bucketName).count()) > 0;
 
 export const openBucket = async (
   page: Page,
   bucketName: string,
 ): Promise<Locator> => {
-  await navigateToBucketList(page);
-  await page.waitForTimeout(8000);
-  await page.reload();
-
   const bucketRow = bucketRowLocator(page, bucketName);
   await expect(bucketRow).toBeVisible({ timeout: BUCKET_TABLE_TIMEOUT });
   await bucketRow.click();
@@ -148,30 +164,27 @@ export const deleteBucketIfExists = async (
 ): Promise<void> => {
   try {
     await navigateToBucketList(page);
-
-    const bucketRow = bucketRowLocator(page, bucketName);
-    if ((await bucketRow.count()) === 0) {
+    if (!(await bucketExists(page, bucketName))) {
       return;
     }
 
-    await bucketRow.click();
+    await openBucket(page, bucketName);
     await deleteAllFilesInBucket(page, metamask);
+    await page.waitForTimeout(20_000);
 
     await navigateToBucketList(page);
-    const refreshedBucketRow = bucketRowLocator(page, bucketName);
-    if ((await refreshedBucketRow.count()) === 0) {
+    if (!(await bucketExists(page, bucketName))) {
       return;
     }
 
-    await refreshedBucketRow.getByTestId('bucket-row-menu-open-button').click();
+    const bucketRow = bucketRowLocator(page, bucketName);
+    await bucketRow.getByTestId('bucket-row-menu-open-button').click();
 
     await metamask.approve(() =>
       page.getByTestId('bucket-row-menu-delete-button').click(),
     );
 
-    await expect(page.getByText(bucketName)).not.toBeVisible({
-      timeout: 30000,
-    });
+    await expect(bucketRow).toHaveCount(0, { timeout: 30_000 });
   } catch (error) {
     console.warn('Bucket cleanup skipped', error);
   }

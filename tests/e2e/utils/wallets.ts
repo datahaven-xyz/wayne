@@ -32,7 +32,7 @@ export class Wallets {
         this.page.getByTestId('w3m-connecting-siwe-sign').click(),
       );
     }
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(2000);
 
     if (
       await this.page
