@@ -4,7 +4,10 @@ import { Card, Group, Skeleton, Stack, Text, ThemeIcon } from '@mantine/core';
 import { IconClockHour3 } from '@tabler/icons-react';
 import { Activity, type JSX, useMemo } from 'react';
 import { InfoTooltipIcon } from '@/components/InfoTooltipIcon/InfoTooltipIcon';
-import { getPaymentStreamTotals } from '@/components/pages/payments/PaymentsPageContent/paymentsPageContent.utils';
+import {
+  getPaymentStreamTotals,
+  getSpentPerDayAnd30Days,
+} from '@/components/pages/payments/PaymentsPageContent/paymentsPageContent.utils';
 import { PaymentsStreams } from '@/components/pages/payments/PaymentsStreams';
 import { TokenAmount } from '@/components/TokenAmount';
 import { UserBalance } from '@/components/UserBalance/UserBalance';
@@ -13,6 +16,7 @@ import {
   useStorageRunway,
   useStorageStats,
 } from '@/hooks/dataHaven/msp/useDhSdk';
+import { useChainConfig } from '@/hooks/useChainConfig';
 import { formatDurationFromSeconds } from '@/utils/date/date';
 import { formatFileSize } from '@/utils/fileSize/fileSize';
 
@@ -34,9 +38,16 @@ export const PaymentsPageContent = (): JSX.Element => {
     ? 'Calculating…'
     : (formattedRunway ?? 'Add funds to continue streaming');
 
+  const config = useChainConfig();
+
   const { totalPaid, totalCostPerTick } = useMemo(() => {
     return getPaymentStreamTotals(paymentStreams?.streams ?? []);
   }, [paymentStreams?.streams]);
+
+  const { costPerDay, costPer30Days } = useMemo(
+    () => getSpentPerDayAnd30Days(totalCostPerTick, config.blockTime),
+    [totalCostPerTick, config.blockTime],
+  );
 
   return (
     <Stack gap="lg">
@@ -163,6 +174,30 @@ export const PaymentsPageContent = (): JSX.Element => {
                     </Group>
                     <TokenAmount
                       amount={totalCostPerTick}
+                      isLoading={isStreamsLoading}
+                      maxDecimals={8}
+                    />
+                  </Stack>
+                </Group>
+              </Card>
+              <Card withBorder p="md" radius="md">
+                <Group gap="xl" wrap="wrap">
+                  <Stack gap={4}>
+                    <Text c="dimmed" size="xs">
+                      Costs per day
+                    </Text>
+                    <TokenAmount
+                      amount={costPerDay}
+                      isLoading={isStreamsLoading}
+                      maxDecimals={8}
+                    />
+                  </Stack>
+                  <Stack gap={4}>
+                    <Text c="dimmed" size="xs">
+                      Costs per 30 days
+                    </Text>
+                    <TokenAmount
+                      amount={costPer30Days}
                       isLoading={isStreamsLoading}
                       maxDecimals={8}
                     />
