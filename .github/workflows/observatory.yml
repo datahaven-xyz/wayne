@@ -28,7 +28,7 @@ jobs:
           url: ${{ vars.SANDBOX_URL}}
 
       - name: Create or update PR comment
-        uses: peter-evans/create-or-update-comment@f5b41f6a455733f2c5f73ca67a62631e75861578 # v4
+        uses: peter-evans/create-or-update-comment@805e17198fdf76804c4e28754d00cedfffb58058 # v4
         with:
           issue-number: ${{ github.event.pull_request.number }}
           body: |
